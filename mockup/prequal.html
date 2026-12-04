@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Tick what your supply-chain form asks for and get a capability statement from Hugh Anthony made for your project.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hugh Anthony">
+<meta property="og:url" content="https://hugh-anthony.empty-union-f39d.workers.dev/prequal">
+<meta property="og:title" content="Pre-qual pack builder · Hugh Anthony">
+<meta property="og:description" content="Tick what your supply-chain form asks for and get a capability statement from Hugh Anthony made for your project.">
+<meta property="og:image" content="https://hugh-anthony.empty-union-f39d.workers.dev/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stornoway House beside the Hugh Anthony name and the line: Redecoration for London's historic and listed buildings.">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Pre-qual Pack Builder · Hugh Anthony</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+:root { padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px) }
+body { margin: 0 }
+[hidden] { display: none !important }
+
+.crumbs { font: 400 var(--s-xs)/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--slate); display: flex; align-items: center; gap: 10px; padding-top: clamp(28px, 4vw, 48px) }
+.crumbs a { text-decoration: none }
+.crumbs a:hover { color: var(--railing) }
+.lab { margin-left: auto; color: var(--gold); border: 1px dashed var(--gold); padding: 5px 8px; letter-spacing: .14em }
+
+.intro { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 24px clamp(28px, 5vw, 72px); align-items: end; padding-block: 24px clamp(36px, 5vw, 64px) }
+.intro h1 { font-size: var(--s-xxl); line-height: 1.04; margin-top: 16px }
+.intro .lede { font-size: var(--s-lg); line-height: 1.45; color: var(--slate); max-width: 36ch }
+.caveat { font: 400 var(--s-xs)/1.55 var(--mono); color: var(--slate); border-left: 2px solid var(--gold); padding-left: 12px; margin-top: 20px; max-width: 48ch }
+@media (max-width: 860px) { .intro { grid-template-columns: minmax(0, 1fr) } }
+
+/* Builder: the requisition on the left, the pack drawing itself on the right */
+.builder { border-top: 1px solid var(--railing) }
+.builder > .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 72px); padding-block: clamp(28px, 4vw, 48px) clamp(56px, 8vw, 96px) }
+@media (max-width: 960px) { .builder > .wrap { grid-template-columns: minmax(0, 1fr) } }
+
+.req { display: block }
+.req fieldset { border: 0; margin: 0; padding: 0 0 28px; min-width: 0 }
+.req fieldset + fieldset { border-top: 1px solid var(--rule); padding-top: 24px }
+.req legend { padding: 0; display: flex; align-items: baseline; gap: 12px; width: 100% }
+.req legend .n { font: 500 var(--s-xs)/1 var(--mono); color: var(--gold); letter-spacing: .1em }
+.req legend b { font: 400 var(--s-lg)/1.2 var(--display) }
+.req .hint { font-size: var(--s-sm); color: var(--slate); margin-top: 6px; max-width: 52ch }
+
+.req .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; margin-top: 18px }
+@media (max-width: 520px) { .req .fields { grid-template-columns: minmax(0, 1fr) } }
+.req label.f { color: var(--slate) }
+.req label.f input { color: var(--railing); border-bottom-color: var(--rule) }
+.req label.f input:focus { outline: none; border-bottom-color: var(--railing) }
+.req label.f input::placeholder { color: color-mix(in srgb, var(--slate) 60%, transparent) }
+
+.presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px }
+.presets button { font: 500 var(--s-xs)/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 9px 12px; border: 1px solid var(--rule); background: none; color: var(--railing); cursor: pointer }
+.presets button:hover { border-color: var(--railing) }
+
+/* Sector and package pills: real inputs, styled as the homepage sector tags */
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px }
+.pill { position: relative; display: inline-flex; font: 400 var(--s-sm)/1.2 var(--body); text-transform: none; letter-spacing: 0; color: var(--railing) }
+.pill input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; border: 0; padding: 0 }
+.pill span { padding: 8px 12px; border: 1px solid var(--rule); transition: background .15s, color .15s, border-color .15s }
+.pill input:checked + span { background: var(--railing); color: var(--stucco); border-color: var(--railing) }
+.pill input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px }
+.pill:hover span { border-color: var(--railing) }
+
+/* The checklist itself */
+.ticks { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--rule) }
+.ticks li { border-bottom: 1px solid var(--rule) }
+.tick { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 12px 0; cursor: pointer; font: 400 var(--s-sm)/1.35 var(--body); text-transform: none; letter-spacing: 0; color: var(--railing) }
+.tick input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin: 1px 0 0; padding: 0; border: 1px solid var(--slate); display: grid; place-items: center; cursor: pointer; background: none }
+.tick input:checked { background: var(--railing); border-color: var(--railing) }
+.tick input:checked::after { content: ""; width: 9px; height: 5px; border: 2px solid var(--stucco); border-top: 0; border-right: 0; transform: translateY(-1px) rotate(-45deg) }
+.tick input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px }
+.tick b { font-weight: 600; display: block }
+.tick small { display: block; color: var(--slate); font-size: var(--s-xs); margin-top: 2px }
+.tick .st { font: 500 .625rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 4px 6px; white-space: nowrap; margin-top: 1px }
+.st.ok { color: var(--slate); border: 1px solid var(--rule) }
+.st.tbc { color: var(--gold); border: 1px dashed var(--gold); letter-spacing: .06em }
+.st.sug { color: var(--stucco); background: var(--gold) }
+
+/* Case-study picks carry a thumbnail and the sampled finish */
+.tick.cs { grid-template-columns: 22px 52px minmax(0, 1fr) auto; align-items: center }
+.tick.cs img { width: 52px; height: 40px; object-fit: cover; display: block; box-shadow: inset 0 0 0 1px var(--rule) }
+
+.out { position: sticky; bottom: 0; z-index: 5; margin-top: 8px; padding: 16px 0 calc(16px + env(safe-area-inset-bottom, 0px)); background: var(--stucco); border-top: 1px solid var(--railing); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px }
+.out .sum { font: 500 var(--s-xs)/1.5 var(--mono); letter-spacing: .06em; color: var(--slate); text-transform: uppercase; margin-right: auto }
+.out .sum b { color: var(--railing); font-weight: 600 }
+.out .sum .g { color: var(--gold) }
+.out .btn.solid { border-color: var(--railing) }
+.out .fine, .preview .fine { flex-basis: 100%; font-size: var(--s-xs); color: var(--slate) }
+.preview .end { display: none }
+@media (max-width: 960px) {
+  .out { padding-block: 12px calc(12px + env(safe-area-inset-bottom, 0px)) }
+  .out .fine { display: none }
+  .preview .end { display: flex; flex-wrap: wrap; gap: 10px; align-items: center }
+}
+
+/* Preview column: paper stays paper in dark mode */
+.preview { min-width: 0 }
+.preview .bar { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 14px }
+.preview .bar p { font: 500 var(--s-xs)/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--slate) }
+.preview .stack { position: sticky; top: 88px; max-height: calc(100vh - 110px); overflow: auto; padding: 4px 18px 18px 4px; margin-right: -18px; overscroll-behavior: contain; scrollbar-width: thin }
+@media (max-width: 960px) { .preview .stack { position: static; max-height: none; overflow: visible; padding: 0; margin: 0 } }
+
+.sheet { --u: 1cqw; container-type: inline-size; aspect-ratio: 210 / 297; background: #fbfaf6; color: #1b2220; box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 10px 30px rgb(0 0 0 / .1); position: relative; overflow: hidden; margin-bottom: 22px; animation: lay .35s ease-out both }
+@keyframes lay { from { opacity: 0; transform: translateY(8px) } }
+@media (prefers-reduced-motion: reduce) { .sheet { animation: none } }
+.sheet .pg { position: absolute; inset: 0; padding: calc(var(--u) * 7.6) calc(var(--u) * 8) calc(var(--u) * 11); display: flex; flex-direction: column; font: 400 calc(var(--u) * 1.9)/1.45 var(--body) }
+.sheet h2 { font: 400 calc(var(--u) * 5)/1.08 var(--display); margin: calc(var(--u) * 1.2) 0 calc(var(--u) * 3) }
+.sheet h3 { font: 600 calc(var(--u) * 2)/1.3 var(--body); margin: calc(var(--u) * 3.2) 0 calc(var(--u) * 1) }
+.sheet .k { font: 500 calc(var(--u) * 1.35)/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #5d7173 }
+.sheet .sec { color: #a8812e }
+.sheet p + p { margin-top: calc(var(--u) * 1.2) }
+.sheet .run { position: absolute; left: calc(var(--u) * 8); right: calc(var(--u) * 8); bottom: calc(var(--u) * 5); display: flex; justify-content: space-between; gap: 12px; font: 400 calc(var(--u) * 1.25)/1.2 var(--mono); letter-spacing: .06em; color: #5d7173; border-top: 1px solid #cfd3cf; padding-top: calc(var(--u) * 1.4) }
+.sheet .mk { display: grid; place-items: center; width: calc(var(--u) * 7); height: calc(var(--u) * 7); font: 400 calc(var(--u) * 2.6)/1 var(--display); color: #a8812e; border: 1px solid #a8812e; outline: 1px solid #a8812e; outline-offset: calc(var(--u) * .45) }
+.ph { color: #8a6a22; background: #f3e7c4; padding: 0 .25em; white-space: nowrap }
+.sheet table { width: 100%; border-collapse: collapse; font-size: calc(var(--u) * 1.75) }
+.sheet th, .sheet td { text-align: left; vertical-align: top; padding: calc(var(--u) * 1.15) calc(var(--u) * 1.4) calc(var(--u) * 1.15) 0; border-bottom: 1px solid #dcdfdb }
+.sheet th { font: 500 calc(var(--u) * 1.25)/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #5d7173; border-bottom-color: #1b2220 }
+.sheet td:first-child { font-weight: 600 }
+.sheet ol, .sheet ul { margin: 0; padding-left: calc(var(--u) * 2.6) }
+.sheet li + li { margin-top: calc(var(--u) * .7) }
+
+/* Cover */
+.sheet.cover .pg { padding-top: 0 }
+.cover .cvt { margin: 0 calc(var(--u) * -8); padding: calc(var(--u) * 7.6) calc(var(--u) * 8) calc(var(--u) * 6); background: #24463a; color: #eef0ea; display: grid; gap: calc(var(--u) * 6) }
+.cover .cvt .k { color: #a9bfb4 }
+.cover .cvt h2 { font-size: calc(var(--u) * 7.4); margin: calc(var(--u) * 1.5) 0 0; color: #eef0ea }
+.cover .cvt .mk { color: #d8b35a; border-color: #d8b35a; outline-color: #d8b35a }
+.cover .brand2 { display: flex; align-items: center; gap: calc(var(--u) * 2.4) }
+.cover .brand2 b { display: block; font: 400 calc(var(--u) * 3)/1.1 var(--display) }
+.cover .brand2 small { font: 400 calc(var(--u) * 1.3)/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #a9bfb4 }
+.cover .for { margin-top: calc(var(--u) * 5); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: calc(var(--u) * 3) calc(var(--u) * 4) }
+.cover .for b { display: block; font: 400 calc(var(--u) * 2.8)/1.2 var(--display); margin-top: calc(var(--u) * .8); overflow-wrap: anywhere }
+.cover .toc { margin-top: auto; padding-top: calc(var(--u) * 4) }
+.cover .toc ol { list-style: none; padding: 0; margin-top: calc(var(--u) * 1.4); border-top: 1px solid #1b2220; counter-reset: t }
+.cover .toc li { display: flex; justify-content: space-between; gap: 12px; padding: calc(var(--u) * 1) 0; border-bottom: 1px solid #dcdfdb; margin: 0 }
+.cover .toc li span:last-child { font-family: var(--mono); color: #5d7173 }
+
+/* Case-study sheets: two per page */
+.cs2 { display: grid; gap: calc(var(--u) * 4.4); flex: 1; grid-template-rows: 1fr 1fr; min-height: 0 }
+.csx { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); gap: calc(var(--u) * 3); min-height: 0 }
+.csx img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 0 }
+.csx h3 { font: 400 calc(var(--u) * 2.9)/1.15 var(--display); margin: calc(var(--u) * .8) 0 calc(var(--u) * 1.2) }
+.csx dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: calc(var(--u) * .5) calc(var(--u) * 1.6); margin: calc(var(--u) * 1.6) 0 0; font-size: calc(var(--u) * 1.65) }
+.csx dt { font: 500 calc(var(--u) * 1.2)/1.6 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #5d7173 }
+.csx dd { margin: 0 }
+.csx .sw { display: flex; align-items: center; gap: calc(var(--u) * 1.2); margin-top: calc(var(--u) * 1.8); font-size: calc(var(--u) * 1.5) }
+.csx .sw i { width: calc(var(--u) * 3.2); height: calc(var(--u) * 3.2); background: var(--c); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .14) }
+
+.attach { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 calc(var(--u) * 3); margin-top: calc(var(--u) * 1) }
+.attach div { padding: calc(var(--u) * 1) 0; border-bottom: 1px solid #dcdfdb; display: flex; gap: calc(var(--u) * 1.2) }
+.attach div::before { content: "☐"; color: #5d7173 }
+.sign { margin-top: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--u) * 4) }
+.sign div { border-top: 1px solid #1b2220; padding-top: calc(var(--u) * 1); font: 400 calc(var(--u) * 1.3)/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #5d7173 }
+
+.empty { border: 1px dashed var(--rule); padding: 28px; color: var(--slate); font-size: var(--s-sm) }
+
+/* Print: only the pack, at real A4 */
+@page { size: A4; margin: 0 }
+@media print {
+  html, body { background: #fff !important; padding: 0 !important }
+  body > *:not(main), main > *:not(.builder), .builder .req, .preview .bar, .preview .end, .toggle, .note { display: none !important }
+  .builder, .builder > .wrap { display: block; padding: 0 !important; border: 0; max-width: none }
+  .preview .stack { position: static; max-height: none; overflow: visible; padding: 0; margin: 0 }
+  .sheet { --u: 2.1mm; width: 210mm; height: 297mm; aspect-ratio: auto; margin: 0; box-shadow: none; animation: none; break-after: page; page-break-after: always; -webkit-print-color-adjust: exact; print-color-adjust: exact }
+  .sheet:last-child { break-after: auto; page-break-after: auto }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Hugh Anthony home"><span class="mono" aria-hidden="true">HA</span><span class="wm"><b>Hugh Anthony</b><small>Interiors &amp; Exteriors · Est. 2000</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#methods">Specialist methods</a>
+      <a href="index.html#contractors" aria-current="page" style="color:var(--railing)">For contractors</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#enquire">Contact</a>
+    </nav>
+    <a class="phone" href="tel:02088554555">020 8855 4555</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html#contractors">For contractors</a><span aria-hidden="true">/</span><span>Pre-qual pack</span><span class="lab">Lab · experiment</span></nav>
+    <section class="intro" aria-labelledby="h1">
+      <div>
+        <p class="eyebrow">For main contractors</p>
+        <h1 id="h1">Your pre-qual pack, made to measure.</h1>
+      </div>
+      <div>
+        <p class="lede">Tick what your supply-chain form asks for. We lay out a capability statement with only those sections and the case studies closest to your job, ready to save as a PDF.</p>
+        <p class="caveat">Prototype. Everything marked in gold, such as cover levels, certificate numbers and expiry dates, is a placeholder to confirm with Hugh Anthony before this goes live.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="builder" aria-label="Pack builder">
+    <div class="wrap">
+      <form class="req" id="req" onsubmit="return false">
+        <fieldset>
+          <legend><span class="n">01</span><b>Your project</b></legend>
+          <p class="hint">Printed on the cover so the pack files itself against the right tender.</p>
+          <div class="fields">
+            <label class="f">Main contractor<input id="co" name="co" autocomplete="organization" placeholder="Your company"></label>
+            <label class="f">Project or site<input id="proj" name="proj" placeholder="e.g. 12 Cadogan Square"></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="n">02</span><b>Sector</b></legend>
+          <p class="hint">We use this to choose which past jobs to show you.</p>
+          <div class="pills" id="sectors"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="n">03</span><b>Our package</b></legend>
+          <div class="pills" id="packages"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="n">04</span><b>What your form asks for</b></legend>
+          <div class="presets" aria-label="Quick picks">
+            <button type="button" data-preset="core">Insurance + H&amp;S only</button>
+            <button type="button" data-preset="pas">Full PAS 91-style</button>
+            <button type="button" data-preset="none">Clear</button>
+          </div>
+          <div id="groups"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="n">05</span><b>Relevant work</b></legend>
+          <p class="hint">Suggested from your sector and package. Up to four, two to a page.</p>
+          <ul class="ticks" id="cases"></ul>
+        </fieldset>
+
+        <div class="out">
+          <p class="sum" id="sum" aria-live="polite"></p>
+          <button class="btn solid" type="button" data-pdf>Save as PDF</button>
+          <p class="fine">Opens your browser’s print dialog. Choose “Save as PDF”. Nothing you type leaves this page.</p>
+        </div>
+        <p class="note"><b>Why:</b> a main contractor’s supply-chain team fills in the same PQQ over and over. Answering their checklist in their order, with their project name on the cover, saves them chasing us for documents. That makes it more likely we get added to the approved list.</p>
+      </form>
+
+      <div class="preview" aria-label="Pack preview">
+        <div class="bar"><p>Preview · A4</p><p id="pages"></p></div>
+        <div class="stack" id="stack"></div>
+        <div class="end"><button class="btn solid" type="button" data-pdf>Save as PDF</button><p class="fine">Opens your browser’s print dialog. Choose “Save as PDF”.</p></div>
+        <p class="note"><b>Why:</b> the pack is built from the same content as the website (projects, methods, accreditations), so it can never fall out of date with it. The gold placeholders make the client’s homework visible: every one is a fact we need from them.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap" aria-hidden="true"><div class="railings on-green"></div></div>
+  <section class="band">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Enquiries &amp; tenders</p>
+        <h2>Need the originals?</h2>
+        <p>We will send certificates, policy schedules and full RAMS for your package on request, usually the same day.</p>
+      </div>
+      <div class="direct" style="margin-top:0">
+        <div><small>Office · Mon–Fri 8.30–5.30</small><b>020 8855 4555</b></div>
+        <div><small>Email</small><b>info@hughanthony.co.uk</b></div>
+        <a class="btn" href="index.html#enquire">Send an enquiry</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Hugh Anthony Interiors Ltd</b>Family owned and run since 2000. Specialist painting, decorating and window restoration for London and the South East.</div>
+    <div><b>Office</b><address>Suite 32, Press House<br>Crest View Drive<br>Petts Wood, Orpington<br>Kent BR5 1FE</address></div>
+    <div><b>Contact</b>020 8855 4555<br>info@hughanthony.co.uk<br>Visits by appointment</div>
+    <div><b>Site</b><a href="index.html#projects">Projects</a><br><a href="index.html#methods">Specialist methods</a><br><a href="index.html#contractors">For contractors</a></div>
+    <div class="legal"><span>© 2026 Hugh Anthony Interiors Ltd</span><span>Registered in England no. 3979960</span><span>Terms</span><span>Privacy</span></div>
+  </div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const PH = t => `<span class="ph">${t}</span>`;
+
+const SECTORS = [
+  ['heritage', 'Heritage & listed'], ['church', 'Churches'], ['inns', 'Inns of Court'], ['livery', 'Livery halls'],
+  ['chancery', 'Chancery buildings'], ['estate', 'Landed estates'], ['school', 'Schools & colleges'],
+  ['resi', 'Residential blocks'], ['commercial', 'Commercial'],
+];
+// Sectors with no case study of their own lean on the heritage work.
+const SECTOR_FALLBACK = { inns: 'heritage', livery: 'heritage', estate: 'heritage' };
+
+const PACKAGES = [
+  ['ext', 'External redecoration', 'Limewash, Keim mineral silicate and breathable masonry systems for render and stucco.'],
+  ['sash', 'Sash & casement windows', 'Timber repair with the Repair Care system, splice repairs, draught-proofing, new sashes where needed.'],
+  ['int', 'Interiors & wallcoverings', 'Panelled rooms, ceilings and woodwork; traditional papers and wide-width vinyl for communal areas.'],
+  ['fine', 'Fine & decorative finishes', 'Gilding, bronzing, sign writing and glazed brick and tile repairs by our own fine artist.'],
+];
+
+// Each item: id, group, label, detail on screen, status ('ok' = known from the site, 'tbc' = to confirm)
+const ITEMS = [
+  ['el', 'Insurance', 'Employer’s liability', 'Statutory cover', 'tbc'],
+  ['pl', 'Insurance', 'Public liability', 'Cover level to confirm', 'tbc'],
+  ['car', 'Insurance', 'Contract works', 'If the form asks for it', 'tbc'],
+  ['rams', 'Health & safety', 'RAMS for this package', 'Outline method statement included', 'ok'],
+  ['hsp', 'Health & safety', 'H&S policy statement', 'Signed by a director', 'tbc'],
+  ['smas', 'Health & safety', 'SMAS Worksafe', 'SSIP pre-qualification', 'ok'],
+  ['riddor', 'Health & safety', 'Accident record', 'RIDDOR, last three years', 'tbc'],
+  ['train', 'Health & safety', 'Training matrix', 'Asbestos awareness, working at height, PASMA', 'tbc'],
+  ['cscs', 'People & accreditations', 'CSCS carded workforce', 'Card list on request', 'ok'],
+  ['citb', 'People & accreditations', 'CITB registered', 'Training and apprenticeships', 'ok'],
+  ['rc', 'People & accreditations', 'Repair Care trained', 'Timber window repair system', 'ok'],
+  ['co', 'Company', 'Company details', 'Registration, ownership, address', 'ok'],
+  ['fin', 'Company', 'Financial standing', 'Turnover and accounts', 'tbc'],
+  ['env', 'Company', 'Environmental policy', 'Waste, VOCs, washings', 'tbc'],
+  ['eq', 'Company', 'Equality & modern slavery', 'Policy statements', 'tbc'],
+  ['refs', 'Company', 'Client references', 'Two contacts from recent work', 'tbc'],
+];
+const PRESETS = {
+  core: ['el', 'pl', 'rams', 'hsp', 'smas', 'cscs'],
+  pas: ITEMS.map(i => i[0]),
+  none: [],
+};
+
+const CASES = [
+  { id: 'pe', name: 'Portuguese Embassy', where: 'Belgravia, SW1', img: 'portuguese-embassy.jpg', c: '#e4dccb', chip: 'Stucco off-white',
+    scope: 'Façade · windows · sash repairs', sector: 'Embassy & chancery', sectors: ['chancery', 'heritage'], pk: ['ext', 'sash'],
+    text: 'External redecoration of the façade and windows, with carpentry repairs to sash windows as required.' },
+  { id: 'sh', name: 'Stornoway House', where: 'St James’s, SW1', img: 'stornoway-door.jpg', c: '#232a2e', chip: 'Entrance door black',
+    scope: 'Façade · sashes · decking · railings', sector: 'Listed buildings', sectors: ['heritage'], pk: ['ext', 'sash'],
+    text: 'Façade redecoration, sash window carpentry repairs, new terrace decking and refurbished railings.' },
+  { id: 'vh', name: 'Vestry Hall, St Martin-in-the-Fields', where: 'Trafalgar Square, WC2', img: 'vestry-hall.jpg', c: '#c8bba3', chip: 'Mineral stone',
+    scope: 'Façade in Keim Mineral Paints', sector: 'Churches', sectors: ['church', 'heritage'], pk: ['ext'],
+    text: 'External redecoration of the façade in mineral silicate paint.' },
+  { id: 'al', name: 'The Albany', where: 'Piccadilly, W1', img: 'the-albany.jpg', c: '#f1efe8', chip: 'Sash white',
+    scope: 'Façade · sash repairs · reglazing', sector: 'Listed buildings', sectors: ['heritage', 'resi'], pk: ['ext', 'sash'],
+    text: 'External redecoration of the façade, carpentry repairs and glass replacement to the sash windows.' },
+  { id: 'gp', name: 'Grosvenor Place', where: 'Belgravia, SW1', img: 'grosvenor-place.jpg', c: '#ebe6da', chip: 'Stucco cream',
+    scope: 'Façade · column sign writing', sector: 'Listed buildings', sectors: ['heritage', 'estate'], pk: ['ext', 'fine'],
+    text: 'External redecoration of the façade, with sign writing to the columns.' },
+  { id: 'bc', name: 'Berkshire College of Agriculture', where: 'Maidenhead, Berkshire', img: 'berkshire-college.jpg', c: '#6d8a8b', chip: 'Panel blue-green',
+    scope: 'Panelling · ceiling', sector: 'Schools & colleges', sectors: ['school', 'heritage'], pk: ['int'],
+    text: 'Internal redecoration of panelled walls and ceiling to the Jacob Bancks Room.' },
+  { id: 'tw', name: 'Trinity Wharf', where: 'London', img: 'trinity-wharf.jpg', c: '#a39e94', chip: 'Wallcovering grey',
+    scope: '5 buildings · communal areas', sector: 'Residential blocks', sectors: ['resi'], pk: ['int'],
+    text: 'Internal redecoration and fabric-backed vinyl wallcovering to the communal areas of five buildings.' },
+  { id: 'hb', name: 'Holborn Bars', where: 'Holborn, EC1', img: 'holborn-bars.jpg', c: '#a4513b', chip: 'Waterhouse terracotta',
+    scope: null, sector: 'Listed offices', sectors: ['commercial', 'heritage'], pk: [],
+    text: 'Alfred Waterhouse’s red terracotta former Prudential Assurance building, Grade II* listed.' },
+];
+
+const RAMS = {
+  ext: ['Access by scaffold to the principal contractor’s design, inspected and tagged before use', 'Lead paint test to existing coatings before any preparation; wet abrading only where lead is found', 'Exclusion zones and debris netting where the public pass below', 'COSHH assessment for each product; mineral and lime systems mixed away from drains', 'Protection to stone, glass and ironmongery; no mechanical stripping of historic render'],
+  sash: ['Sashes removed and repaired on site or in the workshop, openings boarded and secured', 'Decayed timber cut back to sound wood; Repair Care resin applied to the maker’s method', 'Glass handling and replacement to the agreed specification; historic glass set aside and reused', 'Lead paint precautions to sashes, boxes and beads'],
+  int: ['Occupied-building working: phased areas, dust sheeting and agreed hours', 'Low-VOC products where occupants remain in the building', 'Fire-rated finishes to escape routes where specified', 'Access by podium steps and mobile towers (PASMA)'],
+  fine: ['Gilding and sign writing by our fine artist from towers or the main scaffold', 'Sizes and solvents stored and used to COSHH assessment', 'Leaf and samples approved by the conservation officer before full application'],
+};
+
+/* ---- form ---- */
+function pills(el, list, type, name, checked) {
+  el.innerHTML = list.map(([v, l]) => `<label class="pill"><input type="${type}" name="${name}" value="${v}"${checked.includes(v) ? ' checked' : ''}><span>${esc(l)}</span></label>`).join('');
+}
+pills($('sectors'), SECTORS, 'radio', 'sector', ['heritage']);
+pills($('packages'), PACKAGES, 'checkbox', 'pkg', ['ext', 'sash']);
+
+const groups = [...new Set(ITEMS.map(i => i[1]))];
+$('groups').innerHTML = groups.map(g => `<h4 class="eyebrow" style="margin-top:22px">${esc(g)}</h4><ul class="ticks">` +
+  ITEMS.filter(i => i[1] === g).map(([id, , l, d, s]) => `<li><label class="tick"><input type="checkbox" name="item" value="${id}"${PRESETS.core.includes(id) ? ' checked' : ''}><span><b>${esc(l)}</b><small>${esc(d)}</small></span><span class="st ${s}">${s === 'ok' ? 'On file' : 'To confirm'}</span></label></li>`).join('') + '</ul>').join('');
+
+let manualCases = false;
+function score(cs, sector, pk) {
+  const sec = cs.sectors.includes(sector) ? 4 : cs.sectors.includes(SECTOR_FALLBACK[sector]) ? 2 : 0;
+  return sec + cs.pk.filter(p => pk.includes(p)).length * 1.5 + (cs.sectors.includes('heritage') ? .5 : 0) - (cs.scope ? 0 : 1);
+}
+function renderCases() {
+  const sector = val('sector'), pk = vals('pkg');
+  const prev = new Set(vals('case'));
+  const ranked = CASES.map(c => ({ c, s: score(c, sector, pk) })).sort((a, b) => b.s - a.s);
+  const top = new Set(ranked.slice(0, 2).map(r => r.c.id));
+  const pick = manualCases ? prev : top;
+  $('cases').innerHTML = ranked.map(({ c }) => `<li><label class="tick cs"><input type="checkbox" name="case" value="${c.id}"${pick.has(c.id) ? ' checked' : ''}><img src="img/${c.img}" alt="" loading="lazy"><span><b>${esc(c.name)}</b><small>${esc(c.sector)} · ${esc(c.where)}</small></span>${top.has(c.id) ? '<span class="st sug">Suggested</span>' : ''}</label></li>`).join('');
+}
+const val = n => document.querySelector(`input[name="${n}"]:checked`)?.value;
+const vals = n => [...document.querySelectorAll(`input[name="${n}"]:checked`)].map(i => i.value);
+
+/* ---- pack ---- */
+const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+function sheet(cls, body, label) {
+  return { cls, body, label };
+}
+function build() {
+  const co = $('co').value.trim(), proj = $('proj').value.trim();
+  const sector = SECTORS.find(s => s[0] === val('sector'))?.[1] || '—';
+  const pk = PACKAGES.filter(p => vals('pkg').includes(p[0]));
+  const items = new Set(vals('item'));
+  const cases = CASES.filter(c => vals('case').includes(c.id)).slice(0, 4);
+  const has = id => items.has(id);
+  const pages = [];
+  let tbc = 0;
+  const T = t => (tbc++, PH(t));
+
+  // Company & capability
+  if (has('co') || has('fin') || pk.length) {
+    let b = `<p class="k sec">Section {n}</p><h2>Company &amp; capability</h2>`;
+    if (has('co') || has('fin')) {
+      b += `<table><tbody>`;
+      if (has('co')) b += `<tr><td>Registered name</td><td>Hugh Anthony Interiors Ltd</td></tr>
+        <tr><td>Company number</td><td>3979960 (England)</td></tr>
+        <tr><td>Established</td><td>2000 · family owned and run</td></tr>
+        <tr><td>Registered office</td><td>Suite 32, Press House, Crest View Drive, Petts Wood, Orpington, Kent BR5 1FE</td></tr>
+        <tr><td>Contact</td><td>020 8855 4555 · info@hughanthony.co.uk</td></tr>
+        <tr><td>Area</td><td>London and the South East</td></tr>
+        <tr><td>Directly employed</td><td>${T('[x] operatives')}</td></tr>
+        <tr><td>VAT number</td><td>${T('GB [x]')}</td></tr>`;
+      if (has('fin')) b += `<tr><td>Turnover</td><td>${T('£[x] (last three years)')}</td></tr>
+        <tr><td>Accounts</td><td>Last filed accounts at Companies House; ${T('credit reference on request')}</td></tr>`;
+      b += `</tbody></table>`;
+    }
+    if (pk.length) {
+      b += `<h3>Our package for ${esc(proj || 'this project')}</h3><ul>` + pk.map(p => `<li><b>${esc(p[1])}.</b> ${esc(p[2])}</li>`).join('') + `</ul>`;
+    }
+    b += `<h3>How we work</h3><p>We work as a specialist sub-contractor to restoration and refurbishment contractors. Preparation, carpentry and fine finishing are done by our own people, so one supervisor answers for the whole package.</p>`;
+    pages.push(sheet('', b, 'Company & capability'));
+  }
+
+  // Insurance & compliance
+  const ins = ['el', 'pl', 'car'].filter(has), hs = ['hsp', 'smas', 'riddor', 'train'].filter(has), acc = ['cscs', 'citb', 'rc'].filter(has);
+  if (ins.length || hs.length || acc.length) {
+    let b = `<p class="k sec">Section {n}</p><h2>Insurance &amp; compliance</h2>`;
+    if (ins.length) {
+      const row = { el: ['Employer’s liability', '£[x]m'], pl: ['Public liability', '£[x]m'], car: ['Contract works', '£[x]'] };
+      b += `<table><thead><tr><th>Cover</th><th>Limit</th><th>Insurer</th><th>Expires</th></tr></thead><tbody>` +
+        ins.map(i => `<tr><td>${row[i][0]}</td><td>${T(row[i][1])}</td><td>${T('[insurer]')}</td><td>${T('[date]')}</td></tr>`).join('') + `</tbody></table>`;
+    }
+    if (acc.length || has('smas')) {
+      const row = {
+        smas: ['SMAS Worksafe', 'SSIP health & safety pre-qualification', 'cert'],
+        cscs: ['CSCS', 'Carded workforce; card list on request', 'list'],
+        citb: ['CITB', 'Registered for training and apprenticeships', 'reg'],
+        rc: ['Repair Care', 'Operatives trained in the timber window repair system', 'cert'],
+      };
+      b += `<h3>Accreditations</h3><table><thead><tr><th>Scheme</th><th>What it covers</th><th>Ref</th></tr></thead><tbody>` +
+        ['smas', 'cscs', 'citb', 'rc'].filter(has).map(i => `<tr><td>${row[i][0]}</td><td>${row[i][1]}</td><td>${T('[no.]')}</td></tr>`).join('') + `</tbody></table>`;
+    }
+    const others = hs.filter(i => i !== 'smas');
+    if (others.length) {
+      const row = {
+        hsp: `H&amp;S policy statement, reviewed annually and signed by ${T('[director]')}`,
+        riddor: `RIDDOR reportable incidents, last three years: ${T('[x]')}`,
+        train: `Training matrix covering asbestos awareness, working at height and PASMA ${T('dates to confirm')}`,
+      };
+      b += `<h3>Health &amp; safety</h3><ul>` + others.map(i => `<li>${row[i]}</li>`).join('') + `</ul>`;
+    }
+    pages.push(sheet('', b, 'Insurance & compliance'));
+  }
+
+  // RAMS outline
+  if (has('rams')) {
+    const use = pk.length ? pk : [PACKAGES[0]];
+    let b = `<p class="k sec">Section {n}</p><h2>Method statement outline</h2><p>A full RAMS is issued for each package once we have the programme and the principal contractor’s site rules. This outline shows how we would approach the work.</p>`;
+    b += use.map(p => `<h3>${esc(p[1])}</h3><ul>` + RAMS[p[0]].map(l => `<li>${esc(l)}</li>`).join('') + `</ul>`).join('');
+    b += `<p style="margin-top:auto" class="k">Outline only · ${T('to be checked by Hugh Anthony')}</p>`;
+    pages.push(sheet('', b, 'Method statement outline'));
+  }
+
+  // Case studies, two per sheet
+  for (let i = 0; i < cases.length; i += 2) {
+    const pair = cases.slice(i, i + 2);
+    let b = `<p class="k sec">Section {n}${cases.length > 2 ? ` · ${i / 2 + 1} of ${Math.ceil(cases.length / 2)}` : ''}</p><h2>Relevant work</h2><div class="cs2">` +
+      pair.map(c => `<div class="csx"><img src="img/${c.img}" alt=""><div><p class="k">${esc(c.where)}</p><h3>${esc(c.name)}</h3><p>${esc(c.text)}</p>
+        <dl><dt>Scope</dt><dd>${c.scope ? esc(c.scope) : T('to confirm')}</dd><dt>Sector</dt><dd>${esc(c.sector)}</dd><dt>Client</dt><dd>${T('[main contractor]')}</dd><dt>Value</dt><dd>${T('£[x]')}</dd></dl>
+        <p class="sw"><i style="--c:${c.c}"></i>${esc(c.chip)} · sampled from photo</p></div></div>`).join('') + `</div>`;
+    pages.push(sheet('', b, 'Relevant work'));
+  }
+
+  // Policies, references, sign-off
+  const pol = ['env', 'eq', 'refs'].filter(has);
+  if (pol.length) {
+    let b = `<p class="k sec">Section {n}</p><h2>Policies &amp; references</h2>`;
+    if (has('env')) b += `<h3>Environmental</h3><p>Water-based and mineral systems are chosen where the specification allows. Brush and roller washings are kept out of drains and collected for disposal, and waste is segregated on site. ${T('Policy reviewed [date]')}</p>`;
+    if (has('eq')) b += `<h3>Equality &amp; modern slavery</h3><p>Equality and modern slavery statements are attached as appendices. ${T('Documents to supply')}</p>`;
+    if (has('refs')) b += `<h3>References</h3><table><thead><tr><th>Project</th><th>Contact</th><th>Company</th></tr></thead><tbody>` +
+      (cases.length ? cases.slice(0, 2) : CASES.slice(0, 2)).map(c => `<tr><td>${esc(c.name)}</td><td>${T('[name, phone]')}</td><td>${T('[contractor]')}</td></tr>`).join('') + `</tbody></table>`;
+    pages.push(sheet('', b, 'Policies & references'));
+  }
+
+  // Attachments + sign-off always last when anything is selected
+  if (items.size) {
+    const names = ITEMS.filter(i => items.has(i[0])).map(i => i[2]);
+    let b = `<p class="k sec">Section {n}</p><h2>Documents enclosed</h2><p>Checklist against your pre-qualification. Originals, policy schedules and certificates are sent on request.</p><div class="attach">` +
+      names.map(n => `<div>${esc(n)}</div>`).join('') + `</div><div class="sign"><div>Signed for Hugh Anthony Interiors Ltd</div><div>Date</div></div>`;
+    pages.push(sheet('', b, 'Documents enclosed'));
+  }
+
+  // Cover first, now we know the contents
+  const toc = pages.map((p, i) => `<li><span>${i + 1}. ${esc(p.label)}</span><span>${String(i + 2).padStart(2, '0')}</span></li>`).join('');
+  const cover = sheet('cover', `<div class="cvt">
+      <div class="brand2"><span class="mk">HA</span><span><b>Hugh Anthony</b><small>Interiors &amp; Exteriors · Est. 2000</small></span></div>
+      <div><p class="k">Capability statement</p><h2>Specialist painting &amp; window restoration</h2></div>
+    </div>
+    <div class="for">
+      <div><p class="k">Prepared for</p><b>${co ? esc(co) : 'Main contractor'}</b></div>
+      <div><p class="k">Project</p><b>${proj ? esc(proj) : 'Your project'}</b></div>
+      <div><p class="k">Sector</p><b>${esc(sector)}</b></div>
+      <div><p class="k">Issued</p><b>${today}</b></div>
+    </div>
+    ${pages.length ? `<div class="toc"><p class="k">Contents</p><ol>${toc}</ol></div>` : ''}`, 'Cover');
+
+  const all = [cover, ...pages];
+  const tag = co ? `Prepared for ${esc(co)}` : 'Capability statement';
+  // Reconcile rather than replace, so only newly added pages animate in.
+  const stack = $('stack');
+  all.forEach((p, i) => {
+    const html = `<div class="pg">${p.body.replace('{n}', i)}</div><div class="run"><span>Hugh Anthony Interiors Ltd · ${tag}</span><span>${i + 1} / ${all.length}</span></div>`;
+    let el = stack.children[i];
+    if (!el) { el = document.createElement('article'); stack.append(el); }
+    el.className = `sheet ${p.cls}`;
+    el.setAttribute('aria-label', `Page ${i + 1}: ${p.label}`);
+    if (el._html !== html) { el.innerHTML = html; el._html = html; }
+  });
+  while (stack.children.length > all.length) stack.lastElementChild.remove();
+  $('pages').textContent = `${all.length} page${all.length > 1 ? 's' : ''}`;
+  $('sum').innerHTML = `<b>${all.length}</b> pages · <b>${items.size}</b> items · <b>${cases.length}</b> case stud${cases.length === 1 ? 'y' : 'ies'}<br><span class="g">${tbc} gold placeholder${tbc === 1 ? '' : 's'} to confirm</span>`;
+  document.title = `Hugh Anthony capability statement${co ? ' for ' + co : ''}${proj ? ' · ' + proj : ''}`;
+}
+
+/* ---- wiring ---- */
+const req = $('req');
+let raf = 0;
+const refresh = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(build); };
+req.addEventListener('input', e => {
+  const n = e.target.name;
+  if (n === 'case') {
+    manualCases = true;
+    const picked = vals('case');
+    if (picked.length > 4) { e.target.checked = false; }
+  }
+  if (n === 'sector' || n === 'pkg') { manualCases = false; renderCases(); }
+  refresh();
+});
+req.addEventListener('click', e => {
+  const p = e.target.closest('[data-preset]');
+  if (!p) return;
+  const on = new Set(PRESETS[p.dataset.preset]);
+  document.querySelectorAll('input[name="item"]').forEach(i => { i.checked = on.has(i.value); });
+  refresh();
+});
+document.querySelectorAll('[data-pdf]').forEach(b => b.addEventListener('click', () => { build(); print(); }));
+renderCases();
+build();
+
+</script>
+</body>
+</html>

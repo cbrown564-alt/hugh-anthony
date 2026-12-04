@@ -1,0 +1,994 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Limewash, Keim, gold leaf and Repair Care resin as specimen drawers you can handle, with a plain-English line on when each one is right.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hugh Anthony">
+<meta property="og:url" content="https://hugh-anthony.empty-union-f39d.workers.dev/materials">
+<meta property="og:title" content="Materials cabinet · Hugh Anthony">
+<meta property="og:description" content="Limewash, Keim, gold leaf and Repair Care resin as specimen drawers you can handle, with a plain-English line on when each one is right.">
+<meta property="og:image" content="https://hugh-anthony.empty-union-f39d.workers.dev/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stornoway House beside the Hugh Anthony name and the line: Redecoration for London's historic and listed buildings.">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Materials Cabinet · Hugh Anthony</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+:root { padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px) }
+body { margin: 0 }
+[hidden] { display: none !important }
+
+/* Specimen trays are lined in the heritage green, like baize in a museum drawer */
+:root { --label: #f3efe4; --label-ink: #1b2220 }
+
+.crumbs { font: 400 var(--s-xs)/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--slate); display: flex; align-items: center; gap: 10px; padding-top: clamp(28px, 4vw, 48px) }
+.crumbs a { text-decoration: none }
+.crumbs a:hover { color: var(--railing) }
+.lab { margin-left: auto; color: var(--gold); border: 1px dashed var(--gold); padding: 5px 8px; letter-spacing: .14em }
+
+/* ---------- Intro ---------- */
+.intro { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 32px clamp(28px, 5vw, 72px); align-items: end; padding-block: 24px clamp(40px, 6vw, 72px) }
+.intro h1 { font-size: var(--s-xxl); line-height: 1.04; margin-top: 16px }
+.intro .lede { font-size: var(--s-lg); line-height: 1.45; color: var(--slate); margin-top: 22px; max-width: 36ch }
+.caveat { font: 400 var(--s-xs)/1.55 var(--mono); color: var(--slate); border-left: 2px solid var(--gold); padding-left: 12px; margin-top: 28px; max-width: 52ch }
+@media (max-width: 860px) { .intro { grid-template-columns: minmax(0, 1fr) } }
+
+/* Index card on the cabinet door */
+.contents { background: var(--stone); border: 1px solid var(--rule); padding: 22px 24px 10px; position: relative }
+.contents::before { content: ""; position: absolute; inset: 6px; border: 1px solid var(--rule); pointer-events: none }
+.contents ol { list-style: none; margin: 12px 0 0; padding: 0; position: relative }
+.contents a { display: grid; grid-template-columns: 3ch minmax(0, 1fr); gap: 2px 14px; padding: 12px 0; border-top: 1px dotted var(--rule); text-decoration: none }
+.contents a:hover b { color: var(--gold) }
+.contents .k { font: 500 var(--s-xs)/1.5 var(--mono); color: var(--slate); grid-row: span 2 }
+.contents b { font: 400 1.25rem/1.15 var(--display); transition: color .2s }
+.contents small { font: 400 .75rem/1.35 var(--mono); color: var(--slate) }
+
+/* ---------- The cabinet ---------- */
+.cabinet { border: 1px solid var(--rule); background: var(--stone); padding: clamp(8px, 1.4vw, 14px); margin-bottom: clamp(56px, 8vw, 96px); box-shadow: inset 0 1px 0 rgb(255 255 255 / .4) }
+.drawer { scroll-margin-top: 96px }
+.drawer + .drawer { margin-top: clamp(8px, 1.4vw, 14px) }
+.drawer > h2 { margin: 0; font: inherit; letter-spacing: 0 }
+.front { display: grid; grid-template-columns: auto minmax(0, auto) minmax(0, 1fr) auto; align-items: center; gap: 12px clamp(16px, 3vw, 32px); width: 100%; padding: 16px clamp(14px, 2.4vw, 28px); background: var(--stucco); border: 1px solid var(--rule); color: var(--railing); font: inherit; text-align: left; cursor: pointer; position: relative; z-index: 1; transition: box-shadow .35s ease, translate .35s ease }
+.front:hover { box-shadow: 0 12px 18px -14px rgb(0 0 0 / .45); translate: 0 -1px }
+.drawer.open .front { box-shadow: 0 16px 22px -16px rgb(0 0 0 / .6) }
+.front .no { font: 500 var(--s-xs)/1 var(--mono); letter-spacing: .14em; color: var(--slate); white-space: nowrap }
+.holder { justify-self: start; position: relative; border: 1.5px solid var(--gold); padding: 10px 28px 11px; display: grid; gap: 5px; background: var(--stucco) }
+.holder::before, .holder::after { content: ""; position: absolute; top: 50%; left: 9px; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); translate: 0 -50% }
+.holder::after { left: auto; right: 9px }
+.holder .nm { font: 400 clamp(1.25rem, 2.4vw, 1.625rem)/1.05 var(--display); letter-spacing: .01em }
+.holder .sub { font: 400 .6875rem/1.3 var(--mono); letter-spacing: .05em; color: var(--slate) }
+.front .use { font-size: var(--s-sm); line-height: 1.4; color: var(--slate); max-width: 30ch }
+.pull { display: grid; justify-items: center; gap: 7px }
+.pull i { width: 76px; height: 20px; border: 2px solid var(--gold); border-top-width: 5px; border-radius: 0 0 14px 14px; transition: translate .35s ease }
+.front:hover .pull i { translate: 0 2px }
+.pull span { font: 500 .625rem/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--slate) }
+@media (max-width: 760px) {
+  .front { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px }
+  .front .no { grid-column: 1 / -1 }
+  .front .use { display: none }
+  .holder { padding-inline: 22px }
+  .pull i { width: 54px }
+}
+
+.tray { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s cubic-bezier(.2, .7, .2, 1) }
+.drawer.open .tray { grid-template-rows: 1fr }
+.tray > .in { overflow: hidden; min-height: 0 }
+.felt { margin-inline: clamp(6px, 1vw, 12px); background: radial-gradient(rgb(255 255 255 / .045) .8px, transparent 1.1px) 0 0 / 5px 5px, var(--green); color: var(--green-fg); border: 1px solid var(--green-rule); border-top: 0; box-shadow: inset 0 14px 18px -12px rgb(0 0 0 / .6); padding: clamp(18px, 3vw, 36px); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px clamp(24px, 4vw, 52px); align-items: start }
+@media (max-width: 900px) { .felt { grid-template-columns: minmax(0, 1fr) } }
+@media (max-width: 560px) { .felt { margin-inline: 0; padding: 14px 12px 22px } }
+
+.mount { margin: 0; min-width: 0 }
+.mount canvas { display: block; width: 100%; height: auto; aspect-ratio: 7 / 5; touch-action: none; cursor: crosshair; background: #d9d4c8; box-shadow: 0 0 0 1px rgb(0 0 0 / .35), 0 18px 30px -14px rgb(0 0 0 / .75) }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap; margin-top: 14px; min-height: 40px }
+.out { font: 400 var(--s-xs)/1.5 var(--mono); color: var(--green-mute); flex: 1 1 220px; min-width: 0 }
+.out b { color: var(--green-fg); font-weight: 500 }
+.tools { display: flex; gap: 8px; flex-wrap: wrap }
+.fbtn { font: 600 .8125rem/1 var(--body); padding: 10px 14px; border: 1px solid var(--green-rule); background: none; color: var(--green-fg); cursor: pointer; white-space: nowrap; transition: background .2s, border-color .2s, color .2s }
+.fbtn:hover { border-color: var(--green-mute) }
+.fbtn[aria-pressed="true"] { background: var(--green-fg); border-color: var(--green-fg); color: var(--green) }
+.seg { display: inline-flex }
+.seg .fbtn + .fbtn { margin-left: -1px }
+.fbtn.nudge { animation: nudge 1.4s ease-in-out infinite }
+@keyframes nudge { 50% { border-color: var(--gold-hi); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold-hi) 35%, transparent) } }
+.count { font: 400 .6875rem/1.4 var(--mono); color: var(--green-mute); margin-top: 8px; letter-spacing: .02em }
+
+.steps { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0 0 12px; padding: 0 }
+.steps li { position: relative; border-top: 3px solid var(--green-rule); padding-top: 8px; font: 500 .6875rem/1.25 var(--mono); letter-spacing: .04em; color: var(--green-mute); transition: color .3s, border-color .3s }
+.steps li::before { content: ""; position: absolute; left: 0; top: -3px; height: 3px; width: calc(var(--p, 0) * 100%); background: var(--gold-hi); transition: width .25s ease }
+.steps li.on { color: var(--green-fg) }
+.steps li.done { border-top-color: var(--gold-hi); color: var(--green-fg) }
+.steps li.done::before { width: 0 }
+
+/* Museum label + plain English */
+.copy { min-width: 0 }
+.label { background: var(--label); color: var(--label-ink); padding: 16px 20px 15px; font: 400 .75rem/1.5 var(--mono); position: relative; rotate: -.6deg; box-shadow: 0 10px 20px -10px rgb(0 0 0 / .65); max-width: 380px }
+.label::before { content: ""; position: absolute; top: 13px; right: 14px; width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: inset 0 1px 2px rgb(0 0 0 / .55) }
+.label .sp { letter-spacing: .14em; text-transform: uppercase; color: #5d7173 }
+.label .t { display: block; font: 400 1.375rem/1.1 var(--display); letter-spacing: .01em; margin: 6px 0 10px }
+.label dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 14px }
+.label dt { color: #5d7173 }
+.label dd { margin: 0 }
+.why { margin: 24px 0 0 }
+.why dt { font: 500 var(--s-xs)/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-hi) }
+.why dd { margin: 7px 0 18px; font-size: var(--s-sm); line-height: 1.6; max-width: 46ch }
+.copy .more { color: var(--green-fg) }
+.felt .note { background: color-mix(in srgb, var(--note) 14%, var(--green)); color: #c3d3ff; border-color: #8fb0ff }
+
+/* ---------- Which one ---------- */
+.which { padding-bottom: clamp(56px, 8vw, 96px) }
+.which table { width: 100%; border-collapse: collapse; font-size: var(--s-sm) }
+.which th { font: 500 var(--s-xs)/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--slate); text-align: left; padding: 0 16px 12px 0; border-bottom: 1px solid var(--railing) }
+.which td { padding: 16px 16px 16px 0; border-bottom: 1px solid var(--rule); vertical-align: top; line-height: 1.5 }
+.which td:nth-child(2) { font: 400 1.125rem/1.3 var(--display); white-space: nowrap }
+.which td:nth-child(2) a { text-decoration: none; border-bottom: 1px solid var(--gold) }
+.which td:last-child { color: var(--slate) }
+.which .foot { margin-top: 20px; color: var(--slate); max-width: 60ch }
+@media (max-width: 760px) {
+  .which thead { display: none }
+  .which tr { display: grid; gap: 4px; padding: 16px 0; border-bottom: 1px solid var(--rule) }
+  .which td { display: block; padding: 0; border: 0 }
+  .which td::before { content: attr(data-th); display: block; font: 500 .6875rem/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--slate); margin-top: 6px }
+  .which td:nth-child(2) { white-space: normal }
+}
+@media (max-width: 860px) { .which .head { grid-template-columns: minmax(0, 1fr) } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tray, .front, .pull i, .steps li, .steps li::before, .fbtn { transition: none !important }
+  .fbtn.nudge { animation: none; border-color: var(--gold-hi) }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Hugh Anthony home"><span class="mono" aria-hidden="true">HA</span><span class="wm"><b>Hugh Anthony</b><small>Interiors &amp; Exteriors · Est. 2000</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#methods" aria-current="page" style="color:var(--railing)">Specialist methods</a>
+      <a href="index.html#contractors">For contractors</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#enquire">Contact</a>
+    </nav>
+    <a class="phone" href="tel:02088554555">020 8855 4555</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html#methods">Specialist methods</a><span aria-hidden="true">/</span><span>Materials cabinet</span><span class="lab">Lab · experiment</span></nav>
+
+    <section class="intro" aria-labelledby="h1">
+      <div>
+        <p class="eyebrow">Specialist methods · materials</p>
+        <h1 id="h1">Four materials, and when each one is the right one.</h1>
+        <p class="lede">Most of the skill in heritage work is knowing which material a building will accept. Pull out a drawer, handle the specimen, and see what each one actually does.</p>
+        <p class="caveat">Prototype: the behaviour is simplified and sped up. Limewash takes hours to dry, not seconds, and a real blister takes years. Specimen notes to be checked by Hugh Anthony before going live.</p>
+        <p class="note"><b>Why:</b> the homepage lists these methods as tags. A tag says “we do Keim”; a drawer shows the firm understands why Keim exists. Every drawer ends in a plain-English line a client could repeat to their own surveyor.</p>
+      </div>
+      <nav class="contents" aria-label="Cabinet contents">
+        <p class="eyebrow">Contents</p>
+        <ol>
+          <li><a href="#d1" data-open="d1"><span class="k">01</span><b>Limewash</b><small>Lime render, soft brick, stone</small></a></li>
+          <li><a href="#d2" data-open="d2"><span class="k">02</span><b>Keim mineral silicate</b><small>Mineral render, stucco, masonry</small></a></li>
+          <li><a href="#d3" data-open="d3"><span class="k">03</span><b>Gold leaf</b><small>Lettering, crests, ornament</small></a></li>
+          <li><a href="#d4" data-open="d4"><span class="k">04</span><b>Repair Care resin</b><small>Decayed timber windows and doors</small></a></li>
+        </ol>
+      </nav>
+    </section>
+
+    <section class="cabinet" aria-label="Specimen drawers">
+
+      <!-- 01 Limewash -->
+      <div class="drawer open" id="d1" data-kind="lime">
+        <h2><button class="front" type="button" aria-expanded="true" aria-controls="t1">
+          <span class="no">No. 01</span>
+          <span class="holder"><span class="nm">Limewash</span><span class="sub">Lime putty · water · earth pigment</span></span>
+          <span class="use">For lime render, soft brick and stone that need to breathe.</span>
+          <span class="pull" aria-hidden="true"><i></i><span class="act">Close</span></span>
+        </button></h2>
+        <div class="tray" id="t1"><div class="in"><div class="felt">
+          <figure class="mount">
+            <canvas aria-label="Soft red brickwork. Drag across it to brush on limewash and watch it dry." role="img"></canvas>
+            <div class="bar">
+              <p class="out" data-out aria-live="polite">Bare brick. <b>Brush on a coat.</b></p>
+              <div class="tools"><button class="fbtn" type="button" data-reset>Fresh brick</button></div>
+            </div>
+          </figure>
+          <div class="copy">
+            <div class="label">
+              <span class="sp">Specimen 01</span>
+              <span class="t">Limewash</span>
+              <dl><dt>Binder</dt><dd>Slaked lime</dd><dt>Cures by</dt><dd>Taking in CO₂ from the air</dd><dt>Breathes</dt><dd>Yes, freely</dd><dt>Coats</dt><dd>Several, thin</dd></dl>
+            </div>
+            <dl class="why">
+              <dt>What it is</dt><dd>Lime and water, sometimes tinted with earth pigments. As it cures it slowly turns back into limestone on the face of the wall.</dd>
+              <dt>When we use it</dt><dd>On lime render, soft brick and stone, and anywhere that was limewashed before. Not over modern masonry paint, which it cannot grip.</dd>
+              <dt>Why it matters</dt><dd>Old walls dry out through their face. Limewash lets them, and it weathers away gently instead of peeling, so the next coat goes straight on top. It goes on nearly clear and dries chalk white, which is why it takes several thin coats.</dd>
+            </dl>
+            <p class="note"><b>Why:</b> the wet-to-dry change is the thing people do not expect, and the reason a limewash job is priced in coats. Watching a grey, see-through coat turn white answers “why does it need four coats?” before anyone asks.</p>
+          </div>
+        </div></div></div>
+      </div>
+
+      <!-- 02 Keim -->
+      <div class="drawer" id="d2" data-kind="keim">
+        <h2><button class="front" type="button" aria-expanded="false" aria-controls="t2">
+          <span class="no">No. 02</span>
+          <span class="holder"><span class="nm">Keim mineral silicate</span><span class="sub">Potassium silicate · mineral pigment</span></span>
+          <span class="use">For render, stucco and masonry that need a lasting colour.</span>
+          <span class="pull" aria-hidden="true"><i></i><span class="act">Open</span></span>
+        </button></h2>
+        <div class="tray" id="t2"><div class="in"><div class="felt">
+          <figure class="mount">
+            <canvas aria-label="A cross-section of a painted masonry wall, with water vapour rising through it. Press on the stone to drive damp into the wall." role="img"></canvas>
+            <div class="bar">
+              <p class="out" data-out aria-live="polite">Mineral silicate: <b>the vapour passes straight through.</b></p>
+              <div class="tools seg" role="group" aria-label="Coating">
+                <button class="fbtn" type="button" data-mode="mineral" aria-pressed="true">Mineral silicate</button>
+                <button class="fbtn" type="button" data-mode="acrylic" aria-pressed="false">Acrylic paint</button>
+              </div>
+            </div>
+            <p class="count" data-count aria-hidden="true">Out through the coat: 0 · Trapped behind it: 0</p>
+          </figure>
+          <div class="copy">
+            <div class="label">
+              <span class="sp">Specimen 02</span>
+              <span class="t">Keim mineral silicate</span>
+              <dl><dt>Binder</dt><dd>Potassium silicate (liquid glass)</dd><dt>Bonds by</dt><dd>Reacting with the mineral surface</dd><dt>Breathes</dt><dd>Yes</dd><dt>Used at</dt><dd>Vestry Hall, St Martin-in-the-Fields</dd></dl>
+            </div>
+            <dl class="why">
+              <dt>What it is</dt><dd>A paint bound with liquid glass. It reacts with the stone or render and becomes part of the surface, instead of forming a skin on top of it.</dd>
+              <dt>When we use it</dt><dd>On mineral render, stucco, brick and stone that need a durable colour, including listed buildings where a breathable finish is specified. Over old plastic paint we test first: it may need stripping or a different system.</dd>
+              <dt>Why it matters</dt><dd>Damp in the wall can still get out, so there is no film for it to lift. Mineral pigments are lightfast, so the colour holds for many years.</dd>
+            </dl>
+            <p><a class="more" href="stratigraphy.html">See what fifty years of trapped damp does</a></p>
+            <p class="note"><b>Why:</b> “breathable” is the most used and least understood word in heritage specs. Switching the same wall between two coats turns it from a claim into something you can see. Press harder on the acrylic and it blisters, the failure a surveyor is paid to prevent.</p>
+          </div>
+        </div></div></div>
+      </div>
+
+      <!-- 03 Gold leaf -->
+      <div class="drawer" id="d3" data-kind="gold">
+        <h2><button class="front" type="button" aria-expanded="false" aria-controls="t3">
+          <span class="no">No. 03</span>
+          <span class="holder"><span class="nm">Gold leaf</span><span class="sub">Loose leaf · clay bole · agate</span></span>
+          <span class="use">For lettering, crests, finials and carved detail.</span>
+          <span class="pull" aria-hidden="true"><i></i><span class="act">Open</span></span>
+        </button></h2>
+        <div class="tray" id="t3"><div class="in"><div class="felt">
+          <figure class="mount">
+            <canvas aria-label="A dark panel with letters painted in red clay bole. Tap or drag to lay gold leaf, then switch to the burnisher and rub it bright." role="img"></canvas>
+            <div class="bar">
+              <p class="out" data-out aria-live="polite">Tap or drag to <b>lay leaf on the red bole.</b></p>
+              <div class="tools">
+                <span class="seg" role="group" aria-label="Tool">
+                  <button class="fbtn" type="button" data-tool="lay" aria-pressed="true">Lay leaf</button>
+                  <button class="fbtn" type="button" data-tool="burn" aria-pressed="false">Burnish</button>
+                </span>
+                <button class="fbtn" type="button" data-reset>New panel</button>
+              </div>
+            </div>
+          </figure>
+          <div class="copy">
+            <div class="label">
+              <span class="sp">Specimen 03</span>
+              <span class="t">Water gilding</span>
+              <dl><dt>Leaf</dt><dd>Gold, beaten to about 0.1 µm</dd><dt>Ground</dt><dd>Gesso and red clay bole</dd><dt>Finish</dt><dd>Burnished with an agate stone</dd><dt>By</dt><dd>Our in-house fine artist</dd></dl>
+            </div>
+            <dl class="why">
+              <dt>What it is</dt><dd>Real gold, beaten thinner than a soap bubble and laid by hand in overlapping squares. On water gilding it floats onto damp clay and is polished to a mirror once dry.</dd>
+              <dt>When we use it</dt><dd>Lettering, crests, finials and carved ornament: the details that should catch the light. Outside we usually oil gild instead, which lasts in the weather but is not burnished.</dd>
+              <dt>Why it matters</dt><dd>Gold does not tarnish, and well-laid leaf outlasts gold paint by decades. Ours is done by our own fine artist, not sent out.</dd>
+            </dl>
+            <p class="note"><b>Why:</b> gilding is the most photogenic thing Hugh Anthony does and it currently sits in one tag. The seams, loose skewings and the jump from matt to mirror are what make leaf look like leaf; a gold gradient never could.</p>
+          </div>
+        </div></div></div>
+      </div>
+
+      <!-- 04 Repair Care -->
+      <div class="drawer" id="d4" data-kind="resin">
+        <h2><button class="front" type="button" aria-expanded="false" aria-controls="t4">
+          <span class="no">No. 04</span>
+          <span class="holder"><span class="nm">Repair Care resin</span><span class="sub">Two-part flexible epoxy</span></span>
+          <span class="use">For local rot in sills, rails, frames and doors.</span>
+          <span class="pull" aria-hidden="true"><i></i><span class="act">Open</span></span>
+        </button></h2>
+        <div class="tray" id="t4"><div class="in"><div class="felt">
+          <figure class="mount">
+            <ol class="steps" aria-label="Repair steps"><li class="on">1 · Cut</li><li>2 · Fill</li><li>3 · Sand</li><li>4 · Paint</li></ol>
+            <canvas aria-label="The sill of a sash window with a patch of rotten timber. Drag to cut out the rot, fill with resin, sand it flush and paint it." role="img"></canvas>
+            <div class="bar">
+              <p class="out" data-out aria-live="polite"><b>Drag over the soft, dark timber</b> to cut it back to sound wood.</p>
+              <div class="tools"><button class="fbtn" type="button" data-reset>Start again</button></div>
+            </div>
+          </figure>
+          <div class="copy">
+            <div class="label">
+              <span class="sp">Specimen 04</span>
+              <span class="t">Resin timber repair</span>
+              <dl><dt>System</dt><dd>Repair Care, flexible epoxy</dd><dt>Keeps</dt><dd>All the sound timber</dd><dt>Moves</dt><dd>With the wood, so it stays bonded</dd><dt>Training</dt><dd>Our operatives are Repair Care trained</dd></dl>
+            </div>
+            <dl class="why">
+              <dt>What it is</dt><dd>A resin system for decayed joinery. The rotten wood is cut out, the sound timber primed, and the gap filled with a flexible resin that is shaped and painted like the original.</dd>
+              <dt>When we use it</dt><dd>Sills, bottom rails, frame joints and door bottoms, where the decay is local and most of the window is sound. Where more timber has gone, we splice in new wood instead.</dd>
+              <dt>Why it matters</dt><dd>The original window stays, with its old glass and mouldings. It is usually quicker and cheaper than replacement, and on a listed building it is often the option a conservation officer will accept.</dd>
+            </dl>
+            <p><a class="more" href="stornoway-house.html#sash">See a sash repair at Stornoway House</a></p>
+            <p class="note"><b>Why:</b> “Repair Care trained” is on the homepage but means nothing to most clients. Doing the four steps yourself in fifteen seconds shows why a rotten sill is not a new window.</p>
+          </div>
+        </div></div></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="which" aria-labelledby="which-h">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="eyebrow">In short</p>
+          <h2 id="which-h">Which one does your building need?</h2>
+        </div>
+        <p>A rough guide, not a specification. The right answer depends on what is already there, so every heritage job starts with a look at the existing coatings.</p>
+      </div>
+      <table>
+        <thead><tr><th scope="col">If you have</th><th scope="col">We would usually reach for</th><th scope="col">But not</th></tr></thead>
+        <tbody>
+          <tr><td data-th="If you have">Lime render, soft brick or stone, or a wall that was limewashed before</td><td data-th="We would usually reach for"><a href="#d1" data-open="d1">Limewash</a></td><td data-th="But not">Over acrylic masonry paint. It will not grip, and it would trap the same damp.</td></tr>
+          <tr><td data-th="If you have">Mineral render, stucco or brick that needs a lasting colour</td><td data-th="We would usually reach for"><a href="#d2" data-open="d2">Keim mineral silicate</a></td><td data-th="But not">Straight over old plastic paint. We test first; it may need stripping or a different system.</td></tr>
+          <tr><td data-th="If you have">Lettering, a crest, finials or carved ornament</td><td data-th="We would usually reach for"><a href="#d3" data-open="d3">Gold leaf</a></td><td data-th="But not">Gold paint, which dulls and discolours. Outside, oil gilding rather than water gilding.</td></tr>
+          <tr><td data-th="If you have">Rot in a sill, bottom rail, frame joint or door bottom</td><td data-th="We would usually reach for"><a href="#d4" data-open="d4">Repair Care resin</a></td><td data-th="But not">Where most of the timber has gone. That needs a splice or a new section.</td></tr>
+        </tbody>
+      </table>
+      <p class="foot">Not sure what is on your walls now? <a class="more" href="stratigraphy.html">Scrape back through 200 years of paint</a></p>
+      <p class="note"><b>Why:</b> the table is what a building owner or project manager will screenshot. The “But not” column is where judgement shows; it is also the copy most likely to rank for questions like “can you limewash over masonry paint”.</p>
+    </div>
+  </section>
+
+  <div class="wrap" aria-hidden="true"><div class="railings on-green"></div></div>
+  <section class="band">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Enquiries &amp; tenders</p>
+        <h2>Not sure which your building needs?</h2>
+        <p>Send photos, drawings and any specification you have. We will tell you what we would test first, then come back with a price and programme.</p>
+      </div>
+      <div class="direct" style="margin-top:0">
+        <div><small>Office · Mon–Fri 8.30–5.30</small><b>020 8855 4555</b></div>
+        <div><small>Email</small><b>info@hughanthony.co.uk</b></div>
+        <a class="btn" href="index.html#enquire">Send an enquiry</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Hugh Anthony Interiors Ltd</b>Family owned and run since 2000. Specialist painting, decorating and window restoration for London and the South East.</div>
+    <div><b>Office</b><address>Suite 32, Press House<br>Crest View Drive<br>Petts Wood, Orpington<br>Kent BR5 1FE</address></div>
+    <div><b>Contact</b>020 8855 4555<br>info@hughanthony.co.uk<br>Visits by appointment</div>
+    <div><b>Site</b><a href="index.html#projects">Projects</a><br><a href="index.html#methods">Specialist methods</a><br><a href="index.html#contractors">For contractors</a></div>
+    <div class="legal"><span>© 2026 Hugh Anthony Interiors Ltd</span><span>Registered in England no. 3979960</span><span>Terms</span><span>Privacy</span></div>
+  </div>
+</footer>
+
+<script>
+// ===========================================================================
+// Shared kit. Every specimen draws in a 560 × 400 logical space; offscreen
+// layers are kept at 2× (HI) for drawing and ¼× (LO) for cheap coverage reads.
+// ===========================================================================
+const W = 560, H = 400, HI = 2, LO = .25, TAU = Math.PI * 2;
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+
+function layer(s = HI, w = W, h = H) {
+  const c = document.createElement('canvas');
+  c.width = Math.round(w * s); c.height = Math.round(h * s);
+  const x = c.getContext('2d', s < 1 ? { willReadFrequently: true } : undefined);
+  x.scale(s, s); x.lineCap = 'round'; x.lineJoin = 'round';
+  return { c, x, s, clear() { x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); x.restore(); } };
+}
+function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function noiseFn(seed) {
+  const R = rng(seed), N = 256, m = N - 1, g = new Float32Array(N * N);
+  for (let i = 0; i < g.length; i++) g[i] = R();
+  return (x, y) => {
+    const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+    const i0 = (yi & m) * N, i1 = ((yi + 1) & m) * N, x0 = xi & m, x1 = (xi + 1) & m;
+    const a = g[i0 + x0], b = g[i0 + x1], c = g[i1 + x0], d = g[i1 + x1];
+    const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+  };
+}
+const fbm = (n, x, y, o = 4) => { let s = 0, a = 1, t = 0, f = 1; for (let i = 0; i < o; i++) { s += a * n(x * f, y * f); t += a; a *= .5; f *= 2.03; } return s / t; };
+const probe = document.createElement('canvas').getContext('2d');
+const inside = (path, x, y) => probe.isPointInPath(path, x, y);
+function blob(cx, cy, rx, ry, nz, pad = 0) {
+  const p = new Path2D();
+  for (let i = 0; i < 120; i++) {
+    const a = i / 120 * TAU, r = .5 + .95 * fbm(nz, Math.cos(a) * 1.4 + 6, Math.sin(a) * 1.4 + 6, 3);
+    const X = cx + (rx * r + pad) * Math.cos(a), Y = cy + (ry * r + pad) * Math.sin(a);
+    i ? p.lineTo(X, Y) : p.moveTo(X, Y);
+  }
+  p.closePath(); return p;
+}
+// Alpha of a LO layer at logical (x, y)
+const alphaAt = (data, x, y) => { const i = Math.floor(y * LO), j = Math.floor(x * LO); return i < 0 || j < 0 || i >= H * LO || j >= W * LO ? 0 : data[(i * W * LO + j) * 4 + 3]; };
+const readLo = L => L.x.getImageData(0, 0, L.c.width, L.c.height).data;
+
+// A canvas that redraws only when dirty, runs ticks only while visible.
+function stage(cv) {
+  const ctx = cv.getContext('2d');
+  const st = { ctx, cv, dirty: true, visible: false, running: false, draw: null, tick: null };
+  const fit = () => {
+    const r = cv.getBoundingClientRect(); if (!r.width) return;
+    const d = Math.min(2, devicePixelRatio || 1);
+    cv.width = Math.round(r.width * d); cv.height = Math.round(r.width * d * H / W);
+    ctx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
+    ctx.imageSmoothingQuality = 'high'; st.dirty = true; st.kick();
+  };
+  let last = 0;
+  const loop = t => {
+    const dt = Math.min(.05, last ? (t - last) / 1000 : .016); last = t;
+    const more = st.tick ? st.tick(dt) : false;
+    if (st.dirty && st.draw) { st.dirty = false; st.draw(ctx); }
+    if (st.visible && (more || st.dirty)) requestAnimationFrame(loop); else { st.running = false; last = 0; }
+  };
+  st.kick = () => { if (!st.running && st.visible) { st.running = true; requestAnimationFrame(loop); } };
+  st.pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
+  new ResizeObserver(fit).observe(cv);
+  new IntersectionObserver(([e]) => { st.visible = e.isIntersecting; st.kick(); }).observe(cv);
+  return st;
+}
+
+// Drag with interpolated steps (every ~3 logical px) so strokes have no gaps.
+function drag(st, { down, move, up, hover }) {
+  const cv = st.cv; let on = false, lp = null;
+  cv.addEventListener('pointerdown', e => {
+    if (e.button > 0) return; e.preventDefault();
+    on = true; cv.setPointerCapture(e.pointerId); lp = st.pos(e);
+    hover && hover(lp, true); down && down(lp); move && move(lp, 0, 1, 0); st.kick();
+  });
+  cv.addEventListener('pointermove', e => {
+    const p = st.pos(e); hover && hover(p, on);
+    if (on) {
+      const dx = p[0] - lp[0], dy = p[1] - lp[1], d = Math.hypot(dx, dy), n = Math.ceil(d / 3);
+      for (let i = 1; i <= n; i++) move && move([lp[0] + dx * i / n, lp[1] + dy * i / n], d / n, dx / d, dy / d);
+      if (n) lp = p;
+    }
+    st.kick();
+  });
+  const end = () => { if (!on) return; on = false; up && up(); st.kick(); };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  cv.addEventListener('pointerleave', () => { if (!on) { hover && hover(null, false); st.kick(); } });
+}
+const say = (el, html) => { if (el._h !== html) { el._h = html; el.innerHTML = html; } };
+
+// ===========================================================================
+// 01 Limewash: goes on grey and translucent, dries chalk white.
+// coat = how much lime has built up per cell (in coats); wet = 1 → 0 as it dries.
+// ===========================================================================
+function limewash(root) {
+  const st = stage(root.querySelector('canvas')), out = root.querySelector('[data-out]');
+  const GW = 280, GH = 200, CS = W / GW, N = GW * GH;
+  const coat = new Float32Array(N), wet = new Float32Array(N), chalk = new Float32Array(N);
+  const brick = layer(1), lime = document.createElement('canvas'); lime.width = GW; lime.height = GH;
+  const lx = lime.getContext('2d'), img = lx.createImageData(GW, GH);
+  const n1 = noiseFn(11), n2 = noiseFn(12), n3 = noiseFn(14), bn = noiseFn(13), R = rng(9);
+  for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) chalk[j * GW + i] = fbm(n1, i / 10, j / 10, 3) * .7 + n2(i * .8, j * .8) * .3;
+
+  // Soft red stock brick in Flemish-ish stretcher bond, lime mortar
+  {
+    const im = brick.x.createImageData(W, H), d = im.data, BL = 86, BH = 26, J = 5;
+    const cols = [[168, 86, 60], [182, 106, 74], [150, 74, 54], [194, 122, 84], [140, 74, 58], [176, 96, 66], [160, 98, 72]];
+    for (let y = 0; y < H; y++) {
+      const row = Math.floor(y / (BH + J)), yy = y - row * (BH + J);
+      for (let x = 0; x < W; x++) {
+        const xs = x + (row % 2) * (BL + J) / 2 + 13, col = Math.floor(xs / (BL + J)), xx = xs - col * (BL + J);
+        let r, g, b; const k = (y * W + x) * 4;
+        if (yy >= BH || xx >= BL) {
+          const m = .86 + .2 * fbm(n3, x / 3, y / 3, 2); r = 206 * m; g = 198 * m; b = 178 * m;
+          if (yy >= BH && yy < BH + 2 && xx < BL) { r *= .72; g *= .72; b *= .72; }
+          if (xx >= BL && xx < BL + 1.5 && yy < BH) { r *= .8; g *= .8; b *= .8; }
+        } else {
+          const h = (Math.imul(row + 7, 73856093) ^ Math.imul(col + 3, 19349663)) >>> 0, c = cols[h % cols.length];
+          let m = (.86 + ((h >>> 8) & 255) / 255 * .24) * (.84 + .3 * fbm(n3, x / 7 + col * 9, y / 5, 3));
+          if (n2(x * .9 + 40, y * .9) > .8) m *= .74;
+          if (xx < 1.5 || yy < 1.5) m *= 1.07;
+          if (xx > BL - 2 || yy > BH - 2) m *= .84;
+          r = c[0] * m; g = c[1] * m; b = c[2] * m;
+        }
+        d[k] = r; d[k + 1] = g; d[k + 2] = b; d[k + 3] = 255;
+      }
+    }
+    brick.x.putImageData(im, 0, 0);
+  }
+
+  const BR = 24; let seed = 0, sdx = 1, sdy = 0, wetting = false, painting = false, user = false;
+  function dab([px, py], step, dx, dy) {
+    sdx = sdx * .8 + dx * .2; sdy = sdy * .8 + dy * .2; const l = Math.hypot(sdx, sdy) || 1, ux = sdx / l, uy = sdy / l;
+    const ci = px / CS, cj = py / CS, rc = BR / CS, amt = .09 * (step ? Math.min(1, step / 3) : .4);
+    const i0 = Math.max(0, Math.floor(ci - rc)), i1 = Math.min(GW - 1, Math.ceil(ci + rc)), j0 = Math.max(0, Math.floor(cj - rc)), j1 = Math.min(GH - 1, Math.ceil(cj + rc));
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+      const ox = (i - ci) * CS, oy = (j - cj) * CS, d2 = (ox * ox + oy * oy) / (BR * BR); if (d2 >= 1) continue;
+      const f = 1 - d2, perp = -ox * uy + oy * ux, br = .35 + 1.3 * Math.pow(bn(perp * .42 + seed, .5), 1.4);
+      const k = j * GW + i; coat[k] = Math.min(5, coat[k] + amt * f * br); wet[k] = Math.max(wet[k], Math.min(1, f * 1.8));
+    }
+    wetting = true; st.dirty = true;
+  }
+  drag(st, {
+    down: () => { user = true; demo = null; painting = true; seed = R() * 500; },
+    move: (p, s, dx, dy) => dab(p, s, dx, dy),
+    up: () => { painting = false; }
+  });
+
+  // A short demo stroke the first time the drawer is seen
+  let demo = null;
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting && !user && !RM.matches) { demo = { t: 0, last: null }; seed = 77; st.kick(); io.disconnect(); } }, { threshold: .6 });
+  io.observe(st.cv);
+  const demoAt = t => { const u = Math.min(1, t), row = Math.min(2, Math.floor(u * 3)), v = u * 3 - row, dir = row % 2 ? -1 : 1; return [W / 2 + dir * (v - .5) * 340, 150 + row * 44 + Math.sin(v * 9) * 4]; };
+
+  st.tick = dt => {
+    if (demo) {
+      demo.t += dt / 2.4; const p = demoAt(demo.t);
+      if (demo.last) { const dx = p[0] - demo.last[0], dy = p[1] - demo.last[1], d = Math.hypot(dx, dy), n = Math.ceil(d / 3); for (let i = 1; i <= n; i++) dab([demo.last[0] + dx * i / n, demo.last[1] + dy * i / n], d / n, dx / d, dy / d); }
+      demo.last = p; if (demo.t >= 1) demo = null;
+    }
+    if (!wetting) return !!demo;
+    let any = false;
+    for (let k = 0; k < N; k++) if (wet[k] > 0) { wet[k] = Math.max(0, wet[k] - dt / (2 + coat[k] * .45)); any = true; }
+    st.dirty = true; wetting = any || painting; return wetting || !!demo;
+  };
+
+  st.draw = ctx => {
+    const d = img.data; let painted = 0, sumC = 0, nC = 0, maxW = 0;
+    for (let k = 0; k < N; k++) {
+      const c = coat[k], o = k * 4; if (c < .01) { d[o + 3] = 0; continue; }
+      const w = wet[k], ch = chalk[k];
+      if (c > .05) { painted++; if (w > maxW) maxW = w; }
+      if (c > .35) { sumC += c; nC++; }
+      const opD = (1 - Math.exp(-c * .95)) * (.8 + .32 * ch), opW = (1 - Math.exp(-c * .28)) + .2 * Math.min(1, c * 3);
+      const a = Math.min(1, opD * (1 - w) + opW * w), L = 236 + ch * 16;
+      d[o] = (L) * (1 - w) + 126 * w; d[o + 1] = (L - 3) * (1 - w) + 122 * w; d[o + 2] = (L - 11) * (1 - w) + 116 * w; d[o + 3] = a * 255;
+    }
+    lx.putImageData(img, 0, 0);
+    ctx.drawImage(brick.c, 0, 0, W, H);
+    ctx.imageSmoothingEnabled = true; ctx.drawImage(lime, 0, 0, W, H);
+    if (!painted) return say(out, 'Bare brick. <b>Brush on a coat.</b>');
+    if (maxW > .55) return say(out, 'Wet: <b>grey and almost see-through.</b>');
+    if (maxW > .03) return say(out, 'Drying: <b>it lightens as the water leaves.</b>');
+    const coats = Math.max(1, Math.round(nC ? sumC / nC : 1));
+    say(out, coats === 1 ? 'Dry: <b>one coat, brick still showing.</b> Add another.' : coats === 2 ? 'Dry: <b>two coats, chalky and still a little translucent.</b>' : `Dry: <b>${coats} coats, opaque chalk white.</b>`);
+  };
+  root.querySelector('[data-reset]').addEventListener('click', () => { coat.fill(0); wet.fill(0); st.dirty = true; st.kick(); });
+}
+
+// ===========================================================================
+// 02 Keim: vapour rising out of a wall, through a mineral coat or trapped
+// under an acrylic film until it blisters and cracks.
+// ===========================================================================
+function keim(root) {
+  const st = stage(root.querySelector('canvas')), out = root.querySelector('[data-out]'), cnt = root.querySelector('[data-count]');
+  const CY = 138, MY = 156, R = rng(21), NB = 70, BW = W / NB;
+  const bg = layer(), mc = layer();
+  {
+    const x = bg.x, g = x.createLinearGradient(0, 0, 0, CY);
+    g.addColorStop(0, '#d9e3e6'); g.addColorStop(1, '#eef2f1'); x.fillStyle = g; x.fillRect(0, 0, W, MY);
+    x.fillStyle = '#d6c9ad'; x.fillRect(0, MY, W, H - MY);
+    const pal = ['#c9ba9b', '#e2d7bf', '#b8a887', '#d3c5a8', '#a99978', '#ddd2b8'];
+    for (let i = 0; i < 2800; i++) { x.fillStyle = pal[i % 6]; x.beginPath(); x.arc(R() * W, MY + R() * (H - MY), .6 + R() * 2, 0, TAU); x.fill(); }
+    x.fillStyle = 'rgba(78,64,44,.45)';
+    for (let i = 0; i < 340; i++) { x.beginPath(); x.ellipse(R() * W, MY + 4 + R() * (H - MY - 4), .8 + R() * 2.6, .6 + R() * 1.6, R() * 3, 0, TAU); x.fill(); }
+  }
+  {
+    const x = mc.x; x.fillStyle = '#bfcabc'; x.fillRect(0, CY + 1, W, MY - CY);
+    for (let i = 0; i < 700; i++) { x.fillStyle = R() < .5 ? '#d2dbcf' : '#a9b5a6'; x.fillRect(R() * W, CY + 1 + R() * (MY - CY - 2), 1 + R() * 3, 1 + R() * 2); }
+    x.strokeStyle = 'rgba(190,202,186,.95)'; x.lineWidth = 1;
+    for (let i = 0; i < 300; i++) { const sx = R() * W; x.beginPath(); x.moveTo(sx, MY - 1); x.lineTo(sx + (R() - .5) * 4, MY + 3 + R() * 12); x.stroke(); }
+    x.fillStyle = 'rgba(70,84,70,.55)';
+    for (let i = 0; i < 140; i++) { x.beginPath(); x.arc(R() * W, CY + 2 + R() * (MY - CY - 3), .6 + R() * .8, 0, TAU); x.fill(); }
+  }
+
+  let mode = 'mineral', escaped = 0, trapped = 0, emit = 0, press = null, damp = 0, stage2 = 0, cTimer = 0;
+  const P = [], bin = new Float32Array(NB), bul = new Float32Array(NB), sb = new Float32Array(NB), crack = new Uint8Array(NB);
+  const hb = X => { const f = X / BW - .5, i = Math.max(0, Math.min(NB - 1, Math.floor(f))), j = Math.min(NB - 1, i + 1), t = Math.max(0, Math.min(1, f - i)); return mode === 'acrylic' ? sb[i] * (1 - t) + sb[j] * t : 0; };
+  const binOf = X => Math.max(0, Math.min(NB - 1, Math.floor(X / BW)));
+  const nearCrack = X => { const b = binOf(X); for (let k = -1; k <= 1; k++) if (crack[b + k]) return true; return false; };
+  const spawn = (x, y) => P.push({ x, y, vx: (R() - .5) * 10, vy: -(16 + R() * 22), s: 0, a: 0, r: 1.5 + R() * 1.4, f: R() });
+
+  function setMode(m) {
+    mode = m; escaped = 0; trapped = 0; stage2 = 0;
+    root.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m));
+    if (m === 'mineral') { for (const p of P) if (p.s === 3) { p.s = 1; p.vy = -10; } bul.fill(0); sb.fill(0); bin.fill(0); crack.fill(0); say(out, 'Mineral silicate: <b>the vapour passes straight through.</b>'); }
+    else say(out, 'Acrylic masonry paint: <b>a plastic skin.</b> Watch where the vapour goes.');
+    st.dirty = true; st.kick();
+  }
+  root.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  drag(st, { down: p => { press = p; }, move: p => { press = p; }, up: () => { press = null; } });
+
+  st.tick = dt => {
+    // ambient damp rising from below, plus whatever is pressed in
+    if (!RM.matches) { emit += dt * 10; while (emit > 1) { emit--; spawn(R() * W, H - 4 - R() * 50); } }
+    if (press && press[1] > MY + 4) for (let i = 0; i < 1; i++) spawn(press[0] + (R() - .5) * 40, press[1] + (R() - .5) * 16);
+    for (let i = 0; i < NB; i++) { let s = 0, w = 0; for (let k = -3; k <= 3; k++) { const j = i + k; if (j < 0 || j >= NB) continue; const wt = 4 - Math.abs(k); s += bul[j] * wt; w += wt; } sb[i] = s / w; }
+    let inWall = 0, held = 0;
+    for (let i = P.length - 1; i >= 0; i--) {
+      const p = P[i];
+      if (p.s === 0) {
+        p.a = Math.min(1, p.a + dt * 3); p.vx = (p.vx + (R() - .5) * 160 * dt) * .97; p.x += p.vx * dt; p.y += p.vy * dt * (.5 + R()); inWall++;
+        if (p.y <= MY + 1) {
+          if (mode === 'mineral' || nearCrack(p.x)) { p.s = 1; p.vy = -10; }
+          else { p.s = 3; p.y = MY - 1; trapped++; const b = binOf(p.x); bin[b]++; if (bin[b] > 3) { bul[b] = Math.min(30, bul[b] + .32); if (b > 0) bul[b - 1] = Math.min(30, bul[b - 1] + .12); if (b < NB - 1) bul[b + 1] = Math.min(30, bul[b + 1] + .12); } }
+        }
+      } else if (p.s === 1) {
+        p.y += p.vy * dt; p.x += (R() - .5) * 8 * dt;
+        if (p.y < CY - 2 - hb(p.x)) { p.s = 2; p.vy = -(24 + R() * 18); p.vx = 6 + R() * 12; escaped++; }
+      } else if (p.s === 2) {
+        p.y += p.vy * dt; p.x += p.vx * dt; p.a -= dt * .45;
+        if (p.a <= 0 || p.y < -6) P.splice(i, 1);
+      } else {
+        held++; const h = hb(p.x), dl = hb(p.x + 5) - hb(p.x - 5);
+        p.x += Math.sign(dl) * Math.min(8, Math.abs(dl) * 4) * dt + (R() - .5) * 3 * dt;
+        p.y = MY - 1.5 - p.f * Math.max(0, h - 3);
+        if (nearCrack(p.x)) { p.s = 1; p.vy = -16; }
+      }
+      if (p.x < -6 || p.x > W + 6) P.splice(i, 1);
+    }
+    while (P.length > 900) { const k = P.findIndex(p => p.s === 3); P.splice(k < 0 ? 0 : k, 1); }
+    if (mode === 'acrylic') {
+      let mx = 0, mb = 0; for (let i = 0; i < NB; i++) if (bul[i] > mx) { mx = bul[i]; mb = i; }
+      if (mx > 12 && stage2 < 1) { stage2 = 1; say(out, 'Blistering: <b>the damp has nowhere to go, so it lifts the paint.</b>'); }
+      if (mx >= 30 && !crack[mb]) { crack[mb] = 1; bul[mb] = 22; if (stage2 < 2) { stage2 = 2; say(out, 'Cracked: <b>now rain can get in behind the paint too.</b>'); } }
+    }
+    damp += ((mode === 'acrylic' ? Math.min(1, held / 160) : Math.min(.3, inWall / 260)) - damp) * Math.min(1, dt * 1.5);
+    cTimer -= dt; if (cTimer <= 0) { cTimer = .25; cnt.textContent = `Out through the coat: ${escaped} · Trapped behind it: ${trapped}`; }
+    st.dirty = true;
+    return P.length > 0 || !!press || !RM.matches;
+  };
+
+  st.draw = x => {
+    x.drawImage(bg.c, 0, 0, W, H);
+    // damp darkening the masonry
+    if (damp > .01) { const g = x.createLinearGradient(0, MY, 0, H); g.addColorStop(0, `rgba(52,78,98,${damp * .42})`); g.addColorStop(1, `rgba(52,78,98,${damp * .12})`); x.fillStyle = g; x.fillRect(0, MY, W, H - MY); }
+    if (press && press[1] > MY) { const g = x.createRadialGradient(press[0], press[1], 0, press[0], press[1], 46); g.addColorStop(0, 'rgba(40,70,95,.28)'); g.addColorStop(1, 'rgba(40,70,95,0)'); x.fillStyle = g; x.fillRect(press[0] - 46, press[1] - 46, 92, 92); }
+    if (mode === 'mineral') x.drawImage(mc.c, 0, 0, W, H);
+    else {
+      // water collected under the blisters
+      x.beginPath(); x.moveTo(0, MY); for (let X = 0; X <= W; X += 4) x.lineTo(X, MY - Math.max(0, hb(X) - 1)); x.lineTo(W, MY); x.closePath();
+      x.fillStyle = 'rgba(120,168,192,.5)'; x.fill();
+      // the film, broken where it has cracked
+      const segs = []; let a = 0;
+      for (let b = 0; b < NB; b++) if (crack[b]) { segs.push([a, b * BW + 1]); a = (b + 1) * BW - 1; }
+      segs.push([a, W]);
+      for (const [s0, s1] of segs) {
+        if (s1 - s0 < 1) continue;
+        x.beginPath(); x.moveTo(s0, CY + 1 - hb(s0));
+        for (let X = s0; X <= s1; X += 2) x.lineTo(X, CY + 1 - hb(X));
+        x.lineTo(s1, CY + 1 - hb(s1));
+        for (let X = s1; X >= s0; X -= 2) x.lineTo(X, MY - hb(X));
+        x.lineTo(s0, MY - hb(s0)); x.closePath();
+        x.fillStyle = '#c3cec0'; x.fill();
+        x.beginPath(); for (let X = s0; X <= s1; X += 2) X === s0 ? x.moveTo(X, CY + 1.2 - hb(X)) : x.lineTo(X, CY + 1.2 - hb(X));
+        x.strokeStyle = 'rgba(255,255,255,.95)'; x.lineWidth = 1.2; x.stroke();
+        x.beginPath(); for (let X = s0; X <= s1; X += 2) X === s0 ? x.moveTo(X, MY - hb(X)) : x.lineTo(X, MY - hb(X));
+        x.strokeStyle = 'rgba(50,62,50,.5)'; x.lineWidth = 1; x.stroke();
+      }
+    }
+    for (const p of P) {
+      x.globalAlpha = Math.max(0, Math.min(1, p.a));
+      x.fillStyle = p.s === 2 ? '#5aa6c4' : p.s === 3 ? '#3e8db0' : '#3a83a6';
+      x.beginPath(); x.arc(p.x, p.y, p.r, 0, TAU); x.fill();
+    }
+    x.globalAlpha = 1;
+    x.font = '500 13px "IBM Plex Mono", ui-monospace, monospace'; x.textAlign = 'left';
+    x.fillStyle = '#5d7173'; x.fillText('OUTSIDE AIR', 18, 32);
+    x.fillStyle = '#5f5039'; x.fillText('MASONRY', 18, H - 18);
+    x.fillStyle = '#3c4a48';
+    x.fillText(mode === 'mineral' ? 'MINERAL COAT · PART OF THE STONE' : 'ACRYLIC · A PLASTIC FILM ON TOP', 18, CY - 14);
+    x.textAlign = 'right';
+    x.fillStyle = '#5f5039'; x.fillText('PRESS TO PUSH DAMP IN', W - 18, H - 18);
+  };
+  setMode('mineral');
+}
+
+// ===========================================================================
+// 03 Gold leaf: lay overlapping squares on red bole, then burnish to a mirror
+// and brush the loose skewings off the board.
+// ===========================================================================
+function gold(root) {
+  const st = stage(root.querySelector('canvas')), out = root.querySelector('[data-out]');
+  const burnBtn = root.querySelector('[data-tool="burn"]');
+  const bg = layer(), size = layer(), leaf = layer(), burn = layer(), pol = layer(HI, W + 120, H + 120), tmp = layer(), tmp2 = layer();
+  const sizeLo = layer(LO), leafLo = layer(LO), burnLo = layer(LO), tmpLo = layer(LO);
+  const R = rng(31), nz = noiseFn(32), S = 60;
+  let tool = 'lay', light = [W * .3, H * .3], tl = light.slice(), hov = false, t0 = 0, leaves = [], flakes = [], inS = [], lastRead = 0;
+
+  const shape = x => {
+    x.font = '400 250px Marcellus, Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+    x.fillText('HA', W / 2, H / 2 + 88);
+    x.lineWidth = 7; x.strokeRect(30, 30, W - 60, H - 60);
+    for (const [cx, cy] of [[30, 30], [W - 30, 30], [30, H - 30], [W - 30, H - 30]]) { x.beginPath(); x.arc(cx, cy, 11, 0, TAU); x.fill(); }
+  };
+  {
+    const x = bg.x; x.fillStyle = '#14201d'; x.fillRect(0, 0, W, H);
+    x.strokeStyle = 'rgba(255,255,255,.022)'; x.lineWidth = 1;
+    for (let i = 0; i < 70; i++) { const y = R() * H; x.beginPath(); x.moveTo(0, y); for (let X = 0; X <= W; X += 20) x.lineTo(X, y + Math.sin(X / 60 + i) * 3); x.stroke(); }
+    const v = x.createRadialGradient(W / 2, H / 2, 80, W / 2, H / 2, 360); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.45)'); x.fillStyle = v; x.fillRect(0, 0, W, H);
+    x.fillStyle = '#8b3a22'; x.strokeStyle = '#8b3a22'; shape(x);
+    x.save(); x.globalCompositeOperation = 'source-atop'; const s = x.createLinearGradient(0, 0, W, H); s.addColorStop(0, 'rgba(255,190,150,.14)'); s.addColorStop(1, 'rgba(0,0,0,.18)'); x.fillStyle = s; x.fillRect(0, 0, W, H); x.restore();
+    size.x.fillStyle = size.x.strokeStyle = '#000'; shape(size.x);
+    sizeLo.x.fillStyle = sizeLo.x.strokeStyle = '#000'; shape(sizeLo.x);
+    const d = readLo(sizeLo); for (let i = 0; i < d.length / 4; i++) if (d[i * 4 + 3] > 200) inS.push(i * 4 + 3);
+    // environment reflected in a burnished surface: banded light, like chrome
+    const p = pol.x, pg = p.createLinearGradient(0, 0, W * .35, H + 120);
+    [[0, '#7d5a1b'], [.18, '#f6e2a0'], [.3, '#fff8df'], [.42, '#e0b453'], [.55, '#7a5718'], [.68, '#b8872f'], [.8, '#f3d98b'], [1, '#9a7226']].forEach(([o, c]) => pg.addColorStop(o, c));
+    p.fillStyle = pg; p.fillRect(0, 0, W + 120, H + 120);
+  }
+
+  function makeLeaf(x, y) {
+    const l = { x: x + (R() - .5) * 6, y: y + (R() - .5) * 6, r: (R() - .5) * .12, t: (R() - .5) * .1, pts: [], cr: [], fl: [] };
+    const corner = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+    for (let s = 0; s < 4; s++) { const [ax, ay] = corner[s], [bx, by] = corner[(s + 1) % 4]; for (let k = 0; k < 7; k++) { const u = k / 7, j = (R() - .5) * 2.6; l.pts.push([(ax + (bx - ax) * u) * S / 2 + (ay === by ? 0 : j), (ay + (by - ay) * u) * S / 2 + (ay === by ? j : 0)]); } }
+    for (let i = 0; i < 7; i++) { let px = (R() - .5) * S * .9, py = (R() - .5) * S * .9; const pl = [[px, py]]; for (let k = 0; k < 3; k++) { px += (R() - .5) * 22; py += (R() - .5) * 22; pl.push([px, py]); } l.cr.push(pl); }
+    for (let i = 0, n = 3 + (R() * 4 | 0); i < n; i++) { const e = R() * 4 | 0, u = R() - .5, o = S / 2 + 2 + R() * 9, cx = e < 2 ? u * S : (e === 2 ? o : -o), cy = e < 2 ? (e === 0 ? -o : o) : u * S, rr = 2 + R() * 5, f = []; for (let k = 0; k < 5; k++) { const a = k / 5 * TAU + R(); f.push([cx + Math.cos(a) * rr * (.5 + R()), cy + Math.sin(a) * rr * (.5 + R())]); } l.fl.push(f); }
+    return l;
+  }
+  const poly = (x, pts) => { x.beginPath(); pts.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.closePath(); };
+  function drawLeaf(l) {
+    for (const L of [leaf, leafLo]) {
+      const x = L.x; x.save(); x.translate(l.x, l.y); x.rotate(l.r);
+      if (L === leafLo) { x.fillStyle = '#000'; poly(x, l.pts); x.fill(); l.fl.forEach(f => { poly(x, f); x.fill(); }); x.restore(); continue; }
+      const g = x.createLinearGradient(-S / 2, -S / 2, S / 2, S / 2), k = 1 + l.t;
+      g.addColorStop(0, `rgb(${196 * k | 0},${156 * k | 0},${66 * k | 0})`); g.addColorStop(.5, `rgb(${228 * k | 0},${192 * k | 0},${104 * k | 0})`); g.addColorStop(1, `rgb(${182 * k | 0},${142 * k | 0},${56 * k | 0})`);
+      x.fillStyle = g; poly(x, l.pts); x.fill();
+      x.save(); poly(x, l.pts); x.clip();
+      for (const pl of l.cr) { x.beginPath(); pl.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.strokeStyle = 'rgba(96,64,14,.4)'; x.lineWidth = .7; x.stroke(); x.translate(.8, .8); x.strokeStyle = 'rgba(255,236,170,.45)'; x.lineWidth = .6; x.stroke(); x.translate(-.8, -.8); }
+      x.restore();
+      poly(x, l.pts); x.strokeStyle = 'rgba(112,78,20,.65)'; x.lineWidth = 1; x.stroke();
+      x.fillStyle = `rgb(${200 * k | 0},${160 * k | 0},${78 * k | 0})`; l.fl.forEach(f => { poly(x, f); x.fill(); });
+      x.restore();
+    }
+  }
+  function lay([x, y]) {
+    if (leaves.some(l => Math.max(Math.abs(l.x - x), Math.abs(l.y - y)) < S * .66)) return;
+    const l = makeLeaf(x, y); leaves.push(l); drawLeaf(l); st.dirty = true;
+  }
+  function rub([x, y]) {
+    for (const L of [burn, burnLo]) { L.x.fillStyle = 'rgba(255,255,255,.075)'; L.x.beginPath(); L.x.arc(x, y, 17, 0, TAU); L.x.fill(); }
+    // brush skewings off wherever the leaf is not on bole
+    for (const [L, T, Sz] of [[leaf, tmp, size], [leafLo, tmpLo, sizeLo]]) {
+      T.clear(); T.x.globalCompositeOperation = 'source-over'; T.x.fillStyle = '#000'; T.x.beginPath(); T.x.arc(x, y, 19, 0, TAU); T.x.fill();
+      T.x.globalCompositeOperation = 'destination-out'; T.x.drawImage(Sz.c, 0, 0, W, H); T.x.globalCompositeOperation = 'source-over';
+      L.x.globalCompositeOperation = 'destination-out'; L.x.drawImage(T.c, 0, 0, W, H); L.x.globalCompositeOperation = 'source-over';
+    }
+    if (!RM.matches && R() < .18) { const a = R() * TAU, r = 8 + R() * 12, fx = x + Math.cos(a) * r, fy = y + Math.sin(a) * r; if (alphaAt(lastLeaf, fx, fy) && !alphaAt(sizeData, fx, fy)) flakes.push({ x: fx, y: fy, vx: (R() - .5) * 40, vy: -20 - R() * 30, r: R() * TAU, vr: (R() - .5) * 8, s: 2 + R() * 4, a: 1 }); }
+    st.dirty = true;
+  }
+  const sizeData = readLo(sizeLo); let lastLeaf = readLo(leafLo);
+  function measure(force) {
+    const now = performance.now(); if (!force && now - lastRead < 220) return; lastRead = now;
+    const ld = lastLeaf = readLo(leafLo), bd = readLo(burnLo); let cov = 0, bur = 0;
+    for (const k of inS) { if (ld[k] > 0) { cov++; if (bd[k] > 120) bur++; } }
+    const c = Math.round(cov / inS.length * 100), b = Math.round(bur / inS.length * 100);
+    if (tool === 'lay') { if (c >= 97) { say(out, 'Bole covered. <b>Pick up the burnisher.</b>'); burnBtn.classList.add('nudge'); } else if (c > 0) say(out, `Leaf over <b>${c}%</b> of the bole. Overlap the squares.`); }
+    else if (!cov) say(out, 'Nothing to burnish yet. <b>Lay some leaf first.</b>');
+    else say(out, b >= 88 ? `Burnished <b>${b}%</b>: mirror bright. Move to catch the light.` : `Burnished <b>${b}%</b>. Rub it in small circles; the loose bits brush away.`);
+  }
+  function setTool(t) { tool = t; root.querySelectorAll('[data-tool]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tool === t)); if (t === 'burn') burnBtn.classList.remove('nudge'); st.cv.style.cursor = t === 'burn' ? 'grab' : 'crosshair'; measure(true); }
+  root.querySelectorAll('[data-tool]').forEach(b => b.addEventListener('click', () => setTool(b.dataset.tool)));
+  drag(st, {
+    move: p => { (tool === 'lay' ? lay : rub)(p); measure(); },
+    up: () => measure(true),
+    hover: p => { hov = !!p; if (p) tl = p; }
+  });
+  root.querySelector('[data-reset]').addEventListener('click', () => { [leaf, leafLo, burn, burnLo].forEach(L => L.clear()); leaves = []; flakes = []; setTool('lay'); say(out, 'Tap or drag to <b>lay leaf on the red bole.</b>'); st.dirty = true; st.kick(); });
+
+  st.tick = dt => {
+    t0 += dt;
+    if (!hov && !RM.matches && leaves.length) tl = [W * (.5 + .38 * Math.cos(t0 * .5)), H * (.42 + .3 * Math.sin(t0 * .37))];
+    const dx = tl[0] - light[0], dy = tl[1] - light[1], moving = Math.hypot(dx, dy) > .4;
+    if (moving) { const k = Math.min(1, dt * (hov ? 14 : 3)); light[0] += dx * k; light[1] += dy * k; st.dirty = true; }
+    for (let i = flakes.length - 1; i >= 0; i--) { const f = flakes[i]; f.vy += 140 * dt; f.vx *= .97; f.x += f.vx * dt + Math.sin(t0 * 6 + i) * .6; f.y += f.vy * dt; f.r += f.vr * dt; f.a -= dt * .7; if (f.a <= 0 || f.y > H + 10) flakes.splice(i, 1); }
+    if (flakes.length) st.dirty = true;
+    return moving || flakes.length > 0 || (!hov && !RM.matches && leaves.length > 0);
+  };
+  st.draw = ctx => {
+    const [lx, ly] = light;
+    ctx.drawImage(bg.c, 0, 0, W, H);
+    // tacky bole has a faint sheen until it is covered
+    tmp.clear(); tmp.x.drawImage(size.c, 0, 0, W, H); tmp.x.globalCompositeOperation = 'source-in';
+    let g = tmp.x.createRadialGradient(lx, ly, 0, lx, ly, 200); g.addColorStop(0, 'rgba(255,210,180,.22)'); g.addColorStop(1, 'rgba(255,210,180,0)'); tmp.x.fillStyle = g; tmp.x.fillRect(0, 0, W, H);
+    tmp.x.globalCompositeOperation = 'source-over'; ctx.drawImage(tmp.c, 0, 0, W, H);
+    // matt leaf, with a broad soft sheen
+    tmp.clear(); tmp.x.drawImage(leaf.c, 0, 0, W, H); tmp.x.globalCompositeOperation = 'source-atop';
+    g = tmp.x.createRadialGradient(lx, ly, 0, lx, ly, 280); g.addColorStop(0, 'rgba(255,240,190,.34)'); g.addColorStop(1, 'rgba(50,30,0,.28)'); tmp.x.fillStyle = g; tmp.x.fillRect(0, 0, W, H);
+    tmp.x.globalCompositeOperation = 'source-over'; ctx.drawImage(tmp.c, 0, 0, W, H);
+    // burnished: a reflection that slides as the light moves, plus a hard specular
+    tmp2.clear(); tmp2.x.drawImage(pol.c, -60 - (lx / W - .5) * 90, -60 - (ly / H - .5) * 90, W + 120, H + 120);
+    tmp2.x.globalCompositeOperation = 'destination-in'; tmp2.x.drawImage(burn.c, 0, 0, W, H); tmp2.x.drawImage(size.c, 0, 0, W, H); tmp2.x.drawImage(leaf.c, 0, 0, W, H);
+    tmp2.x.globalCompositeOperation = 'source-atop'; g = tmp2.x.createRadialGradient(lx, ly, 0, lx, ly, 80); g.addColorStop(0, 'rgba(255,255,248,.95)'); g.addColorStop(.35, 'rgba(255,248,220,.35)'); g.addColorStop(1, 'rgba(255,248,220,0)'); tmp2.x.fillStyle = g; tmp2.x.fillRect(0, 0, W, H);
+    tmp2.x.globalCompositeOperation = 'source-over'; ctx.drawImage(tmp2.c, 0, 0, W, H);
+    for (const f of flakes) { ctx.save(); ctx.globalAlpha = Math.max(0, f.a); ctx.translate(f.x, f.y); ctx.rotate(f.r); ctx.scale(1, Math.abs(Math.cos(f.r * 1.7)) * .8 + .2); ctx.fillStyle = '#d6b05c'; ctx.fillRect(-f.s / 2, -f.s / 2, f.s, f.s * .8); ctx.restore(); }
+  };
+}
+
+// ===========================================================================
+// 04 Repair Care: cut out the rot, fill with resin, sand flush, paint.
+// ===========================================================================
+function resin(root) {
+  const st = stage(root.querySelector('canvas')), out = root.querySelector('[data-out]'), lis = root.querySelectorAll('.steps li');
+  const R = rng(41), nz = noiseFn(42);
+  const base = layer(), cavTex = layer(), flushTex = layer(), paintTex = layer();
+  const cut = layer(), cav = layer(), sh = layer(), res = layer(), sand = layer(), paint = layer(), tmp = layer();
+  const cutLo = layer(LO), resLo = layer(LO), sandLo = layer(LO), paintLo = layer(LO);
+  // Close-up: the sill fills the middle of the frame. ST sill top, SF front face, SB underside.
+  const ST = 144, SF = 176, SB = 300, CX = 206, CYr = 224, RX = 124, RY = 46;
+  const sill = new Path2D(); sill.rect(0, ST, W, SB - ST);
+  const rot = blob(CX, CYr, RX, RY, nz), zone = blob(CX, CYr, RX, RY, nz, 10);
+  const rotS = [], zoneS = [];
+  for (let y = ST + 2; y < SB; y += 4) for (let x = 2; x < W; x += 4) { if (inside(zone, x, y)) zoneS.push([x, y]); if (inside(rot, x, y)) rotS.push([x, y]); }
+
+  // ---- the window, painted, with a patch of brown rot in the sill
+  {
+    const x = base.x;
+    x.fillStyle = '#e3dccd'; x.fillRect(0, 0, W, H);
+    for (let i = 0; i < 700; i++) { x.fillStyle = R() < .5 ? 'rgba(255,255,255,.25)' : 'rgba(120,105,80,.12)'; x.fillRect(R() * W, SB + R() * (H - SB), 1.5, 1.5); }
+    x.fillStyle = '#e8e5dc'; x.fillRect(0, 0, 40, ST); x.fillRect(W - 40, 0, 40, ST);
+    x.fillStyle = 'rgba(0,0,0,.12)'; x.fillRect(38, 0, 3, ST); x.fillRect(W - 41, 0, 3, ST);
+    const gl = x.createLinearGradient(0, 0, W, 70); gl.addColorStop(0, '#2b3936'); gl.addColorStop(.55, '#45544f'); gl.addColorStop(1, '#25302e'); x.fillStyle = gl; x.fillRect(66, 0, W - 132, 64);
+    x.fillStyle = 'rgba(255,255,255,.07)'; x.beginPath(); x.moveTo(300, 0); x.lineTo(360, 0); x.lineTo(300, 64); x.lineTo(240, 64); x.fill();
+    x.fillStyle = '#efede6'; x.fillRect(48, 0, 18, 136); x.fillRect(W - 66, 0, 18, 136); x.fillRect(48, 64, W - 96, 72);
+    x.fillStyle = '#d9d3c4'; x.fillRect(66, 64, W - 132, 6);
+    x.fillStyle = 'rgba(0,0,0,.08)'; x.fillRect(48, 128, W - 96, 8);
+    x.fillStyle = '#56554e'; x.fillRect(40, 136, W - 80, ST - 136);
+    const tg = x.createLinearGradient(0, ST, 0, SF); tg.addColorStop(0, '#f6f4ee'); tg.addColorStop(1, '#ebe8df'); x.fillStyle = tg; x.fillRect(0, ST, W, SF - ST);
+    x.fillStyle = '#e6e2d8'; x.fillRect(0, SF, W, SB - SF);
+    x.fillStyle = 'rgba(255,255,255,.7)'; x.fillRect(0, SF, W, 1.5);
+    const sg = x.createLinearGradient(0, SB, 0, SB + 30); sg.addColorStop(0, 'rgba(60,55,45,.55)'); sg.addColorStop(1, 'rgba(60,55,45,0)'); x.fillStyle = sg; x.fillRect(0, SB, W, 30);
+    x.strokeStyle = 'rgba(120,100,70,.07)'; x.lineWidth = .8;
+    for (let i = 0; i < 24; i++) { const y0 = ST + 4 + R() * (SB - ST - 8); x.beginPath(); for (let X = 0; X <= W; X += 10) x.lineTo(X, y0 + Math.sin(X / 70 + i) * 2.5); x.stroke(); }
+    // brown rot: cubical cracking across the grain, darker at the heart
+    x.save(); x.clip(rot);
+    x.fillStyle = '#1d1007'; x.fillRect(CX - RX * 1.6, CYr - RY * 1.6, RX * 3.2, RY * 3.2);
+    for (let y = CYr - RY * 1.5; y < CYr + RY * 1.5; y += 5 + R() * 4) {
+      const h = 4 + R() * 3; let X = CX - RX * 1.5;
+      while (X < CX + RX * 1.5) { const w = 4 + R() * 8, k = .8 + R() * .4; x.fillStyle = `rgb(${74 * k | 0},${44 * k | 0},${22 * k | 0})`; x.fillRect(X + .8, y + (R() - .5), w - 1.6, h); X += w; }
+    }
+    x.strokeStyle = 'rgba(150,108,64,.3)'; x.lineWidth = .6;
+    for (let i = 0; i < 90; i++) { const y = CYr + (R() - .5) * RY * 2.4, X = CX + (R() - .5) * RX * 2.4; x.beginPath(); x.moveTo(X, y); x.lineTo(X + 6 + R() * 16, y + (R() - .5) * 2); x.stroke(); }
+    const v = x.createRadialGradient(CX, CYr, 4, CX, CYr, RX); v.addColorStop(0, 'rgba(14,8,3,.5)'); v.addColorStop(1, 'rgba(14,8,3,0)'); x.fillStyle = v; x.fillRect(0, ST - 20, W, SB - ST + 40);
+    for (let i = 0; i < 40; i++) { x.fillStyle = 'rgba(26,34,24,.55)'; x.beginPath(); x.arc(CX + (R() - .5) * RX * 1.6, CYr + (R() - .5) * RY * 1.6, .8 + R() * 1.8, 0, TAU); x.fill(); }
+    x.restore();
+    // lifted, flaking paint and hairline cracks round the edge
+    x.strokeStyle = 'rgba(80,64,46,.45)'; x.lineWidth = .7;
+    for (let i = 0; i < 24; i++) { const a = R() * TAU, px = CX + Math.cos(a) * RX * 1.05, py = CYr + Math.sin(a) * RY * 1.05; if (py < ST + 2 || py > SB - 2) continue; x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.sign(Math.cos(a)) * (14 + R() * 40), py + (R() - .5) * 4); x.stroke(); }
+    x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 2; x.shadowOffsetY = 1.5;
+    for (let i = 0; i < 64; i++) {
+      const a = i / 64 * TAU + R() * .1, px = CX + Math.cos(a) * RX * (.95 + R() * .2), py = CYr + Math.sin(a) * RY * (.95 + R() * .2), rr = 3 + R() * 7, f = [];
+      if (py < ST + 2 || py > SB - 2) continue;
+      for (let k = 0; k < 5; k++) { const b = k / 5 * TAU + R(); f.push([px + Math.cos(b) * rr * (.5 + R() * .7), py + Math.sin(b) * rr * (.4 + R() * .5)]); }
+      x.fillStyle = R() < .5 ? '#eeeae0' : '#e2ddd0'; poly(x, f); x.fill();
+    }
+    x.shadowColor = 'transparent';
+  }
+  // ---- sound timber exposed by the cut
+  {
+    const x = cavTex.x; x.fillStyle = '#c69a5d'; x.fillRect(0, 0, W, H);
+    for (let i = 0; i < 90; i++) { const y0 = ST - 6 + R() * (SB - ST + 12); x.beginPath(); for (let X = 0; X <= W; X += 8) x.lineTo(X, y0 + Math.sin(X / 40 + i * 1.7) * 3 + Math.sin(X / 13 + i) * .8); x.strokeStyle = R() < .6 ? 'rgba(138,90,40,.5)' : 'rgba(232,192,134,.4)'; x.lineWidth = .6 + R() * .8; x.stroke(); }
+    for (let i = 0; i < 60; i++) { x.fillStyle = 'rgba(255,240,210,.08)'; x.save(); x.translate(R() * W, ST + R() * (SB - ST)); x.rotate(-.5 + R() * .3); x.fillRect(-10, -3, 20, 6); x.restore(); }
+  }
+  // ---- sanded resin: flat, with fine swirl scratches
+  {
+    const x = flushTex.x; x.fillStyle = '#cfae74'; x.fillRect(0, 0, W, H);
+    for (let i = 0; i < 800; i++) { x.beginPath(); const cx = R() * W, cy = ST - 6 + R() * (SB - ST + 12), r = 2 + R() * 6; x.arc(cx, cy, r, R() * TAU, R() * TAU + 1.4); x.strokeStyle = R() < .5 ? 'rgba(255,240,205,.28)' : 'rgba(120,88,40,.18)'; x.lineWidth = .4; x.stroke(); }
+  }
+  // ---- fresh gloss paint
+  {
+    const x = paintTex.x; x.fillStyle = '#e8e4da'; x.fillRect(0, 0, W, H);
+    const tg = x.createLinearGradient(0, ST, 0, SF); tg.addColorStop(0, '#f6f4ee'); tg.addColorStop(1, '#ebe8df'); x.fillStyle = tg; x.fillRect(0, ST, W, SF - ST);
+    for (let i = 0; i < 120; i++) { const y = ST + R() * (SB - ST); x.fillStyle = R() < .5 ? 'rgba(255,255,255,.4)' : 'rgba(120,110,90,.05)'; x.fillRect(0, y, W, .7); }
+    x.fillStyle = 'rgba(255,255,255,.8)'; x.fillRect(0, SF, W, 1.5);
+  }
+
+  const STEPS = [
+    ['<b>Drag over the soft, dark timber</b> to cut it back to sound wood.', 'Rot left'],
+    ['<b>Drag to press resin into the cavity.</b> Overfill it a little.', 'Filled'],
+    ['<b>Drag to sand the resin flush</b> with the sill.', 'Flush'],
+    ['<b>Drag to paint over the repair.</b>', 'Painted'],
+  ];
+  let step = 0, cavDirty = false, parts = [], lastRead = 0, prog = 0;
+  function ui() {
+    lis.forEach((li, i) => { li.classList.toggle('on', i === step); li.classList.toggle('done', i < step); li.style.setProperty('--p', i === step ? prog : 0); });
+    if (step > 3) return say(out, '<b>Done.</b> The original sill stays in the window, and you would never know.');
+    const pct = Math.round((step === 0 ? 1 - prog : prog) * 100);
+    say(out, `${STEPS[step][0]} <span aria-hidden="true">· ${STEPS[step][1]} ${pct}%</span>`);
+  }
+  function measure(force) {
+    const now = performance.now(); if (!force && now - lastRead < 160) return; lastRead = now;
+    let a = 0, b = 0;
+    if (step === 0) { const d = readLo(cutLo); for (const [x, y] of rotS) { b++; if (alphaAt(d, x, y)) a++; } }
+    else if (step === 1) { const c = readLo(cutLo), d = readLo(resLo); for (const [x, y] of zoneS) if (alphaAt(c, x, y)) { b++; if (alphaAt(d, x, y)) a++; } }
+    else if (step === 2) { const r = readLo(resLo), d = readLo(sandLo); for (const [x, y] of zoneS) if (alphaAt(r, x, y)) { b++; if (alphaAt(d, x, y)) a++; } }
+    else if (step === 3) { const d = readLo(paintLo); for (const [x, y] of zoneS) { b++; if (alphaAt(d, x, y)) a++; } }
+    prog = b ? a / b : 0; ui();
+  }
+  const THR = [.94, .93, .9, .94];
+  const circleIn = (L, x, y, r, clips, paintFn) => { const c = L.x; c.save(); clips.forEach(p => c.clip(p)); c.beginPath(); c.arc(x, y, r, 0, TAU); if (paintFn) { c.clip(); paintFn(c); } else { c.fillStyle = '#000'; c.fill(); } c.restore(); };
+
+  function act([x, y]) {
+    if (step === 0) {
+      circleIn(cut, x, y, 13, [sill, zone]); circleIn(cutLo, x, y, 13, [sill, zone]); cavDirty = true;
+      if (!RM.matches && inside(zone, x, y) && R() < .3) { const rotten = inside(rot, x, y); parts.push({ x, y, vx: (R() - .5) * 160, vy: -60 - R() * 120, g: 420, a: 1, s: 1.5 + R() * 2.5, c: rotten ? '#4a2c17' : '#c99c60' }); }
+    } else if (step === 1) {
+      const paintBlob = c => { const g = c.createRadialGradient(x - 5, y - 6, 1, x, y, 17); g.addColorStop(0, '#f2dcaa'); g.addColorStop(.45, '#cfa760'); g.addColorStop(1, '#9c7838'); c.fillStyle = g; c.fillRect(x - 18, y - 18, 36, 36); };
+      circleIn(res, x, y, 16, [sill, zone], paintBlob); circleIn(resLo, x, y, 16, [sill, zone]);
+    } else if (step === 2) {
+      circleIn(sand, x, y, 22, [], c => c.drawImage(flushTex.c, 0, 0, W, H)); circleIn(sandLo, x, y, 22, []);
+      if (!RM.matches && inside(zone, x, y) && R() < .7) parts.push({ x: x + (R() - .5) * 20, y: y + (R() - .5) * 10, vx: (R() - .5) * 70, vy: -20 - R() * 40, g: 40, a: .9, s: 1 + R() * 1.6, c: '#efe0bd' });
+    } else if (step === 3) {
+      circleIn(paint, x, y, 22, [sill], c => c.drawImage(paintTex.c, 0, 0, W, H)); circleIn(paintLo, x, y, 22, [sill]);
+    }
+    st.dirty = true; measure();
+  }
+  drag(st, { move: p => { if (step < 4) act(p); }, up: () => { measure(true); if (step < 4 && prog >= THR[step]) { step++; prog = 0; measure(true); if (step > 3) ui(); } } });
+  root.querySelector('[data-reset]').addEventListener('click', () => { [cut, cav, res, sand, paint, cutLo, resLo, sandLo, paintLo].forEach(L => L.clear()); step = 0; prog = 0; parts = []; ui(); st.dirty = true; st.kick(); });
+
+  function buildCav() {
+    cav.clear(); cav.x.drawImage(cavTex.c, 0, 0, W, H);
+    cav.x.globalCompositeOperation = 'destination-in'; cav.x.drawImage(cut.c, 0, 0, W, H);
+    // inner shadow on the top-left walls of the cut
+    sh.clear(); sh.x.drawImage(cut.c, 0, 0, W, H); sh.x.globalCompositeOperation = 'source-in'; sh.x.fillStyle = 'rgba(40,22,8,.7)'; sh.x.fillRect(0, 0, W, H);
+    sh.x.globalCompositeOperation = 'destination-out'; sh.x.drawImage(cut.c, 3, 4, W, H); sh.x.globalCompositeOperation = 'source-over';
+    cav.x.globalCompositeOperation = 'source-atop'; cav.x.filter = 'blur(1.5px)'; cav.x.drawImage(sh.c, 0, 0, W, H); cav.x.filter = 'none';
+    cav.x.globalCompositeOperation = 'source-over';
+  }
+  st.tick = dt => {
+    for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.vy += p.g * dt; p.vx *= .98; p.x += p.vx * dt; p.y += p.vy * dt; p.a -= dt * (p.g > 100 ? .8 : 1.1); if (p.a <= 0 || p.y > H + 4) parts.splice(i, 1); }
+    if (parts.length) st.dirty = true; return parts.length > 0;
+  };
+  st.draw = ctx => {
+    if (cavDirty) { buildCav(); cavDirty = false; }
+    ctx.drawImage(base.c, 0, 0, W, H);
+    ctx.drawImage(cav.c, 0, 0, W, H);
+    ctx.drawImage(res.c, 0, 0, W, H);
+    tmp.clear(); tmp.x.drawImage(sand.c, 0, 0, W, H); tmp.x.globalCompositeOperation = 'destination-in'; tmp.x.drawImage(res.c, 0, 0, W, H); tmp.x.globalCompositeOperation = 'source-over';
+    ctx.drawImage(tmp.c, 0, 0, W, H);
+    ctx.drawImage(paint.c, 0, 0, W, H);
+    for (const p of parts) { ctx.globalAlpha = Math.max(0, p.a); ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.s, p.s); }
+    ctx.globalAlpha = 1;
+  };
+  ui();
+}
+const poly = (x, pts) => { x.beginPath(); pts.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.closePath(); };
+
+// ===========================================================================
+// Drawers: open and close, build each specimen the first time it is opened.
+// ===========================================================================
+const KINDS = { lime: limewash, keim, gold, resin };
+const built = new WeakSet();
+function build(d) {
+  if (built.has(d)) return; built.add(d);
+  const go = () => KINDS[d.dataset.kind](d);
+  if (d.dataset.kind === 'gold' && document.fonts) document.fonts.load('400 250px Marcellus').then(go, go); else go();
+}
+const drawers = [...document.querySelectorAll('.drawer')];
+drawers.forEach(d => {
+  const b = d.querySelector('.front'), t = d.querySelector('.tray'), act = d.querySelector('.act');
+  d._set = open => { d.classList.toggle('open', open); b.setAttribute('aria-expanded', open); t.inert = !open; act.textContent = open ? 'Close' : 'Open'; if (open) build(d); };
+  b.addEventListener('click', () => d._set(!d.classList.contains('open')));
+});
+const openTo = (id, scroll) => { const d = document.getElementById(id); if (!d || !d._set) return; d._set(true); if (scroll) d.scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' }); };
+document.querySelectorAll('[data-open]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openTo(a.dataset.open, true); history.replaceState(null, '', '#' + a.dataset.open); }));
+drawers.forEach(d => d._set(d.classList.contains('open') || location.hash === '#' + d.id));
+
+</script>
+</body>
+</html>

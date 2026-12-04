@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Six London buildings Hugh Anthony have redecorated, drawn as one street that paints itself in as you scroll.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hugh Anthony">
+<meta property="og:url" content="https://hugh-anthony.empty-union-f39d.workers.dev/street">
+<meta property="og:title" content="Repaint the street · Hugh Anthony">
+<meta property="og:description" content="Six London buildings Hugh Anthony have redecorated, drawn as one street that paints itself in as you scroll.">
+<meta property="og:image" content="https://hugh-anthony.empty-union-f39d.workers.dev/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stornoway House beside the Hugh Anthony name and the line: Redecoration for London's historic and listed buildings.">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Repaint the Street · Hugh Anthony</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+:root { padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px) }
+body { margin: 0 }
+[hidden] { display: none !important }
+:root { --pencil: #8b9a9b }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --pencil: #6f8280 } }
+:root[data-theme="dark"] { --pencil: #6f8280 }
+
+.crumbs { font: 400 var(--s-xs)/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--slate); display: flex; align-items: center; gap: 10px; padding-top: clamp(28px, 4vw, 48px) }
+.crumbs a { text-decoration: none }
+.crumbs a:hover { color: var(--railing) }
+.lab { margin-left: auto; color: var(--gold); border: 1px dashed var(--gold); padding: 5px 8px; letter-spacing: .14em }
+
+.intro { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 24px clamp(28px, 5vw, 72px); align-items: end; padding-block: 24px clamp(36px, 5vw, 64px) }
+.intro h1 { font-size: var(--s-xxl); line-height: 1.04; margin-top: 16px }
+.intro .lede { font-size: var(--s-lg); line-height: 1.45; color: var(--slate); max-width: 36ch }
+.caveat { font: 400 var(--s-xs)/1.55 var(--mono); color: var(--slate); border-left: 2px solid var(--gold); padding-left: 12px; margin-top: 20px; max-width: 48ch }
+@media (max-width: 860px) { .intro { grid-template-columns: minmax(0, 1fr) } }
+
+/* The street: a tall scroll track with a sticky stage that pans sideways */
+.street { position: relative; border-top: 1px solid var(--rule) }
+.stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: var(--stucco) }
+.stage svg { display: block; width: 100%; height: 100% }
+.rail { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--rule) }
+.rail i { display: block; height: 100%; width: 100%; background: var(--railing); transform-origin: 0 0; transform: scaleX(var(--p, 0)) }
+.go { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); top: 44px; font: 500 var(--s-xs)/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--slate); display: flex; gap: 8px; align-items: center; transition: opacity .4s ease; pointer-events: none }
+.go.off { opacity: 0 }
+.go b { font-weight: 400; display: inline-block; animation: nudge 1.6s ease-in-out infinite }
+@keyframes nudge { 50% { transform: translateY(4px) } }
+
+/* One drawing, two renderings: pencil survey underneath, paint clipped to the wet edge */
+.pencil .f, .pencil .g, .u { fill: var(--stucco); stroke: var(--pencil); stroke-width: 1.1; stroke-linejoin: round }
+.pencil .g { fill: url(#hatch) }
+.pencil .l, .pencil .bar, .pencil .ir, .ul { fill: none; stroke: var(--pencil); stroke-width: .9 }
+.pencil .t { fill: var(--pencil) }
+.pencil .pa, .paint .po { display: none }
+.paint .f { fill: var(--c); stroke: rgb(0 0 0 / .3); stroke-width: .7; stroke-linejoin: round }
+.paint .g { fill: url(#glass); stroke: rgb(0 0 0 / .45); stroke-width: .7 }
+.paint .l { fill: none; stroke: var(--c, rgb(0 0 0 / .2)); stroke-width: 1 }
+.paint .bar { fill: none; stroke: var(--c, #f4f3ee); stroke-width: 2.4 }
+.paint .ir { fill: none; stroke: #1b2220; stroke-width: 2.2 }
+.paint .t { fill: var(--c, var(--railing)) }
+.po { fill: none; stroke: var(--pencil); stroke-width: .8; stroke-dasharray: 6 6; opacity: .7 }
+text.po { fill: var(--pencil); stroke: none; opacity: 1 }
+.hl { stroke: var(--pencil); stroke-width: .8; opacity: .55 }
+.tn { font: 400 30px var(--display) }
+.tm { font: 400 15px var(--mono); letter-spacing: .06em }
+.tb { font: 400 17px var(--body) }
+.tnum { font: 600 22px var(--mono) }
+.tl { font: 400 13px var(--mono); letter-spacing: .14em }
+.lk text { text-decoration: underline; text-decoration-color: var(--gold) }
+.lk:hover text { fill: var(--gold) }
+.ban text { fill: #eef0ea }
+.ban:hover rect { fill: #2c5547 }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.street .note { position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); bottom: 18px; margin: 0; z-index: 2 }
+
+@media (prefers-reduced-motion: reduce) { .go b { animation: none } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Hugh Anthony home"><span class="mono" aria-hidden="true">HA</span><span class="wm"><b>Hugh Anthony</b><small>Interiors &amp; Exteriors · Est. 2000</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#projects" aria-current="page" style="color:var(--railing)">Projects</a>
+      <a href="index.html#methods">Specialist methods</a>
+      <a href="index.html#contractors">For contractors</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#enquire">Contact</a>
+    </nav>
+    <a class="phone" href="tel:02088554555">020 8855 4555</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html#projects">Projects</a><span aria-hidden="true">/</span><span>Repaint the street</span><span class="lab">Lab · experiment</span></nav>
+    <section class="intro" aria-labelledby="h1">
+      <div>
+        <p class="eyebrow">Selected projects · London</p>
+        <h1 id="h1">Repaint the street.</h1>
+      </div>
+      <div>
+        <p class="lede">Six buildings we have redecorated, drawn as one London street. Scroll, and the survey drawing becomes the finished work.</p>
+        <p class="caveat">Elevations simplified from site photos, and these buildings are not really neighbours. Colours sampled from photos, refs TBC.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="street" id="street" aria-label="Repaint the street">
+    <div class="stage" id="stage">
+      <div class="rail" aria-hidden="true"><i id="rail"></i></div>
+      <svg id="st" role="img" aria-label="A London street of six buildings Hugh Anthony have redecorated, drawn in pencil and painted in as you scroll: Grosvenor Place, Holborn Bars, Stornoway House, The Albany, the Portuguese Embassy and Vestry Hall, ending with a scaffolded building."></svg>
+      <p class="go" id="go" aria-hidden="true">Scroll to repaint <b>↓</b></p>
+      <p class="note"><b>Why:</b> the before-and-after idea from the case studies becomes the way you browse the portfolio. A survey drawing turning into a finished façade is the service itself, and the street ends on a scaffolded building waiting its turn, which is where the enquiry goes.</p>
+    </div>
+    <ul class="sr" id="list"></ul>
+  </section>
+
+  <div class="wrap" aria-hidden="true"><div class="railings on-green"></div></div>
+  <section class="band">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Enquiries &amp; tenders</p>
+        <h2>Next on the street?</h2>
+        <p>Send the drawings or specification and we will come back with a price and programme. Site visits by appointment.</p>
+      </div>
+      <div class="direct" style="margin-top:0">
+        <div><small>Office · Mon–Fri 8.30–5.30</small><b>020 8855 4555</b></div>
+        <div><small>Email</small><b>info@hughanthony.co.uk</b></div>
+        <a class="btn" href="index.html#enquire">Send an enquiry</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Hugh Anthony Interiors Ltd</b>Family owned and run since 2000. Specialist painting, decorating and window restoration for London and the South East.</div>
+    <div><b>Office</b><address>Suite 32, Press House<br>Crest View Drive<br>Petts Wood, Orpington<br>Kent BR5 1FE</address></div>
+    <div><b>Contact</b>020 8855 4555<br>info@hughanthony.co.uk<br>Visits by appointment</div>
+    <div><b>Site</b><a href="index.html#projects">Projects</a><br><a href="index.html#methods">Specialist methods</a><br><a href="index.html#contractors">For contractors</a></div>
+    <div class="legal"><span>© 2026 Hugh Anthony Interiors Ltd</span><span>Registered in England no. 3979960</span><span>Terms</span><span>Privacy</span></div>
+  </div>
+</footer>
+
+<script>
+// ===========================================================================
+// Drawing kit. Every shape is drawn once and rendered twice: as a pencil
+// survey, and in paint clipped to the wet edge. Class decides the look:
+// f = filled surface, g = glass, l = line, bar = glazing bar, ir = ironwork,
+// t = text, u/ul = never painted, pa = paint only, po = pencil only.
+// ===========================================================================
+const G = 860, H = 1040;
+let o = [], U = false;
+const n = v => Math.round(v * 10) / 10;
+const cv = c => c ? ` style="--c:${c}"` : '';
+const rect = (x, y, w, h, c) => o.push(`<rect class="${U ? 'u' : 'f'}" x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}"${cv(c)}/>`);
+const shape = (d, c) => o.push(`<path class="${U ? 'u' : 'f'}" d="${d}"${cv(c)}/>`);
+const line = (d, c, k = 'l') => o.push(`<path class="${U ? 'ul' : k}" d="${d}"${cv(c)}/>`);
+const glass = d => o.push(`<path class="${U ? 'u' : 'g'}" d="${d}"/>`);
+const shadow = (x, y, w, h, a = .12) => { if (!U) o.push(`<rect class="pa" x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" fill="rgb(0 0 0 / ${a})"/>`); };
+const text = (x, y, s, k, c, anchor) => o.push(`<text class="t ${k}" x="${n(x)}" y="${n(y)}"${anchor ? ` text-anchor="${anchor}"` : ''}${cv(c)}>${s}</text>`);
+const circ = (cx, cy, r) => `M${cx - r},${cy}a${r},${r} 0 1 0 ${2 * r},0a${r},${r} 0 1 0 ${-2 * r},0`;
+const archD = (x, y, w, h) => `M${n(x)},${n(y + h)}V${n(y + w / 2)}A${n(w / 2)},${n(w / 2)} 0 0 1 ${n(x + w)},${n(y + w / 2)}V${n(y + h)}Z`;
+const SHADE = 'rgb(0 0 0 / .16)';
+
+function sash(x, y, w, h, { trim, arch = false, cols = 3, sill, bar } = {}) {
+  if (trim) arch ? shape(archD(x - 9, y - 9, w + 18, h + 18), trim) : rect(x - 9, y - 9, w + 18, h + 18, trim);
+  glass(arch ? archD(x, y, w, h) : `M${n(x)},${n(y)}h${n(w)}v${n(h)}h${n(-w)}Z`);
+  const top = arch ? y + w / 2 : y, mid = top + (y + h - top) / 2;
+  shadow(x, top, w, 5, .3);
+  let d = `M${n(x)},${n(mid)}H${n(x + w)}M${n(x)},${n((top + mid) / 2)}H${n(x + w)}M${n(x)},${n((mid + y + h) / 2)}H${n(x + w)}`;
+  for (let i = 1; i < cols; i++) d += `M${n(x + w * i / cols)},${n(top)}V${n(y + h)}`;
+  if (arch) d += `M${n(x)},${n(top)}H${n(x + w)}M${n(x + w / 2)},${n(y)}V${n(top)}`;
+  line(d, bar, 'bar');
+  if (sill !== false) rect(x - 12, y + h + (trim ? 9 : 0), w + 24, 7, sill || trim);
+}
+const pedTri = (x, y, w, h, c) => { shape(`M${x},${y}L${x + w / 2},${y - h}L${x + w},${y}Z`, c); rect(x - 2, y, w + 4, 7, c); };
+const pedSeg = (x, y, w, h, c) => { shape(`M${x},${y}Q${x + w / 2},${y - 2 * h} ${x + w},${y}Z`, c); rect(x - 2, y, w + 4, 7, c); };
+const hood = (x, y, w, c) => { rect(x - 14, y - 16, w + 28, 9, c); rect(x - 8, y - 7, w + 16, 5, c); shadow(x - 12, y - 2, w + 24, 4); };
+function balus(x, y, w, h, c) {
+  let d = ''; const b = h - 11;
+  for (let bx = x + 5; bx < x + w - 9; bx += 11) d += `M${n(bx)},${n(y + 6)}h7l-2,${n(b * .45)}l2,${n(b * .55)}h-7l2,${n(-b * .55)}Z`;
+  shape(d, c); rect(x, y, w, 6, c); rect(x, y + h - 5, w, 5, c);
+}
+function column(x, y, w, h, c) {
+  rect(x, y + 15, w, h - 30, c); rect(x - 5, y, w + 10, 10, c); rect(x - 2, y + 10, w + 4, 5, c); rect(x - 5, y + h - 15, w + 10, 15, c);
+  shadow(x + w * .62, y + 15, w * .38, h - 30, .08);
+}
+function rust(x, y, w, h, step) { let d = ''; for (let yy = y + step; yy < y + h; yy += step) d += `M${n(x)},${n(yy)}H${n(x + w)}`; line(d, SHADE); }
+function railings(x1, x2, y, h) {
+  let d = `M${n(x1)},${y + 9}H${n(x2)}M${n(x1)},${y + h - 6}H${n(x2)}`;
+  for (let x = x1 + 4; x < x2; x += 11) d += `M${n(x)},${y + h}V${y + 4}M${n(x - 2.5)},${y + 8}L${n(x)},${y}L${n(x + 2.5)},${y + 8}`;
+  line(d, null, 'ir');
+}
+function door(x, y, w, h, c, { fan = true, trim } = {}) {
+  if (trim) shape(archD(x - 10, y - 10, w + 20, h + 10), trim);
+  const fy = fan ? y + w / 2 : y, dh = y + h - fy, pw = (w - 18) / 2;
+  if (fan) { glass(archD(x, y, w, w / 2)); line(`M${x},${fy}H${x + w}M${x + w / 2},${fy}V${y}M${x + w / 2},${fy}L${n(x + w * .15)},${n(y + w * .15)}M${x + w / 2},${fy}L${n(x + w * .85)},${n(y + w * .15)}`, null, 'bar'); }
+  rect(x, fy, w, dh, c);
+  const p = (px, py, ph) => `M${n(px)},${n(py)}h${n(pw)}v${n(ph)}h${n(-pw)}Z`;
+  line(p(x + 6, fy + 8, dh * .4) + p(x + 12 + pw, fy + 8, dh * .4) + p(x + 6, fy + dh * .5, dh * .42) + p(x + 12 + pw, fy + dh * .5, dh * .42), 'rgb(255 255 255 / .16)');
+}
+function steps(cx, y, w, c, k = 3) { for (let i = 0; i < k; i++) rect(cx - w / 2 - i * 10, y + i * 13, w + i * 20, 13, c); }
+function lamp(x) {
+  const K = '#1b2220';
+  rect(x - 3, G - 300, 6, 300, K); rect(x - 8, G - 44, 16, 44, K);
+  shape(`M${x - 15},${G - 334}h30l-6,36h-18Z`, K); rect(x - 10, G - 328, 20, 24, '#f3e2ad'); rect(x - 4, G - 346, 8, 12, K);
+}
+
+// ===========================================================================
+// The buildings, left to right. c = wall colour (sampled from photos).
+// ===========================================================================
+const STREET = [];
+const add = (b) => STREET.push(b);
+
+add({ name: 'Grosvenor Place', sector: 'Terrace · SW1', scope: 'Façade · column sign writing', c: '#ece3cd', w: 900, draw(x0) {
+  const C = this.c, D = '#ddd1b4', bays = [75, 225, 375, 525, 675, 825].map(v => x0 + v), pc = bays[4];
+  rect(x0, 190, 900, G - 190, C);
+  balus(x0, 158, 900, 32, C); rect(x0 - 8, 186, 916, 11, C); rect(x0 - 4, 197, 908, 6, C); shadow(x0, 203, 900, 9);
+  bays.forEach(cx => sash(cx - 30, 240, 60, 78, { trim: C }));
+  rect(x0, 342, 900, 10, C); shadow(x0, 352, 900, 5, .08);
+  rect(x0 + 282, 352, 36, 360, C); rust(x0 + 282, 352, 36, 360, 22);
+  bays.forEach(cx => { pedSeg(cx - 46, 380, 92, 14, C); sash(cx - 33, 398, 66, 100, { trim: C, sill: false }); balus(cx - 48, 507, 96, 28, C); rect(cx - 52, 535, 104, 8, C); rect(cx - 40, 543, 10, 14, C); rect(cx + 30, 543, 10, 14, C); });
+  bays.forEach(cx => { hood(cx - 33, 590, 66, C); sash(cx - 33, 594, 66, 100, { trim: C }); });
+  rect(x0, 716, 900, 12, C); shadow(x0, 728, 900, 5, .1);
+  rust(x0, 728, 900, 96, 24);
+  bays.forEach(cx => { if (cx !== pc) sash(cx - 33, 744, 66, 64, { trim: C }); });
+  rect(x0, 824, 900, 36, D); rust(x0, 824, 900, 36, 12);
+  // Porch: Doric columns, the house number sign-written on the column
+  column(pc - 64, 728, 24, 96, C); column(pc + 40, 728, 24, 96, C);
+  rect(pc - 80, 706, 160, 22, C); balus(pc - 80, 674, 160, 32, C); shadow(pc - 76, 728, 152, 5, .15);
+  door(pc - 26, 738, 52, 86, '#3b2a21');
+  text(pc + 52, 800, '19', 'tnum', '#1b2220', 'middle');
+  steps(pc, 824, 140, D);
+}});
+
+add({ name: 'Holborn Bars', sector: 'Listed offices · EC1', scope: 'Waterhouse terracotta · scope TBC', c: '#ad4a33', w: 820, draw(x0) {
+  const T = this.c, TD = '#8d3825', RF = '#535b61', DK = '#2a201c';
+  shape(`M${x0 + 30},176L${x0 + 90},116H${x0 + 520}V176Z`, RF);
+  rect(x0, 175, 520, G - 175, T);
+  shape(`M${x0 + 120},178L${x0 + 200},88L${x0 + 280},178Z`, T);
+  rect(x0 + 520, 128, 300, G - 128, T);
+  shape(`M${x0 + 508},134L${x0 + 670},34L${x0 + 832},134Z`, T);
+  line(`M${x0 + 590},128V104A80,62 0 0 1 ${x0 + 750},104V128`, TD);
+  [-30, 0, 30].forEach(k => sash(x0 + 670 + k - 9, 82, 18, 36, { arch: true, cols: 1, sill: false }));
+  line(`M${x0 + 200},88V64M${x0 + 670},34V8M${x0 + 520},128V100M${x0 + 820},128V102M${x0 + 258},175V150M${x0 + 6},175V150`, TD, 'ir');
+  [0, 258, 512, 808].forEach(px => rect(x0 + px, 160, 12, G - 160, TD));
+  rect(x0, 340, 820, 10, TD); rect(x0, 522, 820, 12, TD); rect(x0, 692, 820, 14, TD);
+  let q = ''; for (let cx = x0 + 556; cx < x0 + 800; cx += 46) q += circ(cx, 318, 11) + circ(cx, 318, 5);
+  line(q, TD);
+  [130, 390].forEach(g => {
+    [-1, 0, 1].forEach(k => sash(x0 + g + k * 44 - 17, 205, 34, 110, { arch: true, cols: 1, sill: TD }));
+    [-1, 0, 1].forEach(k => sash(x0 + g + k * 50 - 20, 370, 40, 132, { arch: true, cols: 2, sill: TD }));
+    line(`M${x0 + g - 84},548Q${x0 + g},500 ${x0 + g + 84},548`, TD, 'ir');
+    [-1, 0, 1].forEach(k => sash(x0 + g + k * 50 - 20, 556, 40, 118, { cols: 2, sill: TD }));
+    [-1, 1].forEach(k => shape(archD(x0 + g + k * 62 - 42, 722, 84, 138), DK));
+  });
+  [-1, 0, 1].forEach(k => sash(x0 + 670 + k * 44 - 17, 190, 34, 112, { arch: true, cols: 1, sill: TD }));
+  sash(x0 + 608, 366, 52, 136, { arch: true, cols: 2, sill: TD }); sash(x0 + 682, 366, 52, 136, { arch: true, cols: 2, sill: TD });
+  sash(x0 + 608, 554, 52, 120, { cols: 2, sill: TD }); sash(x0 + 682, 554, 52, 120, { cols: 2, sill: TD });
+  shape(archD(x0 + 612, 716, 116, 144), DK);
+}});
+
+add({ name: 'Stornoway House', sector: 'Listed building · SW1', scope: 'Façade · sashes · decking · railings', c: '#f2f0ea', w: 760, link: 'stornoway-house.html', draw(x0) {
+  const C = this.c, D = '#e1ddd2';
+  rect(x0, 205, 500, G - 205, C); rect(x0 + 500, 205, 260, G - 205, C);
+  if (!U) o.push(`<rect class="pa" x="${x0 + 500}" y="205" width="260" height="${G - 205}" fill="url(#bow)"/>`);
+  shape(`M${x0 + 30},205L${x0 + 250},118L${x0 + 470},205Z`, C);
+  line(`M${x0 + 70},198L${x0 + 250},132L${x0 + 430},198` + circ(x0 + 250, 172, 15) + circ(x0 + 250, 172, 8) + `M${x0 + 200},180q25,-18 50,-8q25,-10 50,8`, 'rgb(0 0 0 / .2)');
+  rect(x0 - 8, 199, 516, 12, C); rect(x0 + 500, 199, 268, 12, C); shadow(x0, 211, 760, 8);
+  balus(x0 + 500, 168, 260, 31, C);
+  [110, 250, 390, 580, 690].forEach(c => sash(x0 + c - 28, 252, 56, 90, { trim: C }));
+  rect(x0, 384, 760, 9, C);
+  [110, 250, 390].forEach(c => { const x = x0 + c - 32; shape(`M${x - 13},452Q${x + 32},404 ${x + 77},452v9Q${x + 32},416 ${x - 13},461Z`, C); sash(x, 466, 64, 140, { trim: C }); });
+  [580, 690].forEach(c => sash(x0 + c - 34, 432, 68, 196, { trim: C, sill: false, cols: 2 }));
+  // Iron balcony around the bow
+  let d = `M${x0 + 500},592H${x0 + 760}M${x0 + 500},600H${x0 + 760}M${x0 + 500},626H${x0 + 760}`;
+  for (let x = x0 + 506; x < x0 + 760; x += 13) d += `M${x},600V626`;
+  for (let x = x0 + 512; x < x0 + 760; x += 26) d += circ(x, 613, 5);
+  line(d, null, 'ir');
+  rect(x0 + 496, 628, 268, 9, C); shadow(x0 + 500, 637, 260, 6, .14);
+  rect(x0, 646, 500, 10, C);
+  rust(x0, 656, 760, 168, 26);
+  [110, 390, 580, 690].forEach(c => sash(x0 + c - 32, 690, 64, 104, { trim: C }));
+  rect(x0, 826, 760, 34, D);
+  door(x0 + 220, 670, 60, 156, '#232a2e', { trim: C });
+  steps(x0 + 250, 826, 96, D, 2);
+  line(`M${x0 + 16},215V${G}M${x0 + 484},215V${G}`, 'rgb(0 0 0 / .1)');
+}});
+
+add({ name: 'The Albany', sector: 'Residences · W1', scope: 'Façade · sash repairs · reglazing', c: '#f0ede6', w: 960, draw(x0) {
+  const B = '#383433', D = this.c, RB = '#9c4b37', SL = '#5b636b';
+  [60, 850].forEach(c => { rect(x0 + c, 62, 52, 114, RB); rect(x0 + c - 4, 58, 60, 10, RB); rect(x0 + c + 8, 42, 12, 16, '#b0614d'); rect(x0 + c + 30, 42, 12, 16, '#b0614d'); });
+  shape(`M${x0 + 20},176L${x0 + 50},120H${x0 + 910}L${x0 + 940},176Z`, SL);
+  [150, 290, 670, 810].forEach(c => { rect(x0 + c - 22, 126, 44, 40, D); glass(`M${x0 + c - 14},134h28v26h-28Z`); });
+  rect(x0, 176, 960, G - 176, B);
+  if (!U) { let d = ''; for (let y = 188; y < G; y += 9) d += `M${x0},${y}H${x0 + 960}`; o.push(`<path class="pa" d="${d}" stroke="rgb(255 255 255 / .05)" fill="none"/>`); }
+  shape(`M${x0 + 320},178L${x0 + 480},100L${x0 + 640},178Z`, D); shape(`M${x0 + 346},170L${x0 + 480},109L${x0 + 614},170Z`, B);
+  rect(x0 - 6, 170, 972, 14, D); shadow(x0, 184, 960, 6, .3);
+  const bays = [70, 207, 344, 481, 618, 755, 892].map(v => x0 + v), pc = bays[3];
+  bays.forEach(cx => sash(cx - 30, 222, 60, 112, { trim: D, bar: D }));
+  rect(x0, 368, 960, 8, D);
+  bays.forEach((cx, i) => { if (i === 3) pedTri(cx - 44, 400, 88, 24, D); sash(cx - 31, 414, 62, 136, { trim: D, bar: D }); });
+  rect(x0, 586, 960, 10, D);
+  bays.forEach((cx, i) => { if (i !== 3) sash(cx - 31, 640, 62, 150, { trim: D, arch: true, bar: D }); });
+  rect(x0, 830, 960, 30, '#2a2625');
+  column(pc - 64, 640, 22, 190, D); column(pc + 42, 640, 22, 190, D);
+  rect(pc - 78, 612, 156, 28, D); shadow(pc - 76, 640, 152, 6, .3);
+  door(pc - 30, 668, 60, 162, '#151817', { trim: D });
+  steps(pc, 830, 130, D, 2);
+}});
+
+add({ name: 'Portuguese Embassy', sector: 'Embassy · SW1', scope: 'Façade · windows · sash repairs', c: '#f0ece3', w: 700, draw(x0) {
+  const C = this.c, D = '#e1dcd0', bays = [139, 352, 563].map(v => x0 + v), pc = bays[1];
+  [[60, 70], [440, 90]].forEach(([c, w]) => { rect(x0 + c, 92, w, 70, C); rect(x0 + c - 4, 86, w + 8, 9, C); });
+  rect(x0 + 20, 160, 660, 104, C); rect(x0 + 14, 154, 672, 8, C);
+  [100, 230, 350, 470, 600].forEach(c => sash(x0 + c - 20, 184, 40, 56, { trim: C, cols: 2 }));
+  rect(x0, 278, 700, G - 278, C);
+  rect(x0 - 10, 262, 720, 16, C); rect(x0 - 4, 278, 708, 9, C);
+  let dn = ''; for (let x = x0 + 2; x < x0 + 700; x += 12) dn += `M${x},287v7h6v-7`; line(dn, 'rgb(0 0 0 / .2)'); shadow(x0, 294, 700, 8, .1);
+  [20, 232, 446, 654].forEach(p => { rect(x0 + p, 300, 26, 350, C); rect(x0 + p - 5, 300, 36, 22, C); line(`M${x0 + p + 2},310c4,-8 11,-8 11,1M${x0 + p + 24},310c-4,-8 -11,-8 -11,1`, 'rgb(0 0 0 / .3)'); shadow(x0 + p + 20, 322, 6, 328, .06); });
+  bays.forEach(cx => sash(cx - 28, 332, 56, 94, { trim: C }));
+  bays.forEach(cx => { hood(cx - 31, 472, 62, C); sash(cx - 31, 476, 62, 146, { trim: C }); });
+  rect(x0, 650, 700, 14, C); shadow(x0, 664, 700, 5, .1);
+  rust(x0, 664, 700, 168, 22);
+  [bays[0], bays[2]].forEach(cx => sash(cx - 30, 690, 60, 118, { arch: true, trim: C }));
+  rect(x0, 832, 700, 28, D);
+  // Porch with a balustraded balcony and the two flags
+  balus(pc - 92, 622, 184, 30, C); rect(pc - 92, 652, 184, 20, C); shadow(pc - 88, 672, 176, 5, .15);
+  column(pc - 80, 672, 22, 160, C); column(pc + 58, 672, 22, 160, C);
+  door(pc - 32, 690, 64, 142, '#5b2a1c');
+  steps(pc, 832, 150, D, 2);
+  railings(x0 + 4, pc - 98, 798, 58); railings(pc + 98, x0 + 696, 798, 58);
+  const flag = (px, py, ang, fn) => { o.push(`<g transform="translate(${px},${py}) rotate(${ang})">`); line('M0,0H140', null, 'ir'); fn(); o.push('</g>'); };
+  flag(pc - 70, 636, -128, () => { rect(76, 0, 26, 46, '#046a38'); rect(102, 0, 38, 46, '#da291c'); shape(circ(102, 23, 9), '#ffd200'); });
+  flag(pc - 46, 636, -112, () => { rect(78, 0, 62, 46, '#1f3c99'); let s = ''; for (let k = 0; k < 12; k++) { const a = k / 12 * 6.283; s += circ(n(109 + Math.cos(a) * 13), n(23 + Math.sin(a) * 13), 1.8); } shape(s, '#ffcc00'); });
+}});
+
+add({ name: 'Vestry Hall', sector: 'St Martin-in-the-Fields · WC2', scope: 'Keim mineral paints', c: '#e8dec7', w: 900, draw(x0) {
+  const S = this.c, D = '#d8cbb0', step = 900 / 7, bays = [...Array(7)].map((_, i) => x0 + step * (i + .5));
+  rect(x0, 250, 900, G - 250, S);
+  rect(x0, 205, 900, 38, S); rect(x0 - 8, 240, 916, 14, S); rect(x0 - 3, 254, 906, 6, S); shadow(x0, 260, 900, 8, .1);
+  for (let i = 0; i <= 7; i++) { const px = Math.min(x0 + 880, Math.max(x0, x0 + step * i - 10)); rect(px, 282, 20, 310, S); rect(px - 4, 282, 28, 14, S); shadow(px + 14, 296, 6, 296, .06); }
+  bays.forEach(cx => sash(cx - 31, 330, 62, 226, { arch: true, trim: S }));
+  rect(x0, 592, 900, 16, S); shadow(x0, 608, 900, 6, .1);
+  let d = ''; for (let y = 608, r = 0; y < 832; y += 32, r++) { d += `M${x0},${y}H${x0 + 900}`; for (let x = x0 + (r % 2 ? 0 : 45); x < x0 + 900; x += 90) d += `M${n(x)},${y}V${y + 32}`; }
+  line(d, SHADE);
+  bays.forEach((cx, i) => {
+    if (i === 3) { door(cx - 32, 650, 64, 182, '#2f3a37', { trim: S }); return; }
+    sash(cx - 30, 652, 60, 140, { trim: S });
+    line(`M${n(cx - 30)},641l-7,-16M${n(cx)},641V622M${n(cx + 30)},641l7,-16`, 'rgb(0 0 0 / .2)');
+  });
+  rect(x0, 832, 900, 28, D);
+}});
+
+const YOURS = { name: 'Your building', sector: 'Heritage &amp; listed · London &amp; SE', scope: 'Survey · specification · redecoration', c: null, w: 640, draw(x0) {
+  U = true;
+  shape(`M${x0 + 20},232L${x0 + 50},182H${x0 + 570}L${x0 + 600},232Z`);
+  rect(x0 + 20, 230, 580, G - 230); rect(x0 + 14, 224, 592, 10);
+  const bays = [110, 250, 390, 530].map(v => x0 + v);
+  bays.forEach(cx => sash(cx - 28, 270, 56, 92, { trim: 1 }));
+  bays.forEach(cx => sash(cx - 31, 430, 62, 140, { trim: 1 }));
+  bays.forEach((cx, i) => { if (i === 1) door(cx - 30, 650, 60, 180, null, { trim: 1 }); else sash(cx - 30, 670, 60, 120, { trim: 1 }); });
+  U = false;
+  // Scaffold: real tube and board, in both renderings
+  let d = ''; const xs = [...Array(7)].map((_, i) => x0 + i * 106), lifts = [G, 720, 580, 440, 300, 190];
+  xs.forEach(x => d += `M${x},${G}V170`);
+  lifts.forEach(y => d += `M${x0 - 12},${y}H${x0 + 650}`);
+  for (let i = 0; i < 6; i += 2) d += `M${xs[i]},${lifts[i % 5]}L${xs[i + 1]},${lifts[i % 5 + 1]}`;
+  o.push(`<path d="${d}" fill="none" stroke="#8c9598" stroke-width="3.2" stroke-linecap="round"/>`);
+  lifts.slice(1).forEach(y => o.push(`<rect x="${x0 - 12}" y="${y - 8}" width="662" height="7" fill="#b9935d"/>`));
+  o.push(`<a class="ban" href="index.html#enquire"><rect x="${x0 + 60}" y="452" width="500" height="188" fill="#24463a"/><rect x="${x0 + 72}" y="464" width="476" height="164" fill="none" stroke="#d8b35a" stroke-width="1"/>
+    <text class="tn" x="${x0 + 310}" y="530" text-anchor="middle" style="font-size:40px">Your building next?</text>
+    <text class="tm" x="${x0 + 310}" y="572" text-anchor="middle" style="font-size:16px">SEND US THE DRAWINGS</text>
+    <text class="tm" x="${x0 + 310}" y="604" text-anchor="middle" style="font-size:20px;fill:#d8b35a">020 8855 4555</text></a>`);
+}};
+STREET.push(YOURS);
+
+// Lay the street out with narrow gaps (and lamp posts) between some buildings.
+const GAPS = [0, 70, 50, 70, 60, 90], X_START = 140;
+{ let x = X_START; STREET.forEach((b, i) => { x += GAPS[i] || 0; b.x = x; x += b.w; }); }
+const W = YOURS.x + YOURS.w + 160;
+
+function plate(b) {
+  const x = b.x + 16, y = G + 46;
+  line(`M${x},${y}H${x + Math.min(b.w - 40, 400)}`, 'var(--railing)');
+  text(x, y + 36, b.name, 'tn');
+  text(x, y + 62, b.sector.toUpperCase(), 'tm', 'var(--slate)');
+  if (b.link) o.push(`<a class="lk" href="${b.link}">`), text(x, y + 88, 'Read the case study →', 'tb'), o.push('</a>');
+  else text(x, y + 88, b.scope, 'tb', 'var(--slate)');
+  if (b.c) { rect(x, y + 104, 18, 18, b.c); text(x + 28, y + 118, 'SAMPLED FROM PHOTO · REF TBC', 'tm', 'var(--slate)'); }
+}
+
+function drawStreet() {
+  o = [];
+  rect(0, G, W, 22, '#d5d2c8'); line(`M0,${G + 22}H${W}`, 'rgb(0 0 0 / .25)');
+  // Pencil-only survey marks: datum lines, elevation titles, levels.
+  o.push(`<path class="po" d="M0,${G}H${W}M0,200H${W}"/>`);
+  STREET.forEach((b, i) => {
+    o.push(`<text class="po tl" x="${b.x}" y="24">ELEVATION ${String.fromCharCode(65 + i)} · ${b.name.toUpperCase()}</text>`);
+    o.push(`<path class="po" style="stroke-dasharray:none" d="M${b.x - 18},${G}l-7,-11h14zM${b.x - 18},${G - 11}V${G - 70}"/><text class="po tl" x="${b.x - 30}" y="${G - 78}" text-anchor="end">±0.00</text>`);
+    b.draw(b.x); plate(b);
+  });
+  STREET.forEach((b, i) => { if (GAPS[i] >= 60) lamp(b.x - GAPS[i] / 2); });
+  return o.join('');
+}
+
+// ===========================================================================
+// Assemble: defs, pencil layer, paint layer clipped by a brushed wet edge,
+// and a roller riding the edge.
+// ===========================================================================
+const svg = document.getElementById('st');
+const R = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(42);
+let edgeD = `M-${W},-20L0,-20`;
+for (let y = 0; y <= H + 20; y += 13) edgeD += `L${n(Math.sin(y * .05) * 5 + Math.sin(y * .013 + 1) * 7 + (R() < .2 ? 14 : 0))},${y}`;
+edgeD += `L-${W},${H + 20}Z`;
+const art = drawStreet();
+svg.innerHTML = `
+<defs>
+  <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="hl" d="M0,0V7"/></pattern>
+  <linearGradient id="glass" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#1f2a2d"/><stop offset=".55" stop-color="#3a4a4e"/><stop offset=".6" stop-color="#55686b"/><stop offset="1" stop-color="#2b383b"/></linearGradient>
+  <linearGradient id="bow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".1"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".02"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+  <clipPath id="wet"><path id="wetp" d="${edgeD}"/></clipPath>
+</defs>
+<g class="pencil">${art}</g>
+<g class="paint" clip-path="url(#wet)">${art}</g>
+<g id="roller" aria-hidden="true">
+  <path id="rpole" fill="none" style="stroke:var(--slate)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M34,0h14v36l18,38" fill="none" style="stroke:var(--railing)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect id="rsleeve" x="-34" y="-17" width="68" height="34" rx="13" style="stroke:var(--railing)" stroke-width="2"/>
+  <path d="M-26,-9v18M-14,-9v18M-2,-9v18M10,-9v18M22,-9v18" stroke="rgb(0 0 0 / .12)" stroke-width="1.5"/>
+</g>`;
+// The paint copy duplicates ids-free markup only; links inside it are the ones you can see once painted.
+
+document.getElementById('list').innerHTML = STREET.slice(0, -1).map(b => `<li>${b.link ? `<a href="${b.link}">${b.name}</a>` : b.name}: ${b.scope}, ${b.sector}</li>`).join('');
+
+// ===========================================================================
+// Scroll: vertical scroll drives the wet edge left to right; the camera
+// follows it, and the roller bobs up and down the façades.
+// ===========================================================================
+const street = document.getElementById('street'), stage = document.getElementById('stage'), header = document.querySelector('.top');
+const wetp = document.getElementById('wetp'), roller = document.getElementById('roller'), rpole = document.getElementById('rpole'), rsleeve = document.getElementById('rsleeve');
+const rail = document.getElementById('rail'), go = document.getElementById('go');
+const E0 = X_START - 70, E1 = YOURS.x - 30, PAINT = .9;
+let hh = 0, sh = 0, s = 1, viewW = 1000, travel = 1;
+
+function layout() {
+  hh = header.offsetHeight;
+  sh = innerHeight - hh;
+  stage.style.top = hh + 'px'; stage.style.height = sh + 'px';
+  s = sh / H; viewW = stage.clientWidth / s;
+  // The last stretch of scroll settles the camera on the scaffolded building.
+  travel = (E1 - E0) * s * 1.05 / PAINT + sh * .25;
+  street.style.height = (travel + sh) + 'px';
+  update();
+}
+const colourAt = x => { let c = STREET[0].c; for (const b of STREET) if (b.c && b.x <= x + 40) c = b.c; return c; };
+function update() {
+  const top = street.getBoundingClientRect().top;
+  const p = Math.min(1, Math.max(0, (hh - top) / travel));
+  const edge = E0 + (E1 - E0) * Math.min(1, p / PAINT);
+  const k = Math.max(0, (p - PAINT) / (1 - PAINT)), ease = k * k * (3 - 2 * k);
+  const follow = edge - viewW * .5, settle = YOURS.x + YOURS.w / 2 - viewW / 2;
+  const camX = Math.min(W - viewW, Math.max(0, follow + (settle - follow) * ease));
+  svg.setAttribute('viewBox', `${n(camX)} 0 ${n(viewW)} ${H}`);
+  wetp.setAttribute('transform', `translate(${n(edge)},0)`);
+  const ry = 250 + 270 * (.5 - .5 * Math.cos((edge - E0) / 64));
+  roller.setAttribute('transform', `translate(${n(edge)},${n(ry)})`);
+  rpole.setAttribute('d', `M66,74L${n(66 + (G - ry - 74) * .16)},${n(G - ry - 4)}`);
+  rsleeve.setAttribute('fill', colourAt(edge));
+  rail.style.setProperty('--p', p.toFixed(4));
+  go.classList.toggle('off', p > .015);
+}
+let queued = false;
+addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; update(); }); } }, { passive: true });
+addEventListener('resize', layout);
+document.fonts?.ready.then(layout);
+layout();
+
+</script>
+</body>
+</html>

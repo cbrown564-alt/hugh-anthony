@@ -51,10 +51,10 @@ p { margin: 0 }
 .brand b { font: 400 1.5rem/1 var(--display); letter-spacing: .12em; text-transform: uppercase }
 .brand small { font: 500 .625rem/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--slate); margin-top: 6px }
 .nav { display: flex; gap: 22px; margin-left: auto; font-size: var(--s-sm) }
-.nav a { text-decoration: none; color: var(--slate) }
+.nav a { text-decoration: none; color: var(--slate); white-space: nowrap }
 .nav a:hover { color: var(--railing) }
 .phone { font: 500 var(--s-sm)/1 var(--mono); white-space: nowrap; padding: 10px 14px; border: 1px solid var(--railing); text-decoration: none }
-@media (max-width: 900px) { .nav { display: none } .phone { margin-left: auto } }
+@media (max-width: 1080px) { .nav { display: none } .phone { margin-left: auto } }
 @media (max-width: 420px) { .brand b { font-size: 1.2rem } .phone { padding: 8px 10px; font-size: .75rem } }
 
 /* Hero */
@@ -77,13 +77,16 @@ p { margin: 0 }
 .plate span { font: 400 var(--s-xs)/1.4 var(--mono); color: var(--slate) }
 @media (max-width: 860px) { .hero .wrap { grid-template-columns: minmax(0, 1fr) } .hero figure { order: -1 } .hero figure img { aspect-ratio: 4 / 3 } }
 
-/* Buildings strip */
+/* Buildings strip: a fixed grid of name plates */
 .worked { border-block: 1px solid var(--rule); background: var(--stone) }
-.worked .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 28px; padding-block: 22px }
-.worked .eyebrow { flex-basis: 100% }
-@media (min-width: 1000px) { .worked .eyebrow { flex-basis: auto } }
-.worked li { font: 400 1.125rem/1.3 var(--display); list-style: none }
-.worked ul { display: contents }
+.worked .wrap { padding-block: 26px 30px }
+.worked ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px }
+.worked li { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 4px; align-items: end; padding-block: 14px; border-top: 1px solid var(--rule) }
+.worked li span { align-self: start }
+.worked li b { font: 400 1.25rem/1.25 var(--display) }
+.worked li span { font: 400 .6875rem/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--slate) }
+@media (max-width: 900px) { .worked ul { gap: 0 24px } .worked li b { font-size: 1.125rem } }
+@media (max-width: 640px) { .worked ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px } .worked li b { font-size: 1.0625rem } }
 
 /* Section heads */
 section.block { padding-block: clamp(56px, 8vw, 104px) }
@@ -123,9 +126,14 @@ section.block { padding-block: clamp(56px, 8vw, 104px) }
 .craft { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-self: start; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 90px) }
 .craft figure { margin: 0 }
 .craft img { width: 100%; aspect-ratio: 3 / 5; object-fit: cover }
+.craft .tall { grid-row: span 2; position: relative; min-height: 240px }
+.craft .tall img { position: absolute; inset: 0 0 auto; height: calc(100% - 28px); aspect-ratio: auto }
+.craft .tall figcaption { position: absolute; left: 0; bottom: 0 }
+.craft figure:not(.tall) img { aspect-ratio: 4 / 3 }
+.craft .top img { object-position: 50% 15% }
 .craft figcaption { font: 400 var(--s-xs)/1.4 var(--mono); color: var(--slate); margin-top: 8px }
 .craft .quote { grid-column: 1 / -1; font: 400 1.25rem/1.35 var(--display); padding: 20px 0 0; border-top: 2px solid var(--gold) }
-@media (max-width: 900px) { .mgrid { grid-template-columns: minmax(0, 1fr) } .craft { position: static } .craft img { aspect-ratio: 4 / 5 } }
+@media (max-width: 900px) { .mgrid { grid-template-columns: minmax(0, 1fr) } .craft { position: static } }
 
 /* Contractors */
 .contract { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 64px) }
@@ -240,3 +248,118 @@ body.notes .note { display: block }
 @media (prefers-reduced-motion: reduce) { .gold, .gold:hover { animation: none; background-position: 0 0 } }
 .brand b { white-space: nowrap }
 @media (max-width: 420px) { .brand small { display: none } .top .wrap { gap: 12px } }
+
+/* Hero photo links to its case study */
+.hero-link { display: block; position: relative; text-decoration: none; color: inherit }
+.hero-img { display: block; overflow: hidden }
+.hero-img img { transition: transform .9s cubic-bezier(.2, .7, .2, 1), filter .6s ease }
+.hero-link:hover .hero-img img, .hero-link:focus-visible .hero-img img { transform: scale(1.025); filter: brightness(1.05) }
+.plate span { display: block }
+.plate .cta { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font: 600 .8125rem/1 var(--body); font-style: normal; color: var(--railing);
+  background: linear-gradient(var(--gold), var(--gold)) no-repeat left bottom / 0 1px; padding-bottom: 4px; transition: background-size .45s cubic-bezier(.2, .7, .2, 1) }
+.plate .cta i { font-style: normal; color: var(--gold); transition: transform .45s cubic-bezier(.2, .7, .2, 1) }
+.hero-link:hover .cta, .hero-link:focus-visible .cta { background-size: 100% 1px }
+.hero-link:hover .cta i, .hero-link:focus-visible .cta i { transform: translateX(4px) }
+.hero-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px }
+@media (hover: none) { .plate .cta { background-size: 100% 1px } }
+
+/* Atlas: the work on an engraved map of central London */
+.atlas { border-block: 1px solid var(--rule); background: var(--stone);
+  --ink: var(--railing); --water: color-mix(in srgb, var(--slate) 26%, var(--stucco)); --park: color-mix(in srgb, #7f9a7a 22%, var(--stucco)) }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .atlas { --water: color-mix(in srgb, var(--slate) 22%, var(--stucco)); --park: color-mix(in srgb, #7f9a7a 14%, var(--stucco)) } }
+:root[data-theme="dark"] .atlas { --water: color-mix(in srgb, var(--slate) 22%, var(--stucco)); --park: color-mix(in srgb, #7f9a7a 14%, var(--stucco)) }
+.atlas > .wrap { padding-block: clamp(40px, 6vw, 72px) clamp(32px, 4vw, 48px) }
+.atlas-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 48px; align-items: end; margin-bottom: clamp(22px, 3vw, 32px) }
+.atlas-head h2 { font-size: var(--s-xl); line-height: 1.1; margin-top: 12px; max-width: 18ch }
+.atlas-head p:not(.eyebrow) { color: var(--slate); max-width: 46ch }
+@media (max-width: 760px) { .atlas-head { grid-template-columns: minmax(0, 1fr) } }
+
+.atlas-map { position: relative; background: var(--stucco); box-shadow: 0 0 0 1px var(--rule), 0 18px 40px -24px rgb(0 0 0 / .35); aspect-ratio: 3112 / 1650; overflow: hidden }
+.atlas-map .frame > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
+.atlas-map .st-minor { fill: none; stroke: var(--ink); stroke-opacity: .2; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round }
+.atlas-map .st-foot { fill: none; stroke: var(--ink); stroke-opacity: .2; stroke-width: 1.5; stroke-dasharray: 3 5 }
+.atlas-map .st-case { fill: none; stroke: var(--ink); stroke-opacity: .5; stroke-width: 10; stroke-linejoin: round; stroke-linecap: round }
+.atlas-map .st-major { fill: none; stroke: var(--stucco); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round }
+.atlas-map .water { fill: var(--water) }
+.atlas-map .hatch { fill: url(#atlas-hatch) }
+.atlas-map .bank { fill: none; stroke: var(--slate); stroke-opacity: .55; stroke-width: 2 }
+.atlas-map .park { fill: var(--park) }
+.atlas-map .dist { font: 400 30px var(--display); letter-spacing: .32em; fill: var(--slate); text-anchor: middle }
+.atlas-map .pk { font: 400 22px var(--mono); letter-spacing: .24em; fill: var(--slate); fill-opacity: .8; text-anchor: middle; text-transform: uppercase }
+.atlas-map .river { font: 400 34px var(--display); letter-spacing: .6em; fill: var(--slate); fill-opacity: .85 }
+.atlas-map .neat { fill: none; stroke: var(--ink) }
+.atlas-map .grad rect { fill: var(--ink) }
+.atlas-map .deg { font: 400 19px var(--mono); fill: var(--slate); letter-spacing: .08em }
+
+/* Markers are HTML so they stay crisp and tappable at any size */
+.atlas-map .frame { position: absolute; inset: 0 }
+.pin { position: absolute; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--railing); translate: -50% -50%;
+  opacity: 0; animation: pin-in .6s cubic-bezier(.2, .8, .2, 1.2) forwards; animation-delay: calc(var(--i) * 70ms + 200ms); animation-play-state: paused }
+.pin.r { translate: -15px -50% }
+.pin.l { flex-direction: row-reverse; translate: calc(-100% + 15px) -50% }
+.atlas.seen .pin { animation-play-state: running }
+@keyframes pin-in { from { opacity: 0; transform: translateY(-12px) } to { opacity: 1; transform: none } }
+.pin i { display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 50%; font: 400 .9375rem/1 var(--display); font-style: normal; color: var(--gold);
+  background: var(--stucco); border: 1px solid var(--gold); box-shadow: 0 0 0 3px var(--stucco), 0 0 0 4px color-mix(in srgb, var(--gold) 55%, transparent), 0 6px 14px -6px rgb(0 0 0 / .45);
+  transition: background .25s, color .25s, border-color .25s, transform .3s cubic-bezier(.2, .8, .2, 1.3) }
+.pin b { font: 400 .9375rem/1.1 var(--display); white-space: nowrap; padding: 3px 6px; background: color-mix(in srgb, var(--stucco) 86%, transparent); transition: color .25s }
+.pin:hover i, .pin:focus-visible i, .pin[aria-pressed="true"] i { background: var(--gold); color: var(--stucco); border-color: var(--gold); transform: scale(1.12) }
+.pin[aria-pressed="true"] b { color: var(--railing) }
+.pin:focus-visible { outline: none }
+.pin:focus-visible b { outline: 2px solid var(--gold); outline-offset: 2px }
+.atlas-map.dim .pin:not([aria-pressed="true"]):not(:hover) b { color: var(--slate) }
+
+/* Building card, pinned top-left of the plate */
+.atlas-card { position: absolute; z-index: 3; left: 2.4%; top: 4.6%; width: clamp(200px, 19%, 236px); background: var(--stucco); box-shadow: 0 0 0 1px var(--rule), 0 18px 40px -18px rgb(0 0 0 / .45); text-decoration: none; color: inherit; display: block }
+.atlas-card .ph { aspect-ratio: 16 / 9; background: var(--stone); overflow: hidden; position: relative }
+.atlas-card .ph img { width: 100%; height: 100%; object-fit: cover; display: block }
+.atlas-card .ph span { position: absolute; inset: 0; display: grid; place-items: center; font: 400 .6875rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--slate) }
+.atlas-card .tx { padding: 12px 14px 14px; border-top: 3px solid var(--gold) }
+.atlas-card h3 { font-size: 1.25rem; line-height: 1.15; margin-top: 8px }
+.atlas-card p:not(.eyebrow) { font-size: var(--s-sm); color: var(--slate); margin-top: 6px }
+.atlas-card .go { display: inline-flex; gap: 6px; margin-top: 10px; font: 600 .8125rem/1 var(--body); color: var(--railing); padding-bottom: 3px; background: linear-gradient(var(--gold), var(--gold)) no-repeat left bottom / 100% 1px }
+.atlas-card .go i { font-style: normal; color: var(--gold) }
+.atlas-card.swap { animation: card-in .45s cubic-bezier(.2, .7, .2, 1) }
+@keyframes card-in { from { opacity: 0; transform: translateY(6px) } }
+
+/* Cartouche, bottom right, over Southwark */
+.cartouche { position: absolute; z-index: 1; right: 2.6%; bottom: 5.4%; width: clamp(220px, 21%, 270px); padding: 16px 18px 14px; background: var(--stucco); border: 1px solid var(--ink); outline: 1px solid var(--ink); outline-offset: -5px; text-align: center }
+.cartouche .mono { margin: 2px auto 10px }
+.cartouche b { display: block; font: 400 1.125rem/1.2 var(--display) }
+.cartouche small { display: block; font: 400 .625rem/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--slate); margin-top: 4px }
+.cartouche .bar { display: flex; margin: 12px auto 4px; height: 6px; border: 1px solid var(--ink) }
+.cartouche .bar i { flex: 1 }
+.cartouche .bar i:nth-child(odd) { background: var(--ink) }
+.cartouche .bar-l { display: flex; justify-content: space-between; font: 400 .5625rem/1 var(--mono); color: var(--slate); letter-spacing: .06em }
+.cartouche .north { position: absolute; top: 10px; right: 12px; width: 18px; color: var(--ink) }
+
+/* Index of buildings beneath the plate */
+.atlas-index { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; counter-reset: n }
+.atlas-index button { width: 100%; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 2px 12px; align-items: baseline; text-align: left; padding: 13px 0; border: 0; border-top: 1px solid var(--rule); background: none; color: inherit; cursor: pointer }
+.atlas-index button i { grid-row: span 2; font: 400 .9375rem/1 var(--display); font-style: normal; color: var(--gold) }
+.atlas-index b { font: 400 1.1875rem/1.25 var(--display); transition: color .2s }
+.atlas-index span { font: 400 .6875rem/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--slate) }
+.atlas-index button:hover b, .atlas-index button[aria-pressed="true"] b { color: var(--gold) }
+.atlas-index button[aria-pressed="true"] { border-top-color: var(--gold) }
+.atlas-index button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px }
+.atlas-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--rule); font: 400 .6875rem/1.5 var(--mono); letter-spacing: .06em; color: var(--slate) }
+.atlas-foot a { color: inherit }
+
+@media (max-width: 1000px) { .pin b { display: none } .pin.l, .pin.r { translate: -50% -50% } .atlas-map .dist { font-size: 40px } .atlas-map .pk, .atlas-map .deg { display: none } .cartouche { display: none } }
+@media (max-width: 860px) { .atlas-index { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px } }
+.atlas-map .scroller { position: absolute; inset: 0 }
+@media (max-width: 700px) {
+  .atlas-map { aspect-ratio: auto; overflow: visible; box-shadow: none; background: none }
+  .atlas-map .scroller { position: relative; inset: auto; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; background: var(--stucco); box-shadow: 0 0 0 1px var(--rule) }
+  .atlas-map .scroller::-webkit-scrollbar { display: none }
+  .atlas-map .frame { position: relative; inset: auto; width: 880px; aspect-ratio: 3112 / 1650 }
+  .atlas-card { position: relative; left: auto; top: auto; width: auto; display: grid; grid-template-columns: 38% minmax(0, 1fr); margin-top: 12px }
+  .atlas-card .ph { aspect-ratio: auto; min-height: 128px }
+  .atlas-card .tx { border-top: 0; border-left: 3px solid var(--gold); padding: 12px 14px }
+  .atlas-card h3 { font-size: 1.125rem }
+  .atlas-map .hint { display: block }
+}
+.atlas-map .hint { display: none; position: absolute; z-index: 3; right: 8px; top: 8px; font: 500 .625rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--slate); background: var(--stucco); padding: 6px 8px; box-shadow: 0 0 0 1px var(--rule); pointer-events: none; transition: opacity .4s }
+.atlas-map .hint.off { opacity: 0 }
+@media (max-width: 480px) { .atlas-index { grid-template-columns: minmax(0, 1fr) } }
+@media (prefers-reduced-motion: reduce) { .pin { animation: none; opacity: 1 } .atlas-card.swap { animation: none } }

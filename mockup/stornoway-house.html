@@ -2,6 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Façade redecoration, sash window repairs, new terrace decking and refurbished railings at Stornoway House.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hugh Anthony">
+<meta property="og:url" content="https://hugh-anthony.empty-union-f39d.workers.dev/stornoway-house">
+<meta property="og:title" content="Stornoway House · Hugh Anthony">
+<meta property="og:description" content="Façade redecoration, sash window repairs, new terrace decking and refurbished railings at Stornoway House.">
+<meta property="og:image" content="https://hugh-anthony.empty-union-f39d.workers.dev/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stornoway House beside the Hugh Anthony name and the line: Redecoration for London's historic and listed buildings.">
+<meta name="twitter:card" content="summary_large_image">
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Stornoway House · Hugh Anthony</title>
@@ -36,6 +49,10 @@ body { margin: 0 }
 .story .eyebrow { margin-bottom: 10px }
 .prose { display: grid; gap: 16px; max-width: 64ch }
 .prose p { line-height: 1.7 }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-top: 8px; max-width: none }
+.pair figure { margin: 0 }
+.pair img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block }
+.pair figcaption { font: 400 var(--s-xs)/1.4 var(--mono); color: var(--slate); margin-top: 8px }
 .ph { background: color-mix(in srgb, var(--gold) 16%, transparent); padding: 0 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone }
 @media (max-width: 760px) { .story { grid-template-columns: minmax(0, 1fr) } }
 
@@ -240,6 +257,10 @@ table.sched { width: 100%; min-width: 620px; border-collapse: collapse; font-siz
       <div class="prose">
         <p>The work was programmed elevation by elevation so that <span class="ph">[the building could stay in use / access to the garden was kept]</span>. <span class="ph">Sashes were repaired in situ, one opening at a time, so no room was left without a window overnight.</span></p>
         <p>Our <span class="ph">[number]</span>-strong team was CSCS carded, worked to RAMS agreed with <span class="ph">[main contractor]</span> and finished <span class="ph">[on programme]</span>.</p>
+        <div class="pair">
+          <figure><img src="img/stornoway-terrace.jpg" alt="First-floor terrace of Stornoway House with new timber decking beside white stucco walls and French doors" loading="lazy"><figcaption>3.0 · New decking to the terrace</figcaption></figure>
+          <figure><img src="img/stornoway-pediment.jpg" alt="The pediment and cornice of Stornoway House against a blue sky, freshly painted" loading="lazy"><figcaption>1.0 · Pediment and cornices redecorated</figcaption></figure>
+        </div>
       </div>
     </section>
 
@@ -294,9 +315,7 @@ table.sched { width: 100%; min-width: 620px; border-collapse: collapse; font-siz
   </div>
 </footer>
 
-<button class="toggle" id="toggle" type="button" aria-pressed="false">Show design notes</button>
 <script>
-const t = document.getElementById('toggle');
 const sl = document.getElementById('slider'), rg = document.getElementById('ba-range');
 rg.addEventListener('input', () => { sl.style.animation = 'none'; sl.style.setProperty('--pos', rg.value + '%'); });
 // Open at the top (or at #section), overriding any restored scroll position.
@@ -322,11 +341,6 @@ fig.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () 
   fig.dataset.state = b.dataset.v;
   fig.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
 }));
-t.addEventListener('click', () => {
-  const on = document.body.classList.toggle('notes');
-  t.setAttribute('aria-pressed', on);
-  t.textContent = on ? 'Hide design notes' : 'Show design notes';
-});
 </script>
 </body>
 </html>

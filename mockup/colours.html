@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Every finish Hugh Anthony have put on a London building, bound into a fan deck. Pick a colour to open the building it came from.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hugh Anthony">
+<meta property="og:url" content="https://hugh-anthony.empty-union-f39d.workers.dev/colours">
+<meta property="og:title" content="Colour archive · Hugh Anthony">
+<meta property="og:description" content="Every finish Hugh Anthony have put on a London building, bound into a fan deck. Pick a colour to open the building it came from.">
+<meta property="og:image" content="https://hugh-anthony.empty-union-f39d.workers.dev/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stornoway House beside the Hugh Anthony name and the line: Redecoration for London's historic and listed buildings.">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Colour Archive · Hugh Anthony</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+:root { padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px) }
+body { margin: 0 }
+[hidden] { display: none !important }
+
+/* The accent is whichever finish you last picked. Registered so it can tween. */
+@property --accent { syntax: '<color>'; inherits: true; initial-value: #d9d3c4 }
+@property --accent-ink { syntax: '<color>'; inherits: true; initial-value: #1b2220 }
+:root { --accent: #d9d3c4; --accent-ink: #1b2220; --wash: 26%; --card: #f4f2ec; transition: --accent .7s ease, --accent-ink .7s ease }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --wash: 13%; --card: #dcd9cf } }
+:root[data-theme="dark"] { --wash: 13%; --card: #dcd9cf }
+.top { box-shadow: inset 0 -3px 0 var(--accent) }
+
+.crumbs { font: 400 var(--s-xs)/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--slate); display: flex; align-items: center; gap: 10px; padding-top: clamp(28px, 4vw, 48px) }
+.crumbs a { text-decoration: none }
+.crumbs a:hover { color: var(--railing) }
+.lab { margin-left: auto; color: var(--gold); border: 1px dashed var(--gold); padding: 5px 8px; letter-spacing: .14em }
+
+.intro { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 24px clamp(28px, 5vw, 72px); align-items: end; padding-block: 24px clamp(28px, 4vw, 48px) }
+.intro h1 { font-size: var(--s-xxl); line-height: 1.04; margin-top: 16px }
+.intro .lede { font-size: var(--s-lg); line-height: 1.45; color: var(--slate); max-width: 36ch }
+.caveat { font: 400 var(--s-xs)/1.55 var(--mono); color: var(--slate); border-left: 2px solid var(--gold); padding-left: 12px; margin-top: 20px; max-width: 48ch }
+@media (max-width: 860px) { .intro { grid-template-columns: minmax(0, 1fr) } }
+
+/* A spine of every finish, light to dark, with a caret under the one in use */
+.spine { display: flex; height: 14px; margin-bottom: clamp(28px, 4vw, 44px); box-shadow: 0 0 0 1px var(--rule) }
+.spine i { flex: 1; background: var(--c); position: relative }
+.spine i.on::after { content: ""; position: absolute; left: 50%; top: calc(100% + 4px); border: 6px solid transparent; border-bottom-color: var(--railing); transform: translate(-50%, -6px) }
+
+/* ===== The swatch book ===== */
+.archive { background: color-mix(in srgb, var(--accent) var(--wash), var(--stucco)); border-block: 1px solid var(--rule) }
+.archive > .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(28px, 5vw, 72px); align-items: center; padding-block: clamp(32px, 5vw, 64px) }
+@media (max-width: 900px) { .archive > .wrap { grid-template-columns: minmax(0, 1fr) } }
+.deckwrap { min-width: 0 }
+.deckwrap .eyebrow { margin-bottom: 8px }
+.deckhint { font: 400 var(--s-xs)/1.4 var(--mono); color: var(--slate); text-align: center; margin-top: 10px }
+
+.deck { container-type: inline-size; position: relative; width: 100%; max-width: 680px; aspect-ratio: 100 / 61; margin-inline: auto }
+.blade { position: absolute; left: calc(50% - 5.5cqi); bottom: 3cqi; width: 11cqi; height: 50cqi; padding: 0; border: 0; cursor: pointer;
+  background: var(--card); border-radius: 1.2cqi 1.2cqi .9cqi .9cqi;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .14), -.5cqi .3cqi 1.4cqi rgb(0 0 0 / .16);
+  transform-origin: 50% calc(100% - 5.5cqi);
+  transform: rotate(var(--a)) translateY(var(--lift, 0));
+  transition: transform .55s cubic-bezier(.2, .8, .2, 1), box-shadow .3s ease;
+  transition-delay: var(--d, 0s) }
+.blade .sw { position: absolute; inset: .7cqi .7cqi 12cqi; background: var(--c); border-radius: .7cqi; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .1) }
+.blade .no { position: absolute; top: 1.5cqi; left: 0; right: 0; text-align: center; font: 600 max(9px, 1.9cqi)/1 var(--mono); color: var(--ink) }
+.blade .nm { position: absolute; top: 4.6cqi; left: 1.5cqi; writing-mode: vertical-rl; font: 500 max(9px, 2.05cqi)/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); white-space: nowrap; opacity: .85 }
+.blade .tab { position: absolute; left: 0; right: 0; bottom: 6.5cqi; text-align: center; font: 500 max(7px, 1.25cqi)/1 var(--mono); letter-spacing: .12em; color: #6b706c }
+@media (hover: hover) { .blade:hover { --lift: -2.4cqi } }
+.blade:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px }
+.blade[aria-pressed="true"] { --lift: -7cqi; box-shadow: 0 0 0 1.5px var(--railing), -.5cqi .8cqi 2.4cqi rgb(0 0 0 / .26) }
+@container (max-width: 440px) { .blade .nm { display: none } .blade .no { font-size: 10px; top: 2.4cqi } }
+.deckhint b { font-weight: 600; color: var(--railing) }
+.rivet { position: absolute; left: 50%; bottom: 8.5cqi; width: 3.6cqi; height: 3.6cqi; margin: 0 0 -1.8cqi -1.8cqi; border-radius: 50%; z-index: 30; pointer-events: none;
+  background: radial-gradient(circle at 35% 30%, #f4dc95, var(--gold-hi) 35%, #8a6a24 80%); box-shadow: 0 1px 2px rgb(0 0 0 / .4) }
+
+/* The building card */
+.card { background: var(--stucco); border: 1px solid var(--rule); border-top: 6px solid var(--accent); min-width: 0; position: relative }
+.card figure { margin: 0; position: relative }
+.card figure img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover }
+.sample { position: absolute; right: 16px; bottom: -36px; width: 84px; padding: 5px 5px 7px; background: var(--card); box-shadow: 0 0 0 1px rgb(0 0 0 / .14), 0 8px 18px rgb(0 0 0 / .22); transform: rotate(3deg) }
+.sample i { display: block; height: 76px; background: var(--accent); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .1) }
+.sample b { display: block; font: 600 .625rem/1.2 var(--mono); letter-spacing: .06em; color: #2a302d; margin-top: 6px }
+.sample small { display: block; font: 400 .5625rem/1.2 var(--mono); color: #5f6663 }
+.card .body { padding: 20px 20px 22px }
+.card .eyebrow { padding-right: 96px }
+.card h2 { font-size: var(--s-xl); line-height: 1.08; margin-top: 10px }
+.card .desc { margin-top: 12px; color: var(--slate) }
+.card .spec { margin-top: 16px }
+.card .chips { margin-top: 14px }
+.chip.pick { border: 0; background: none; padding: 2px 4px 2px 0; font: inherit; color: inherit; cursor: pointer; text-align: left; margin-top: 0 }
+.chip.pick[aria-pressed="true"] i { box-shadow: inset 0 0 0 1px rgb(0 0 0 / .12), 0 0 0 2px var(--railing) }
+.card .acts { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-top: 20px }
+.btn.accent { background: var(--accent); color: var(--accent-ink); border-color: color-mix(in srgb, var(--accent) 70%, var(--railing)) }
+.btn.accent:hover { filter: brightness(.95) }
+.copied { font: 400 var(--s-xs)/1 var(--mono); color: var(--slate) }
+.empty { padding: clamp(24px, 4vw, 40px) 22px }
+.empty h2 { font-size: var(--s-xl); margin-top: 12px }
+.empty p:not(.eyebrow) { color: var(--slate); margin-top: 12px; max-width: 38ch }
+.empty .fanlet { display: flex; gap: 4px; margin-top: 22px }
+.empty .fanlet i { width: 22px; height: 34px; background: var(--c); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .12) }
+
+/* ===== The map ===== */
+#archive, #maph { scroll-margin-top: 90px }
+.mapsec .head2 { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 16px clamp(28px, 5vw, 72px); align-items: end; padding-block: clamp(48px, 7vw, 88px) 24px }
+.mapsec h2 { font-size: var(--s-xl); line-height: 1.1; margin-top: 12px }
+.mapsec .head2 p:not(.eyebrow) { color: var(--slate) }
+.mapgrid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px clamp(28px, 5vw, 72px); align-items: start; padding-bottom: clamp(48px, 7vw, 88px) }
+@media (max-width: 900px) { .mapsec .head2, .mapgrid { grid-template-columns: minmax(0, 1fr) } }
+.map { border: 1px solid var(--rule); background: var(--stucco); min-width: 0 }
+.map svg { display: block; width: 100%; height: auto }
+.river { fill: none; stroke: color-mix(in srgb, var(--slate) 26%, var(--stucco)); stroke-width: 22; stroke-linecap: round }
+.park { fill: color-mix(in srgb, var(--slate) 13%, var(--stucco)) }
+.road { fill: none; stroke: var(--rule); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round }
+.dist { font: 400 50px var(--display); fill: color-mix(in srgb, var(--slate) 26%, var(--stucco)); letter-spacing: .08em }
+.lm { font: 500 11px var(--mono); fill: var(--slate); letter-spacing: .14em }
+.scale { stroke: var(--railing); stroke-width: 2; fill: none }
+.scale-t { font: 500 11px var(--mono); fill: var(--railing); letter-spacing: .08em }
+.pin { cursor: pointer; outline: none }
+.pin .ring { fill: none; stroke: var(--railing); stroke-width: 2.5; opacity: 0; transition: opacity .3s ease }
+.pin .ring2 { fill: none; stroke: var(--gold); stroke-width: 2; opacity: 0 }
+.pin .w { stroke: rgb(0 0 0 / .4); stroke-width: 1 }
+.pin text { font: 500 17px var(--body); fill: var(--railing); paint-order: stroke; stroke: var(--stucco); stroke-width: 5px; stroke-linejoin: round }
+.pin:hover text, .pin.on text { text-decoration: underline; text-decoration-color: var(--gold) }
+.pin.on .ring, .pin:focus-visible .ring { opacity: 1 }
+.pin:focus-visible .ring { stroke: var(--gold) }
+.pin.on .ring2 { animation: ping 2.2s ease-out infinite }
+@keyframes ping { 0% { opacity: .9; r: 16px } 80%, 100% { opacity: 0; r: 34px } }
+.maptag { display: flex; justify-content: space-between; gap: 12px; font: 400 var(--s-xs)/1.4 var(--mono); color: var(--slate); padding: 10px 14px; border-top: 1px solid var(--rule) }
+
+.index h3 { font: 500 var(--s-xs)/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--slate) }
+.index h3 + ol { margin-top: 10px }
+.index ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule) }
+.index ol + h3 { margin-top: 28px }
+.index li { border-bottom: 1px solid var(--rule) }
+.index button { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; padding: 11px 4px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer }
+.index button:hover { background: var(--stone) }
+.index button[aria-current="true"] { background: color-mix(in srgb, var(--accent) 22%, var(--stucco)); box-shadow: inset 3px 0 0 var(--railing) }
+.index svg { width: 26px; height: 26px; display: block }
+.index b { font-weight: 500; display: block; line-height: 1.3 }
+.index small { font: 400 .6875rem/1.3 var(--mono); color: var(--slate); letter-spacing: .04em }
+.index .k { font: 500 .6875rem/1 var(--mono); color: var(--slate); letter-spacing: .08em }
+.index .back { display: inline-block; margin-top: 18px }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { transition: none }
+  .blade { transition: none }
+  .pin.on .ring2 { animation: none }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Hugh Anthony home"><span class="mono" aria-hidden="true">HA</span><span class="wm"><b>Hugh Anthony</b><small>Interiors &amp; Exteriors · Est. 2000</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#projects" aria-current="page" style="color:var(--railing)">Projects</a>
+      <a href="index.html#methods">Specialist methods</a>
+      <a href="index.html#contractors">For contractors</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#enquire">Contact</a>
+    </nav>
+    <a class="phone" href="tel:02088554555">020 8855 4555</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html#projects">Projects</a><span aria-hidden="true">/</span><span>Colour archive</span><span class="lab">Lab · experiment</span></nav>
+    <section class="intro" aria-labelledby="h1">
+      <div>
+        <p class="eyebrow">Colour archive · London</p>
+        <h1 id="h1">London, in the colours we’ve painted it.</h1>
+      </div>
+      <div>
+        <p class="lede">Every finish in our portfolio, bound into one fan deck. Pick a colour to open the building it came from.</p>
+        <p class="caveat">Colours sampled from site photos, not from the tins. Maker names and references TBC with Hugh Anthony.</p>
+      </div>
+    </section>
+    <div class="spine" id="spine" aria-hidden="true"></div>
+  </div>
+
+  <section class="archive" id="archive" aria-label="Swatch book">
+    <div class="wrap">
+      <div class="deckwrap">
+        <p class="eyebrow">Swatch book · <span id="count">10</span> finishes · light to dark</p>
+        <div class="deck" id="deck" role="group" aria-label="Fan deck of finishes. Use the arrow keys to move between colours."></div>
+        <p class="deckhint" id="deckhint">Tap a blade · ← → to leaf through</p>
+        <p class="note"><b>Why:</b> the paint chips become the way in. A fan deck is the object a specifier already holds in meetings, and every blade here is a real job, so the colour range doubles as the project list.</p>
+      </div>
+      <div>
+        <article class="card" id="card" aria-live="polite"></article>
+        <p class="note"><b>Why:</b> the page takes on the finish you pick, so you see the colour at room scale rather than as a 28px chip. Each finish has its own link, so “this cream, on that terrace” can be sent to a client.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mapsec" aria-labelledby="maph">
+    <div class="wrap">
+      <div class="head2">
+        <div>
+          <p class="eyebrow">The map · coloured by façade</p>
+          <h2 id="maph">Where the colours are.</h2>
+        </div>
+        <p>Each dot is filled with the finishes we left on that building. Most of the archive sits within a mile of Trafalgar Square.</p>
+      </div>
+      <div class="mapgrid">
+        <div>
+          <figure class="map" style="margin:0">
+            <svg id="map" viewBox="0 0 600 460" role="group" aria-label="Schematic map of central London with the Thames, the royal parks and dots for each building, coloured by its finish"></svg>
+            <figcaption class="maptag"><span>Schematic · positions approximate</span><span>Central London</span></figcaption>
+          </figure>
+          <p class="note"><b>Why:</b> a main contractor reads “they have worked on my street”. The map is drawn rather than tiled, so it stays light and in the site’s own hand; the live version could plot every job the client is happy to name.</p>
+        </div>
+        <div class="index">
+          <h3>Central London</h3>
+          <ol id="idx-central"></ol>
+          <h3>Elsewhere</h3>
+          <ol id="idx-else"></ol>
+          <a class="more back" href="#archive">Back to the swatch book</a>
+          <p class="note"><b>Refs:</b> the live archive would carry the maker and reference for each finish (Keim, Farrow &amp; Ball, Dulux Heritage), which is exactly what a conservation officer or specifier searches for.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap" aria-hidden="true"><div class="railings on-green"></div></div>
+  <section class="band">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Enquiries &amp; tenders</p>
+        <h2>Add your building’s colour.</h2>
+        <p>Send the drawings or specification and we will come back with a price and programme. Colour matching and sample panels on request.</p>
+      </div>
+      <div class="direct" style="margin-top:0">
+        <div><small>Office · Mon–Fri 8.30–5.30</small><b>020 8855 4555</b></div>
+        <div><small>Email</small><b>info@hughanthony.co.uk</b></div>
+        <a class="btn" href="index.html#enquire">Send an enquiry</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Hugh Anthony Interiors Ltd</b>Family owned and run since 2000. Specialist painting, decorating and window restoration for London and the South East.</div>
+    <div><b>Office</b><address>Suite 32, Press House<br>Crest View Drive<br>Petts Wood, Orpington<br>Kent BR5 1FE</address></div>
+    <div><b>Contact</b>020 8855 4555<br>info@hughanthony.co.uk<br>Visits by appointment</div>
+    <div><b>Site</b><a href="index.html#projects">Projects</a><br><a href="index.html#methods">Specialist methods</a><br><a href="index.html#contractors">For contractors</a></div>
+    <div class="legal"><span>© 2026 Hugh Anthony Interiors Ltd</span><span>Registered in England no. 3979960</span><span>Terms</span><span>Privacy</span></div>
+  </div>
+</footer>
+
+<script>
+// ===========================================================================
+// The archive: buildings, and the finishes sampled from them (same chips as
+// the project cards and the Stornoway case study). Map x/y are in a 600×460
+// schematic of central London, roughly to scale (x ≈ lon, y ≈ lat).
+// ===========================================================================
+const B = {
+  embassy: { name: 'Portuguese Embassy', where: 'Belgravia · SW1', x: 79, y: 283, lab: [79, 314, 'middle'],
+    img: 'portuguese-embassy.jpg', alt: 'The Portuguese Embassy, a white stucco corner building in Belgravia',
+    desc: 'External redecoration of the façade and windows, with carpentry repairs to sash windows as required.',
+    spec: [['Scope', 'Façade · windows · sash repairs'], ['Sector', 'Embassy &amp; chancery']] },
+  grosvenor: { name: 'Grosvenor Place', where: 'Belgravia · SW1', x: 122, y: 268, lab: [140, 274, 'start'],
+    img: 'grosvenor-place.jpg', alt: 'Grosvenor Place, a white stucco terrace with columned porches and first-floor balconies',
+    desc: 'External redecoration of the façade, with sign writing to the columns.',
+    spec: [['Scope', 'Façade · column sign writing'], ['Sector', 'Listed buildings']] },
+  stornoway: { name: 'Stornoway House', where: 'St James’s · SW1', x: 200, y: 219, lab: [216, 214, 'start'], link: 'stornoway-house.html',
+    img: 'stornoway-house.jpg', alt: 'Stornoway House, a white stucco Regency building with balconies, after external redecoration',
+    desc: 'Façade redecoration, sash window carpentry repairs, new terrace decking and refurbished railings.',
+    spec: [['Scope', 'Façade · sashes · decking · railings'], ['Sector', 'Listed buildings']] },
+  albany: { name: 'The Albany', where: 'Piccadilly · W1', x: 196, y: 168, lab: [180, 160, 'end'],
+    img: 'the-albany.jpg', alt: 'The Albany, a Georgian black-brick façade with white sash windows and a lit entrance',
+    desc: 'External redecoration of the façade, carpentry repairs and glass replacement to the sash windows.',
+    spec: [['Scope', 'Façade · sash repairs · reglazing'], ['Sector', 'Listed buildings']] },
+  vestry: { name: 'Vestry Hall', where: 'St Martin-in-the-Fields · WC2', x: 285, y: 169, lab: [296, 150, 'start'],
+    img: 'vestry-hall.jpg', alt: 'Vestry Hall at St Martin-in-the-Fields, a pale stone façade',
+    desc: 'External redecoration of the façade in mineral silicate paint.',
+    spec: [['System', 'Keim Mineral Paints'], ['Sector', 'Churches']] },
+  holborn: { name: 'Holborn Bars', where: 'Holborn · EC1', x: 414, y: 62, lab: [432, 68, 'start'], pos: '72% 50%',
+    img: 'holborn-bars.jpg', alt: 'Holborn Bars, Alfred Waterhouse’s red terracotta former Prudential Assurance building, with a carved oriel bay above Holborn',
+    desc: 'Alfred Waterhouse’s red terracotta former Prudential Assurance building, Grade II* listed. Scope to confirm with Hugh Anthony.',
+    spec: [['Scope', 'TBC'], ['Sector', 'Listed offices']] },
+  berkshire: { name: 'Berkshire College of Agriculture', where: 'Berkshire · location TBC', away: true,
+    img: 'berkshire-college.jpg', alt: 'Panelled room with blue-green wall panels and a white pedimented door',
+    desc: 'Internal redecoration of panelled walls and ceiling to the Jacob Bancks Room.',
+    spec: [['Scope', 'Panelling · ceiling'], ['Sector', 'Schools &amp; colleges']] },
+  trinity: { name: 'Trinity Wharf', where: 'Location TBC', away: true,
+    img: 'trinity-wharf.jpg', alt: 'Communal corridor finished in a patterned fabric-backed wallcovering',
+    desc: 'Internal redecoration and fabric-backed vinyl wallcovering to the communal areas of five buildings.',
+    spec: [['Scope', '5 buildings · communal areas'], ['Sector', 'Residential blocks']] },
+};
+const F = [
+  { id: 'embassy-stucco', short: 'Off-white', b: 'embassy', name: 'Stucco off-white', hex: '#e4dccb' },
+  { id: 'berkshire-panel', short: 'Blue-green', b: 'berkshire', name: 'Panel blue-green', hex: '#6d8a8b' },
+  { id: 'vestry-stone', short: 'Keim stone', b: 'vestry', name: 'Mineral stone', hex: '#c8bba3', on: 'Façade · Keim' },
+  { id: 'trinity-grey', short: 'Grey', b: 'trinity', name: 'Wallcovering grey', hex: '#a39e94' },
+  { id: 'stornoway-stucco', short: 'Stucco', b: 'stornoway', name: 'Stucco', hex: '#ebe7de', on: 'Façade' },
+  { id: 'stornoway-sash', short: 'Sashes', b: 'stornoway', name: 'Sashes', hex: '#f4f3ef', on: 'Sash windows', img: 'stornoway-terrace.jpg', alt: 'The terrace and sash windows of Stornoway House after redecoration' },
+  { id: 'stornoway-door', short: 'Door black', b: 'stornoway', name: 'Door &amp; railings', hex: '#232a2e', on: 'Entrance door · railings', img: 'stornoway-door.jpg', alt: 'Arched entrance door of Stornoway House with new railings' },
+  { id: 'grosvenor-cream', short: 'Cream', b: 'grosvenor', name: 'Stucco cream', hex: '#ebe6da' },
+  { id: 'albany-sash', short: 'Sash white', b: 'albany', name: 'Sash white', hex: '#f1efe8' },
+  { id: 'holborn-terracotta', short: 'Terracotta', b: 'holborn', name: 'Waterhouse terracotta', hex: '#a4513b' },
+];
+
+// Light to dark, like a real deck; ink flips on the dark blades.
+const lum = hex => {
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+  return .2126 * r + .7152 * g + .0722 * b;
+};
+F.forEach(f => { f.L = lum(f.hex); f.ink = f.L > .3 ? '#1b2220' : '#f4f2ec'; });
+F.sort((a, b) => b.L - a.L);
+F.forEach((f, i) => f.no = String(i + 1).padStart(2, '0'));
+const byId = Object.fromEntries(F.map(f => [f.id, f]));
+const finishesOf = b => F.filter(f => f.b === b);
+const plain = s => s.replace(/&amp;/g, '&');
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+const root = document.documentElement;
+
+document.getElementById('count').textContent = F.length;
+$('spine').innerHTML = F.map(f => `<i style="--c:${f.hex}" data-id="${f.id}"></i>`).join('');
+
+// ===========================================================================
+// The fan deck. Blades pivot on a brass rivet; closed they sit stacked,
+// and they fan open the first time the deck comes into view.
+// ===========================================================================
+const deck = $('deck'), SPREAD = 60;
+const openA = i => -SPREAD + (2 * SPREAD) * i / (F.length - 1);
+const closedA = i => -4 + i * .8;
+deck.innerHTML = F.map((f, i) => `<button class="blade" type="button" data-id="${f.id}" aria-pressed="false" tabindex="${i ? -1 : 0}"
+  aria-label="${f.no}, ${plain(f.name)}, ${plain(B[f.b].name)}" style="--c:${f.hex};--ink:${f.ink};--a:${closedA(i)}deg;z-index:${i + 1}">
+  <span class="sw"></span><span class="no">${f.no}</span><span class="nm">${f.short}</span><span class="tab">HA</span></button>`).join('') + '<span class="rivet" aria-hidden="true"></span>';
+const blades = [...deck.querySelectorAll('.blade')];
+
+let opened = false;
+function openFan() {
+  if (opened) return; opened = true;
+  blades.forEach((el, i) => {
+    el.style.setProperty('--d', reduce ? '0s' : `${i * 45}ms`);
+    el.style.setProperty('--a', `${openA(i)}deg`);
+  });
+  // Drop the stagger once open so hover and selection respond at once.
+  setTimeout(() => blades.forEach(el => el.style.removeProperty('--d')), reduce ? 0 : 1100);
+}
+if (reduce || !('IntersectionObserver' in window)) openFan();
+else new IntersectionObserver((es, ob) => { if (es.some(e => e.isIntersecting)) { setTimeout(openFan, 250); ob.disconnect(); } }, { threshold: .35 }).observe(deck);
+
+deck.addEventListener('click', e => { const b = e.target.closest('.blade'); if (b) { openFan(); select(b.dataset.id); } });
+deck.addEventListener('keydown', e => {
+  const i = blades.indexOf(document.activeElement); if (i < 0) return;
+  const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+  const to = e.key === 'Home' ? 0 : e.key === 'End' ? blades.length - 1 : step ? (i + step + blades.length) % blades.length : -1;
+  if (to < 0) return;
+  e.preventDefault(); openFan();
+  blades[to].focus(); select(blades[to].dataset.id);
+});
+
+// ===========================================================================
+// The map: Thames, parks, a few streets for bearings, and a dot per building
+// cut into wedges, one for each finish we left on it.
+// ===========================================================================
+const wedge = (cx, cy, r, a0, a1) => {
+  const p = a => [cx + r * Math.sin(a), cy - r * Math.cos(a)].map(v => v.toFixed(1)).join(',');
+  return `M${cx},${cy}L${p(a0)}A${r},${r} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${p(a1)}Z`;
+};
+const pie = (b, cx, cy, r) => {
+  const fs = finishesOf(b);
+  if (fs.length === 1) return `<circle class="w" cx="${cx}" cy="${cy}" r="${r}" fill="${fs[0].hex}"/>`;
+  return fs.map((f, i) => `<path class="w" d="${wedge(cx, cy, r, i / fs.length * 2 * Math.PI, (i + 1) / fs.length * 2 * Math.PI)}" fill="${f.hex}"/>`).join('');
+};
+const central = Object.keys(B).filter(k => !B[k].away), away = Object.keys(B).filter(k => B[k].away);
+$('map').innerHTML = `
+  <path class="park" d="M-10,112L58,112L80,238L-10,244Z"/>
+  <path class="park" d="M150,254L161,198L195,190L191,242Z"/>
+  <path class="park" d="M206,240Q240,228 281,234L283,262Q242,277 208,267Z"/>
+  <path class="road" d="M45,120L259,79L414,62L470,52"/>
+  <path class="road" d="M97,244L227,158L215,30"/>
+  <path class="road" d="M97,244L158,322"/>
+  <path class="road" d="M176,260L274,195L285,175L370,130L430,124"/>
+  <path class="river" d="M246,472C268,440 302,382 312,340S327,250 326,205S346,172 382,168S520,157 612,190"/>
+  <text class="dist" x="96" y="398">SW1</text>
+  <text class="dist" x="70" y="62">W1</text>
+  <text class="dist" x="318" y="104">WC2</text>
+  <text class="dist" x="482" y="44">EC1</text>
+  <text class="dist" x="478" y="128">EC4</text>
+  <text class="dist" x="420" y="318">SE1</text>
+  <text class="lm" x="8" y="214">HYDE PARK</text>
+  <text class="lm" x="172" y="244" text-anchor="middle">GREEN PARK</text>
+  <text class="lm" x="244" y="256" text-anchor="middle">ST JAMES’S PARK</text>
+  <text class="lm" x="356" y="232" transform="rotate(-8 356 232)">THAMES</text>
+  <g transform="translate(540,400)" aria-hidden="true"><path class="scale" d="M0,0V6H54V0M27,3V6"/><text class="scale-t" x="27" y="24" text-anchor="middle">500 m</text>
+    <text class="scale-t" x="27" y="-26" text-anchor="middle">N</text><path class="scale" d="M27,-22V-8M22,-16L27,-22L32,-16"/></g>
+  ${central.map(k => { const b = B[k], [lx, ly, an] = b.lab; return `<g class="pin" data-b="${k}" tabindex="0" role="button" aria-label="${plain(b.name)}, ${plain(b.where)}">
+    <circle class="ring2" cx="${b.x}" cy="${b.y}" r="16"/>${pie(k, b.x, b.y, 12)}<circle class="ring" cx="${b.x}" cy="${b.y}" r="17"/>
+    <text x="${lx}" y="${ly}" text-anchor="${an}">${b.name}</text></g>`; }).join('')}`;
+
+const row = k => { const b = B[k], fs = finishesOf(k); return `<li><button type="button" data-b="${k}" aria-current="false">
+  <svg viewBox="0 0 26 26" aria-hidden="true">${pie(k, 13, 13, 12)}</svg>
+  <span><b>${b.name}</b><small>${b.where}</small></span><span class="k">${fs.map(f => f.no).join(' · ')}</span></button></li>`; };
+$('idx-central').innerHTML = central.map(row).join('');
+$('idx-else').innerHTML = away.map(row).join('');
+
+const pickBuilding = k => { const cur = state && byId[state]; select(cur && cur.b === k ? cur.id : finishesOf(k)[0].id); };
+$('map').addEventListener('click', e => { const p = e.target.closest('.pin'); if (p) pickBuilding(p.dataset.b); });
+$('map').addEventListener('keydown', e => { const p = e.target.closest('.pin'); if (p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickBuilding(p.dataset.b); } });
+document.querySelector('.index').addEventListener('click', e => { const b = e.target.closest('button[data-b]'); if (b) pickBuilding(b.dataset.b); });
+
+// ===========================================================================
+// Selection: lift the blade, fill the card, tint the page, sync the map.
+// ===========================================================================
+let state = null;
+const card = $('card');
+function emptyCard() {
+  card.innerHTML = `<div class="empty"><p class="eyebrow">${F.length} finishes · ${Object.keys(B).length} buildings</p>
+    <h2>Pick a colour.</h2>
+    <p>Each blade is a finish we have put on a real building. Choose one and the building opens here, and the page takes on its colour.</p>
+    <div class="fanlet" aria-hidden="true">${F.map(f => `<i style="--c:${f.hex}"></i>`).join('')}</div></div>`;
+}
+function select(id, { push = true } = {}) {
+  const f = byId[id]; if (!f) return;
+  state = id;
+  const b = B[f.b], fs = finishesOf(f.b);
+  root.style.setProperty('--accent', f.hex);
+  root.style.setProperty('--accent-ink', f.ink);
+  blades.forEach(el => {
+    const on = el.dataset.id === id;
+    el.setAttribute('aria-pressed', on);
+    el.tabIndex = on ? 0 : -1;
+  });
+  $('deckhint').innerHTML = `<b>${f.no} · ${f.name}</b> · ${b.name}`;
+  document.querySelectorAll('#spine i').forEach(el => el.classList.toggle('on', el.dataset.id === id));
+  document.querySelectorAll('.pin').forEach(el => el.classList.toggle('on', el.dataset.b === f.b));
+  document.querySelectorAll('.index button').forEach(el => el.setAttribute('aria-current', el.dataset.b === f.b));
+  const img = f.img || b.img, alt = f.alt || b.alt;
+  card.innerHTML = `
+    <figure><img src="img/${img}" alt="${alt}" width="1200" height="800"${b.pos && !f.img ? ` style="object-position:${b.pos}"` : ''}>
+      <div class="sample" aria-hidden="true"><i></i><b>HA·${f.no}</b><small>${f.hex.toUpperCase()}</small></div></figure>
+    <div class="body">
+      <p class="eyebrow">No. ${f.no} · ${b.where}</p>
+      <h2>${b.name}</h2>
+      <p class="desc">${b.desc}</p>
+      <dl class="spec">${b.spec.map(([t, d]) => `<dt>${t}</dt><dd>${d}${d === 'TBC' ? ' <span class="tbc">CONFIRM</span>' : ''}</dd>`).join('')}
+        <dt>Finish</dt><dd>${f.name}${f.on ? ` · ${f.on}` : ''}</dd></dl>
+      <div class="chips">${fs.map(x => `<button type="button" class="chip pick" data-id="${x.id}" aria-pressed="${x.id === id}"><i style="--c:${x.hex}"></i><span>${x.name}<em>Sampled from photo · ref TBC</em></span></button>`).join('')}</div>
+      <div class="acts">
+        ${b.link ? `<a class="btn accent" href="${b.link}">Read the case study</a>` : `<span class="tbc">CASE STUDY TO FOLLOW</span>`}
+        ${b.away ? '' : `<a class="more" href="#maph">Find it on the map</a>`}
+        <button class="more" type="button" id="copy" style="background:none;border:0;padding:0;color:inherit;cursor:pointer">Copy link to this colour</button>
+        <span class="copied" id="copied" hidden>Copied</span>
+      </div>
+    </div>`;
+  if (push) history.replaceState(null, '', `#f=${id}`);
+}
+card.addEventListener('click', e => {
+  const c = e.target.closest('.chip.pick'); if (c) { select(c.dataset.id); return; }
+  if (e.target.id === 'copy') {
+    const done = () => { $('copied').hidden = false; setTimeout(() => { const el = $('copied'); if (el) el.hidden = true; }, 1600); };
+    (navigator.clipboard?.writeText(location.href) || Promise.reject()).then(done, done);
+  }
+});
+
+const fromHash = () => { const m = location.hash.match(/^#f=([\w-]+)/); return m && byId[m[1]] ? m[1] : null; };
+const start = fromHash();
+if (start) { openFan(); select(start, { push: false }); } else emptyCard();
+addEventListener('hashchange', () => { const h = fromHash(); if (h && h !== state) { openFan(); select(h, { push: false }); } });
+
+// In-page jumps scroll without overwriting the shareable #f= hash.
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const el = document.querySelector(a.getAttribute('href')); if (!el) return;
+  e.preventDefault();
+  el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+});
+
+</script>
+</body>
+</html>

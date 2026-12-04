@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Scrape back through two hundred years of paint on a London stucco front, and see why the next coat has to breathe.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hugh Anthony">
+<meta property="og:url" content="https://hugh-anthony.empty-union-f39d.workers.dev/stratigraphy">
+<meta property="og:title" content="Paint stratigraphy · Hugh Anthony">
+<meta property="og:description" content="Scrape back through two hundred years of paint on a London stucco front, and see why the next coat has to breathe.">
+<meta property="og:image" content="https://hugh-anthony.empty-union-f39d.workers.dev/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stornoway House beside the Hugh Anthony name and the line: Redecoration for London's historic and listed buildings.">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Paint Stratigraphy · Hugh Anthony</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+:root { padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px) }
+body { margin: 0 }
+[hidden] { display: none !important }
+
+/* Microscope slide: always dark, like resin under a lens */
+:root { --slide: #0e1211; --slide-fg: #eef0ec; --slide-mute: #93a5a2; --slide-rule: #33403d; --vapour: #86c3d6 }
+
+.crumbs { font: 400 var(--s-xs)/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--slate); display: flex; align-items: center; gap: 10px; padding-top: clamp(28px, 4vw, 48px) }
+.crumbs a { text-decoration: none }
+.crumbs a:hover { color: var(--railing) }
+.lab { margin-left: auto; color: var(--gold); border: 1px dashed var(--gold); padding: 5px 8px; letter-spacing: .14em }
+
+/* ---------- Intro + scrape ---------- */
+.intro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px clamp(28px, 5vw, 72px); align-items: center; padding-block: 24px clamp(48px, 7vw, 88px) }
+.intro h1 { font-size: var(--s-xxl); line-height: 1.04; margin-top: 16px }
+.intro .lede { font-size: var(--s-lg); line-height: 1.45; color: var(--slate); margin-top: 22px; max-width: 34ch }
+.caveat { font: 400 var(--s-xs)/1.55 var(--mono); color: var(--slate); border-left: 2px solid var(--gold); padding-left: 12px; margin-top: 28px; max-width: 48ch }
+@media (max-width: 860px) { .intro { grid-template-columns: minmax(0, 1fr) } }
+
+.scrape { margin: 0 }
+.wall { position: relative; aspect-ratio: 4 / 3; background: #eeece5; box-shadow: 0 0 0 1px var(--rule); cursor: crosshair; touch-action: none; overflow: hidden }
+.wall canvas { display: block; width: 100%; height: 100% }
+.hint { position: absolute; left: 0; bottom: 0; background: var(--stucco); padding: 10px 14px 0 0; font: 500 .8125rem/1.3 var(--body); color: var(--railing); display: flex; gap: 10px; align-items: center; pointer-events: none; transition: opacity .5s ease, translate .5s ease }
+.hint svg { flex: none }
+.wall.used .hint { opacity: 0; translate: 0 8px }
+
+.readout { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 12px; min-height: 44px }
+.under { font: 400 var(--s-xs)/1.4 var(--mono); color: var(--slate) }
+.under b { font-weight: 500; color: var(--railing) }
+.reset { font: 600 .8125rem/1 var(--body); padding: 10px 14px; border: 1px solid var(--rule); background: none; color: var(--railing); cursor: pointer; white-space: nowrap }
+.reset:hover { border-color: var(--railing) }
+
+.strata { margin-top: 8px }
+.strata .ends { display: flex; justify-content: space-between; font: 500 .625rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--slate); margin-bottom: 8px }
+.strata ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px }
+.strata li { display: grid; gap: 6px }
+.strata i { display: block; height: 30px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .1);
+  background: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, var(--slate) 22%, transparent) 5px 6px), var(--stone);
+  transition: background-color .5s ease }
+.strata li.found i { background: var(--c) }
+.strata li.here i { box-shadow: inset 0 0 0 1px rgb(0 0 0 / .1), 0 0 0 2px var(--railing) }
+.strata span { font: 400 .625rem/1.2 var(--mono); color: var(--slate); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.strata li.found span { color: var(--railing) }
+@media (max-width: 520px) { .strata ol { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 10px } }
+
+/* ---------- Read the section ---------- */
+.read { padding-block: clamp(56px, 8vw, 104px) 0; border-top: 1px solid var(--rule) }
+.scrolly { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0 clamp(28px, 5vw, 72px); align-items: start }
+
+.slide { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 88px); height: min(calc(100vh - 112px), 860px); margin: 0; background: var(--slide); color: var(--slide-fg); overflow: hidden; isolation: isolate }
+.sec { display: block; width: 100%; height: 100% }
+.cam { transform-origin: 0 0; transform-box: view-box; transition: transform 1.2s cubic-bezier(.3, .7, .2, 1) }
+.sec .ly { transition: opacity .8s ease }
+.sec:not([data-focus="all"]) .ly:not(.on) { opacity: .22 }
+.strip { transition: transform 1.5s cubic-bezier(.5, 0, .2, 1), opacity 1.1s ease .2s }
+.sec[data-phase="stripped"] .strip, .sec[data-phase="renewed"] .strip { transform: translateY(-330px); opacity: 0 }
+.new > g { transform: translateY(-240px); opacity: 0; transition: transform 1.1s cubic-bezier(.2, .8, .2, 1), opacity .6s ease }
+.sec[data-phase="renewed"] .new > g { transform: none; opacity: 1 }
+.sec[data-phase="renewed"] .new > g:nth-child(2) { transition-delay: .35s }
+.sec[data-phase="renewed"] .new > g:nth-child(3) { transition-delay: .7s }
+.bl { transform: scale(0); transform-box: fill-box; transform-origin: 50% 100%; transition: transform 1.2s cubic-bezier(.3, .7, .2, 1) }
+.sec[data-phase="diag"] .bl { transform: scale(1) }
+.sec[data-phase="diag"] .bl:nth-child(even) { transition-delay: .3s }
+.vap circle { fill: var(--vapour) }
+.damp { opacity: 0; transition: opacity 1.2s ease }
+.sec[data-phase="diag"] .damp { opacity: 1 }
+
+.hud { position: absolute; inset: 0; pointer-events: none; font: 400 .6875rem/1.3 var(--mono); letter-spacing: .06em; color: var(--slide-mute) }
+.hud .meta { position: absolute; top: 14px; left: 16px; right: 16px; display: flex; justify-content: space-between; gap: 16px; text-transform: uppercase; letter-spacing: .12em; font-size: .625rem }
+.hud .scale { position: absolute; left: 16px; bottom: 16px; display: grid; gap: 6px }
+.hud .scale i { display: block; height: 4px; background: var(--slide-fg); width: var(--w, 60px); transition: width 1.2s cubic-bezier(.3, .7, .2, 1) }
+.tag { position: absolute; right: 16px; top: var(--y, 50%); translate: 0 -50%; display: grid; gap: 3px; max-width: 46%; padding: 9px 12px; background: color-mix(in srgb, var(--slide) 84%, transparent); border: 1px solid var(--slide-rule); color: var(--slide-fg); transition: top 1.2s cubic-bezier(.3, .7, .2, 1), opacity .4s ease; backdrop-filter: blur(4px) }
+.tag::before { content: ""; position: absolute; right: 100%; top: 50%; width: 32px; height: 1px; background: var(--slide-fg); opacity: .7 }
+.tag b { font: 400 1.05rem/1.15 var(--display); letter-spacing: .01em }
+.tag span { color: var(--slide-mute) }
+.tag.off { opacity: 0 }
+.mini { position: absolute; left: 16px; top: 50%; translate: 0 -50%; width: 10px; height: 44%; display: flex; flex-direction: column; gap: 2px }
+.mini i { display: block; background: var(--c); opacity: .45; transition: opacity .4s ease, flex-grow .9s ease, outline-color .4s }
+.mini i.on { opacity: 1; outline: 1px solid var(--slide-fg); outline-offset: 2px }
+.mini i.gone { flex-grow: 0 !important; opacity: 0 }
+
+.steps { padding-block: 12vh 38vh }
+.step { min-height: 78vh; display: grid; align-content: center; gap: 12px; max-width: 42ch; opacity: .3; transition: opacity .5s ease }
+.step.on { opacity: 1 }
+.step h3 { font-size: 1.625rem; line-height: 1.15 }
+.step p { color: var(--slate); line-height: 1.65 }
+.step p.eyebrow { color: var(--slate); line-height: 1.2 }
+.u { text-transform: none; letter-spacing: .04em }
+.step .chips { margin-top: 6px; display: grid; gap: 8px }
+.step .btn { justify-self: start; margin-top: 10px }
+
+@media (max-width: 860px) {
+  .scrolly { grid-template-columns: minmax(0, 1fr) }
+  .slide { top: calc(env(safe-area-inset-top, 0px) + 64px); height: 52svh; z-index: 2; margin-inline: -16px }
+  .steps { padding-block: 6vh 30vh; position: relative; z-index: 1 }
+  .step { min-height: 64vh; align-content: end; padding-bottom: 6vh }
+  .tag { max-width: 58% }
+}
+@media (max-width: 700px) { .slide { margin-inline: -16px } }
+@media (min-width: 700px) and (max-width: 860px) { .slide { margin-inline: -32px } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cam, .strip, .new > g, .bl, .tag, .hud .scale i, .mini i, .step, .hint { transition: none !important }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Hugh Anthony home"><span class="mono" aria-hidden="true">HA</span><span class="wm"><b>Hugh Anthony</b><small>Interiors &amp; Exteriors · Est. 2000</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#methods" aria-current="page" style="color:var(--railing)">Specialist methods</a>
+      <a href="index.html#contractors">For contractors</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#enquire">Contact</a>
+    </nav>
+    <a class="phone" href="tel:02088554555">020 8855 4555</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html#methods">Specialist methods</a><span aria-hidden="true">/</span><span>Paint stratigraphy</span><span class="lab">Lab · experiment</span></nav>
+
+    <section class="intro" aria-labelledby="h1">
+      <div>
+        <p class="eyebrow">External redecoration · historic stucco</p>
+        <h1 id="h1">Every façade is a record of everyone who has painted it.</h1>
+        <p class="lede">Before we specify a coating for a historic building, we find out what is already on it. Take a scrape and see what a typical London stucco front is hiding.</p>
+        <p class="caveat">Illustrative: a typical sequence for a Regency stucco front, not an analysis of a Hugh Anthony project. Dates, coats and thicknesses to replace with a real report.</p>
+        <p class="note"><b>Why:</b> specialist contractors are hired for judgement, not just labour. Scraping back through the coats makes that judgement tangible in a few seconds, and it is something no general decorator’s site could show. Copy assumes Hugh Anthony test or commission paint analysis on heritage jobs: <b>confirm</b>.</p>
+      </div>
+
+      <figure class="scrape">
+        <div class="wall" id="wall">
+          <canvas id="wallcv" aria-label="A painted stucco wall. Drag across it to scrape back through two hundred years of paint." role="img"></canvas>
+          <p class="hint"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l7-7"/><path d="M10 14l8.5-8.5a2.1 2.1 0 0 1 3 3L13 17z"/><path d="M8 12l4 4"/></svg>Drag across the wall to scrape back</p>
+        </div>
+        <div class="readout">
+          <p class="under" id="under" aria-live="polite">Surface: <b>c.2005 acrylic masonry paint</b></p>
+          <button class="reset" id="reset" type="button">Fresh wall</button>
+        </div>
+        <div class="strata">
+          <div class="ends" aria-hidden="true"><span>Surface</span><span>Stucco</span></div>
+          <ol id="strata" aria-label="Layers found so far"></ol>
+        </div>
+      </figure>
+    </section>
+  </div>
+
+  <section class="read" aria-labelledby="read-h">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="eyebrow">Under the microscope</p>
+          <h2 id="read-h">Two hundred years in a quarter of a millimetre</h2>
+        </div>
+        <p>A paint sample, mounted on edge and polished. Scroll to read it from the surface down, the way a conservator does, and see what it means for the next coat.</p>
+      </div>
+      <p class="note" style="margin-top:-24px;margin-bottom:32px"><b>Why:</b> the section turns the firm’s method into a story with a villain (the 1970s plastic paint) and a fix. Any real case study where a paint analysis was done could carry its own section, drawn from the conservator’s report.</p>
+
+      <div class="scrolly">
+        <figure class="slide" id="slide" aria-label="Cross-section of a paint sample: seven coats over Roman cement stucco, with grime lines between them.">
+          <svg class="sec" id="sec" viewBox="0 0 640 800" data-phase="intact" data-focus="all" aria-hidden="true"></svg>
+          <div class="hud" aria-hidden="true">
+            <div class="meta"><span>Sample 014 · cornice, first floor</span><span>Cross-polarised · illustrative</span></div>
+            <div class="mini" id="mini"></div>
+            <p class="tag off" id="tag"><b></b><span></span></p>
+            <div class="scale" id="scale"><i></i><span>50 µm</span></div>
+          </div>
+        </figure>
+
+        <div class="steps" id="steps">
+          <article class="step" data-focus="all" data-phase="intact">
+            <p class="eyebrow">Sample 014</p>
+            <h3>Seven coats, two hundred years</h3>
+            <p>This sliver was cut from a first-floor cornice and polished on edge. Each band is one redecoration. The dark lines between them are the soot and grime that settled before the next painter came along.</p>
+          </article>
+          <article class="step" data-focus="a2005" data-phase="intact">
+            <p class="eyebrow">c.2005 · 30 <span class="u">µm</span></p>
+            <h3>Acrylic masonry paint</h3>
+            <p>The most recent coat, applied straight over the one below without anyone checking what was there. It looked fine from the street for a few years.</p>
+          </article>
+          <article class="step" data-focus="a1975" data-phase="intact">
+            <p class="eyebrow">c.1975 · 70 <span class="u">µm</span></p>
+            <h3>Textured acrylic</h3>
+            <p>The thickest layer in the sample, sold at the time as maintenance-free. It is effectively plastic: it keeps the rain out, and it keeps the water already in the wall from getting out.</p>
+          </article>
+          <article class="step" data-focus="o1955" data-phase="intact">
+            <p class="eyebrow">c.1955 · 26 <span class="u">µm</span></p>
+            <h3>Oil paint, cream</h3>
+            <p>A post-war redecoration in oil, probably still lead-based. Thin and well bonded to the coat beneath: a sound layer worth keeping.</p>
+          </article>
+          <article class="step" data-focus="l1910" data-phase="intact">
+            <p class="eyebrow">c.1910 · 24 <span class="u">µm</span></p>
+            <h3>Lead oil, pale stone</h3>
+            <p>Look at the black band on top of it: around forty years of coal smoke, through two wars, before anyone painted again. The grime lines above it are thinner. That is the Clean Air Act, visible in a wall.</p>
+          </article>
+          <article class="step" data-focus="l1880" data-phase="intact">
+            <p class="eyebrow">c.1880 · 30 <span class="u">µm</span></p>
+            <h3>Lead oil, dark stone</h3>
+            <p>A darker stone colour, more forgiving in a sooty city. Lead white was the base of exterior oil paint for most of this building’s life, which is why any removal is done under lead-safe controls.</p>
+          </article>
+          <article class="step" data-focus="o1840" data-phase="intact">
+            <p class="eyebrow">c.1840 · 32 <span class="u">µm</span></p>
+            <h3>Sanded oil paint</h3>
+            <p>Sand was cast onto the wet paint to give the stucco the texture of real stone. You can see the grains caught in the layer.</p>
+          </article>
+          <article class="step" data-focus="w1825" data-phase="intact">
+            <p class="eyebrow">c.1825 · 40 <span class="u">µm</span></p>
+            <h3>Limewash, stone tint</h3>
+            <p>The first finish: a breathable limewash tinted to pass for Bath stone, over joints scored into the stucco to look like ashlar blocks.</p>
+          </article>
+          <article class="step" data-focus="sub" data-phase="intact">
+            <p class="eyebrow">1820s · substrate</p>
+            <h3>Roman cement stucco</h3>
+            <p>A quick-setting cement made from burnt clay nodules. It is brown, which is why it was always painted, and like the wall behind it, it needs to breathe.</p>
+          </article>
+          <article class="step" data-focus="all" data-phase="diag">
+            <p class="eyebrow">What the section tells us</p>
+            <h3>The wall can’t dry out</h3>
+            <p>Water gets into a wall through cracks, copings and the ground. Under a hundred microns of acrylic it has nowhere to go, so it collects beneath the plastic coats, blisters them off and carries salts into the stucco. Another coat on top would hide the problem for a few years.</p>
+          </article>
+          <article class="step" data-focus="all" data-phase="stripped">
+            <p class="eyebrow">What we do about it</p>
+            <h3>Take back to a sound base</h3>
+            <p>We remove the acrylic coats under lead-safe controls, down to the oil layers that are still well bonded, and leave the rest of the record in the wall. Stucco repairs come before any paint goes on.</p>
+          </article>
+          <article class="step" data-focus="all" data-phase="renewed">
+            <p class="eyebrow">2026</p>
+            <h3>The next layer is ours</h3>
+            <p>A breathable system chosen to suit what is underneath, so the wall can dry out through the paint. In fifty years, someone will find us in the section.</p>
+            <div class="chips">
+              <p class="chip"><i style="--c:#e8e4d9"></i><span>Mineral primer<em>System and ref TBC</em></span></p>
+              <p class="chip"><i style="--c:#efebe2"></i><span>Two finish coats<em>Colour matched to the c.1840 stone · ref TBC</em></span></p>
+            </div>
+            <a class="btn solid" href="index.html#enquire">Discuss a package</a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap" aria-hidden="true"><div class="railings on-green"></div></div>
+  <section class="band">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Enquiries &amp; tenders</p>
+        <h2>Got a building with a past?</h2>
+        <p>Send the drawings, the specification and any paint analysis you have, and we will come back with a price and programme.</p>
+      </div>
+      <div class="direct" style="margin-top:0">
+        <div><small>Office · Mon–Fri 8.30–5.30</small><b>020 8855 4555</b></div>
+        <div><small>Email</small><b>info@hughanthony.co.uk</b></div>
+        <a class="btn" href="index.html#enquire">Send an enquiry</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Hugh Anthony Interiors Ltd</b>Family owned and run since 2000. Specialist painting, decorating and window restoration for London and the South East.</div>
+    <div><b>Office</b><address>Suite 32, Press House<br>Crest View Drive<br>Petts Wood, Orpington<br>Kent BR5 1FE</address></div>
+    <div><b>Contact</b>020 8855 4555<br>info@hughanthony.co.uk<br>Visits by appointment</div>
+    <div><b>Site</b><a href="index.html#projects">Projects</a><br><a href="index.html#methods">Specialist methods</a><br><a href="index.html#contractors">For contractors</a></div>
+    <div class="legal"><span>© 2026 Hugh Anthony Interiors Ltd</span><span>Registered in England no. 3979960</span><span>Terms</span><span>Privacy</span></div>
+  </div>
+</footer>
+
+<script>
+// ---------------------------------------------------------------------------
+// The paint record, newest coat first. t = thickness (µm); g = grime that
+// settled on top of this coat before the next one went on (µm).
+// ---------------------------------------------------------------------------
+const LAYERS = [
+  { id: 'a2005', date: 'c.2005', name: 'Acrylic masonry paint', c: '#e8e4d8', t: 30, g: 0,  tex: 'acrylic' },
+  { id: 'a1975', date: 'c.1975', name: 'Textured acrylic',      c: '#f8f8f3', t: 70, g: 3,  tex: 'acrylic' },
+  { id: 'o1955', date: 'c.1955', name: 'Oil paint, cream',      c: '#e6d9b8', t: 26, g: 4,  tex: 'oil' },
+  { id: 'l1910', date: 'c.1910', name: 'Lead oil, pale stone',  c: '#d1c4a0', t: 24, g: 13, tex: 'lead' },
+  { id: 'l1880', date: 'c.1880', name: 'Lead oil, dark stone',  c: '#a59877', t: 30, g: 9,  tex: 'lead' },
+  { id: 'o1840', date: 'c.1840', name: 'Sanded oil paint',      c: '#c6b38a', t: 32, g: 5,  tex: 'sand' },
+  { id: 'w1825', date: 'c.1825', name: 'Limewash, stone tint',  c: '#d8cba8', t: 40, g: 2,  tex: 'lime' },
+];
+const SUB = { id: 'sub', date: '1820s', name: 'Roman cement stucco', c: '#8f8169', tex: 'sub' };
+const NEW = [
+  { id: 'n1', date: '2026', name: 'Mineral primer', c: '#e4e0d4', t: 14 },
+  { id: 'n2', date: '2026', name: 'Finish coat',    c: '#ebe7dd', t: 22 },
+  { id: 'n3', date: '2026', name: 'Finish coat',    c: '#f0ece3', t: 22 },
+];
+const ALL = [...LAYERS, SUB];
+const TOPS = []; { let a = 0; LAYERS.forEach(l => { TOPS.push(a); a += l.t; }); TOPS.push(a); }
+const TOTAL = TOPS[LAYERS.length];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Seeded random so the drawing is the same on every visit.
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+
+// ===========================================================================
+// 1. The scrape: a height map of paint removed, drawn as the layer each
+//    point has reached, with grime rings and raking light on the edges.
+// ===========================================================================
+(() => {
+  const box = document.getElementById('wall'), cv = document.getElementById('wallcv'), ctx = cv.getContext('2d');
+  const W = 360, H = 270, N = W * H;
+  cv.width = W; cv.height = H;
+  const rem = new Float32Array(N), eff = new Float32Array(N), lay = new Uint8Array(N);
+  const R = rng(14);
+
+  // Low-frequency noise makes the scraped edges ragged; fine grain gives the paint body.
+  function noise(octs) {
+    const out = new Float32Array(N); let sum = 0;
+    for (const [s, a] of octs) {
+      sum += a;
+      const gw = Math.ceil(W / s) + 2, gh = Math.ceil(H / s) + 2, g = new Float32Array(gw * gh);
+      for (let i = 0; i < g.length; i++) g[i] = R() * 2 - 1;
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        const fx = x / s, fy = y / s, ix = fx | 0, iy = fy | 0;
+        let tx = fx - ix, ty = fy - iy; tx = tx * tx * (3 - 2 * tx); ty = ty * ty * (3 - 2 * ty);
+        const a0 = g[iy * gw + ix], a1 = g[iy * gw + ix + 1], b0 = g[(iy + 1) * gw + ix], b1 = g[(iy + 1) * gw + ix + 1];
+        out[y * W + x] += a * ((a0 + (a1 - a0) * tx) * (1 - ty) + (b0 + (b1 - b0) * tx) * ty);
+      }
+    }
+    for (let i = 0; i < N; i++) out[i] /= sum;
+    return out;
+  }
+  const ragged = noise([[28, 1], [10, .55], [4, .3]]);
+  const body = noise([[6, 1], [2, .7]]);
+  const grain = new Float32Array(N); for (let i = 0; i < N; i++) grain[i] = R();
+
+  // Ashlar joints scored into the stucco, ghosting through every coat.
+  const joint = new Uint8Array(N);
+  const course = 54, block = 120;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const row = Math.floor(y / course), off = row % 2 ? block / 2 : 0;
+    if (y % course === 0 || (x + off) % block === 0) joint[y * W + x] = 1;
+  }
+
+  const COLS = ALL.map(l => hex(l.c)), GRIME = [38, 33, 26], L = LAYERS.length;
+  const TEX = { acrylic: .02, oil: .035, lead: .03, sand: .07, lime: .05, sub: .09 };
+  const AMP = 10;
+  const img = ctx.createImageData(W, H), px = img.data;
+
+  function layerOf(e) { for (let i = 0; i < L; i++) if (e < TOPS[i + 1]) return i; return L; }
+
+  function compute(i) {
+    const r = rem[i];
+    const e = r > 0 ? Math.max(0, r + ragged[i] * AMP * Math.min(1, r / 14)) : 0;
+    eff[i] = e; lay[i] = layerOf(e);
+  }
+  for (let i = 0; i < N; i++) compute(i);
+
+  function draw() {
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const i = y * W + x, k = lay[i], e = eff[i], c = COLS[k], tex = ALL[k].tex;
+      let tone = 1 + body[i] * TEX[tex] + (grain[i] - .5) * TEX[tex] * .8;
+      if (tex === 'sand' && grain[i] > .86) tone -= .1;
+      if (tex === 'sub' && grain[i] > .9) tone -= .16;
+      if (tex === 'lime' && grain[i] > .93) tone += .06;
+      if (tex === 'lead' && grain[i] > .95) tone += .05;
+      if (joint[i]) tone -= .035 + .02 * k;
+      // Raking light from the top left across the scraped steps.
+      const a = (x > 0 && y > 0) ? eff[i - W - 1] : e, b = (x < W - 1 && y < H - 1) ? eff[i + W + 1] : e;
+      let shade = Math.max(-.32, Math.min(.32, (b - a) * -.009));
+      if (x > 0 && lay[i - 1] !== k || y > 0 && lay[i - W] !== k) shade -= .05;
+      // Grime sits on the top of each older coat, so it shows as a ring at the step.
+      let dirt = 0;
+      if (k > 0 && k < L && e > 0) { const d = e - TOPS[k], g = LAYERS[k].g; if (d < g) dirt = (1 - d / g) * .82; }
+      const f = tone * (1 + shade), o = i * 4;
+      px[o]     = (c[0] * f) * (1 - dirt) + GRIME[0] * dirt;
+      px[o + 1] = (c[1] * f) * (1 - dirt) + GRIME[1] * dirt;
+      px[o + 2] = (c[2] * f) * (1 - dirt) + GRIME[2] * dirt;
+      px[o + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+
+  let dirty = true;
+  (function loop() { if (dirty) { draw(); dirty = false; } requestAnimationFrame(loop); })();
+
+  // ----- Legend: colours reveal as you reach them -----
+  const ol = document.getElementById('strata'), under = document.getElementById('under');
+  ol.innerHTML = ALL.map((l, i) => `<li data-i="${i}" style="--c:${l.c}" title="${l.date} · ${l.name}"><i></i><span>${l.date}</span></li>`).join('');
+  const lis = [...ol.children];
+  let deepest = 0;
+  const found = k => { if (k > deepest) { deepest = k; lis.forEach((li, i) => li.classList.toggle('found', i <= deepest)); } };
+  lis[0].classList.add('found');
+  const say = (k, prefix) => { under.innerHTML = `${prefix}: <b>${ALL[k].date} ${ALL[k].name.toLowerCase()}</b>`; lis.forEach((li, i) => li.classList.toggle('here', i === k)); };
+
+  // ----- Scraping -----
+  const BR = 12, RATE = 6.5, MAX = TOTAL + 40;
+  function dab(cx, cy, amt) {
+    const x0 = Math.max(0, cx - BR | 0), x1 = Math.min(W - 1, cx + BR | 0), y0 = Math.max(0, cy - BR | 0), y1 = Math.min(H - 1, cy + BR | 0);
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+      const d2 = ((x - cx) ** 2 + (y - cy) ** 2) / (BR * BR);
+      if (d2 >= 1) continue;
+      const i = y * W + x;
+      rem[i] = Math.min(MAX, rem[i] + amt * (1 - d2) ** 1.5);
+      compute(i);
+    }
+    dirty = true;
+  }
+  const cell = ev => { const r = cv.getBoundingClientRect(); return [(ev.clientX - r.left) / r.width * W, (ev.clientY - r.top) / r.height * H]; };
+  const at = ([x, y]) => lay[Math.min(H - 1, Math.max(0, y | 0)) * W + Math.min(W - 1, Math.max(0, x | 0))];
+
+  let down = false, last = null;
+  box.addEventListener('pointerdown', ev => {
+    down = true; demo.stop(); box.classList.add('used');
+    box.setPointerCapture(ev.pointerId); last = cell(ev); dab(...last, RATE);
+  });
+  box.addEventListener('pointermove', ev => {
+    const p = cell(ev);
+    if (down) {
+      const dx = p[0] - last[0], dy = p[1] - last[1], n = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 1.6));
+      for (let s = 1; s <= n; s++) dab(last[0] + dx * s / n, last[1] + dy * s / n, RATE);
+      last = p;
+    }
+    const k = at(p); found(k); say(k, 'Under the blade');
+  });
+  const up = () => { down = false; };
+  box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+  box.addEventListener('pointerleave', () => { if (!down) say(deepest, deepest ? 'Deepest so far' : 'Surface'); });
+
+  document.getElementById('reset').addEventListener('click', () => {
+    demo.stop(); rem.fill(0); for (let i = 0; i < N; i++) compute(i);
+    deepest = 0; lis.forEach((li, i) => li.classList.toggle('found', i === 0)); say(0, 'Surface'); dirty = true;
+  });
+
+  // ----- Opening demo: a conservator's stepped exposure window, one step per coat -----
+  const demo = (() => {
+    const target = new Float32Array(N), cx = W * .63, cy = H * .5, rx = W * .27, ry = H * .36, p = 3.4;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const i = y * W + x, d = (Math.abs((x - cx) / rx) ** p + Math.abs((y - cy) / ry) ** p) ** (1 / p) + ragged[i] * .035;
+      if (d >= 1) continue;
+      const k = Math.min(L, Math.floor((1 - d) * L * 1.12) + 1);
+      target[i] = k < L ? TOPS[k] + LAYERS[k].t * .55 : TOTAL + 14;
+    }
+    let raf = 0, t0 = 0, running = false;
+    const DUR = 3200;
+    function frame(now) {
+      if (!t0) t0 = now;
+      const t = Math.min(1, (now - t0) / DUR), depth = (TOTAL + 20) * (1 - (1 - t) ** 2.2);
+      for (let i = 0; i < N; i++) if (target[i]) { rem[i] = Math.min(target[i], depth); compute(i); }
+      found(Math.min(L, layerOf(depth))); say(Math.min(L, layerOf(depth)), 'Exposing');
+      dirty = true;
+      if (t < 1) raf = requestAnimationFrame(frame); else { running = false; say(L, 'Down to'); }
+    }
+    return {
+      start() { running = true; if (reduce) { t0 = -DUR; frame(0); } else setTimeout(() => { if (running) raf = requestAnimationFrame(frame); }, 700); },
+      stop() { running = false; cancelAnimationFrame(raf); },
+    };
+  })();
+  // Start when the wall is first in view.
+  new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { demo.start(); io.disconnect(); } }, { threshold: .4 }).observe(box);
+})();
+
+// ===========================================================================
+// 2. The section: an SVG cross-section with a camera that moves down the
+//    layers as the story scrolls, then strips and renews the top.
+// ===========================================================================
+(() => {
+  const svg = document.getElementById('sec'), NS = 'http://www.w3.org/2000/svg';
+  const S = 1.9, TOP = 150, VW = 640, VH = 800, X0 = -640, X1 = 1280, DX = 8;
+  const xs = []; for (let x = X0; x <= X1; x += DX) xs.push(x);
+  const R = rng(1820);
+  const wave = (amp, f = 1) => { const p = [R() * 6.3, R() * 6.3, R() * 6.3]; return x => amp * (Math.sin(x * .009 * f + p[0]) * .6 + Math.sin(x * .027 * f + p[1]) * .28 + Math.sin(x * .083 * f + p[2]) * .12); };
+
+  // Boundaries from the surface down. B[i] = top of LAYERS[i]; B[L] = top of stucco.
+  const L = LAYERS.length, B = [];
+  const surf = wave(5, 1.6); B.push(xs.map(x => TOP + surf(x)));
+  LAYERS.forEach((l, i) => { const w = wave(1, 1 + i * .15); B.push(B[i].map((y, j) => y + l.t * S * (1 + .17 * w(xs[j])))); });
+  // New coats build up from the top of the c.1955 oil.
+  const NB = [B[2]]; NEW.forEach((l, i) => { const w = wave(1, 1.3); NB.push(NB[i].map((y, j) => y - l.t * S * (1 + .14 * w(xs[j])))); });
+  const yAt = (arr, x) => { const f = (x - X0) / DX, j = Math.max(0, Math.min(xs.length - 2, f | 0)), t = f - j; return arr[j] * (1 - t) + arr[j + 1] * t; };
+
+  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+  const line = arr => arr.map((y, j) => `${xs[j]},${y.toFixed(1)}`).join(' L');
+  const band = (top, bot) => `M${line(top)} L${[...bot].map((y, j) => `${xs[bot.length - 1 - j]},${bot[bot.length - 1 - j].toFixed(1)}`).join(' L')} Z`;
+
+  const defs = el('defs', {}, svg);
+  const cam = el('g', { class: 'cam' }, svg);
+
+  const shade = (h, amt) => { const c = hex(h).map(v => Math.max(0, Math.min(255, Math.round(v * (1 + amt))))); return `rgb(${c})`; };
+  const poly = (cx, cy, r, n, rnd) => { const pts = []; const a0 = rnd() * 6.3; for (let k = 0; k < n; k++) { const a = a0 + k / n * 6.283, rr = r * (.6 + rnd() * .55); pts.push(`${(cx + Math.cos(a) * rr).toFixed(1)},${(cy + Math.sin(a) * rr).toFixed(1)}`); } return pts.join(' '); };
+
+  // Particles inside one band, clipped to it.
+  function texture(g, kind, base, top, bot, id) {
+    const cp = el('clipPath', { id }, defs); el('path', { d: band(top, bot) }, cp);
+    const tg = el('g', { 'clip-path': `url(#${id})` }, g);
+    const rnd = rng(id.length * 97 + kind.length * 13 + Math.round(top[0]));
+    const spec = {
+      acrylic: { n: 120, r: [.5, 1.1], cols: [-.04, .03], shape: 'dot' },
+      oil:     { n: 420, r: [.5, 1.3], cols: [-.09, .05, -.04], shape: 'dot' },
+      lead:    { n: 650, r: [.5, 1.2], cols: [.12, -.08, .06], shape: 'dot' },
+      sand:    { n: 170, r: [2.2, 5],  cols: [-.18, -.08, .1, -.3], shape: 'poly', extra: { n: 260, r: [.5, 1.1], cols: [-.06, .05] } },
+      lime:    { n: 260, r: [1.2, 2.6], cols: [.08, .04, -.05], shape: 'poly' },
+      sub:     { n: 300, r: [4, 15],   cols: [-.16, .1, -.28, .18, -.06], shape: 'poly', extra: { n: 70, r: [1.5, 4], cols: [-.62], shape: 'dot' } },
+    }[kind];
+    const draw = s => {
+      for (let k = 0; k < s.n; k++) {
+        const x = -220 + rnd() * 1080, y0 = yAt(top, x), y1 = yAt(bot, x), y = y0 + rnd() * (y1 - y0);
+        const r = s.r[0] + rnd() * (s.r[1] - s.r[0]), fill = shade(base, s.cols[k % s.cols.length]);
+        if ((s.shape || 'dot') === 'dot') el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: r.toFixed(2), fill }, tg);
+        else el('polygon', { points: poly(x, y, r, 5 + (rnd() * 3 | 0), rnd), fill }, tg);
+      }
+    };
+    draw(spec); if (spec.extra) draw(spec.extra);
+    return tg;
+  }
+
+  function layerGroup(parent, l, top, bot, gTop, id) {
+    const g = el('g', { class: 'ly', 'data-id': l.id }, parent);
+    el('path', { d: band(top, bot), fill: l.c }, g);
+    const tg = texture(g, l.tex, l.c, top, bot, 'c-' + id);
+    if (gTop) { const w = wave(1, 2.2); el('path', { d: band(top, top.map((y, j) => y + gTop * S * (.55 + .8 * Math.abs(w(xs[j]))))), fill: '#211c15', opacity: .92 }, tg); }
+    return g;
+  }
+
+  // Stucco fills down past the bottom of the view.
+  const subBot = xs.map(() => VH + 400);
+  layerGroup(cam, SUB, B[L], subBot, 0, 'sub');
+  for (let i = L - 1; i >= 2; i--) layerGroup(cam, LAYERS[i], B[i], B[i + 1], LAYERS[i].g, LAYERS[i].id);
+
+  // The acrylic skin, with blisters of trapped moisture underneath. Leaves together when stripped.
+  const strip = el('g', { class: 'strip' }, cam);
+  for (let i = 1; i >= 0; i--) layerGroup(strip, LAYERS[i], B[i], B[i + 1], LAYERS[i].g, LAYERS[i].id);
+  const bl = el('g', {}, strip);
+  [[-40, 18, 7], [70, 12, 5], [168, 24, 9], [262, 10, 4], [355, 20, 8], [452, 14, 6], [548, 26, 9], [640, 12, 5]].forEach(([x, rx, ry]) => {
+    const y = yAt(B[2], x);
+    el('path', { class: 'bl', d: `M${x - rx},${y} Q${x - rx * .9},${y - ry * 1.6} ${x},${y - ry * 1.7} Q${x + rx * .9},${y - ry * 1.6} ${x + rx},${y} Z`, fill: '#0e1513', stroke: '#86c3d6', 'stroke-opacity': .55, 'stroke-width': 1 }, bl);
+  });
+
+  const damp = el('linearGradient', { id: 'damp', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+  el('stop', { offset: 0, 'stop-color': '#86c3d6', 'stop-opacity': .55 }, damp); el('stop', { offset: 1, 'stop-color': '#86c3d6', 'stop-opacity': 0 }, damp);
+  el('path', { class: 'damp', d: band(B[2], B[2].map(y => y + 70)), fill: 'url(#damp)' }, cam);
+  const neo = el('g', { class: 'new' }, cam);
+  NEW.forEach((l, i) => { const g = el('g', { class: 'ly', 'data-id': 'new' }, neo); el('path', { d: band(NB[i + 1], NB[i]), fill: l.c }, g); texture(g, 'acrylic', l.c, NB[i + 1], NB[i], 'c-' + l.id); });
+
+  // Water vapour rising out of the wall.
+  const vap = el('g', { class: 'vap', opacity: 0 }, cam), dots = [];
+  for (let k = 0; k < 46; k++) {
+    const x = -120 + R() * 880;
+    dots.push({ x, y0: 700 + R() * 160, sp: .35 + R() * .35, ph: R(), stopT: yAt(B[2], x) + 4, e: el('circle', { cx: x.toFixed(1), cy: 0, r: (2.2 + R() * 2.2).toFixed(1) }, vap) });
+  }
+
+  // ----- HUD -----
+  const slide = document.getElementById('slide'), tag = document.getElementById('tag'), scale = document.getElementById('scale').firstElementChild, mini = document.getElementById('mini');
+  const MINI = [...NEW.slice().reverse().map(l => ({ ...l, isNew: true })), ...ALL];
+  mini.innerHTML = MINI.map(l => `<i data-id="${l.isNew ? 'new' : l.id}" style="--c:${l.c};flex-grow:${l.t || 46}"></i>`).join('');
+
+  const mid = (a, b) => (yAt(a, 320) + yAt(b, 320)) / 2;
+  const FOCUS = {};
+  ALL.forEach((l, i) => { const top = B[i], bot = i < L ? B[i + 1] : xs.map(() => B[L][0] + 120); FOCUS[l.id] = { y: mid(top, bot), h: yAt(bot, 320) - yAt(top, 320), title: l.date, sub: `${l.name}${l.t ? ` · ${l.t} µm` : ''}` }; });
+  const SHOTS = {
+    intact:   { y: 400, z: 1, tag: null },
+    diag:     { y: 380, z: 1.12, tag: { y: yAt(B[2], 320) - 10, title: 'Trapped', sub: 'Moisture under the acrylic' } },
+    stripped: { y: 330, z: 1.12, tag: { y: yAt(B[2], 320) + 20, title: 'Kept', sub: 'Sound oil layers, c.1825–1955' } },
+    renewed:  { y: 300, z: 1.12, tag: { y: mid(NB[3], NB[0]), title: '2026', sub: 'Breathable system · 58 µm' } },
+  };
+
+  let phase = 'intact';
+  function shoot(stepEl) {
+    const f = stepEl.dataset.focus, ph = stepEl.dataset.phase;
+    phase = ph; svg.dataset.phase = ph; svg.dataset.focus = f;
+    svg.querySelectorAll('.ly').forEach(g => g.classList.toggle('on', g.dataset.id === f));
+    let y, z, t;
+    if (f !== 'all') { const F = FOCUS[f]; y = F.y; z = Math.max(1.25, Math.min(2.1, 300 / (F.h + 70))); t = F; }
+    else { const s = SHOTS[ph]; y = s.y; z = s.z; t = s.tag; }
+    const tx = VW / 2 - VW / 2 * z, ty = Math.min(0, Math.max(VH - VH * z, VH / 2 - y * z));
+    cam.style.transform = `translate(${tx}px, ${ty}px) scale(${z})`;
+    place = () => {
+      const r = slide.getBoundingClientRect(), m = Math.min(r.width / VW, r.height / VH), oy = (r.height - VH * m) / 2;
+      scale.style.setProperty('--w', `${50 * S * z * m}px`);
+      if (t) { tag.classList.remove('off'); tag.style.setProperty('--y', `${oy + (t.y * z + ty) * m}px`); tag.firstElementChild.textContent = t.title; tag.lastElementChild.textContent = t.sub; }
+      else tag.classList.add('off');
+    };
+    place();
+    mini.querySelectorAll('i').forEach(i => {
+      i.classList.toggle('on', i.dataset.id === f || (ph === 'renewed' && i.dataset.id === 'new'));
+      i.classList.toggle('gone', (i.dataset.id === 'new' && ph !== 'renewed') || ((i.dataset.id === 'a2005' || i.dataset.id === 'a1975') && (ph === 'stripped' || ph === 'renewed')));
+    });
+  }
+  let place = () => {};
+  addEventListener('resize', () => place());
+
+  // ----- Steps: the active one is the last whose top has passed the trigger line -----
+  const steps = [...document.querySelectorAll('.step')];
+  let active = null;
+  function pick() {
+    const narrow = innerWidth <= 860, sb = slide.getBoundingClientRect().bottom;
+    const trigger = narrow ? sb + (innerHeight - sb) * .5 : innerHeight * .55;
+    let cur = steps[0];
+    for (const s of steps) { const r = s.getBoundingClientRect(); if ((narrow ? r.bottom - r.height * .35 : r.top + r.height * .3) < trigger) cur = s; }
+    if (cur !== active) { active?.classList.remove('on'); cur.classList.add('on'); active = cur; shoot(cur); }
+  }
+  addEventListener('scroll', pick, { passive: true }); addEventListener('resize', pick); pick();
+
+  // ----- Vapour: piles up under the acrylic, or escapes through the new system -----
+  let visible = false, vo = 0;
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(slide);
+  (function tick(now) {
+    requestAnimationFrame(tick);
+    if (!visible) return;
+    const on = phase === 'diag' || phase === 'renewed';
+    vo += ((on ? 1 : 0) - vo) * .06; vap.setAttribute('opacity', vo.toFixed(3));
+    if (vo < .01) return;
+    const T = reduce ? 0 : now / 1000;
+    for (const d of dots) {
+      const stop = phase === 'renewed' ? -60 : d.stopT, span = d.y0 - stop;
+      const p = (T * d.sp * 70 / span + d.ph) % 1;
+      const y = phase === 'renewed' ? d.y0 - span * p : d.y0 - span * Math.min(1, p * 1.4);
+      d.e.setAttribute('cy', y.toFixed(1));
+      d.e.setAttribute('opacity', (phase === 'renewed' ? Math.min(1, (1 - p) * 3) : p > .72 ? .55 : .9).toFixed(2));
+    }
+  })(0);
+})();
+
+</script>
+</body>
+</html>

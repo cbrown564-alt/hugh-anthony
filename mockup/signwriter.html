@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Type a name and see it as gold leaf on black glass, a green fascia or painted stone, catching the light as you move.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hugh Anthony">
+<meta property="og:url" content="https://hugh-anthony.empty-union-f39d.workers.dev/signwriter">
+<meta property="og:title" content="Gilded sign writer · Hugh Anthony">
+<meta property="og:description" content="Type a name and see it as gold leaf on black glass, a green fascia or painted stone, catching the light as you move.">
+<meta property="og:image" content="https://hugh-anthony.empty-union-f39d.workers.dev/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stornoway House beside the Hugh Anthony name and the line: Redecoration for London's historic and listed buildings.">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Gilded Sign Writer · Hugh Anthony</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+:root { padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px) }
+body { margin: 0 }
+[hidden] { display: none !important }
+
+.crumbs { font: 400 var(--s-xs)/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--slate); display: flex; align-items: center; gap: 10px; padding-top: clamp(28px, 4vw, 48px) }
+.crumbs a { text-decoration: none }
+.crumbs a:hover { color: var(--railing) }
+.lab { margin-left: auto; color: var(--gold); border: 1px dashed var(--gold); padding: 5px 8px; letter-spacing: .14em }
+
+/* ---------- Intro ---------- */
+.intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0 clamp(28px, 5vw, 72px); align-items: end; padding-block: 24px clamp(28px, 4vw, 44px) }
+.intro h1 { font-size: var(--s-xxl); line-height: 1.04; margin-top: 16px; max-width: 13ch }
+.intro .lede { font-size: var(--s-lg); line-height: 1.45; color: var(--slate); margin-top: 22px; max-width: 34ch }
+.caveat { font: 400 var(--s-xs)/1.55 var(--mono); color: var(--slate); border-left: 2px solid var(--gold); padding-left: 12px; margin-top: 24px; max-width: 48ch }
+@media (max-width: 860px) { .intro { grid-template-columns: minmax(0, 1fr) } }
+
+/* ---------- The sign ---------- */
+.sign { position: relative; margin: 0; aspect-ratio: 2.6 / 1; background: #070808; box-shadow: 0 0 0 1px var(--rule), 0 36px 60px -36px rgb(0 0 0 / .55); touch-action: pan-y; overflow: hidden; -webkit-user-select: none; user-select: none }
+.sign canvas { display: block; width: 100%; height: 100% }
+@media (max-width: 560px) { .sign { aspect-ratio: 1.4 / 1; margin-inline: -16px; box-shadow: 0 0 0 1px var(--rule) } }
+.hint { position: absolute; left: 0; bottom: 0; display: flex; align-items: center; gap: 10px; margin: 0; padding: 9px 14px; background: rgb(6 7 7 / .72); color: #efe3c0; font: 400 .6875rem/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; pointer-events: none; transition: opacity .6s ease, translate .6s ease }
+.hint svg { flex: none }
+.sign.used .hint { opacity: 0; translate: 0 8px }
+
+.readout { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 24px; flex-wrap: wrap; padding-top: 14px }
+.readout p { margin: 0 }
+.specline { font: 400 var(--s-xs)/1.5 var(--mono); color: var(--slate) }
+.specline b { font-weight: 500; color: var(--railing) }
+.how { font-size: var(--s-sm); line-height: 1.55; color: var(--slate); max-width: 60ch; margin-top: 6px !important }
+
+/* ---------- Bench of controls ---------- */
+.bench { display: grid; grid-template-columns: minmax(0, 1.25fr) auto auto; gap: 26px clamp(20px, 3vw, 40px); align-items: start; padding-block: 26px 8px; margin-top: 22px; border-top: 1px solid var(--rule) }
+.bench fieldset { border: 0; margin: 0; padding: 0; min-width: 0 }
+.lbl, .bench legend { display: block; padding: 0; margin-bottom: 12px; font: 500 .625rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--slate) }
+.bench input[type="text"] { width: 100%; box-sizing: border-box; font: 400 1.5rem/1.2 var(--display); color: var(--railing); background: none; border: 0; border-bottom: 1px solid var(--railing); padding: 6px 0 10px }
+.bench input[type="text"]::placeholder { color: var(--slate); opacity: .6 }
+.count { font: 400 .625rem/1 var(--mono); color: var(--slate); margin-top: 8px; letter-spacing: .08em }
+
+.seg { display: flex; flex-wrap: wrap; gap: 6px }
+.seg label { position: relative; text-transform: none; letter-spacing: 0; display: inline-flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid var(--rule); font: 500 var(--s-sm)/1 var(--body); color: var(--railing); cursor: pointer; white-space: nowrap; transition: border-color .2s ease, background-color .2s ease }
+.seg label:hover { border-color: var(--slate) }
+.seg input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer }
+.seg label:has(input:checked) { border-color: var(--railing); background: var(--stone) }
+.seg label:has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: 2px }
+.seg i { width: 14px; height: 14px; flex: none; background: var(--c); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--railing) 35%, transparent) }
+.seg .gl { font-family: var(--display); font-size: 1rem; line-height: .9; color: var(--gold) }
+.seg .gl.blk { font: 600 .875rem/.9 var(--body); letter-spacing: .06em }
+
+.acts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px }
+.lining { display: inline-flex; align-items: center; gap: 10px; font: 400 var(--s-sm)/1.2 var(--body); text-transform: none; letter-spacing: 0; color: var(--railing); cursor: pointer; margin-right: auto; padding-block: 8px }
+.lining input { width: 18px; height: 18px; accent-color: var(--gold); margin: 0 }
+.done { font: 400 var(--s-xs)/1 var(--mono); color: var(--gold); min-width: 8ch }
+
+@media (max-width: 960px) { .bench { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) } .bench .txtf { grid-column: 1 / -1 } }
+@media (max-width: 560px) { .bench { grid-template-columns: minmax(0, 1fr) } .acts .btn { flex: 1 1 auto; justify-content: center } .lining { flex-basis: 100% } }
+
+/* ---------- The real thing ---------- */
+.real { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px clamp(28px, 5vw, 72px); padding-block: clamp(56px, 8vw, 104px); margin-top: clamp(40px, 6vw, 72px); border-top: 1px solid var(--rule) }
+.real h2 { font-size: var(--s-xl); line-height: 1.1; margin-top: 12px }
+.real .copy p:not(.eyebrow):not(.note) { color: var(--slate); margin-top: 16px; max-width: 38ch }
+.real .copy .more { display: inline-block; margin-top: 22px }
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0 }
+.shots figure { margin: 0 }
+.shots img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: var(--stone) }
+.shots figcaption { font: 400 var(--s-xs)/1.4 var(--mono); color: var(--slate); margin-top: 8px }
+@media (max-width: 860px) { .real { grid-template-columns: minmax(0, 1fr) } }
+@media (max-width: 520px) { .shots { grid-template-columns: repeat(2, minmax(0, 1fr)) } .shots figure:first-child { grid-column: 1 / -1 } .shots figure:first-child img { aspect-ratio: 4 / 3; object-position: 50% 12% } }
+
+@media (prefers-reduced-motion: reduce) { .hint, .seg label { transition: none } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Hugh Anthony home"><span class="mono" aria-hidden="true">HA</span><span class="wm"><b>Hugh Anthony</b><small>Interiors &amp; Exteriors · Est. 2000</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#methods" aria-current="page" style="color:var(--railing)">Specialist methods</a>
+      <a href="index.html#contractors">For contractors</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#enquire">Contact</a>
+    </nav>
+    <a class="phone" href="tel:02088554555">020 8855 4555</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html#methods">Specialist methods</a><span aria-hidden="true">/</span><span>Gilded sign writer</span><span class="lab">Lab · experiment</span></nav>
+
+    <section class="intro" aria-labelledby="h1">
+      <div>
+        <p class="eyebrow">Fine &amp; decorative finishes · gold leaf</p>
+        <h1 id="h1">Put your name in gold leaf.</h1>
+      </div>
+      <div>
+        <p class="lede">Type a name, pick a ground and move the light across it. Gold leaf only really comes alive when it moves, which is why photographs never quite do it justice.</p>
+        <p class="caveat">A toy, not a quote: the leaf, seams and shading are simulated in your browser. Real lettering is drawn out full size, set out on site and gilded by hand.</p>
+        <p class="note"><b>Why:</b> a contractor will happily send this to a colleague with their client’s name on it, and the firm’s own fine artist travels with the image. It also makes a hard-to-photograph skill legible: gilding is about light, so the sign responds to the cursor, and on a phone to tilt.</p>
+      </div>
+    </section>
+
+    <figure class="sign" id="sign">
+      <canvas id="cv" role="img" aria-label="Gold leaf lettering on black glass reading Hugh Anthony"></canvas>
+      <p class="hint" id="hint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span id="hinttxt">Move across the sign to catch the light</span></p>
+    </figure>
+
+    <div class="readout">
+      <div>
+        <p class="specline" id="spec" aria-live="polite"></p>
+        <p class="how" id="how"></p>
+      </div>
+    </div>
+
+    <form class="bench" id="bench" onsubmit="return false">
+      <div class="txtf">
+        <label class="lbl" for="txt">Lettering</label>
+        <input type="text" id="txt" maxlength="32" value="Hugh Anthony" placeholder="Your name or building" autocomplete="off" spellcheck="false">
+        <p class="count" id="count" aria-hidden="true"></p>
+      </div>
+      <fieldset>
+        <legend>Ground</legend>
+        <div class="seg">
+          <label><input type="radio" name="ground" value="glass" checked><i style="--c:#0b0d0c"></i>Black glass</label>
+          <label><input type="radio" name="ground" value="green"><i style="--c:#24463a"></i>Green fascia</label>
+          <label><input type="radio" name="ground" value="stone"><i style="--c:#e6dcc6"></i>Painted stone</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Letter</legend>
+        <div class="seg">
+          <label><input type="radio" name="style" value="roman" checked><span class="gl" aria-hidden="true">Aa</span>Roman</label>
+          <label><input type="radio" name="style" value="block"><span class="gl blk" aria-hidden="true">AB</span>Block</label>
+          <label><input type="radio" name="style" value="matt"><span class="gl" aria-hidden="true">AB</span>Matt &amp; bright</label>
+        </div>
+      </fieldset>
+      <div class="acts">
+        <label class="lining"><input type="checkbox" id="lining" checked>Gold line border</label>
+        <span class="done" id="done" aria-live="polite"></span>
+        <button class="btn" type="button" id="tilt" hidden>Use tilt</button>
+        <button class="btn" type="button" id="copy">Copy link</button>
+        <button class="btn solid" type="button" id="save">Save image</button>
+      </div>
+    </form>
+    <p class="note">Link encodes the lettering and options in the URL, so a shared sign opens exactly as it was made. Saved PNG is 2400px wide, enough for an email or a proposal slide. Nothing is stored or sent anywhere.</p>
+
+    <section class="real" aria-labelledby="real-h">
+      <div class="copy">
+        <p class="eyebrow">The real thing</p>
+        <h2 id="real-h">Lettered, gilded and shaded by hand.</h2>
+        <p>Gilding, bronzing, sign writing and glazed brick and tile repairs, carried out by our own fine artist. Fascias, column lettering, gilded ironwork and the details a general decorator would subcontract.</p>
+        <a class="more" href="index.html#methods">More specialist methods</a>
+        <p class="note">Name and short profile of the fine artist: <b>TBC with client</b>. A face and a signature would make this strip much stronger than stock-style captions.</p>
+      </div>
+      <div class="shots">
+        <figure><img src="img/signwriting-albany.jpg" alt="Gold block lettering reading Albany on a black gloss fascia" loading="lazy"><figcaption>Gold on black · The Albany</figcaption></figure>
+        <figure><img src="img/signwriting-transform.jpg" alt="Shaded gold serif lettering painted on a cream wall below a stone cornice" loading="lazy"><figcaption>Drop shade on painted stone</figcaption></figure>
+        <figure><img src="img/gilded-lion.jpg" alt="A lion statue on a railing post, fully gilded in gold leaf" loading="lazy"><figcaption>Gilded lion on railings</figcaption></figure>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap" aria-hidden="true"><div class="railings on-green"></div></div>
+  <section class="band">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Enquiries &amp; tenders</p>
+        <h2>A fascia to letter, or gilding to restore?</h2>
+        <p>Send photographs and the specification. We can match existing lettering, or draw new work out full size for approval first.</p>
+      </div>
+      <div class="direct" style="margin-top:0">
+        <div><small>Office · Mon–Fri 8.30–5.30</small><b>020 8855 4555</b></div>
+        <div><small>Email</small><b>info@hughanthony.co.uk</b></div>
+        <a class="btn" href="index.html#enquire">Send an enquiry</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Hugh Anthony Interiors Ltd</b>Family owned and run since 2000. Specialist painting, decorating and window restoration for London and the South East.</div>
+    <div><b>Office</b><address>Suite 32, Press House<br>Crest View Drive<br>Petts Wood, Orpington<br>Kent BR5 1FE</address></div>
+    <div><b>Contact</b>020 8855 4555<br>info@hughanthony.co.uk<br>Visits by appointment</div>
+    <div><b>Site</b><a href="index.html#projects">Projects</a><br><a href="index.html#methods">Specialist methods</a><br><a href="index.html#contractors">For contractors</a></div>
+    <div class="legal"><span>© 2026 Hugh Anthony Interiors Ltd</span><span>Registered in England no. 3979960</span><span>Terms</span><span>Privacy</span></div>
+  </div>
+</footer>
+
+<script>
+// ---------------------------------------------------------------------------
+// Grounds and letter styles
+// ---------------------------------------------------------------------------
+const GROUNDS = {
+  glass: { name: 'Black glass', bg: ['#151817', '#060707'], shade: '#5f241b', shadeName: 'oxblood', outline: '#000000',
+    how: 'Verre églomisé: the leaf is laid on the back of the glass and read through it, so it never weathers. Outline and shade are painted behind it, in reverse.',
+    leaf: 'water gilded from behind' },
+  green: { name: 'Green fascia', bg: ['#294a3e', '#1a3128'], shade: '#0a120f', shadeName: 'black', outline: '#0a120f',
+    how: 'Oil gilding on a painted fascia: the leaf is pressed onto a tacky size, then outlined and shaded by hand with a long sable pencil.',
+    leaf: 'oil gilded on size' },
+  stone: { name: 'Painted stone', bg: ['#eee6d3', '#dfd4bb'], shade: '#6d7270', shadeName: 'grey', outline: '#4e3814',
+    how: 'Gilded lettering on painted render or stone. The shade is what makes the letters stand off the wall when you read them from the street.',
+    leaf: 'oil gilded on size' },
+};
+const STYLES = {
+  roman: { name: 'Roman', font: s => `400 ${s}px Marcellus`, upper: false, track: .03, shade: 'drop', desc: 'drop shade' },
+  block: { name: 'Block', font: s => `600 ${s}px "Hanken Grotesk"`, upper: true, track: .1, shade: 'block', desc: 'block shade' },
+  matt:  { name: 'Matt & bright', font: s => `400 ${s}px Marcellus`, upper: true, track: .12, shade: 'none', matt: true, desc: 'matt centre, burnished edge' },
+};
+
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mk = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, w); c.height = Math.max(1, h); return c; };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+// Seeded random so the leaf pattern is stable for a given sign size
+function rng(seed) { let s = seed >>> 0; return () => ((s = Math.imul(s ^ (s >>> 15), 1 | s) + 0x6D2B79F5 | 0, ((s ^ (s >>> 7)) >>> 0) / 4294967296)); }
+
+// Gold colour ramp: intensity 0 → deep shadow in the leaf, 1 → white-hot glint
+const RAMP = [[0, [36, 22, 6]], [.22, [92, 61, 18]], [.42, [168, 124, 42]], [.6, [214, 168, 72]], [.76, [234, 197, 108]], [.9, [250, 224, 148]], [1.05, [255, 243, 204]]];
+function gold(I) {
+  I = clamp(I, 0, 1.05);
+  for (let k = 1; k < RAMP.length; k++) {
+    if (I <= RAMP[k][0]) {
+      const [a, ca] = RAMP[k - 1], [b, cb] = RAMP[k], f = (I - a) / (b - a);
+      return [ca[0] + (cb[0] - ca[0]) * f, ca[1] + (cb[1] - ca[1]) * f, ca[2] + (cb[2] - ca[2]) * f];
+    }
+  }
+  return RAMP[RAMP.length - 1][1];
+}
+const G = (u, c, w) => Math.exp(-(((u - c) / w) ** 2));
+// Burnished leaf: environment variation + broad sheen + hard glint + a second window reflection
+const bright = (u, b) => .36 + .11 * Math.sin(u * 6.1 + 1.1) + .05 * Math.sin(u * 17 + .3) + .48 * G(u, b, .15) + .3 * G(u, b, .03) + .18 * G(u, b - .36, .07) + .1 * G(u, b + .3, .05);
+// Matt leaf: diffuse, barely follows the light
+const matt = (u, b) => .47 + .04 * Math.sin(u * 5 + .4) + .13 * G(u, b, .45);
+
+// ---------------------------------------------------------------------------
+// The sign renderer. One instance for the screen, a bigger one for export.
+// ---------------------------------------------------------------------------
+class Sign {
+  constructor(W, H) {
+    this.W = W; this.H = H;
+    this.stat = mk(W, H); this.mask = mk(W, H); this.inner = mk(W, H);
+    this.gold = mk(W, H); this.mattCv = mk(W, H);
+    this.strip = mk(512, 1); this.stripM = mk(512, 1);
+    this.buildTexture();
+  }
+
+  // Leaf grid, seams, cracks and fine tooth: depends only on size, so built once
+  buildTexture() {
+    const { W, H } = this, r = rng(W * 7 + H), leaf = clamp(Math.round(H * .13), 12, 220);
+    this.leafPx = leaf;
+    const tex = this.tex = mk(W, H), x = tex.getContext('2d');
+    // Fine tooth: low-alpha noise
+    const id = x.createImageData(W, H), d = id.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const v = r();
+      if (v > .5) { d[i] = d[i + 1] = 255; d[i + 2] = 235; d[i + 3] = (v - .5) * 34; }
+      else { d[i] = 40; d[i + 1] = 24; d[i + 2] = 0; d[i + 3] = (.5 - v) * 40; }
+    }
+    x.putImageData(id, 0, 0);
+    this.noise = mk(W, H); this.noise.getContext('2d').drawImage(tex, 0, 0);
+    // Leaves laid in overlapping courses, like brickwork
+    this.allLeaves = [];
+    const lw = Math.max(1, leaf * .012), step = leaf * .93;
+    for (let row = 0, y = -leaf * .3; y < H; row++, y += step) {
+      for (let xx = -(row % 2) * leaf * .5 - r() * leaf * .3; xx < W; xx += step * (1 + (r() - .5) * .06)) {
+        const L = { x: xx, y: y + (r() - .5) * leaf * .06, w: leaf, h: leaf, j: (r() - .5) * .09 };
+        this.allLeaves.push(L);
+        // per-leaf tint: some warmer, some paler
+        x.fillStyle = r() > .5 ? `rgba(255,236,190,${(.03 + r() * .07).toFixed(3)})` : `rgba(70,40,0,${(.02 + r() * .06).toFixed(3)})`;
+        x.fillRect(L.x, L.y, L.w, L.h);
+        // overlap seam on top and left edges: a dark line with a light lip
+        x.fillStyle = 'rgba(60,34,4,.15)';
+        x.fillRect(L.x, L.y, L.w, lw); x.fillRect(L.x, L.y, lw, L.h);
+        x.fillStyle = 'rgba(255,240,200,.09)';
+        x.fillRect(L.x, L.y + lw, L.w, lw); x.fillRect(L.x + lw, L.y, lw, L.h);
+        // the odd crack or wrinkle
+        if (r() < .4) {
+          x.strokeStyle = `rgba(50,28,2,${(.25 + r() * .25).toFixed(2)})`; x.lineWidth = Math.max(.6, leaf * .008);
+          x.beginPath(); let cx = L.x + r() * L.w, cy = L.y + r() * L.h; x.moveTo(cx, cy);
+          const ang = r() * Math.PI * 2;
+          for (let k = 0; k < 4; k++) { cx += Math.cos(ang + (r() - .5) * 1.4) * leaf * .1; cy += Math.sin(ang + (r() - .5) * 1.4) * leaf * .1; x.lineTo(cx, cy); }
+          x.stroke();
+        }
+      }
+    }
+  }
+
+  // Lay out the text and build everything that does not move with the light
+  layout(st) {
+    const { W, H } = this, g = GROUNDS[st.ground], sty = STYLES[st.style];
+    const raw = (st.text || '').replace(/\s+/g, ' ').trim();
+    const text = sty.upper ? raw.toUpperCase() : raw;
+    const m = this.mask.getContext('2d');
+    const R = 100; m.font = sty.font(R);
+    const capR = m.measureText('H').actualBoundingBoxAscent || 70;
+    const lineW = s => { let w = 0; for (const ch of s) w += m.measureText(ch).width; return w + sty.track * R * Math.max(0, [...s].length - 1); };
+    const lining = st.lining;
+    const padY = H * (lining ? .2 : .15), padX = W * .06 + (lining ? H * .07 : 0);
+    const availW = (W - 2 * padX) * .96, availH = H - 2 * padY;
+    const desc = sty.upper ? 0 : .28;
+    const fit = lines => {
+      const wmax = Math.max(...lines.map(lineW)), n = lines.length, lh = capR * (sty.upper ? 1.45 : 1.6);
+      const bh = (n - 1) * lh + capR * (1 + desc);
+      const s = R * Math.min(availW / Math.max(wmax, 1), availH / bh, (H * (n === 1 ? .4 : .3)) / capR);
+      return { lines, s, lh: lh * s / R, cap: capR * s / R, desc: desc * capR * s / R };
+    };
+    let lay = fit([text || ' ']);
+    const sp = [...text.matchAll(/ /g)].map(a => a.index);
+    if (sp.length) {
+      const at = sp.reduce((a, b) => Math.max(lineW(text.slice(0, b)), lineW(text.slice(b + 1))) < Math.max(lineW(text.slice(0, a)), lineW(text.slice(a + 1))) ? b : a);
+      const two = fit([text.slice(0, at), text.slice(at + 1)]);
+      if (two.s > lay.s * 1.3) lay = two;
+    }
+    const s = lay.s, cap = lay.cap, font = sty.font(s), track = sty.track * s;
+    const blockH = (lay.lines.length - 1) * lay.lh + cap + lay.desc;
+    const top = H / 2 - blockH / 2;
+    const placed = lay.lines.map((ln, i) => {
+      m.font = font; const ws = [...ln].map(ch => m.measureText(ch).width);
+      const w = ws.reduce((a, b) => a + b, 0) + track * Math.max(0, ws.length - 1);
+      let x = W / 2 - w / 2; const chars = [];
+      [...ln].forEach((ch, k) => { chars.push([ch, x]); x += ws[k] + track; });
+      return { chars, y: top + cap + i * lay.lh };
+    });
+    this.cap = cap; this.lay = lay;
+    const emb = sty.matt ? cap * .08 : 0;             // matt centres need a fuller letter, so embolden it
+    const paint = (ctx, dx, dy, mode) => {
+      ctx.font = font; ctx.textBaseline = 'alphabetic';
+      for (const p of placed) for (const [ch, x] of p.chars) mode === 'stroke' ? ctx.strokeText(ch, x + dx, p.y + dy) : ctx.fillText(ch, x + dx, p.y + dy);
+      if (mode === 'fill' && emb) { ctx.save(); ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = emb; ctx.lineJoin = 'round'; paint(ctx, dx, dy, 'stroke'); ctx.restore(); }
+    };
+    const ow = Math.max(1, cap * .022);              // outline width
+    const inset = H * .075, lw = Math.max(1.5, H * .011);  // lining
+
+    // --- Mask: where the gold goes
+    m.globalCompositeOperation = 'source-over'; m.clearRect(0, 0, W, H);
+    m.fillStyle = '#fff'; m.strokeStyle = '#fff'; m.lineJoin = 'round';
+    paint(m, 0, 0, 'fill');
+    if (lining) { m.lineWidth = lw; m.strokeRect(inset, inset, W - 2 * inset, H - 2 * inset); }
+    // "Holidays": the odd pinhole where the leaf did not take
+    const r = rng(raw.length * 131 + W);
+    m.globalCompositeOperation = 'destination-out';
+    for (let k = 0, n = Math.round(W * H / 30000); k < n; k++) { m.beginPath(); m.arc(r() * W, r() * H, Math.max(.5, cap * (.002 + r() * .005)), 0, 7); m.fill(); }
+    m.globalCompositeOperation = 'source-over';
+
+    // --- Inner mask for matt centres: the letter, eroded
+    const im = this.inner.getContext('2d'); im.clearRect(0, 0, W, H);
+    if (sty.matt) {
+      im.fillStyle = '#fff'; paint(im, 0, 0, 'fill');
+      im.globalCompositeOperation = 'destination-out'; im.lineJoin = 'round'; im.strokeStyle = '#000'; im.lineWidth = cap * .05;
+      paint(im, 0, 0, 'stroke'); im.globalCompositeOperation = 'source-over';
+    }
+
+    // --- Which leaves actually touch gold
+    const md = m.getImageData(0, 0, W, H).data, hit = (x, y) => { x = x | 0; y = y | 0; return x >= 0 && y >= 0 && x < W && y < H && md[(y * W + x) * 4 + 3] > 0; };
+    this.leaves = this.allLeaves.filter(L => { for (let a = 0; a <= 4; a++) for (let b = 0; b <= 4; b++) if (hit(L.x + L.w * a / 4, L.y + L.h * b / 4)) return true; return false; });
+
+    // --- Static layer: ground, shade, outline
+    const c = this.stat.getContext('2d'); c.globalCompositeOperation = 'source-over';
+    const bg = c.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, g.bg[0]); bg.addColorStop(1, g.bg[1]);
+    c.fillStyle = bg; c.fillRect(0, 0, W, H);
+    const gr = rng(W + H * 3);
+    if (st.ground === 'green') {        // brush marks along the board
+      for (let k = 0; k < H * .5; k++) { c.fillStyle = gr() > .5 ? 'rgba(255,255,240,.018)' : 'rgba(0,0,0,.035)'; c.fillRect(gr() * W - W * .2, gr() * H, W * (.15 + gr() * .5), Math.max(1, H * .002 * (1 + gr()))); }
+      c.globalAlpha = .5; c.drawImage(this.noise, 0, 0); c.globalAlpha = 1;
+    } else if (st.ground === 'stone') { // soft mottling of an old painted wall
+      for (let k = 0; k < 40; k++) { const x = gr() * W, y = gr() * H, rr = H * (.2 + gr() * .5), rg = c.createRadialGradient(x, y, 0, x, y, rr); rg.addColorStop(0, gr() > .5 ? 'rgba(120,100,60,.05)' : 'rgba(255,255,250,.08)'); rg.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = rg; c.fillRect(x - rr, y - rr, rr * 2, rr * 2); }
+      c.globalAlpha = .6; c.drawImage(this.noise, 0, 0); c.globalAlpha = 1;
+    } else {                            // glass: depth, a cool edge, a polished top bevel
+      const v = c.createRadialGradient(W * .5, H * .45, H * .2, W * .5, H * .5, W * .7); v.addColorStop(0, 'rgba(40,50,48,.25)'); v.addColorStop(1, 'rgba(0,0,0,.4)'); c.fillStyle = v; c.fillRect(0, 0, W, H);
+    }
+    // edge shading so the board reads as an object
+    const e = c.createLinearGradient(0, 0, 0, H); e.addColorStop(0, 'rgba(255,255,255,.07)'); e.addColorStop(.04, 'rgba(255,255,255,0)'); e.addColorStop(.94, 'rgba(0,0,0,0)'); e.addColorStop(1, 'rgba(0,0,0,.18)');
+    c.fillStyle = e; c.fillRect(0, 0, W, H);
+
+    // shade
+    const sh = mk(W, H), sx = sh.getContext('2d');
+    sx.fillStyle = g.shade; sx.strokeStyle = g.shade; sx.lineJoin = 'round'; sx.lineWidth = ow * 2 + emb;
+    paint(sx, 0, 0, 'fill'); paint(sx, 0, 0, 'stroke');
+    if (sty.shade === 'drop') {
+      c.drawImage(sh, cap * .075, cap * .075);
+    } else if (sty.shade === 'block') {
+      const depth = cap * .13, n = Math.ceil(depth / Math.max(1, W / 1600));
+      for (let k = n; k >= 1; k--) c.drawImage(sh, depth * k / n, depth * k / n);
+      // a lighter cut line where the block shade meets the face
+      c.save(); c.globalAlpha = .35; c.globalCompositeOperation = st.ground === 'stone' ? 'multiply' : 'screen';
+      c.drawImage(sh, depth * .5 / n, depth * .5 / n); c.restore();
+    }
+    // outline
+    c.strokeStyle = g.outline; c.lineJoin = 'round'; c.lineWidth = ow * 2 + emb;
+    paint(c, 0, 0, 'stroke');
+    if (lining) { c.lineWidth = lw + ow * 2; c.strokeRect(inset, inset, W - 2 * inset, H - 2 * inset); }
+    this.ground = st.ground; this.style = st.style;
+  }
+
+  // Everything that moves with the light: lx, ly in roughly -1..1
+  draw(ctx, lx, ly) {
+    const { W, H } = this;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.drawImage(this.stat, 0, 0);
+
+    // light falling on the ground itself
+    if (this.ground !== 'glass') {
+      const px = W / 2 + lx * W * .5, py = H / 2 + ly * H * .6, rr = W * .55;
+      const rg = ctx.createRadialGradient(px, py, 0, px, py, rr);
+      rg.addColorStop(0, this.ground === 'stone' ? 'rgba(255,253,245,.22)' : 'rgba(255,250,220,.08)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+    }
+
+    // Light → a band across the leaf. b = band position, a = band angle
+    const b = .5 + lx * .55, a = .52 + ly * .3;
+    const dx = Math.cos(a), dy = Math.sin(a), L = Math.abs(W * dx) + Math.abs(H * dy);
+    this.paintStrip(this.strip, u => bright(u, b));
+    const gx = this.gold.getContext('2d');
+    gx.globalCompositeOperation = 'source-over'; gx.clearRect(0, 0, W, H);
+    const lay = (j) => { gx.translate(W / 2 + dx * j * L, H / 2 + dy * j * L); gx.rotate(a); gx.drawImage(this.strip, -L, -L, 2 * L, 2 * L); };
+    gx.save(); lay(0); gx.restore();
+    for (const lf of this.leaves) {          // each leaf sits at a slightly different angle, so catches the light a moment early or late
+      gx.save(); gx.beginPath(); gx.rect(lf.x, lf.y, lf.w, lf.h); gx.clip(); lay(lf.j); gx.restore();
+    }
+    gx.drawImage(this.tex, 0, 0);
+    if (STYLES[this.style].matt) {
+      this.paintStrip(this.stripM, u => matt(u, b));
+      const mx = this.mattCv.getContext('2d');
+      mx.globalCompositeOperation = 'source-over'; mx.clearRect(0, 0, W, H);
+      mx.save(); mx.translate(W / 2, H / 2); mx.rotate(a); mx.drawImage(this.stripM, -L, -L, 2 * L, 2 * L); mx.restore();
+      mx.drawImage(this.noise, 0, 0); mx.drawImage(this.noise, 1, 0);
+      mx.globalCompositeOperation = 'destination-in'; mx.drawImage(this.inner, 0, 0);
+      gx.drawImage(this.mattCv, 0, 0);
+    }
+    gx.globalCompositeOperation = 'destination-in'; gx.drawImage(this.mask, 0, 0);
+    ctx.drawImage(this.gold, 0, 0);
+
+    // glass: the street reflected in the front surface, moving against the light
+    if (this.ground === 'glass') {
+      const rx = W * (.5 - lx * .35), g2 = ctx.createLinearGradient(rx - W * .3, 0, rx + W * .3, H * .5);
+      g2.addColorStop(0, 'rgba(255,255,255,0)'); g2.addColorStop(.45, 'rgba(220,235,240,.045)'); g2.addColorStop(.5, 'rgba(235,245,250,.09)'); g2.addColorStop(.53, 'rgba(220,235,240,.03)'); g2.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+    }
+  }
+
+  paintStrip(cv, f) {
+    const x = cv.getContext('2d'), id = x.createImageData(cv.width, 1), d = id.data;
+    for (let i = 0; i < cv.width; i++) { const u = -.5 + 2 * i / (cv.width - 1), [r, g, bl] = gold(f(u)); d[i * 4] = r; d[i * 4 + 1] = g; d[i * 4 + 2] = bl; d[i * 4 + 3] = 255; }
+    x.putImageData(id, 0, 0);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Page wiring
+// ---------------------------------------------------------------------------
+const signEl = document.getElementById('sign'), cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const txt = document.getElementById('txt'), lining = document.getElementById('lining'), bench = document.getElementById('bench');
+const spec = document.getElementById('spec'), how = document.getElementById('how'), count = document.getElementById('count');
+const done = document.getElementById('done'), hintTxt = document.getElementById('hinttxt');
+
+const state = { text: 'Hugh Anthony', ground: 'glass', style: 'roman', lining: true };
+// Restore from a shared link
+(() => {
+  const p = new URLSearchParams(location.hash.slice(1));
+  if (p.has('t')) state.text = p.get('t').slice(0, 32);
+  if (GROUNDS[p.get('g')]) state.ground = p.get('g');
+  if (STYLES[p.get('s')]) state.style = p.get('s');
+  if (p.has('l')) state.lining = p.get('l') !== '0';
+  txt.value = state.text; lining.checked = state.lining;
+  bench.querySelector(`input[name=ground][value=${state.ground}]`).checked = true;
+  bench.querySelector(`input[name=style][value=${state.style}]`).checked = true;
+})();
+
+let sign = null, dirty = true, fontsOk = false;
+const light = { x: -.55, y: -.2, tx: -.55, ty: -.2 };
+
+function size() {
+  const dpr = Math.min(2, devicePixelRatio || 1), r = signEl.getBoundingClientRect();
+  const W = Math.round(r.width * dpr), H = Math.round(r.height * dpr);
+  if (!sign || sign.W !== W || sign.H !== H) { cv.width = W; cv.height = H; sign = new Sign(W, H); relayout(); }
+}
+function relayout() {
+  if (!sign || !fontsOk) return;
+  sign.layout(state); dirty = true; tick();
+  const g = GROUNDS[state.ground], s = STYLES[state.style];
+  spec.innerHTML = `<b>${g.name}</b> · 23<span style="font-size:.85em">¾</span>ct gold leaf, ${g.leaf} · ${s.name.toLowerCase()} letter, ${s.desc}${s.shade !== 'none' ? ` in ${g.shadeName}` : ''}${state.lining ? ' · gold line border' : ''}`;
+  how.textContent = g.how;
+  cv.setAttribute('aria-label', `Gold leaf lettering on ${g.name.toLowerCase()} reading ${state.text.trim() || 'nothing yet'}`);
+  count.textContent = `${state.text.length} / 32`;
+  history.replaceState(null, '', '#' + new URLSearchParams({ t: state.text, g: state.ground, s: state.style, l: state.lining ? 1 : 0 }));
+  signEl.style.background = g.bg[1];
+}
+
+bench.addEventListener('input', e => {
+  if (e.target === txt) state.text = txt.value;
+  else if (e.target.name === 'ground') state.ground = e.target.value;
+  else if (e.target.name === 'style') state.style = e.target.value;
+  else if (e.target === lining) state.lining = lining.checked;
+  relayout();
+});
+
+// --- Light: pointer anywhere on the page, drag on touch, or device tilt
+let lastInput = -1e9, tilting = false, visible = true;
+const used = () => { lastInput = performance.now(); signEl.classList.add('used'); };
+function aim(clientX, clientY) {
+  const r = signEl.getBoundingClientRect();
+  light.tx = clamp((clientX - r.left - r.width / 2) / (r.width / 2), -1.4, 1.4);
+  light.ty = clamp((clientY - r.top - r.height / 2) / (r.height / 2), -1.4, 1.4) * .7;
+}
+addEventListener('pointermove', e => {
+  if (tilting) return;
+  if (e.pointerType === 'mouse' || signEl.contains(e.target)) { aim(e.clientX, e.clientY); lastInput = performance.now(); if (signEl.contains(e.target)) used(); }
+}, { passive: true });
+signEl.addEventListener('pointerdown', e => { if (!tilting) { aim(e.clientX, e.clientY); used(); } });
+
+function onTilt(e) {
+  if (e.gamma == null) return;
+  if (!tilting) { tilting = true; hintTxt.textContent = 'Tilt your phone to catch the light'; }
+  light.tx = clamp(e.gamma / 28, -1.3, 1.3);
+  light.ty = clamp(((e.beta ?? 45) - 45) / 30, -1, 1) * .7;
+  lastInput = performance.now();
+}
+const tiltBtn = document.getElementById('tilt'), coarse = matchMedia('(pointer: coarse)').matches;
+if (coarse) hintTxt.textContent = 'Drag across the sign to catch the light';
+if (coarse && window.DeviceOrientationEvent) {
+  if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+    tiltBtn.hidden = false;           // iOS asks first, and only from a tap
+    tiltBtn.addEventListener('click', async () => {
+      try {
+        if (await DeviceOrientationEvent.requestPermission() === 'granted') { addEventListener('deviceorientation', onTilt); tiltBtn.hidden = true; used(); }
+        else flash('Tilt not allowed');
+      } catch { flash('Tilt unavailable'); }
+    });
+  } else addEventListener('deviceorientation', onTilt);
+}
+
+// --- Save and share
+let flashT;
+function flash(msg) { done.textContent = msg; clearTimeout(flashT); flashT = setTimeout(() => done.textContent = '', 2600); }
+document.getElementById('save').addEventListener('click', () => {
+  const ratio = sign.H / sign.W, big = new Sign(2400, Math.round(2400 * ratio)), c = mk(big.W, big.H);
+  big.layout(state); big.draw(c.getContext('2d'), light.x, light.y);
+  c.toBlob(b => {
+    const a = document.createElement('a'), slug = (state.text.trim() || 'sign').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    a.href = URL.createObjectURL(b); a.download = `${slug || 'sign'}-gold-leaf.png`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000); flash('Saved');
+  }, 'image/png');
+});
+document.getElementById('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(location.href); flash('Link copied'); }
+  catch { prompt('Copy this link', location.href); }
+});
+
+// --- Loop: ease the light, drift when idle, sleep when off screen
+new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) tick(); }, { threshold: 0 }).observe(signEl);
+let running = false;
+function tick() { if (!running) { running = true; requestAnimationFrame(frame); } }
+function frame(t) {
+  running = false;
+  if (!sign || !fontsOk) return;
+  const idle = !RM && !tilting && t - lastInput > 2600;
+  if (idle) { const s = t / 1000; light.tx = Math.sin(s * .42) * .95; light.ty = Math.sin(s * .27 + 1) * .45; }
+  const k = RM ? 1 : idle ? .06 : .16;
+  const ex = light.tx - light.x, ey = light.ty - light.y;
+  if (Math.abs(ex) > .0008 || Math.abs(ey) > .0008 || dirty) {
+    light.x += ex * k; light.y += ey * k; dirty = false;
+    sign.draw(ctx, light.x, light.y);
+  }
+  if (visible && (!RM || Math.abs(ex) > .0008 || Math.abs(ey) > .0008)) tick();
+}
+addEventListener('pointermove', tick, { passive: true });
+
+new ResizeObserver(() => { size(); tick(); }).observe(signEl);
+Promise.all([document.fonts.load('400 100px Marcellus'), document.fonts.load('600 100px "Hanken Grotesk"')])
+  .catch(() => {}).finally(() => { fontsOk = true; size(); relayout(); tick(); });
+
+</script>
+</body>
+</html>
