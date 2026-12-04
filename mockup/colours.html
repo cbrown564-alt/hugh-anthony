@@ -280,14 +280,22 @@ const B = {
     img: 'the-albany.jpg', alt: 'The Albany, a Georgian black-brick façade with white sash windows and a lit entrance',
     desc: 'External redecoration of the façade, carpentry repairs and glass replacement to the sash windows.',
     spec: [['Scope', 'Façade · sash repairs · reglazing'], ['Sector', 'Listed buildings']] },
-  vestry: { name: 'Vestry Hall', where: 'St Martin-in-the-Fields · WC2', x: 285, y: 169, lab: [296, 150, 'start'],
+  vestry: { name: 'Vestry Hall', where: 'St Martin-in-the-Fields · WC2', x: 285, y: 169, lab: [302, 174, 'start'],
     img: 'vestry-hall.jpg', alt: 'Vestry Hall at St Martin-in-the-Fields, a pale stone façade',
     desc: 'External redecoration of the façade in mineral silicate paint.',
     spec: [['System', 'Keim Mineral Paints'], ['Sector', 'Churches']] },
-  holborn: { name: 'Holborn Bars', where: 'Holborn · EC1', x: 414, y: 62, lab: [432, 68, 'start'], pos: '72% 50%',
+  haymarket: { name: 'Theatre Royal Haymarket', where: '18 Suffolk Street · SW1Y', x: 244, y: 176, lab: [244, 132, 'middle'], link: 'theatre-royal-haymarket.html',
+    img: 'haymarket/haymarket-illuminated.webp', alt: 'Theatre Royal Haymarket illuminated at dusk with cream masonry and gilded capitals',
+    desc: 'Façade restoration, Dulux Trade Weathershield decoration in Regents Park Cream, Repair Care windows and 23.5ct gold leaf gilding for Coniston.',
+    spec: [['System', 'Dulux Weathershield · 23.5ct gold'], ['Contractor', 'Coniston']] },
+  holborn: { name: 'Holborn Bars', where: 'Holborn · EC1', x: 414, y: 62, lab: [396, 67, 'end'], pos: '72% 50%',
     img: 'holborn-bars.jpg', alt: 'Holborn Bars, Alfred Waterhouse’s red terracotta former Prudential Assurance building, with a carved oriel bay above Holborn',
     desc: 'Alfred Waterhouse’s red terracotta former Prudential Assurance building, Grade II* listed. Scope to confirm with Hugh Anthony.',
     spec: [['Scope', 'TBC'], ['Sector', 'Listed offices']] },
+  cocoa: { name: 'The Cocoa Rooms', where: 'London Museum, Smithfield · EC1A', x: 474, y: 66, lab: [474, 98, 'middle'], link: 'cocoa-rooms.html',
+    img: 'cocoa-rooms/furnished-interior.webp', alt: 'Furnished interior of The Cocoa Rooms at London Museum, Smithfield, with green and cream Victorian glazed tiles and oiled floorboards',
+    desc: 'Historic interior decoration, Osmo R11 timber finishes and specialist glazed-tile repairs for PAYE.',
+    spec: [['Scope', 'Interiors · Osmo floors · glazed tiles'], ['Client', 'PAYE']] },
   berkshire: { name: 'Berkshire College of Agriculture', where: 'Berkshire · location TBC', away: true,
     img: 'berkshire-college.jpg', alt: 'Panelled room with blue-green wall panels and a white pedimented door',
     desc: 'Internal redecoration of panelled walls and ceiling to the Jacob Bancks Room.',
@@ -308,6 +316,9 @@ const F = [
   { id: 'grosvenor-cream', short: 'Cream', b: 'grosvenor', name: 'Stucco cream', hex: '#ebe6da' },
   { id: 'albany-sash', short: 'Sash white', b: 'albany', name: 'Sash white', hex: '#f1efe8' },
   { id: 'holborn-terracotta', short: 'Terracotta', b: 'holborn', name: 'Waterhouse terracotta', hex: '#a4513b' },
+  { id: 'haymarket-cream', short: 'Regents Cream', b: 'haymarket', name: 'Regents Park Cream', hex: '#e7dec8', on: 'Façade · Dulux Trade Weathershield' },
+  { id: 'haymarket-gold', short: '23.5ct gold', b: 'haymarket', name: '23.5ct gold leaf', hex: '#c8a23c', on: 'Capitals, lettering &amp; Royal Coat of Arms', img: 'haymarket/coat-of-arms-finished.webp', alt: 'The gilded Royal Coat of Arms at Theatre Royal Haymarket' },
+  { id: 'cocoa-green', short: 'Tile green', b: 'cocoa', name: 'Glazed tile green', hex: '#27573c', on: 'Historic glazed tiles · Smithfield' },
 ];
 
 // Light to dark, like a real deck; ink flips on the dark blades.
@@ -394,8 +405,8 @@ $('map').innerHTML = `
   <text class="dist" x="478" y="128">EC4</text>
   <text class="dist" x="420" y="318">SE1</text>
   <text class="lm" x="8" y="214">HYDE PARK</text>
-  <text class="lm" x="172" y="244" text-anchor="middle">GREEN PARK</text>
-  <text class="lm" x="244" y="256" text-anchor="middle">ST JAMES’S PARK</text>
+  <text class="lm" x="148" y="226" text-anchor="middle">GREEN PARK</text>
+  <text class="lm" x="252" y="251" text-anchor="middle">ST JAMES’S PARK</text>
   <text class="lm" x="356" y="232" transform="rotate(-8 356 232)">THAMES</text>
   <g transform="translate(540,400)" aria-hidden="true"><path class="scale" d="M0,0V6H54V0M27,3V6"/><text class="scale-t" x="27" y="24" text-anchor="middle">500 m</text>
     <text class="scale-t" x="27" y="-26" text-anchor="middle">N</text><path class="scale" d="M27,-22V-8M22,-16L27,-22L32,-16"/></g>

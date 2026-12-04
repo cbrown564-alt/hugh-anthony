@@ -293,31 +293,33 @@ body.notes .note { display: block }
 
 /* Markers are HTML so they stay crisp and tappable at any size */
 .atlas-map .frame { position: absolute; inset: 0 }
-.pin { position: absolute; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--railing); translate: -50% -50%;
+.atlas-map .pin { position: absolute; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--railing); translate: -50% -50%;
   opacity: 0; animation: pin-in .6s cubic-bezier(.2, .8, .2, 1.2) forwards; animation-delay: calc(var(--i) * 70ms + 200ms); animation-play-state: paused }
-.pin.r { translate: -15px -50% }
-.pin.l { flex-direction: row-reverse; translate: calc(-100% + 15px) -50% }
+.atlas-map .pin.r { translate: -15px -50% }
+.atlas-map .pin.l { flex-direction: row-reverse; translate: calc(-100% + 15px) -50% }
+.atlas-map .pin.t { flex-direction: column-reverse; gap: 5px; translate: -50% calc(-100% + 15px) }
+.atlas-map .pin.b { flex-direction: column; gap: 5px; translate: -50% -15px }
 .atlas.seen .pin { animation-play-state: running }
 @keyframes pin-in { from { opacity: 0; transform: translateY(-12px) } to { opacity: 1; transform: none } }
-.pin i { display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 50%; font: 400 .9375rem/1 var(--display); font-style: normal; color: var(--gold);
+.atlas-map .pin i { display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 50%; font: 400 .9375rem/1 var(--display); font-style: normal; color: var(--gold);
   background: var(--stucco); border: 1px solid var(--gold); box-shadow: 0 0 0 3px var(--stucco), 0 0 0 4px color-mix(in srgb, var(--gold) 55%, transparent), 0 6px 14px -6px rgb(0 0 0 / .45);
   transition: background .25s, color .25s, border-color .25s, transform .3s cubic-bezier(.2, .8, .2, 1.3) }
-.pin b { font: 400 .9375rem/1.1 var(--display); white-space: nowrap; padding: 3px 6px; background: color-mix(in srgb, var(--stucco) 86%, transparent); transition: color .25s }
-.pin:hover i, .pin:focus-visible i, .pin[aria-pressed="true"] i { background: var(--gold); color: var(--stucco); border-color: var(--gold); transform: scale(1.12) }
-.pin[aria-pressed="true"] b { color: var(--railing) }
-.pin:focus-visible { outline: none }
-.pin:focus-visible b { outline: 2px solid var(--gold); outline-offset: 2px }
+.atlas-map .pin b { font: 400 .9375rem/1.1 var(--display); white-space: nowrap; padding: 3px 6px; background: color-mix(in srgb, var(--stucco) 86%, transparent); transition: color .25s }
+.atlas-map .pin:hover i, .atlas-map .pin:focus-visible i, .atlas-map .pin[aria-pressed="true"] i { background: var(--gold); color: var(--stucco); border-color: var(--gold); transform: scale(1.12) }
+.atlas-map .pin[aria-pressed="true"] b { color: var(--railing) }
+.atlas-map .pin:focus-visible { outline: none }
+.atlas-map .pin:focus-visible b { outline: 2px solid var(--gold); outline-offset: 2px }
 .atlas-map.dim .pin:not([aria-pressed="true"]):not(:hover) b { color: var(--slate) }
 
-/* Building card, pinned top-left of the plate */
-.atlas-card { position: absolute; z-index: 3; left: 2.4%; top: 4.6%; width: clamp(200px, 19%, 236px); background: var(--stucco); box-shadow: 0 0 0 1px var(--rule), 0 18px 40px -18px rgb(0 0 0 / .45); text-decoration: none; color: inherit; display: block }
-.atlas-card .ph { aspect-ratio: 16 / 9; background: var(--stone); overflow: hidden; position: relative }
+/* Building card, pinned bottom-centre over Lambeth so Marble Arch and West End pins stay clear */
+.atlas-card { position: absolute; z-index: 3; left: 51.5%; bottom: 3.4%; width: clamp(210px, 21.5%, 256px); background: var(--stucco); box-shadow: 0 0 0 1px var(--rule), 0 18px 40px -18px rgb(0 0 0 / .45); text-decoration: none; color: inherit; display: block }
+.atlas-card .ph { aspect-ratio: 2.3 / 1; background: var(--stone); overflow: hidden; position: relative }
 .atlas-card .ph img { width: 100%; height: 100%; object-fit: cover; display: block }
 .atlas-card .ph span { position: absolute; inset: 0; display: grid; place-items: center; font: 400 .6875rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--slate) }
-.atlas-card .tx { padding: 12px 14px 14px; border-top: 3px solid var(--gold) }
-.atlas-card h3 { font-size: 1.25rem; line-height: 1.15; margin-top: 8px }
-.atlas-card p:not(.eyebrow) { font-size: var(--s-sm); color: var(--slate); margin-top: 6px }
-.atlas-card .go { display: inline-flex; gap: 6px; margin-top: 10px; font: 600 .8125rem/1 var(--body); color: var(--railing); padding-bottom: 3px; background: linear-gradient(var(--gold), var(--gold)) no-repeat left bottom / 100% 1px }
+.atlas-card .tx { padding: 10px 12px 12px; border-top: 3px solid var(--gold) }
+.atlas-card h3 { font-size: 1.15rem; line-height: 1.15; margin-top: 6px }
+.atlas-card p:not(.eyebrow) { font-size: .8125rem; line-height: 1.45; color: var(--slate); margin-top: 5px }
+.atlas-card .go { display: inline-flex; gap: 6px; margin-top: 8px; font: 600 .8125rem/1 var(--body); color: var(--railing); padding-bottom: 3px; background: linear-gradient(var(--gold), var(--gold)) no-repeat left bottom / 100% 1px }
 .atlas-card .go i { font-style: normal; color: var(--gold) }
 .atlas-card.swap { animation: card-in .45s cubic-bezier(.2, .7, .2, 1) }
 @keyframes card-in { from { opacity: 0; transform: translateY(6px) } }
@@ -345,7 +347,7 @@ body.notes .note { display: block }
 .atlas-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--rule); font: 400 .6875rem/1.5 var(--mono); letter-spacing: .06em; color: var(--slate) }
 .atlas-foot a { color: inherit }
 
-@media (max-width: 1000px) { .pin b { display: none } .pin.l, .pin.r { translate: -50% -50% } .atlas-map .dist { font-size: 40px } .atlas-map .pk, .atlas-map .deg { display: none } .cartouche { display: none } }
+@media (max-width: 1000px) { .atlas-map .pin b { display: none } .atlas-map .pin.l, .atlas-map .pin.r, .atlas-map .pin.t, .atlas-map .pin.b { translate: -50% -50% } .atlas-map .dist { font-size: 40px } .atlas-map .pk, .atlas-map .deg { display: none } .cartouche { display: none } }
 @media (max-width: 860px) { .atlas-index { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px } }
 .atlas-map .scroller { position: absolute; inset: 0 }
 @media (max-width: 700px) {
@@ -353,7 +355,7 @@ body.notes .note { display: block }
   .atlas-map .scroller { position: relative; inset: auto; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; background: var(--stucco); box-shadow: 0 0 0 1px var(--rule) }
   .atlas-map .scroller::-webkit-scrollbar { display: none }
   .atlas-map .frame { position: relative; inset: auto; width: 880px; aspect-ratio: 3112 / 1650 }
-  .atlas-card { position: relative; left: auto; top: auto; width: auto; display: grid; grid-template-columns: 38% minmax(0, 1fr); margin-top: 12px }
+  .atlas-card { position: relative; left: auto; top: auto; bottom: auto; width: auto; display: grid; grid-template-columns: 38% minmax(0, 1fr); margin-top: 12px }
   .atlas-card .ph { aspect-ratio: auto; min-height: 128px }
   .atlas-card .tx { border-top: 0; border-left: 3px solid var(--gold); padding: 12px 14px }
   .atlas-card h3 { font-size: 1.125rem }
@@ -363,3 +365,30 @@ body.notes .note { display: block }
 .atlas-map .hint.off { opacity: 0 }
 @media (max-width: 480px) { .atlas-index { grid-template-columns: minmax(0, 1fr) } }
 @media (prefers-reduced-motion: reduce) { .pin { animation: none; opacity: 1 } .atlas-card.swap { animation: none } }
+
+/* Recent site works register (schedule-of-works table below photo-led case studies) */
+.register { margin-top: clamp(44px, 6vw, 72px); padding-top: clamp(32px, 5vw, 48px); border-top: 1px solid var(--railing) }
+.register-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 48px; align-items: end; margin-bottom: 24px }
+.register-head h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.15; margin-top: 10px }
+.register-head p:not(.eyebrow) { color: var(--slate); font-size: var(--s-sm); max-width: 50ch }
+@media (max-width: 760px) { .register-head { grid-template-columns: minmax(0, 1fr) } }
+.reg-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--railing) }
+.reg-item { display: grid; grid-template-columns: minmax(0, 3.2fr) minmax(0, 4.8fr) minmax(0, 2.5fr) auto; gap: 10px 28px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 90px }
+.reg-item:target { background: color-mix(in srgb, var(--gold) 10%, transparent); padding-inline: 12px; margin-inline: -12px }
+.reg-title h4 { margin: 0; font: 400 1.25rem/1.25 var(--display); letter-spacing: .01em }
+.reg-title .reg-loc { display: block; margin-top: 4px; font: 400 .6875rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--slate) }
+.reg-scope { font-size: var(--s-sm); color: var(--slate); line-height: 1.5 }
+.reg-meta { display: grid; gap: 3px; font: 400 .75rem/1.4 var(--mono); color: var(--slate) }
+.reg-meta b { font-weight: 500; color: var(--railing) }
+.reg-links { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: flex-end; align-items: center; white-space: nowrap }
+.reg-links a { font: 600 .8125rem/1 var(--body); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--gold) }
+.reg-links a.li { font: 500 .75rem/1 var(--mono); color: var(--slate); text-decoration-color: var(--rule) }
+.reg-links a.li:hover { color: var(--railing); text-decoration-color: var(--gold) }
+@media (max-width: 960px) {
+  .reg-item { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 24px }
+  .reg-scope { grid-column: 1 / -1 }
+  .reg-links { justify-content: flex-start }
+}
+@media (max-width: 560px) {
+  .reg-item { grid-template-columns: minmax(0, 1fr) }
+}
