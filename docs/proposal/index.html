@@ -1,0 +1,1673 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hugh Anthony — Website &amp; Brand Refresh Proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --stucco: #f6f6f3;
+  --stone: #ecece6;
+  --paper: #ffffff;
+  --railing: #1b2220;
+  --slate: #56686a;
+  --rule: #d3d7d2;
+  --gold: #a8812e;
+  --gold-hi: #d8b35a;
+  --gold-soft: #f5eedb;
+  --green: #24463a;
+  --green-deep: #1a352b;
+  --green-fg: #eef0ea;
+  --green-mute: #a9bfb4;
+  --green-rule: #3c5d50;
+
+  --display: "Marcellus", Georgia, serif;
+  --body: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: #232826;
+  color: var(--railing);
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Screen presentation wrapper */
+.deck {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 28px 0 48px;
+}
+
+/* Exact 16:9 slide geometry: 1280 x 720 px = 13.333in x 7.5in at 96dpi */
+.slide {
+  width: 1280px;
+  height: 720px;
+  background: var(--stucco);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.slide.green-slide {
+  background: var(--green);
+  color: var(--green-fg);
+}
+
+@page {
+  size: 13.3333in 7.5in;
+  margin: 0;
+}
+
+@media print {
+  html, body { background: none; }
+  .deck { display: block; padding: 0; gap: 0; }
+  .slide {
+    box-shadow: none;
+    page-break-after: always;
+    break-after: page;
+  }
+  .slide:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
+
+/* Shared typography & chrome */
+.eyebrow {
+  font: 500 11px/1.2 var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+.green-slide .eyebrow { color: var(--green-mute); }
+
+h1, h2, h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+}
+
+.gold-txt { color: var(--gold); }
+.gold-hi-txt { color: var(--gold-hi); }
+
+/* Brand monogram plate */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.mono-plate {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  font: 400 15px/1 var(--display);
+  letter-spacing: 0.05em;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  outline: 1px solid var(--gold);
+  outline-offset: 2px;
+  position: relative;
+  flex: none;
+}
+.mono-plate::before, .mono-plate::after {
+  content: "";
+  position: absolute;
+  width: 2.5px;
+  height: 2.5px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.mono-plate::before { top: 3.5px; left: 3.5px; }
+.mono-plate::after { bottom: 3.5px; right: 3.5px; }
+
+.mono-plate.lg {
+  width: 68px;
+  height: 68px;
+  font-size: 27px;
+  outline-offset: 4px;
+}
+.mono-plate.lg::before { top: 6px; left: 6px; width: 4px; height: 4px; }
+.mono-plate.lg::after { bottom: 6px; right: 6px; width: 4px; height: 4px; }
+
+.mono-plate.on-dark {
+  color: var(--gold-hi);
+  border-color: var(--gold-hi);
+  outline-color: var(--gold-hi);
+}
+.mono-plate.on-dark::before, .mono-plate.on-dark::after { background: var(--gold-hi); }
+
+.brand-wm b {
+  display: block;
+  font: 400 18px/1 var(--display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.brand-wm small {
+  display: block;
+  font: 500 9px/1 var(--mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--slate);
+  margin-top: 5px;
+}
+.green-slide .brand-wm small { color: var(--green-mute); }
+
+/* Slide header bar & footer bar */
+.slide-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 56px 16px;
+  border-bottom: 1px solid var(--rule);
+  flex: none;
+}
+.green-slide .slide-top { border-bottom-color: var(--green-rule); }
+
+.price-pill {
+  font: 500 12px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  border: 1px solid var(--gold);
+  background: var(--gold-soft);
+  color: #7c5c19;
+}
+.green-slide .price-pill {
+  border-color: var(--gold-hi);
+  background: rgba(216, 179, 90, 0.14);
+  color: var(--gold-hi);
+}
+
+.slide-body {
+  flex: 1;
+  padding: 34px 56px 24px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.slide-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 56px 20px;
+  border-top: 1px solid var(--rule);
+  font: 400 11px/1 var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--slate);
+  flex: none;
+}
+.green-slide .slide-foot {
+  border-top-color: var(--green-rule);
+  color: var(--green-mute);
+}
+
+/* Browser frame for crisp screenshots */
+.browser-frame {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(27, 34, 32, 0.10);
+  display: flex;
+  flex-direction: column;
+}
+.browser-bar {
+  height: 26px;
+  background: #f1f1ec;
+  border-bottom: 1px solid #deded8;
+  display: flex;
+  align-items: center;
+  padding: 0 11px;
+  gap: 6px;
+  flex: none;
+}
+.browser-bar i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c9cdc8;
+  display: block;
+}
+.browser-bar .url {
+  margin-left: 8px;
+  font: 400 10px/1 var(--mono);
+  color: var(--slate);
+  background: #ffffff;
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid #e1e3de;
+}
+.browser-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: top left;
+}
+
+/* Benefit checklist */
+.benefits {
+  list-style: none;
+  display: grid;
+  gap: 13px;
+}
+.benefits li {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 10px;
+  align-items: start;
+  font-size: 14.5px;
+  line-height: 1.48;
+  color: var(--railing);
+}
+.benefits li strong {
+  font-weight: 600;
+  color: var(--railing);
+}
+.benefits li .chk {
+  margin-top: 3px;
+  color: var(--gold);
+}
+
+/* Railings SVG divider */
+.railings {
+  height: 28px;
+  background: var(--green-deep);
+  -webkit-mask: var(--rail) repeat-x left bottom / 13px 28px;
+  mask: var(--rail) repeat-x left bottom / 13px 28px;
+  --rail: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 46'%3E%3Cpath d='M10 0l3.6 8.5L10 11.5 6.4 8.5z'/%3E%3Crect x='7.6' y='11.5' width='4.8' height='2.2'/%3E%3Crect x='9' y='13' width='2' height='33'/%3E%3Crect x='0' y='18' width='20' height='1.8'/%3E%3Crect x='0' y='41' width='20' height='1.8'/%3E%3C/svg%3E");
+}
+
+/* ==================== SLIDE 1: COVER ==================== */
+.cover-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  height: 100%;
+}
+.cover-left {
+  padding: 46px 52px 42px 58px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.cover-title h1 {
+  font-size: 54px;
+  line-height: 1.04;
+  margin-top: 18px;
+  color: var(--railing);
+}
+.cover-title .lede {
+  font-size: 17.5px;
+  line-height: 1.55;
+  color: var(--slate);
+  margin-top: 22px;
+  max-width: 44ch;
+}
+.cover-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rule);
+}
+.cover-meta dt {
+  font: 500 10px/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--slate);
+  margin-bottom: 5px;
+}
+.cover-meta dd {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--railing);
+}
+.cover-meta dd small {
+  display: block;
+  font: 400 12px/1.4 var(--mono);
+  color: var(--slate);
+  margin-top: 2px;
+}
+.cover-right {
+  position: relative;
+  overflow: hidden;
+  background: var(--green);
+}
+.cover-right img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.cover-plate {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background: var(--stucco);
+  padding: 16px 24px 16px 22px;
+  border-top: 2px solid var(--gold);
+}
+.cover-plate b {
+  display: block;
+  font: 400 16px/1.2 var(--display);
+}
+.cover-plate span {
+  display: block;
+  font: 400 11px/1.4 var(--mono);
+  color: var(--slate);
+  margin-top: 3px;
+}
+
+/* ==================== SLIDE 2: WEBSITE REBUILD ==================== */
+.two-col-wide {
+  display: grid;
+  grid-template-columns: 430px 1fr;
+  gap: 44px;
+  align-items: center;
+  flex: 1;
+}
+.col-copy h2 {
+  font-size: 35px;
+  line-height: 1.1;
+  margin-top: 8px;
+}
+.col-copy .sub {
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--slate);
+  margin: 14px 0 22px;
+}
+.visual-stack {
+  position: relative;
+  height: 495px;
+}
+.shot-primary {
+  width: 600px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+.shot-primary img { height: 358px; }
+.shot-secondary {
+  width: 390px;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  box-shadow: 0 20px 44px rgba(27, 34, 32, 0.22);
+}
+.shot-secondary img { height: 226px; }
+.shot-tag {
+  position: absolute;
+  font: 500 10px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  background: var(--green);
+  color: var(--green-fg);
+  z-index: 3;
+}
+
+/* ==================== SLIDE 3: EMDASH CMS ==================== */
+.cms-grid {
+  display: grid;
+  grid-template-columns: 385px 1fr;
+  gap: 38px;
+  align-items: center;
+  flex: 1;
+}
+.cms-steps {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+.cms-step {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 12px;
+  align-items: start;
+  padding: 12px 14px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--gold);
+}
+.cms-step .num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--green-fg);
+  font: 500 12px/24px var(--mono);
+  text-align: center;
+}
+.cms-step b {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.cms-step p {
+  font-size: 13px;
+  line-height: 1.42;
+  color: var(--slate);
+}
+.emdash-wrap {
+  position: relative;
+}
+.emdash-wrap .browser-frame img {
+  height: 452px;
+  object-fit: cover;
+  object-position: top left;
+}
+.pin {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--green);
+  color: var(--green-fg);
+  font: 500 10.5px/1 var(--mono);
+  padding: 6px 10px;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+  border: 1.5px solid var(--gold-hi);
+  z-index: 4;
+}
+.pin span {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--gold-hi);
+  color: var(--railing);
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+}
+
+/* ==================== SLIDE 4: SEO & ANALYTICS ==================== */
+.seo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  flex: 1;
+  align-items: stretch;
+}
+.pillar-card {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.pillar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.pillar-card h3 {
+  font-size: 25px;
+  line-height: 1.15;
+}
+.milestone-chip {
+  font: 500 10px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  background: var(--green);
+  color: var(--green-fg);
+  white-space: nowrap;
+}
+.pillar-desc {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--slate);
+  margin-bottom: 16px;
+}
+/* Mock Google Search Result Card */
+.serp-box {
+  background: #fbfbf9;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 15px 18px;
+  margin-bottom: 16px;
+}
+.serp-query {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid #d9ddd9;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12.5px;
+  color: var(--railing);
+  margin-bottom: 12px;
+}
+.serp-url {
+  font: 400 11px/1.2 var(--mono);
+  color: #2f5b48;
+}
+.serp-title {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #1a498f;
+  margin: 4px 0;
+}
+.serp-snip {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--slate);
+}
+.kw-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.kw-tags span {
+  font: 400 10.5px/1 var(--mono);
+  padding: 5px 8px;
+  background: var(--stone);
+  color: var(--railing);
+}
+/* Analytics Visual Box */
+.ga-box {
+  background: #fbfbf9;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 15px 18px;
+  margin-bottom: 16px;
+}
+.ga-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.ga-stat {
+  background: #ffffff;
+  border: 1px solid #e3e6e1;
+  padding: 10px 12px;
+}
+.ga-stat small {
+  display: block;
+  font: 500 9.5px/1.2 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--slate);
+}
+.ga-stat b {
+  display: block;
+  font: 400 20px/1.2 var(--display);
+  color: var(--green);
+  margin-top: 4px;
+}
+.ga-bars {
+  display: grid;
+  gap: 8px;
+}
+.ga-bar-row {
+  display: grid;
+  grid-template-columns: 155px 1fr 48px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+.ga-bar-row span { color: var(--slate); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ga-track { height: 8px; background: var(--stone); border-radius: 2px; overflow: hidden; }
+.ga-fill { height: 100%; background: var(--green); }
+.ga-fill.gold { background: var(--gold); }
+.ga-bar-row em { font: 500 11px/1 var(--mono); color: var(--railing); text-align: right; }
+
+/* ==================== SLIDE 5: LOGO & ICONOGRAPHY ==================== */
+.brand-grid {
+  display: grid;
+  grid-template-columns: 395px 1fr;
+  gap: 36px;
+  align-items: stretch;
+  flex: 1;
+}
+.identity-board {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 16px;
+}
+.explore-panel {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 18px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.explore-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.explore-badge {
+  font: 500 9.5px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  background: var(--gold-soft);
+  border: 1px solid var(--gold);
+  color: #7c5c19;
+  white-space: nowrap;
+}
+.study-four {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+  flex: 1;
+}
+.study-card {
+  background: var(--stucco);
+  border: 1px solid var(--rule);
+  padding: 18px 10px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  --sp-bg: #f6f6f3;
+  --sp-ink: #1b2220;
+  --sp-mute: #5d7173;
+  --sp-gold: #a8812e;
+}
+.study-card.dark-study {
+  background: var(--green);
+  border-color: var(--green);
+  --sp-bg: #24463a;
+  --sp-ink: #f2f3ee;
+  --sp-mute: #a9bfb4;
+  --sp-gold: #d8b35a;
+}
+.study-card svg {
+  width: 90px;
+  height: 90px;
+}
+.study-card b {
+  font: 400 13px/1.15 var(--display);
+  color: var(--sp-ink);
+}
+.study-card span {
+  font: 400 10.5px/1.3 var(--body);
+  color: var(--sp-mute);
+}
+
+.icons-panel {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 16px 22px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.icon-four {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.icon-tile {
+  background: var(--stucco);
+  border: 1px solid var(--rule);
+  padding: 12px 12px 11px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.icon-tile svg {
+  width: 34px;
+  height: 34px;
+  color: var(--railing);
+  flex: none;
+}
+.icon-tile b {
+  display: block;
+  font: 400 13px/1.2 var(--display);
+  color: var(--railing);
+}
+.icon-tile span {
+  display: block;
+  font-size: 10.5px;
+  line-height: 1.3;
+  color: var(--slate);
+  margin-top: 2px;
+}
+.swatches {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+}
+.sw {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.sw i {
+  width: 20px;
+  height: 20px;
+  border: 1px solid rgba(0,0,0,0.12);
+  display: block;
+}
+.sw span {
+  font: 500 9.5px/1.2 var(--mono);
+  color: var(--slate);
+}
+.sw span b { display: block; color: var(--railing); font-family: var(--body); font-size: 11px; font-weight: 600; }
+
+/* ==================== SLIDE 6: TIMELINE ==================== */
+.timeline-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  margin-bottom: 28px;
+}
+.timeline-head h2 { font-size: 36px; line-height: 1.1; margin-top: 8px; }
+.timeline-head p { max-width: 46ch; color: var(--slate); font-size: 15px; line-height: 1.5; }
+
+.roadmap {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  position: relative;
+}
+.roadmap::before {
+  content: "";
+  position: absolute;
+  top: 23px;
+  left: 24px;
+  right: 24px;
+  height: 2px;
+  background: var(--rule);
+  z-index: 0;
+}
+.step-card {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 22px 22px 24px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.step-card.highlight {
+  border-top: 3px solid var(--gold);
+}
+.step-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 11.5px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green);
+  background: var(--gold-soft);
+  border: 1px solid var(--gold);
+  padding: 6px 10px;
+  align-self: flex-start;
+}
+.step-card h3 {
+  font-size: 22px;
+  line-height: 1.2;
+  margin-top: 6px;
+}
+.step-card p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--slate);
+}
+.step-deliverable {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  font: 500 11px/1.4 var(--mono);
+  color: var(--railing);
+}
+
+.need-box {
+  margin-top: 24px;
+  background: var(--green);
+  color: var(--green-fg);
+  padding: 20px 28px;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 28px;
+  align-items: center;
+}
+.need-box h3 {
+  font-size: 21px;
+  color: var(--gold-hi);
+  margin-top: 4px;
+}
+.need-items {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.need-item b {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+.need-item p {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--green-mute);
+}
+
+/* ==================== SLIDE 7: INVESTMENT & SUPPORT ==================== */
+.inv-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  gap: 36px;
+  flex: 1;
+  align-items: stretch;
+}
+.price-panel {
+  background: var(--stucco);
+  color: var(--railing);
+  padding: 26px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+.price-table td {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 15px;
+  vertical-align: middle;
+}
+.price-table td.amt {
+  text-align: right;
+  font: 500 15px/1 var(--mono);
+  white-space: nowrap;
+}
+.price-table tr.sub-row td {
+  color: var(--slate);
+  font-size: 13.5px;
+  padding-top: 14px;
+}
+.price-table tr.disc-row td {
+  color: var(--green);
+  font-weight: 600;
+  border-bottom: 2px solid var(--railing);
+}
+.price-table tr.total-row td {
+  padding: 16px 0 6px;
+  border-bottom: 0;
+  font-family: var(--display);
+  font-size: 24px;
+}
+.price-table tr.total-row td.amt {
+  font: 400 32px/1 var(--display);
+  color: var(--green);
+}
+.pay-strip {
+  margin-top: 14px;
+  padding: 12px 16px;
+  background: var(--stone);
+  border-left: 3px solid var(--gold);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: 13.5px;
+}
+.pay-strip strong { font-weight: 600; }
+.pay-strip span { font: 500 12px/1.3 var(--mono); color: var(--slate); }
+
+.support-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+.support-card {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--green-rule);
+  padding: 20px 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.support-card.featured {
+  border-color: var(--gold-hi);
+  background: rgba(216, 179, 90, 0.10);
+}
+.support-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.support-card h3 {
+  font-size: 21px;
+  color: var(--green-fg);
+}
+.support-price {
+  font: 500 15px/1 var(--mono);
+  color: var(--gold-hi);
+  white-space: nowrap;
+}
+.support-card p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--green-mute);
+}
+.contact-bar {
+  background: var(--green-deep);
+  border: 1px solid var(--green-rule);
+  padding: 15px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.contact-bar b {
+  display: block;
+  font: 400 17px/1.2 var(--display);
+  color: var(--green-fg);
+}
+.contact-bar span {
+  font: 400 12.5px/1.4 var(--mono);
+  color: var(--gold-hi);
+}
+.contact-bar small {
+  font-size: 12.5px;
+  color: var(--green-mute);
+  text-align: right;
+  max-width: 24ch;
+  line-height: 1.35;
+}
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- ==================== SLIDE 1: COVER ==================== -->
+  <section class="slide">
+    <div class="cover-grid">
+      <div class="cover-left">
+        <div class="brand">
+          <span class="mono-plate">HA</span>
+          <span class="brand-wm">
+            <b>Hugh Anthony</b>
+            <small>Interiors &amp; Exteriors · Est. 2000</small>
+          </span>
+        </div>
+
+        <div class="cover-title">
+          <p class="eyebrow">Website &amp; Brand Refresh Proposal</p>
+          <h1>A modern home for <span class="gold-txt">27 years</span> of heritage craft.</h1>
+          <p class="lede">What’s covered in this proposal: a full website rebuild, simple tools to add new projects yourselves, Google search &amp; tracking setup, and a fresh brand mark — along with the schedule and pricing.</p>
+        </div>
+
+        <dl class="cover-meta">
+          <div>
+            <dt>Prepared for</dt>
+            <dd>Tony &amp; the Hugh Anthony Team<small>Hugh Anthony Interiors Ltd</small></dd>
+          </div>
+          <div>
+            <dt>Prepared by</dt>
+            <dd>Conor Brown<small>cbrown564@gmail.com</small></dd>
+          </div>
+          <div>
+            <dt>Target Timeline</dt>
+            <dd>December – End of January<small>4-week build + Jan soft launch</small></dd>
+          </div>
+          <div>
+            <dt>Investment</dt>
+            <dd>£5,000 <small>Incl. 33% family discount (std. £7.5k)</small></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="cover-right">
+        <img src="../../site/img/stornoway-house.jpg" alt="Stornoway House after external redecoration">
+        <div class="cover-plate">
+          <b>Stornoway House, St James’s</b>
+          <span>Façade redecoration · sash carpentry repairs · railings</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: WEBSITE REBUILD ==================== -->
+  <section class="slide">
+    <header class="slide-top">
+      <div class="brand">
+        <span class="mono-plate">HA</span>
+        <span class="brand-wm"><b>01 · Full Website Rebuild</b><small>Design, development &amp; launch</small></span>
+      </div>
+      <span class="price-pill">Standard value · £4,000</span>
+    </header>
+
+    <div class="slide-body">
+      <div class="two-col-wide">
+        <div class="col-copy">
+          <p class="eyebrow">What it is</p>
+          <h2>Built to win heritage packages, not just sit online.</h2>
+          <p class="sub">A complete rebuild from the ground up — designed around the real buildings you work on and the exact questions main contractors ask before shortlisting a sub-contractor.</p>
+
+          <ul class="benefits">
+            <li>
+              <svg class="chk" width="16" height="16" viewBox="0 0 18 18"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+              <div><strong>Speaks a contractor’s language:</strong> Highlights CSCS, SMAS, CITB, Repair Care training, and a downloadable capability statement right up front.</div>
+            </li>
+            <li>
+              <svg class="chk" width="16" height="16" viewBox="0 0 18 18"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+              <div><strong>Real project case studies:</strong> Turns completed jobs like Stornoway House into structured schedules of works with before-and-after photos.</div>
+            </li>
+            <li>
+              <svg class="chk" width="16" height="16" viewBox="0 0 18 18"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+              <div><strong>Fast &amp; mobile-ready:</strong> Loads cleanly on phones on site as well as office desktops, with simple tap-to-call and tender enquiry forms.</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="visual-stack">
+          <div class="browser-frame shot-primary">
+            <div class="browser-bar"><i></i><i></i><i></i><span class="url">hughanthony.co.uk</span></div>
+            <img src="assets/mockup-home.png" alt="Redesigned Hugh Anthony homepage">
+          </div>
+          <span class="shot-tag" style="top: -12px; left: 16px;">New Homepage</span>
+
+          <div class="browser-frame shot-secondary">
+            <div class="browser-bar"><i></i><i></i><i></i><span class="url">hughanthony.co.uk/work/stornoway-house</span></div>
+            <img src="assets/mockup-case-study.png" alt="Stornoway House case study page">
+          </div>
+          <span class="shot-tag" style="bottom: 244px; right: 14px;">Case Study Page</span>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-foot">
+      <span>Hugh Anthony · Website &amp; Brand Refresh Proposal</span>
+      <span>Conor Brown · cbrown564@gmail.com</span>
+      <span>02 / 07</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 3: EMDASH CMS ==================== -->
+  <section class="slide">
+    <header class="slide-top">
+      <div class="brand">
+        <span class="mono-plate">HA</span>
+        <span class="brand-wm"><b>02 · Content Management System (EmDash)</b><small>Easy self-service editing</small></span>
+      </div>
+      <span class="price-pill">Standard value · £1,500</span>
+    </header>
+
+    <div class="slide-body">
+      <div class="cms-grid">
+        <div class="col-copy">
+          <p class="eyebrow">What it is</p>
+          <h2>Add new jobs in minutes — zero coding needed.</h2>
+          <p class="sub" style="margin-bottom: 14px;">We’ll power the site with <strong>EmDash</strong>, a clean modern CMS tailored to Hugh Anthony’s projects. Editing a project page feels like filling in a simple form.</p>
+
+          <div class="cms-steps">
+            <div class="cms-step">
+              <div class="num">1</div>
+              <div>
+                <b>Drop in your photos</b>
+                <p>Upload site photos straight from a phone or laptop — the site automatically crops and sizes them cleanly.</p>
+              </div>
+            </div>
+            <div class="cms-step">
+              <div class="num">2</div>
+              <div>
+                <b>Fill in the job details</b>
+                <p>Type the building name, location, sector, coating system, and a short summary of the job.</p>
+              </div>
+            </div>
+            <div class="cms-step">
+              <div class="num">3</div>
+              <div>
+                <b>Preview &amp; publish live</b>
+                <p>Check how it looks with one click, then publish — your portfolio stays fresh without waiting on a developer.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="emdash-wrap">
+          <span class="pin" style="top: 168px; right: 204px;"><span>1</span> Upload or swap cover photo</span>
+          <span class="pin" style="top: 306px; right: 204px;"><span>2</span> Edit summary &amp; location</span>
+          <span class="pin" style="top: -13px; right: 20px;"><span>3</span> Preview &amp; publish</span>
+
+          <div class="browser-frame">
+            <div class="browser-bar"><i></i><i></i><i></i><span class="url">hughanthony.co.uk/_emdash/admin/content/projects/stornoway-house</span></div>
+            <img src="assets/emdash-stornoway.png" alt="Live EmDash CMS editing Stornoway House project page">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-foot">
+      <span>Live preview of Hugh Anthony’s EmDash project editor (Stornoway House)</span>
+      <span>Conor Brown · cbrown564@gmail.com</span>
+      <span>03 / 07</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 4: ANALYTICS & SEO ==================== -->
+  <section class="slide">
+    <header class="slide-top">
+      <div class="brand">
+        <span class="mono-plate">HA</span>
+        <span class="brand-wm"><b>03 · Google Analytics &amp; SEO Performance Audit</b><small>Get found &amp; measure what works</small></span>
+      </div>
+      <span class="price-pill">Standard value · £1,000</span>
+    </header>
+
+    <div class="slide-body">
+      <div class="seo-grid">
+        <!-- Left pillar: SEO Audit -->
+        <div class="pillar-card">
+          <div>
+            <div class="pillar-head">
+              <div>
+                <p class="eyebrow">Part A · Search Visibility</p>
+                <h3>SEO Performance Audit</h3>
+              </div>
+              <span class="milestone-chip">Report by 11 Dec</span>
+            </div>
+            <p class="pillar-desc">An audit of how Hugh Anthony currently shows up on Google — and a practical blueprint to capture specialist searches contractors actually type in.</p>
+
+            <div class="serp-box">
+              <div class="serp-query">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#56686a" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                <span>listed building decorating contractor London</span>
+              </div>
+              <div class="serp-url">hughanthony.co.uk › specialist-methods › external-redecoration</div>
+              <div class="serp-title">Hugh Anthony — Listed Building Decorating &amp; Sash Restoration</div>
+              <div class="serp-snip">Specialist painting, Keim mineral silicate coatings and Repair Care sash window restoration for main contractors across London &amp; the South East.</div>
+              <div class="kw-tags">
+                <span>Keim mineral paint London</span>
+                <span>Repair Care sash windows</span>
+                <span>heritage decorator sub-contractor</span>
+              </div>
+            </div>
+          </div>
+
+          <ul class="benefits" style="gap: 9px;">
+            <li>
+              <svg class="chk" width="15" height="15" viewBox="0 0 18 18"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+              <div><strong>Dedicated method &amp; project pages</strong> so Google indexes your niche skills (gilding, limewash, Repair Care) instead of hiding them in one line.</div>
+            </li>
+            <li>
+              <svg class="chk" width="15" height="15" viewBox="0 0 18 18"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+              <div><strong>Clean technical health:</strong> Fast page speeds, proper titles, and Google Business Profile alignment.</div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right pillar: Google Analytics -->
+        <div class="pillar-card">
+          <div>
+            <div class="pillar-head">
+              <div>
+                <p class="eyebrow">Part B · Real Numbers</p>
+                <h3>Google Analytics Setup</h3>
+              </div>
+              <span class="milestone-chip">Results end of Jan</span>
+            </div>
+            <p class="pillar-desc">Simple, privacy-friendly tracking wired into every page and enquiry button — so you stop guessing whether the website is pulling its weight.</p>
+
+            <div class="ga-box">
+              <div class="ga-metrics">
+                <div class="ga-stat"><small>What you’ll see</small><b>Visitors</b></div>
+                <div class="ga-stat"><small>Where they come from</small><b>Google / Direct</b></div>
+                <div class="ga-stat"><small>Real outcomes</small><b>Calls &amp; Tenders</b></div>
+              </div>
+              <div class="ga-bars">
+                <div class="ga-bar-row">
+                  <span>Stornoway House</span>
+                  <div class="ga-track"><div class="ga-fill" style="width: 86%;"></div></div>
+                  <em>Top job</em>
+                </div>
+                <div class="ga-bar-row">
+                  <span>Sash Window Repairs</span>
+                  <div class="ga-track"><div class="ga-fill" style="width: 68%;"></div></div>
+                  <em>Search</em>
+                </div>
+                <div class="ga-bar-row">
+                  <span>Capability Statement</span>
+                  <div class="ga-track"><div class="ga-fill gold" style="width: 52%;"></div></div>
+                  <em>PDF dl</em>
+                </div>
+                <div class="ga-bar-row">
+                  <span>Phone &amp; Enquiry Clicks</span>
+                  <div class="ga-track"><div class="ga-fill gold" style="width: 44%;"></div></div>
+                  <em>Leads</em>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <ul class="benefits" style="gap: 9px;">
+            <li>
+              <svg class="chk" width="15" height="15" viewBox="0 0 18 18"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+              <div><strong>Clear end-of-January walkthrough:</strong> We’ll walk through the first month’s numbers together — clear takeaways, no confusing spreadsheets.</div>
+            </li>
+            <li>
+              <svg class="chk" width="15" height="15" viewBox="0 0 18 18"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+              <div><strong>Shows which projects attract tenders</strong> so you know what to showcase more of next.</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-foot">
+      <span>Hugh Anthony · Website &amp; Brand Refresh Proposal</span>
+      <span>Conor Brown · cbrown564@gmail.com</span>
+      <span>04 / 07</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 5: LOGO & ICONOGRAPHY ==================== -->
+  <section class="slide">
+    <header class="slide-top">
+      <div class="brand">
+        <span class="mono-plate">HA</span>
+        <span class="brand-wm"><b>04 · New Logo &amp; Brand Iconography Set</b><small>Active brand exploration &amp; trade icons</small></span>
+      </div>
+      <span class="price-pill">Standard value · £1,000</span>
+    </header>
+
+    <div class="slide-body">
+      <div class="brand-grid">
+        <div class="col-copy" style="display:flex; flex-direction:column; justify-content:center;">
+          <p class="eyebrow">Active Exploration</p>
+          <h2>Finding the right mark together — grounded in your craft.</h2>
+          <p class="sub">The brass <strong>HA</strong> plaque in our mockup was just the starting point. Together, we’ll explore brand mark directions inspired by real Hugh Anthony work — and pair the winning mark with bespoke trade icons.</p>
+
+          <ul class="benefits">
+            <li>
+              <svg class="chk" width="16" height="16" viewBox="0 0 18 18"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+              <div><strong>Collaborative logo rounds:</strong> We’re actively testing heritage directions (arches, portico columns, raised panels, signwriting tablets) to land on one Tony and the team genuinely love.</div>
+            </li>
+            <li>
+              <svg class="chk" width="16" height="16" viewBox="0 0 18 18"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+              <div><strong>Bespoke trade iconography:</strong> Custom-drawn architectural linework for your specialist services — never generic stock clip-art.</div>
+            </li>
+            <li>
+              <svg class="chk" width="16" height="16" viewBox="0 0 18 18"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+              <div><strong>Ready for every document:</strong> Light, dark, and mono vector files for the website, capability statement PDF, tender quotes, email signatures, and stationery.</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="identity-board">
+          <div class="explore-panel">
+            <div class="explore-head">
+              <p class="eyebrow">Brand Mark Studies in Exploration</p>
+              <span class="explore-badge">Work in progress · Refine together</span>
+            </div>
+
+            <div class="study-four">
+              <!-- Study 1B: Portico Fanlight Monogram -->
+              <div class="study-card">
+                <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                  <path d="M18 104 V56 A42 42 0 0 1 102 56 V104" stroke="var(--sp-ink)" stroke-width="3.2"/>
+                  <path d="M26 104 V56 A34 34 0 0 1 94 56 V104" stroke="var(--sp-ink)" stroke-width="1.5" opacity="0.55"/>
+                  <line x1="12" y1="104" x2="108" y2="104" stroke="var(--sp-ink)" stroke-width="3"/>
+                  <line x1="26" y1="56" x2="94" y2="56" stroke="var(--sp-gold)" stroke-width="2"/>
+                  <line x1="60" y1="56" x2="60" y2="32" stroke="var(--sp-mute)" stroke-width="1.2"/>
+                  <line x1="60" y1="56" x2="39" y2="39" stroke="var(--sp-mute)" stroke-width="1.2"/>
+                  <line x1="60" y1="56" x2="81" y2="39" stroke="var(--sp-mute)" stroke-width="1.2"/>
+                  <g transform="translate(33, 64) scale(0.90)">
+                    <path d="M0 0 H8.5 L6.8 2.4 V16 H18.2 V2.4 L16.5 0 H25 L23.2 2.4 V33.6 L25 36 H16.5 L18.2 33.6 V19.2 H6.8 V33.6 L8.5 36 H0 L1.8 33.6 V2.4 Z" fill="var(--sp-ink)"/>
+                    <path d="M43 0 H46 L56.8 33.6 L59 36 H48.2 L50.4 33.6 L47.6 24.4 H37.8 L35.2 33.6 L37.6 36 H29.5 L31.8 33.6 Z M43.4 8.2 L39 21.4 H46.7 Z" fill="var(--sp-ink)" fill-rule="evenodd"/>
+                    <rect x="6.5" y="16.2" width="12" height="2.8" fill="var(--sp-gold)"/>
+                    <rect x="38.2" y="21.5" width="9.2" height="2.6" fill="var(--sp-gold)"/>
+                  </g>
+                  <polygon points="51,9 69,9 65.5,29 54.5,29" fill="var(--sp-gold)" stroke="var(--sp-bg)" stroke-width="2"/>
+                </svg>
+                <b>Portico &amp; Keystone</b>
+                <span>Stornoway fanlight arch &amp; gold keystone</span>
+              </div>
+
+              <!-- Study 2A: Raised Panel Chiseled Bevel -->
+              <div class="study-card">
+                <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                  <polygon points="12,12 108,12 92,28 28,28" fill="var(--sp-gold)" opacity="0.28"/>
+                  <polygon points="12,12 28,28 28,92 12,108" fill="var(--sp-gold)" opacity="0.16"/>
+                  <polygon points="108,12 108,108 92,92 92,28" fill="var(--sp-ink)" opacity="0.09"/>
+                  <polygon points="12,108 28,92 92,92 108,108" fill="var(--sp-ink)" opacity="0.15"/>
+                  <rect x="12" y="12" width="96" height="96" stroke="var(--sp-ink)" stroke-width="3"/>
+                  <rect x="28" y="28" width="64" height="64" fill="var(--sp-bg)" stroke="var(--sp-ink)" stroke-width="2"/>
+                  <line x1="12" y1="12" x2="28" y2="28" stroke="var(--sp-gold)" stroke-width="2.2"/>
+                  <line x1="108" y1="12" x2="92" y2="28" stroke="var(--sp-ink)" stroke-width="1.6"/>
+                  <line x1="12" y1="108" x2="28" y2="92" stroke="var(--sp-ink)" stroke-width="1.6"/>
+                  <line x1="108" y1="108" x2="92" y2="92" stroke="var(--sp-ink)" stroke-width="1.6"/>
+                  <polyline points="12,108 12,12 108,12" stroke="var(--sp-gold)" stroke-width="3"/>
+                  <g transform="translate(35.5, 44.5) scale(0.84)">
+                    <path d="M0 0 H8.5 L6.8 2.4 V16 H18.2 V2.4 L16.5 0 H25 L23.2 2.4 V33.6 L25 36 H16.5 L18.2 33.6 V19.2 H6.8 V33.6 L8.5 36 H0 L1.8 33.6 V2.4 Z" fill="var(--sp-ink)"/>
+                    <path d="M43 0 H46 L56.8 33.6 L59 36 H48.2 L50.4 33.6 L47.6 24.4 H37.8 L35.2 33.6 L37.6 36 H29.5 L31.8 33.6 Z M43.4 8.2 L39 21.4 H46.7 Z" fill="var(--sp-ink)" fill-rule="evenodd"/>
+                    <rect x="6.5" y="16.2" width="12" height="2.8" fill="var(--sp-gold)"/>
+                    <rect x="38.2" y="21.5" width="9.2" height="2.6" fill="var(--sp-gold)"/>
+                  </g>
+                </svg>
+                <b>Raised Panel</b>
+                <span>Georgian mitred bevel &amp; Roman HA</span>
+              </div>
+
+              <!-- Study 1C: The Stucco Portico (Columns & Pediment) -->
+              <div class="study-card">
+                <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                  <polygon points="14,40 60,12 106,40" stroke="var(--sp-gold)" stroke-width="3.2" fill="none" stroke-linejoin="miter"/>
+                  <polygon points="30,36 60,18 90,36" fill="var(--sp-gold)" opacity="0.22"/>
+                  <rect x="16" y="42" width="88" height="7" fill="var(--sp-ink)"/>
+                  <rect x="26" y="49" width="12" height="50" fill="var(--sp-ink)"/>
+                  <rect x="82" y="49" width="12" height="50" fill="var(--sp-ink)"/>
+                  <rect x="22" y="49" width="20" height="4" fill="var(--sp-ink)"/>
+                  <rect x="78" y="49" width="20" height="4" fill="var(--sp-ink)"/>
+                  <rect x="20" y="99" width="24" height="5" fill="var(--sp-ink)"/>
+                  <rect x="76" y="99" width="24" height="5" fill="var(--sp-ink)"/>
+                  <line x1="12" y1="106" x2="108" y2="106" stroke="var(--sp-ink)" stroke-width="3"/>
+                  <rect x="38" y="71" width="44" height="4.5" fill="var(--sp-gold)"/>
+                  <polygon points="60,24 64,28.5 60,33 56,28.5" fill="var(--sp-gold)"/>
+                </svg>
+                <b>Stucco Portico</b>
+                <span>Twin columns &amp; gilded pediment</span>
+              </div>
+
+              <!-- Study 4B: Fascia Cartouche on Heritage Green -->
+              <div class="study-card dark-study">
+                <svg viewBox="0 0 132 120" fill="none" aria-hidden="true">
+                  <path d="M26 16 H106 A12 12 0 0 0 118 28 V92 A12 12 0 0 0 106 104 H26 A12 12 0 0 0 14 92 V28 A12 12 0 0 0 26 16 Z" stroke="var(--sp-ink)" stroke-width="3.2"/>
+                  <path d="M30 23 H102 A9 9 0 0 0 111 32 V88 A9 9 0 0 0 102 97 H30 A9 9 0 0 0 21 88 V32 A9 9 0 0 0 30 23 Z" stroke="var(--sp-gold)" stroke-width="1.6"/>
+                  <circle cx="66" cy="31" r="2" fill="var(--sp-gold)"/>
+                  <circle cx="66" cy="89" r="2" fill="var(--sp-gold)"/>
+                  <g transform="translate(36, 42) scale(1.0)">
+                    <path d="M0 0 H8.5 L6.8 2.4 V16 H18.2 V2.4 L16.5 0 H25 L23.2 2.4 V33.6 L25 36 H16.5 L18.2 33.6 V19.2 H6.8 V33.6 L8.5 36 H0 L1.8 33.6 V2.4 Z" fill="var(--sp-ink)"/>
+                    <path d="M43 0 H46 L56.8 33.6 L59 36 H48.2 L50.4 33.6 L47.6 24.4 H37.8 L35.2 33.6 L37.6 36 H29.5 L31.8 33.6 Z M43.4 8.2 L39 21.4 H46.7 Z" fill="var(--sp-ink)" fill-rule="evenodd"/>
+                    <rect x="6.5" y="16.2" width="12" height="2.8" fill="var(--sp-gold)"/>
+                    <rect x="38.2" y="21.5" width="9.2" height="2.6" fill="var(--sp-gold)"/>
+                  </g>
+                </svg>
+                <b>Fascia Cartouche</b>
+                <span>Regency tablet &amp; gilded signwriting</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="icons-panel">
+            <p class="eyebrow">Bespoke Architectural Iconography &amp; Heritage Palette</p>
+            <div class="icon-four">
+              <div class="icon-tile">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+                  <path d="M8 46V4h34v5h-4v3c-6 0-7 3-9 7s-5 6-10 6v4h-4v4H8"/>
+                  <path d="M8 14l-4 4M8 22l-4 4M8 30l-4 4M8 38l-4 4" opacity=".55"/>
+                </svg>
+                <div><b>External</b><span>Façades &amp; limewash</span></div>
+              </div>
+              <div class="icon-tile">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+                  <rect x="9" y="3" width="30" height="41"/>
+                  <path d="M5 44h38"/>
+                  <rect x="12" y="6" width="24" height="18"/>
+                  <path d="M20 6v18M28 6v18M12 15h24"/>
+                  <rect x="12" y="23" width="24" height="18" fill="#ecece6"/>
+                  <path d="M20 23v18M28 23v18M12 32h24"/>
+                </svg>
+                <div><b>Sash Windows</b><span>Repair Care splice</span></div>
+              </div>
+              <div class="icon-tile">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+                  <rect x="6" y="6" width="36" height="36"/>
+                  <rect x="12" y="12" width="24" height="24"/>
+                  <path d="M6 6l6 6M42 6l-6 6M6 42l6-6M42 42l-6-6"/>
+                  <rect x="15.5" y="15.5" width="17" height="17" opacity=".45"/>
+                </svg>
+                <div><b>Interiors</b><span>Panelling &amp; papers</span></div>
+              </div>
+              <div class="icon-tile">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+                  <rect x="5" y="13" width="30" height="30"/>
+                  <path d="M12 6h29v23l-7 7H12z" fill="rgba(168,129,46,0.22)" stroke="#a8812e"/>
+                  <path d="M41 29h-7v7" stroke="#a8812e"/>
+                </svg>
+                <div><b>Fine Finishes</b><span>Gilding &amp; signwriting</span></div>
+              </div>
+            </div>
+
+            <div class="swatches">
+              <div class="sw"><i style="background:#f6f6f3;"></i><span><b>Stucco</b>#F6F6F3</span></div>
+              <div class="sw"><i style="background:#24463a;"></i><span><b>Heritage Green</b>#24463A</span></div>
+              <div class="sw"><i style="background:#1b2220;"></i><span><b>Railing Ink</b>#1B2220</span></div>
+              <div class="sw"><i style="background:#a8812e;"></i><span><b>Gold Leaf</b>#A8812E</span></div>
+              <div class="sw"><i style="background:#56686a;"></i><span><b>Georgian Slate</b>#56686A</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-foot">
+      <span>Hugh Anthony · Website &amp; Brand Refresh Proposal</span>
+      <span>Conor Brown · cbrown564@gmail.com</span>
+      <span>05 / 07</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 6: TIMELINE ==================== -->
+  <section class="slide">
+    <header class="slide-top">
+      <div class="brand">
+        <span class="mono-plate">HA</span>
+        <span class="brand-wm"><b>Schedule &amp; Rollout Plan</b><small>From kickoff to full launch</small></span>
+      </div>
+      <span class="price-pill">4-week build · Full launch Jan</span>
+    </header>
+
+    <div class="slide-body" style="justify-content: space-between;">
+      <div>
+        <div class="timeline-head">
+          <div>
+            <p class="eyebrow">How we’ll run it</p>
+            <h2>A smooth, low-stress rollout over December &amp; January.</h2>
+          </div>
+          <p>We’ll deliver the core build in 4 weeks, test it quietly with the team in early January, and polish every detail before going fully public.</p>
+        </div>
+
+        <div class="roadmap">
+          <div class="step-card">
+            <span class="step-date">By 11 Dec</span>
+            <h3>SEO Audit Report</h3>
+            <p>Full audit of your current search visibility, target contractor keywords, and technical fixes delivered as a clear report.</p>
+            <div class="step-deliverable">Deliverable: Written SEO report</div>
+          </div>
+
+          <div class="step-card highlight">
+            <span class="step-date">By 30 Dec</span>
+            <h3>Finished Website</h3>
+            <p>Complete rebuilt site, new logo &amp; icons, and EmDash CMS populated with your projects and handed over to Tony and the team.</p>
+            <div class="step-deliverable">Deliverable: Ready site + CMS login</div>
+          </div>
+
+          <div class="step-card">
+            <span class="step-date">1 – 15 Jan</span>
+            <h3>Soft Launch</h3>
+            <p>Site goes live quietly for the first two weeks of January so the team can share it, test EmDash, and flag any tweaks.</p>
+            <div class="step-deliverable">Focus: Feedback &amp; real-world testing</div>
+          </div>
+
+          <div class="step-card highlight">
+            <span class="step-date">End of Jan</span>
+            <h3>Full Launch &amp; Analytics</h3>
+            <p>All feedback folded in, full public launch completed, and a walkthrough presenting your first Google Analytics results.</p>
+            <div class="step-deliverable">Deliverable: Live site + GA results</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="need-box">
+        <div>
+          <p class="eyebrow">To hit 30 December</p>
+          <h3>What we’ll need from you</h3>
+        </div>
+        <div class="need-items">
+          <div class="need-item">
+            <b>Additional project photos &amp; brief notes</b>
+            <p>Phone photos (especially any before-and-after shots) and a couple of lines on scope/systems for extra jobs you’d like featured.</p>
+          </div>
+          <div class="need-item">
+            <b>2–3 short client or contractor testimonials</b>
+            <p>A sentence or two from project managers or surveyors you’ve worked with — huge trust builders on case study pages.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-foot">
+      <span>4-week completion target assumes project photos &amp; testimonials are shared in early December</span>
+      <span>Conor Brown · cbrown564@gmail.com</span>
+      <span>06 / 07</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 7: INVESTMENT & SUPPORT ==================== -->
+  <section class="slide green-slide">
+    <header class="slide-top">
+      <div class="brand">
+        <span class="mono-plate on-dark">HA</span>
+        <span class="brand-wm"><b>Investment &amp; Ongoing Support</b><small>Simple, transparent pricing</small></span>
+      </div>
+      <span class="price-pill">Family Rate · £5,000</span>
+    </header>
+
+    <div class="slide-body">
+      <div class="inv-grid">
+        <!-- Pricing breakdown -->
+        <div class="price-panel">
+          <div>
+            <p class="eyebrow">Project Investment</p>
+            <h2 style="font-size: 30px; margin-top: 6px;">Everything included</h2>
+
+            <table class="price-table">
+              <tbody>
+                <tr>
+                  <td>1. Full Website Rebuild</td>
+                  <td class="amt">£4,000</td>
+                </tr>
+                <tr>
+                  <td>2. Content Management System (EmDash) Setup</td>
+                  <td class="amt">£1,500</td>
+                </tr>
+                <tr>
+                  <td>3. Google Analytics &amp; SEO Performance Audit</td>
+                  <td class="amt">£1,000</td>
+                </tr>
+                <tr>
+                  <td>4. New Logo &amp; Brand Iconography Set</td>
+                  <td class="amt">£1,000</td>
+                </tr>
+                <tr class="sub-row">
+                  <td>Standard project total</td>
+                  <td class="amt">£7,500</td>
+                </tr>
+                <tr class="disc-row">
+                  <td>Family discount (−33%)</td>
+                  <td class="amt">−£2,500</td>
+                </tr>
+                <tr class="total-row">
+                  <td>Total investment</td>
+                  <td class="amt">£5,000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pay-strip" style="flex-direction: column; align-items: flex-start; gap: 4px;">
+            <div><strong>Payment schedule:</strong> 50% upfront · 50% on launch</div>
+            <span>£2,500 to get started · £2,500 on full launch (end of Jan)</span>
+          </div>
+        </div>
+
+        <!-- Ongoing support options -->
+        <div class="support-col">
+          <div>
+            <p class="eyebrow" style="margin-bottom: 10px;">After Launch · Your Choice</p>
+            <h2 style="font-size: 28px; color: var(--green-fg);">Flexible ongoing support</h2>
+          </div>
+
+          <div class="support-card">
+            <div class="support-top">
+              <h3>Self-Service via EmDash</h3>
+              <span class="support-price">£0 / month</span>
+            </div>
+            <p>Happy updating projects yourselves in EmDash? Great — there’s no ongoing retainer required, and if you ever need occasional quick help or advice, that’s <strong>free of charge</strong>.</p>
+          </div>
+
+          <div class="support-card featured">
+            <p class="eyebrow" style="color: var(--gold-hi); margin-bottom: 5px;">Optional Add-On</p>
+            <div class="support-top">
+              <h3>Managed Updates &amp; Support</h3>
+              <span class="support-price">£50 / month</span>
+            </div>
+            <p>Prefer to stay completely hands-off? Just send over new job photos and notes as projects finish — I’ll upload them for you and troubleshoot any website issues whenever they come up.</p>
+          </div>
+
+          <div class="contact-bar">
+            <div>
+              <b>Conor Brown</b>
+              <span>cbrown564@gmail.com</span>
+            </div>
+            <small>Happy to walk through any of this together — just say the word to get started.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="railings" aria-hidden="true"></div>
+    <footer class="slide-foot" style="border-top: 0; background: var(--green-deep);">
+      <span>Hugh Anthony Interiors Ltd · Website &amp; Brand Refresh Proposal</span>
+      <span>Prepared December 2026</span>
+      <span>07 / 07</span>
+    </footer>
+  </section>
+
+</div>
+</body>
+</html>

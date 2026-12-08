@@ -1,2 +1,14 @@
+# Tooling & OS
 .wrangler/
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Archived local prototype
 archive/emdash-site/
+
+# Heavy source binaries & exported deck PDFs
+docs/sources/
+docs/**/*.pdf
+*.pptx
+*.xlsx

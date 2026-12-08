@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website Rebuild Case Study · Hugh Anthony</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+  :root {
+    --bg: #f3f6f7;
+    --card: #ffffff;
+    --ink: #0f2024;
+    --ink-soft: #4d5f64;
+    --ink-mute: #74858a;
+    --teal: #0c3d42;
+    --teal-deep: #092c30;
+    --lime: #bdd634;
+    --before-bg: #fdece6;
+    --before-fg: #a64628;
+    --after-bg: #0c3d42;
+    --after-fg: #ffffff;
+    --after-dot: #7cd857;
+    --border: #dde4e6;
+    --shadow: 0 8px 24px rgba(12, 34, 40, 0.06);
+    --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  @page {
+    size: 1440px 810px;
+    margin: 0;
+  }
+
+  html, body {
+    background: #1b2224;
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .deck {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    padding: 28px 0;
+  }
+
+  .slide {
+    width: 1440px;
+    height: 810px;
+    background: var(--bg);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 38px 56px 26px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .slide:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .slide::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--lime) 0%, var(--lime) 14%, var(--teal) 14%, var(--teal) 100%);
+  }
+
+  @media print {
+    html, body { background: var(--bg); }
+    .deck { gap: 0; padding: 0; }
+    .slide { box-shadow: none; }
+  }
+
+  .slide-head {
+    margin-bottom: 18px;
+  }
+
+  .eyebrow {
+    font: 600 11.5px/1 var(--mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #216167;
+    margin-bottom: 10px;
+  }
+
+  .slide-head h1 {
+    font: 800 34px/1.14 var(--sans);
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .slide-head .sub {
+    font: 400 15.5px/1.45 var(--sans);
+    color: var(--ink-soft);
+    max-width: 112ch;
+  }
+
+  .compare-two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    flex: 1;
+    min-height: 0;
+    margin-bottom: 18px;
+  }
+
+  .browser {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .browser-bar {
+    height: 40px;
+    background: #f9fbfb;
+    border-bottom: 1px solid var(--border);
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .bar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .dots {
+    display: flex;
+    gap: 6px;
+  }
+
+  .dots i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #d5dde0;
+    display: block;
+  }
+
+  .url {
+    font: 500 12px/1 var(--mono);
+    color: var(--ink-soft);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .badge {
+    font: 700 10.5px/1 var(--mono);
+    letter-spacing: 0.08em;
+    padding: 5px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .badge.before {
+    background: var(--before-bg);
+    color: var(--before-fg);
+  }
+
+  .badge.after {
+    background: var(--after-bg);
+    color: var(--after-fg);
+  }
+
+  .badge.after::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--after-dot);
+  }
+
+  .browser-shot {
+    flex: 1;
+    min-height: 0;
+    background: #ffffff;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .browser-shot img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .cards-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    flex-shrink: 0;
+    margin-bottom: 14px;
+  }
+
+  .cards-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    flex-shrink: 0;
+    margin-bottom: 14px;
+  }
+
+  .takeaway {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3.5px solid var(--teal);
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: 0 3px 10px rgba(12, 34, 40, 0.04);
+    font: 400 13.5px/1.45 var(--sans);
+    color: var(--ink-soft);
+  }
+
+  .takeaway strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 3.5px solid var(--teal);
+    border-radius: 10px;
+    padding: 14px 16px 15px;
+    box-shadow: 0 3px 10px rgba(12, 34, 40, 0.04);
+  }
+
+  .stat-card .stat-num {
+    font: 800 24px/1.1 var(--sans);
+    letter-spacing: -0.02em;
+    color: var(--teal);
+    margin-bottom: 5px;
+  }
+
+  .stat-card .stat-title {
+    font: 700 13.5px/1.25 var(--sans);
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .stat-card p {
+    font: 400 12.5px/1.42 var(--sans);
+    color: var(--ink-soft);
+  }
+
+  .mobile-trio {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    flex: 1;
+    min-height: 0;
+    margin-bottom: 14px;
+  }
+
+  .mobile-group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .phones-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    flex: 1;
+    min-height: 0;
+    margin-bottom: 12px;
+  }
+
+  .phone-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 0;
+  }
+
+  .phone-col .badge {
+    margin-bottom: 8px;
+    font-size: 9.5px;
+    padding: 4px 9px;
+  }
+
+  .phone-frame {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    border-radius: 18px;
+    border: 4px solid #162428;
+    background: #ffffff;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(15, 32, 36, 0.12);
+  }
+
+  .phone-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .mobile-caption {
+    text-align: center;
+    padding-top: 2px;
+  }
+
+  .mobile-caption strong {
+    display: block;
+    font: 700 14.5px/1.25 var(--sans);
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+
+  .mobile-caption span {
+    font: 400 12.5px/1.35 var(--sans);
+    color: var(--ink-soft);
+  }
+
+  .opp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 18px;
+    flex: 1;
+    min-height: 0;
+    margin-bottom: 18px;
+  }
+
+  .opp-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .opp-card .opp-tag {
+    font: 600 11px/1 var(--mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #216167;
+    margin-bottom: 10px;
+  }
+
+  .opp-card h2 {
+    font: 800 21px/1.22 var(--sans);
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .opp-card p {
+    font: 400 14.5px/1.5 var(--sans);
+    color: var(--ink-soft);
+  }
+
+  .next-step {
+    background: var(--teal-deep);
+    border-radius: 12px;
+    padding: 18px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-shrink: 0;
+    margin-bottom: 14px;
+  }
+
+  .next-step-copy .ns-label {
+    font: 600 10.5px/1 var(--mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 6px;
+  }
+
+  .next-step-copy p {
+    font: 500 14.5px/1.4 var(--sans);
+    color: #eef4f5;
+  }
+
+  .cta-pill {
+    background: var(--lime);
+    color: var(--teal-deep);
+    font: 700 13.5px/1 var(--sans);
+    padding: 13px 22px;
+    border-radius: 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .slide-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font: 500 12px/1 var(--sans);
+    color: var(--ink-mute);
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- ==================== SLIDE 1 ==================== -->
+  <section class="slide">
+    <div class="slide-head">
+      <div class="eyebrow">01 · First-time visitor clarity &amp; navigation</div>
+      <h1>Making the front door intuitive from the first screen</h1>
+      <p class="sub">The existing Wix site opens with a generic city skyline stock photo and vague copy (“Quality meets excellence”). The new build immediately states who Hugh Anthony is, shows real London heritage work, and offers clear next steps.</p>
+    </div>
+
+    <div class="compare-two">
+      <div class="browser">
+        <div class="browser-bar">
+          <div class="bar-left">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span class="url">hughanthony.co.uk/</span>
+          </div>
+          <span class="badge before">Before</span>
+        </div>
+        <div class="browser-shot">
+          <img src="assets/before-home-desktop.png" alt="Existing Hugh Anthony Wix homepage">
+        </div>
+      </div>
+
+      <div class="browser">
+        <div class="browser-bar">
+          <div class="bar-left">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span class="url">hugh-anthony.empty-union-f39d.workers.dev/</span>
+          </div>
+          <span class="badge after">After · Working build</span>
+        </div>
+        <div class="browser-shot">
+          <img src="assets/after-home-desktop.png" alt="New Hugh Anthony homepage on Cloudflare Workers">
+        </div>
+      </div>
+    </div>
+
+    <div class="cards-3">
+      <div class="takeaway"><strong>Immediate orientation:</strong> First-time visitors understand the exact craft, location and heritage (“Redecoration for London’s historic and listed buildings · Est. 2000”) in under three seconds.</div>
+      <div class="takeaway"><strong>Clear primary actions:</strong> Dual hero actions (<em>Discuss a package</em> and <em>Capability statement (PDF)</em>) plus a featured Stornoway House card route visitors straight into action.</div>
+      <div class="takeaway"><strong>Focused navigation &amp; trust:</strong> Five clear destinations, a persistent tap-to-call button (<em>020 8855 4555</em>) and an upfront <em>2000 · CSCS · M25</em> trust strip.</div>
+    </div>
+
+    <footer class="slide-foot">
+      <span>Website Rebuild Case Study · Hugh Anthony</span>
+      <span>1 / 6</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 2 ==================== -->
+  <section class="slide">
+    <div class="slide-head">
+      <div class="eyebrow">02 · Guiding multiple audiences &amp; offerings</div>
+      <h1>Organising specialist offerings around visitor intent</h1>
+      <p class="sub">Previously, services sat in long centred paragraphs and projects were split across a static Portfolio and Gallery. The new build groups specialist methods cleanly and gives main contractors their own pre-qualification pathway.</p>
+    </div>
+
+    <div class="compare-two">
+      <div class="browser">
+        <div class="browser-bar">
+          <div class="bar-left">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span class="url">hughanthony.co.uk/services</span>
+          </div>
+          <span class="badge before">Before</span>
+        </div>
+        <div class="browser-shot">
+          <img src="assets/before-services-desktop.png" alt="Existing Wix services page">
+        </div>
+      </div>
+
+      <div class="browser">
+        <div class="browser-bar">
+          <div class="bar-left">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span class="url">hugh-anthony.empty-union-f39d.workers.dev/#methods</span>
+          </div>
+          <span class="badge after">After · Working build</span>
+        </div>
+        <div class="browser-shot">
+          <img src="assets/after-methods-desktop.png" alt="New specialist methods section">
+        </div>
+      </div>
+    </div>
+
+    <div class="cards-3">
+      <div class="takeaway"><strong>Scannable service grouping:</strong> Four distinct disciplines (External redecoration, Sash &amp; casement windows, Interiors &amp; wallcoverings, Gilding &amp; fine finishes) with bespoke line icons and system tags.</div>
+      <div class="takeaway"><strong>Interactive proof:</strong> Direct links to explore materials, paint stratigraphy and sash repairs replace dense walls of unformatted text.</div>
+      <div class="takeaway"><strong>Dedicated audience journeys:</strong> Separates specialist craft detail from commercial tender onboarding (<em>For contractors</em> — CSCS, SMAS, CITB &amp; RAMS).</div>
+    </div>
+
+    <footer class="slide-foot">
+      <span>Website Rebuild Case Study · Hugh Anthony</span>
+      <span>2 / 6</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 3 ==================== -->
+  <section class="slide">
+    <div class="slide-head">
+      <div class="eyebrow">03 · Functionality &amp; user experience</div>
+      <h1>Turning static project blurbs into structured case studies</h1>
+      <p class="sub">On the old site, clicking a portfolio card led nowhere — each job was capped at a single photo and three lines of text. Now every featured building opens a dedicated case study with location, grade, trades and colour references.</p>
+    </div>
+
+    <div class="compare-two">
+      <div class="browser">
+        <div class="browser-bar">
+          <div class="bar-left">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span class="url">hughanthony.co.uk/portfolio</span>
+          </div>
+          <span class="badge before">Before</span>
+        </div>
+        <div class="browser-shot">
+          <img src="assets/before-portfolio-desktop.png" alt="Existing Wix portfolio cards">
+        </div>
+      </div>
+
+      <div class="browser">
+        <div class="browser-bar">
+          <div class="bar-left">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span class="url">hugh-anthony.empty-union-f39d.workers.dev/stornoway-house.html</span>
+          </div>
+          <span class="badge after">After · Working build</span>
+        </div>
+        <div class="browser-shot">
+          <img src="assets/after-stornoway-desktop.png" alt="New Stornoway House case study page">
+        </div>
+      </div>
+    </div>
+
+    <div class="cards-3">
+      <div class="takeaway"><strong>Key facts above the fold:</strong> Location, listed building grade, trades involved and sampled colour swatches sit in one structured specification panel.</div>
+      <div class="takeaway"><strong>Breadcrumb &amp; hierarchy:</strong> Clear <em>PROJECTS / STORNOWAY HOUSE</em> navigation, editorial typography and full-width architectural photography.</div>
+      <div class="takeaway"><strong>Answers specifier questions fast:</strong> Gives architects, estates and main contractors the exact technical detail needed to shortlist.</div>
+    </div>
+
+    <footer class="slide-foot">
+      <span>Website Rebuild Case Study · Hugh Anthony</span>
+      <span>3 / 6</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 4 ==================== -->
+  <section class="slide">
+    <div class="slide-head">
+      <div class="eyebrow">04 · Mobile, tablet &amp; desktop experience</div>
+      <h1>Engineered for mobile first — not simply shrunk to fit</h1>
+      <p class="sub">The live Wix site renders at 981 px wide on a 390 px phone screen (over 2.5× screen width, clipping headlines and cards) and 213 px too wide on tablet. Every page in the new build has zero horizontal overflow across phone, tablet and desktop.</p>
+    </div>
+
+    <div class="mobile-trio">
+      <div class="mobile-group">
+        <div class="phones-pair">
+          <div class="phone-col">
+            <span class="badge before">Before</span>
+            <div class="phone-frame"><img src="assets/before-home-mobile.png" alt="Before homepage mobile"></div>
+          </div>
+          <div class="phone-col">
+            <span class="badge after">After</span>
+            <div class="phone-frame"><img src="assets/after-home-mobile.png" alt="After homepage mobile"></div>
+          </div>
+        </div>
+        <div class="mobile-caption">
+          <strong>Homepage</strong>
+          <span>Eliminates 591 px overflow; tap-to-call &amp; clear CTAs above the fold</span>
+        </div>
+      </div>
+
+      <div class="mobile-group">
+        <div class="phones-pair">
+          <div class="phone-col">
+            <span class="badge before">Before</span>
+            <div class="phone-frame"><img src="assets/before-portfolio-mobile.png" alt="Before portfolio mobile"></div>
+          </div>
+          <div class="phone-col">
+            <span class="badge after">After</span>
+            <div class="phone-frame"><img src="assets/after-projects-mobile.png" alt="After projects mobile"></div>
+          </div>
+        </div>
+        <div class="mobile-caption">
+          <strong>Projects &amp; Scope</strong>
+          <span>Full-width project cards with scope, sector &amp; colour swatches</span>
+        </div>
+      </div>
+
+      <div class="mobile-group">
+        <div class="phones-pair">
+          <div class="phone-col">
+            <span class="badge before">Before</span>
+            <div class="phone-frame"><img src="assets/before-services-mobile.png" alt="Before services mobile"></div>
+          </div>
+          <div class="phone-col">
+            <span class="badge after">After</span>
+            <div class="phone-frame"><img src="assets/after-stornoway-mobile.png" alt="After case study mobile"></div>
+          </div>
+        </div>
+        <div class="mobile-caption">
+          <strong>Case Study Detail</strong>
+          <span>Readable specification table &amp; photography with zero side-scrolling</span>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-foot">
+      <span>Website Rebuild Case Study · Hugh Anthony</span>
+      <span>4 / 6</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 5 ==================== -->
+  <section class="slide">
+    <div class="slide-head">
+      <div class="eyebrow">05 · Beyond a visual refresh</div>
+      <h1>Interactive tools &amp; edge performance beyond appearance</h1>
+      <p class="sub">Rather than just reskinning static pages, the rebuild replaces an unlabelled Wix gallery and slow builder bundle with a custom Pre-Qual Pack PDF generator, interactive craft explainers and edge-hosted Cloudflare delivery.</p>
+    </div>
+
+    <div class="compare-two">
+      <div class="browser">
+        <div class="browser-bar">
+          <div class="bar-left">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span class="url">hughanthony.co.uk/gallery · Static Wix carousel</span>
+          </div>
+          <span class="badge before">Before</span>
+        </div>
+        <div class="browser-shot">
+          <img src="assets/before-gallery-desktop.png" alt="Old Wix gallery carousel">
+        </div>
+      </div>
+
+      <div class="browser">
+        <div class="browser-bar">
+          <div class="bar-left">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span class="url">hugh-anthony.empty-union-f39d.workers.dev/prequal.html</span>
+          </div>
+          <span class="badge after">After · Pre-Qual Builder</span>
+        </div>
+        <div class="browser-shot">
+          <img src="assets/after-prequal-desktop.png" alt="Interactive Pre-Qual Pack builder">
+        </div>
+      </div>
+    </div>
+
+    <div class="cards-4">
+      <div class="stat-card">
+        <div class="stat-num">0 px</div>
+        <div class="stat-title">Zero overflow on any screen</div>
+        <p>Eliminated 591 px mobile overflow and 213 px tablet overflow by replacing Wix’s fixed 981 px canvas with a responsive layout.</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">0.000</div>
+        <div class="stat-title">Near-zero layout shift</div>
+        <p>Measured 0.0001–0.0009 CLS across phone, tablet and desktop (vs. 0.020–0.034 on Wix) and 1.26 s mobile LCP (vs. 4.8–9.4 s).</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">Pre-Qual</div>
+        <div class="stat-title">Bespoke PDF pack builder</div>
+        <p>Contractors tick the compliance items they need and export a tailored 6-page A4 capability statement straight from the browser.</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">Edge</div>
+        <div class="stat-title">Cloudflare Workers hosting</div>
+        <p>Lean static HTML/CSS/JS served from Cloudflare’s global edge with zero third-party Wix builder bloat or plugin overhead.</p>
+      </div>
+    </div>
+
+    <footer class="slide-foot">
+      <span>Website Rebuild Case Study · Hugh Anthony</span>
+      <span>5 / 6</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SLIDE 6 ==================== -->
+  <section class="slide">
+    <div class="slide-head">
+      <div class="eyebrow">06 · Applying this approach to your site</div>
+      <h1>Where a refresh can go beyond appearance for a multi-offering venue</h1>
+      <p class="sub">When one website serves very different visitors — from day-trippers planning Trails &amp; Gardens or The Café to couples and planners enquiring about weddings, private events or corporate bookings — the biggest improvements sit where clarity, speed and structure meet.</p>
+    </div>
+
+    <div class="opp-grid">
+      <div class="opp-card">
+        <div class="opp-tag">01 · Clear visitor journeys</div>
+        <h2>Dedicated paths from the first screen</h2>
+        <p>Separating casual visitor information (Trails &amp; Gardens, The Café, opening times, parking) from higher-consideration bookings (weddings, private events, corporate days) so each audience finds what it needs without wading through the rest.</p>
+      </div>
+
+      <div class="opp-card">
+        <div class="opp-tag">02 · Mobile-first utility</div>
+        <h2>Designed for people on the move — and at a desk</h2>
+        <p>Fast, thumb-friendly mobile pages for day visitors checking menus, maps or directions on their phone, paired with generous photography and structured planning details on tablet and desktop for event organisers.</p>
+      </div>
+
+      <div class="opp-card">
+        <div class="opp-tag">03 · Performance &amp; hygiene</div>
+        <h2>Faster load times without risking your platform</h2>
+        <p>Auditing existing pages, media weight, caching and CMS plugins to remove slow bottlenecks and layout shift — delivering measurable speed improvements while keeping day-to-day management straightforward.</p>
+      </div>
+
+      <div class="opp-card">
+        <div class="opp-tag">04 · Conversion &amp; upkeep</div>
+        <h2>Smoother enquiries and easier day-to-day updates</h2>
+        <p>Structuring key facts, capacities and booking/enquiry actions cleanly above the fold to reduce friction, alongside tidy editing templates so your team can update seasonal events, menus or offers safely.</p>
+      </div>
+    </div>
+
+    <div class="next-step">
+      <div class="next-step-copy">
+        <div class="ns-label">Suggested next step</div>
+        <p>Once you’ve had a look through these examples, I’d be glad to walk through your current website together — pinpointing quick visual and navigation wins alongside deeper UX, mobile and performance opportunities.</p>
+      </div>
+      <div class="cta-pill">Let’s schedule a chat</div>
+    </div>
+
+    <footer class="slide-foot">
+      <span>Website Rebuild Case Study · Prepared for discussion</span>
+      <span>6 / 6</span>
+    </footer>
+  </section>
+
+</div>
+</body>
+</html>
