@@ -119,14 +119,24 @@
     const group = bar.dataset.filterGroup;
     const buttons = [...bar.querySelectorAll('button[data-filter]')];
     const items = [...document.querySelectorAll(`[data-filter-item="${group}"]`)];
+    const counter = document.querySelector(`[data-filter-count="${group}"]`);
+    const update = val => {
+      let visible = 0;
+      items.forEach(el => {
+        const cats = (el.dataset.cats || '').split(/\s+/);
+        const show = val === 'all' || cats.includes(val);
+        el.hidden = !show;
+        if (show) visible += 1;
+      });
+      if (counter) {
+        const noun = counter.dataset.countNoun || 'items';
+        counter.textContent = `Showing ${visible} of ${items.length} ${noun}`;
+      }
+    };
     buttons.forEach(b => {
       b.addEventListener('click', () => {
-        const val = b.dataset.filter;
         buttons.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-        items.forEach(el => {
-          const cats = (el.dataset.cats || '').split(/\s+/);
-          el.hidden = val !== 'all' && !cats.includes(val);
-        });
+        update(b.dataset.filter);
       });
     });
   });
