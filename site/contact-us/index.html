@@ -85,18 +85,18 @@
               <label><input type="radio" name="role" value="Building owner"> Building owner</label>
             </div>
           </fieldset>
-          <label>Primary service
-            <select id="f-service" name="service">
-              <option value="Integrated / multi-trade package">Integrated / multi-trade package</option>
-              <option value="Painting and decorating">Painting and decorating</option>
-              <option value="Carpentry and joinery">Carpentry and joinery</option>
-              <option value="Window refurbishment">Window refurbishment</option>
-              <option value="Timber repairs">Timber repairs</option>
-              <option value="Heritage and conservation">Heritage and conservation</option>
-              <option value="Specialist finishes (gilding / signwriting)">Specialist finishes (gilding / signwriting)</option>
-            </select>
-          </label>
-          <label>Site location or postcode<input id="f-loc" name="location" placeholder="e.g. SW1, EC1A, Kent"></label>
+          <fieldset class="trade-checks full">
+            <legend>Trades required <span>(select all that apply)</span></legend>
+            <div class="trade-grid">
+              <label><input type="checkbox" name="services" value="Painting and decorating"> Painting &amp; decorating</label>
+              <label><input type="checkbox" name="services" value="Carpentry and joinery"> Carpentry &amp; joinery</label>
+              <label><input type="checkbox" name="services" value="Window refurbishment"> Window refurbishment</label>
+              <label><input type="checkbox" name="services" value="Timber repairs"> Timber repairs</label>
+              <label><input type="checkbox" name="services" value="Heritage and conservation"> Heritage &amp; conservation</label>
+              <label><input type="checkbox" name="services" value="Specialist finishes"> Specialist finishes</label>
+            </div>
+          </fieldset>
+          <label class="full">Site location or postcode<input id="f-loc" name="location" placeholder="e.g. SW1, EC1A, Kent"></label>
           <label class="full">Project scope, approximate scale and target dates *<textarea id="f-msg" name="message" required placeholder="e.g. External decoration and 40 sash windows, scaffold access, tender return 15 January"></textarea></label>
           <div class="form-foot">
             <button class="btn solid" id="enq-submit" type="submit">Send enquiry</button>
@@ -180,18 +180,19 @@
     const email = val('email');
     const phone = val('phone');
     const role = val('role');
-    const service = val('service');
+    const services = data.getAll('services').map(v => String(v).trim()).filter(Boolean);
     const location = val('location');
     const message = val('message');
 
-    const subject = `Project enquiry: ${service}${location ? ` (${location})` : ''}`;
+    const subjectTopic = services.length === 1 ? services[0] : services.length > 1 ? 'Multi-trade package' : 'General enquiry';
+    const subject = `Project enquiry: ${subjectTopic}${location ? ` (${location})` : ''}`;
     const lines = [
       `Name: ${name}`,
       company ? `Organisation: ${company}` : null,
       `Role: ${role}`,
       `Email: ${email}`,
       phone ? `Telephone: ${phone}` : null,
-      `Primary service: ${service}`,
+      services.length ? `Trades: ${services.join(', ')}` : null,
       location ? `Site location / postcode: ${location}` : null,
       '',
       'Project scope & target dates:',
