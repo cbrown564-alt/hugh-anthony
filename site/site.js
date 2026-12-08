@@ -88,9 +88,96 @@
     });
   });
 
-  // Side-by-side Before & After craft proof switcher (Home — 3A)
+  // Upgraded Gallery Lightbox (multi-slide, filter-aware, keyboard & Before/After support)
+  const lb = document.getElementById('lightbox');
+  let openLightbox = null;
+  if (lb) {
+    const lbImg = lb.querySelector('.lb-stage img');
+    const lbTitle = lb.querySelector('[data-lb-title]');
+    const lbCount = lb.querySelector('[data-lb-count]');
+    const lbCap = lb.querySelector('[data-lb-cap]');
+    const lbLink = lb.querySelector('[data-lb-link]');
+    const lbPrev = lb.querySelector('[data-lb-prev]');
+    const lbNext = lb.querySelector('[data-lb-next]');
+    let slides = [];
+    let current = 0;
+    let lastTrigger = null;
+
+    const renderSlide = idx => {
+      if (!slides.length) return;
+      current = ((idx % slides.length) + slides.length) % slides.length;
+      const s = slides[current];
+      if (lbImg) {
+        lbImg.src = s.src;
+        lbImg.alt = s.alt || '';
+      }
+      if (lbTitle) lbTitle.textContent = s.title || '';
+      if (lbCap) lbCap.textContent = s.cap || '';
+      if (lbCount) {
+        lbCount.textContent = slides.length > 1 ? `${current + 1} of ${slides.length}` : '';
+      }
+      if (lbLink) {
+        if (s.href) {
+          lbLink.href = s.href;
+          lbLink.textContent = s.linkLabel || 'View project details →';
+          lbLink.hidden = false;
+        } else {
+          lbLink.hidden = true;
+        }
+      }
+      const multi = slides.length > 1;
+      if (lbPrev) lbPrev.disabled = !multi;
+      if (lbNext) lbNext.disabled = !multi;
+    };
+
+    openLightbox = (list, startIndex = 0, trigger = null) => {
+      slides = list;
+      lastTrigger = trigger;
+      renderSlide(startIndex);
+      if (!lb.open) lb.showModal();
+    };
+
+    document.querySelectorAll('[data-lightbox]').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const visibleTriggers = [...document.querySelectorAll('[data-lightbox]')].filter(el => {
+          const item = el.closest('[data-filter-item]');
+          return !item || !item.hidden;
+        });
+        const list = visibleTriggers.map(el => ({
+          src: el.dataset.src,
+          alt: el.dataset.alt || '',
+          title: el.dataset.title || '',
+          cap: el.dataset.cap || '',
+          href: el.dataset.href || '',
+          linkLabel: el.dataset.linkLabel || 'View project details →',
+        }));
+        const start = Math.max(0, visibleTriggers.indexOf(trigger));
+        openLightbox(list, start, trigger);
+      });
+    });
+
+    lbPrev?.addEventListener('click', () => renderSlide(current - 1));
+    lbNext?.addEventListener('click', () => renderSlide(current + 1));
+    lb.querySelector('[data-lb-close]')?.addEventListener('click', () => lb.close());
+    lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+    lb.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); renderSlide(current - 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); renderSlide(current + 1); }
+    });
+    lb.addEventListener('close', () => {
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+      lastTrigger = null;
+    });
+  }
+
+  // Side-by-side Before & After craft proof switcher
   document.querySelectorAll('[data-ba]').forEach(root => {
+    const tablist = root.querySelector('.ba-tabs');
     const tabs = [...root.querySelectorAll('[data-ba-tab]')];
+    const panel = root.querySelector('#ba-panel');
+    const pair = root.querySelector('.ba-pair');
     const bImg = root.querySelector('[data-ba-before-img]');
     const aImg = root.querySelector('[data-ba-after-img]');
     const bCap = root.querySelector('[data-ba-before-cap]');
@@ -99,22 +186,100 @@
     const chip = root.querySelector('[data-ba-chip]');
     const chipName = root.querySelector('[data-ba-chip-name]');
     const link = root.querySelector('[data-ba-link]');
-    tabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        tabs.forEach(t => t.setAttribute('aria-selected', String(t === tab)));
-        if (bImg) { bImg.src = tab.dataset.beforeImg; bImg.alt = tab.dataset.beforeAlt || ''; }
-        if (aImg) { aImg.src = tab.dataset.afterImg; aImg.alt = tab.dataset.afterAlt || ''; }
-        if (bCap) bCap.textContent = tab.dataset.beforeCap || '';
-        if (aCap) aCap.textContent = tab.dataset.afterCap || '';
-        if (desc) desc.innerHTML = tab.dataset.desc || '';
-        if (chip) chip.style.setProperty('--c', tab.dataset.color || '#a47c29');
-        if (chipName) chipName.textContent = tab.dataset.chip || '';
-        if (link) link.href = tab.dataset.href || 'portfolio/';
+    let activeTab = tabs.find(t => t.getAttribute('aria-selected') === 'true') || tabs[0];
+
+    const activateTab = (tab, moveFocus = false) => {
+      if (!tab) return;
+      activeTab = tab;
+      tabs.forEach(t => {
+        const selected = t === tab;
+        t.setAttribute('aria-selected', String(selected));
+        t.setAttribute('tabindex', selected ? '0' : '-1');
+      });
+      if (panel && tab.id) panel.setAttribute('aria-labelledby', tab.id);
+      if (pair) {
+        pair.style.setProperty('--ba-ratio', tab.dataset.ratio || '4 / 3');
+        pair.classList.toggle('is-compact', tab.dataset.compact === 'true');
+      }
+      if (bImg) {
+        bImg.removeAttribute('width');
+        bImg.removeAttribute('height');
+        bImg.src = tab.dataset.beforeImg;
+        bImg.alt = tab.dataset.beforeAlt || '';
+      }
+      if (aImg) {
+        aImg.removeAttribute('width');
+        aImg.removeAttribute('height');
+        aImg.src = tab.dataset.afterImg;
+        aImg.alt = tab.dataset.afterAlt || '';
+      }
+      if (bCap) bCap.textContent = tab.dataset.beforeCap || '';
+      if (aCap) aCap.textContent = tab.dataset.afterCap || '';
+      if (desc) desc.innerHTML = tab.dataset.desc || '';
+      if (chip) chip.style.setProperty('--c', tab.dataset.color || '#a47c29');
+      if (chipName) chipName.textContent = tab.dataset.chip || '';
+      if (link) {
+        link.href = tab.dataset.href || '../portfolio/';
+        link.textContent = tab.dataset.linkLabel || 'Read full case study →';
+      }
+      if (moveFocus) tab.focus();
+    };
+
+    tabs.forEach(tab => tab.addEventListener('click', () => activateTab(tab)));
+
+    tablist?.addEventListener('keydown', e => {
+      const i = tabs.indexOf(document.activeElement);
+      if (i === -1) return;
+      let next = -1;
+      if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = tabs.length - 1;
+      if (next !== -1) {
+        e.preventDefault();
+        activateTab(tabs[next], true);
+      }
+    });
+
+    root.querySelectorAll('[data-ba-zoom]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!openLightbox || !activeTab) return;
+        const baseTitle = activeTab.dataset.title || activeTab.textContent.trim();
+        const href = activeTab.dataset.href || '';
+        const linkLabel = activeTab.dataset.linkLabel || 'Read full case study →';
+        const pairSlides = [
+          {
+            src: activeTab.dataset.beforeImg,
+            alt: activeTab.dataset.beforeAlt || '',
+            title: `${baseTitle} · Before`,
+            cap: activeTab.dataset.beforeCap || '',
+            href,
+            linkLabel,
+          },
+          {
+            src: activeTab.dataset.afterImg,
+            alt: activeTab.dataset.afterAlt || '',
+            title: `${baseTitle} · After`,
+            cap: activeTab.dataset.afterCap || '',
+            href,
+            linkLabel,
+          },
+        ];
+        openLightbox(pairSlides, btn.dataset.baZoom === 'after' ? 1 : 0, btn);
       });
     });
+
+    window.addEventListener('load', () => {
+      tabs.forEach(t => {
+        if (t === activeTab) return;
+        [t.dataset.beforeImg, t.dataset.afterImg].forEach(src => {
+          if (src) { const img = new Image(); img.src = src; }
+        });
+      });
+    }, { once: true });
   });
 
-  // Category filter bars (Portfolio & Gallery)
+  // Category filter bars (Portfolio, Services & Gallery)
   document.querySelectorAll('[data-filter-group]').forEach(bar => {
     const group = bar.dataset.filterGroup;
     const buttons = [...bar.querySelectorAll('button[data-filter]')];
@@ -140,30 +305,4 @@
       });
     });
   });
-
-  // Gallery lightbox
-  const lb = document.getElementById('lightbox');
-  if (lb) {
-    const lbImg = lb.querySelector('img');
-    const lbTitle = lb.querySelector('[data-lb-title]');
-    const lbCap = lb.querySelector('[data-lb-cap]');
-    const lbLink = lb.querySelector('[data-lb-link]');
-    document.querySelectorAll('[data-lightbox]').forEach(trigger => {
-      trigger.addEventListener('click', () => {
-        lbImg.src = trigger.dataset.src;
-        lbImg.alt = trigger.dataset.alt || '';
-        lbTitle.textContent = trigger.dataset.title || '';
-        lbCap.textContent = trigger.dataset.cap || '';
-        if (trigger.dataset.href) {
-          lbLink.href = trigger.dataset.href;
-          lbLink.hidden = false;
-        } else {
-          lbLink.hidden = true;
-        }
-        lb.showModal();
-      });
-    });
-    lb.querySelector('[data-lb-close]')?.addEventListener('click', () => lb.close());
-    lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
-  }
 })();
