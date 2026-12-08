@@ -4,7 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Contact Hugh Anthony Interiors Limited in Petts Wood, Orpington for commercial decorating, timber window refurbishment and heritage restoration tenders across London and the South East.">
+<meta name="description" content="Contact Hugh Anthony Interiors Limited in Petts Wood, Orpington for commercial decorating, timber window refurbishment, heritage restoration tenders, site visits and PQQ documentation across London and the South East.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hugh Anthony">
+<meta property="og:url" content="https://hugh-anthony.empty-union-f39d.workers.dev/contact-us/">
+<meta property="og:title" content="Contact Us &amp; Tenders · Hugh Anthony">
+<meta property="og:description" content="Send a tender pack, window schedule or site visit request to our Petts Wood estimating team, or request PQQ and compliance certificates across London and the South East.">
+<meta property="og:image" content="https://hugh-anthony.empty-union-f39d.workers.dev/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hugh Anthony Interiors: specialist painting, restoration and craftsmanship across London and the South East.">
+<meta name="twitter:card" content="summary_large_image">
 <title>Contact Us · Hugh Anthony</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,62 +57,188 @@
           <h1>Discuss your project.</h1>
         </div>
         <div>
-          <p class="lede">Share an outline brief, window schedule or tender enquiry and our estimating team will come back promptly with next steps, pricing or a site visit.</p>
+          <p class="lede">Send a tender pack, arrange a site survey or request pre-qualification documents. Every enquiry goes straight to our Petts Wood estimating team, with a response within one working day—same day for live tender deadlines.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="contact-block" aria-labelledby="form-h">
+  <section class="contact-block" aria-labelledby="panel-title">
     <div class="wrap contact-grid">
       <div class="contact-direct">
         <div class="info-item">
-          <small>Telephone · Mon–Fri, 8:30am–5:30pm</small>
+          <span class="office-status" id="office-status"><span class="status-dot" aria-hidden="true"></span><span id="office-status-text">Telephone · Mon–Fri 8.30–5.30</span></span>
           <span class="tel-display"><a href="tel:02088554555">020 8855 4555</a></span>
-          <p>Call directly for early-stage tender discussions, urgent programmes or site visits.</p>
+          <p>Speak directly with our Petts Wood office for urgent programmes, early-stage tender discussions or site visits.</p>
         </div>
         <div class="info-item">
-          <small>Email tenders &amp; drawings</small>
-          <span class="email-display"><a href="mailto:info@hughanthony.co.uk">info@hughanthony.co.uk</a></span>
-          <p>Have a full tender pack ready? Send drawings, specifications, window schedules or pre-qualification forms straight to our office inbox.</p>
+          <small>Email tenders &amp; portal invites</small>
+          <div class="email-row">
+            <span class="email-display"><a href="mailto:info@hughanthony.co.uk">info@hughanthony.co.uk</a></span>
+            <button class="copy-btn" type="button" id="copy-email" data-copy="info@hughanthony.co.uk">Copy email</button>
+          </div>
+          <p>Sending a large drawing set or adding us to Procore, Aconex or SharePoint? Send invites straight to our estimating inbox.</p>
         </div>
       </div>
 
-      <div class="contact-panel">
-        <h2 id="form-h">Project &amp; tender enquiry</h2>
-        <p class="sub">For commercial, heritage, estate and larger refurbishment packages across London and the South East. Request a call, budget estimate or site visit below.</p>
-        <form id="enq">
-          <label>Name *<input id="f-name" name="name" autocomplete="name" required></label>
-          <label>Organisation or company<input id="f-co" name="company" autocomplete="organization"></label>
-          <label>Email *<input id="f-email" name="email" type="email" autocomplete="email" required></label>
-          <label>Telephone<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
-          <fieldset class="seg-radios full">
-            <legend>I am a</legend>
+      <div class="contact-panel" id="enquiry-panel">
+        <div class="context-banner" id="context-banner" hidden>
+          <span id="context-text"></span>
+          <button class="context-clear" id="context-clear" type="button">Clear</button>
+        </div>
+
+        <div class="intent-tabs" role="tablist" aria-label="Type of enquiry">
+          <button type="button" role="tab" id="tab-tender" data-intent="tender" aria-selected="true" aria-controls="enq">Tender &amp; pricing</button>
+          <button type="button" role="tab" id="tab-visit" data-intent="visit" aria-selected="false" tabindex="-1" aria-controls="enq">Site visit &amp; advice</button>
+          <button type="button" role="tab" id="tab-pqq" data-intent="pqq" aria-selected="false" tabindex="-1" aria-controls="enq">PQQ &amp; certificates</button>
+        </div>
+
+        <h2 id="panel-title">Tender &amp; package enquiry</h2>
+        <p class="sub" id="panel-sub">Share drawings, a window schedule or tender portal link for commercial, heritage and estate packages across London and the South East.</p>
+
+        <div class="pqq-quick" id="pqq-quick" hidden>
+          <div>
+            <b>Need our overview immediately?</b>
+            <span>Download our 2-page Capability Statement covering six trades, accreditations and flagship projects.</span>
+          </div>
+          <a class="btn" href="../Hugh-Anthony-Capability-Statement.pdf" download>Download PDF</a>
+        </div>
+
+        <form id="enq" method="post" action="/api/enquiry" enctype="multipart/form-data" novalidate>
+          <input type="hidden" name="intent" id="f-intent" value="tender">
+          <input type="hidden" name="project_ref" id="f-project-ref" value="">
+          <div class="hp-field" aria-hidden="true">
+            <label for="f-website">Website</label>
+            <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form-errors" id="form-errors" role="alert" hidden></div>
+
+          <label>
+            <span>Name <span class="req-mark" aria-hidden="true">*</span></span>
+            <input id="f-name" name="name" autocomplete="name" required>
+            <span class="field-err" id="err-name" hidden></span>
+          </label>
+
+          <label>
+            <span>Organisation or company <span class="req-mark" id="co-req-mark" aria-hidden="true">*</span><span class="opt-note" id="co-opt-note" hidden>(optional)</span></span>
+            <input id="f-co" name="company" autocomplete="organization" required>
+            <span class="field-err" id="err-company" hidden></span>
+          </label>
+
+          <label>
+            <span>Email <span class="req-mark" aria-hidden="true">*</span></span>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+            <span class="field-err" id="err-email" hidden></span>
+          </label>
+
+          <label>
+            <span>Telephone <span class="opt-note">(optional)</span></span>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="Helpful for quick clarifications">
+          </label>
+
+          <fieldset class="seg-radios full" data-intents="tender visit">
+            <legend>I am a <span>(optional)</span></legend>
             <div class="seg-grid">
-              <label><input type="radio" name="role" value="Main contractor" checked> Main contractor</label>
+              <label><input type="radio" name="role" value="Main contractor"> Main contractor</label>
               <label><input type="radio" name="role" value="Estate manager"> Estate manager</label>
               <label><input type="radio" name="role" value="Architect / surveyor"> Architect / surveyor</label>
               <label><input type="radio" name="role" value="Building owner"> Building owner</label>
             </div>
           </fieldset>
-          <fieldset class="trade-checks full">
+
+          <fieldset class="trade-checks full" data-intents="tender visit">
             <legend>Trades required <span>(select all that apply)</span></legend>
             <div class="trade-grid">
-              <label><input type="checkbox" name="services" value="Painting and decorating"> Painting &amp; decorating</label>
-              <label><input type="checkbox" name="services" value="Carpentry and joinery"> Carpentry &amp; joinery</label>
-              <label><input type="checkbox" name="services" value="Window refurbishment"> Window refurbishment</label>
-              <label><input type="checkbox" name="services" value="Timber repairs"> Timber repairs</label>
-              <label><input type="checkbox" name="services" value="Heritage and conservation"> Heritage &amp; conservation</label>
-              <label><input type="checkbox" name="services" value="Specialist finishes"> Specialist finishes</label>
+              <label><input type="checkbox" name="services" value="Painting and decorating" data-trade="painting-decorating"> Painting &amp; decorating</label>
+              <label><input type="checkbox" name="services" value="Carpentry and joinery" data-trade="carpentry-joinery"> Carpentry &amp; joinery</label>
+              <label><input type="checkbox" name="services" value="Window refurbishment" data-trade="windows"> Window refurbishment</label>
+              <label><input type="checkbox" name="services" value="Timber repairs" data-trade="timber-repairs"> Timber repairs</label>
+              <label><input type="checkbox" name="services" value="Heritage and conservation" data-trade="heritage-conservation"> Heritage &amp; conservation</label>
+              <label><input type="checkbox" name="services" value="Specialist finishes" data-trade="specialist-finishes"> Specialist finishes</label>
             </div>
           </fieldset>
-          <label class="full">Site location or postcode<input id="f-loc" name="location" placeholder="e.g. SW1, EC1A, Kent"></label>
-          <label class="full">Project scope, approximate scale and target dates *<textarea id="f-msg" name="message" required placeholder="e.g. External decoration and 40 sash windows, scaffold access, tender return 15 January"></textarea></label>
-          <div class="form-foot">
-            <button class="btn solid" id="enq-submit" type="submit">Send enquiry</button>
-            <span class="form-note">* Required fields</span>
+
+          <label data-intents="tender visit">
+            <span>Site location or postcode</span>
+            <input id="f-loc" name="location" placeholder="e.g. SW1, EC1A, Kent">
+          </label>
+
+          <label data-intents="tender">
+            <span>Tender return date <span class="opt-note">(optional)</span></span>
+            <input id="f-return-date" name="return_date" type="date">
+          </label>
+
+          <label data-intents="visit" hidden>
+            <span>Preferred timing</span>
+            <select id="f-visit-timing" name="visit_timing">
+              <option value="">Select preferred timing</option>
+              <option value="Urgent / this week">Urgent / this week</option>
+              <option value="Within 2–4 weeks">Within 2–4 weeks</option>
+              <option value="Early budgeting / flexible">Early budgeting / flexible</option>
+              <option value="Request a telephone callback">Request a telephone callback</option>
+            </select>
+          </label>
+
+          <fieldset class="trade-checks full" data-intents="tender">
+            <legend>Site &amp; building context <span>(optional)</span></legend>
+            <div class="trade-grid">
+              <label><input type="checkbox" name="context" value="Listed or conservation building"> Listed / conservation building</label>
+              <label><input type="checkbox" name="context" value="Occupied premises"> Occupied premises</label>
+              <label><input type="checkbox" name="context" value="Scaffold or cradle access"> Scaffold / cradle access</label>
+              <label><input type="checkbox" name="context" value="Window schedule available"> Window schedule available</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="trade-checks full" data-intents="pqq" hidden>
+            <legend>Documents required <span>(select all that apply)</span></legend>
+            <div class="trade-grid">
+              <label><input type="checkbox" name="pqq_docs" value="Insurance schedules (EL / PL)"> Insurance schedules (EL / PL)</label>
+              <label><input type="checkbox" name="pqq_docs" value="SMAS & SafeContractor certificates"> SMAS &amp; SafeContractor certs</label>
+              <label><input type="checkbox" name="pqq_docs" value="Sample RAMS & COSHH protocols"> Sample RAMS &amp; COSHH</label>
+              <label><input type="checkbox" name="pqq_docs" value="Health, Safety & Environmental policies"> H&amp;S &amp; Environmental policies</label>
+              <label><input type="checkbox" name="pqq_docs" value="Completed PQQ questionnaire"> Complete attached PQQ form</label>
+              <label><input type="checkbox" name="pqq_docs" value="Supply-chain portal onboarding"> Portal onboarding invite</label>
+            </div>
+            <span class="field-err" id="err-pqq_docs" hidden></span>
+          </fieldset>
+
+          <label class="full" data-intents="pqq" hidden>
+            <span>Portal name, reference or deadline <span class="opt-note">(optional)</span></span>
+            <input id="f-pqq-ref" name="pqq_ref" placeholder="e.g. Procore / Constructionline onboarding, needed by Friday">
+          </label>
+
+          <label class="full">
+            <span><span id="msg-label-text">Project scope, approximate scale and target dates</span> <span class="req-mark" id="msg-req-mark" aria-hidden="true">*</span><span class="opt-note" id="msg-opt-note" hidden>(optional)</span></span>
+            <textarea id="f-msg" name="message" required placeholder="e.g. External masonry decoration and 40 timber sash windows, scaffold access, tender return 15 January"></textarea>
+            <span class="field-err" id="err-message" hidden></span>
+          </label>
+
+          <div class="upload-group full">
+            <span class="upload-label" id="upload-label">Attach tender pack, drawings or window schedule <span>(optional)</span></span>
+            <div class="dropzone" id="dropzone">
+              <input id="f-files" name="attachments" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.dwg,.dxf,.zip,.jpg,.jpeg,.png,.webp,.txt" aria-describedby="upload-hint err-attachments">
+              <span class="dropzone-title">Drop files here or <u>browse your device</u></span>
+              <span class="dropzone-meta" id="upload-hint">PDF, Word, Excel, DWG/DXF, ZIP or images · Up to 5 files, 10 MB each (15 MB total)</span>
+            </div>
+            <ul class="file-list" id="file-list" hidden></ul>
+            <span class="field-err" id="err-attachments" hidden></span>
           </div>
-          <div class="sent" id="sent" role="status" aria-live="polite" hidden></div>
+
+          <label class="full" data-intents="tender pqq">
+            <span>Or paste a tender portal / file-share link <span class="opt-note">(optional)</span></span>
+            <input id="f-portal" name="portal_url" type="url" placeholder="https://... (Procore, Aconex, SharePoint, WeTransfer)">
+            <span class="field-err" id="err-portal_url" hidden></span>
+          </label>
+
+          <div class="full" id="turnstile-slot" data-sitekey="" hidden></div>
+
+          <div class="form-foot">
+            <button class="btn solid" id="enq-submit" type="submit">Send tender enquiry</button>
+            <span class="form-note">* Required · Sent directly to our Petts Wood estimating team. Used only to respond to your enquiry.</span>
+          </div>
+
+          <div class="sent" id="sent" role="status" aria-live="polite" tabindex="-1" hidden></div>
         </form>
       </div>
 
@@ -110,15 +246,15 @@
         <div class="info-item">
           <small>What happens next</small>
           <ul class="process-list">
-            <li><b>Prompt estimating review</b>Our Petts Wood office reviews every enquiry directly with our contracts and estimating team.</li>
-            <li><b>Site visit or schedule pricing</b>We arrange site surveys across central London and the South East, or price directly from drawings and window schedules.</li>
-            <li><b>Pre-qualification ready</b>Insurance schedules, RAMS, COSHH protocols and accreditation certificates are issued on request.</li>
+            <li><b>Direct estimating review</b>Every enquiry is reviewed from our Petts Wood office by Managing Director Tony Brown and our contracts team, with same-day acknowledgement on live tender deadlines.</li>
+            <li><b>Site survey or schedule pricing</b>We arrange site visits across central London and the South East, or price directly from drawings, specifications and window schedules.</li>
+            <li><b>Pre-qualification ready</b>SMAS Worksafe, Alcumus SafeContractor, CSCS cards, insurance schedules, RAMS and COSHH protocols are issued the same day on request.</li>
           </ul>
         </div>
         <div class="info-item">
-          <small>Pre-qualification &amp; coverage</small>
+          <small>Office, coverage &amp; typical packages</small>
           <address>Suite 32, Press House, Crest View Drive, Petts Wood, Orpington, Kent BR5 1FE</address>
-          <p>Operating across central London and the South East. Office visits by appointment.</p>
+          <p>Commercial, heritage, listed-building and multi-unit estate packages across central London and the South East. Office visits by appointment.</p>
           <p class="more-wrap"><a class="more" href="../Hugh-Anthony-Capability-Statement.pdf" download>Download capability statement (PDF)</a></p>
         </div>
       </div>
@@ -149,73 +285,725 @@
   <div class="wrap">
     <div><b>Hugh Anthony Interiors Ltd</b>Family owned and run since 2000. Specialist painting, decorating, timber window refurbishment and restoration across London and the South East.</div>
     <div><b>Office</b><address>Suite 32, Press House<br>Crest View Drive<br>Petts Wood, Orpington<br>Kent BR5 1FE</address></div>
-    <div><b>Contact</b><a href="tel:02088554555">020 8855 4555</a><br><a href="mailto:info@hughanthony.co.uk">info@hughanthony.co.uk</a><br>Mon–Fri, 8:30am–5:30pm · Visits by appointment</div>
+    <div><b>Contact</b><a href="tel:02088554555">020 8855 4555</a><br><a href="mailto:info@hughanthony.co.uk">info@hughanthony.co.uk</a><br>Mon–Fri 8.30–5.30 · Visits by appointment</div>
     <div class="foot-links"><b>Site</b><a href="../">Home</a><a href="../services/">Services</a><a href="../portfolio/">Portfolio</a><a href="../gallery/">Gallery</a><a href="../about-us/">About</a><a href="./">Contact</a></div>
     <div class="legal"><span>© 2026 Hugh Anthony Interiors Limited</span><span>Registered in England no. 03979960</span><span><a href="../Hugh-Anthony-Capability-Statement.pdf" download>Capability Statement (PDF)</a></span></div>
   </div>
 </footer>
+
 <script>
 (() => {
+  const MAX_FILES = 5;
+  const MAX_FILE_BYTES = 10 * 1024 * 1024;
+  const MAX_TOTAL_BYTES = 15 * 1024 * 1024;
+  const ALLOWED_EXTS = new Set(['.pdf', '.doc', '.docx', '.xls', '.xlsx', '.csv', '.dwg', '.dxf', '.zip', '.jpg', '.jpeg', '.png', '.webp', '.txt']);
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  const INTENT_CONFIG = {
+    tender: {
+      title: 'Tender & package enquiry',
+      sub: 'Share drawings, a window schedule or tender portal link for commercial, heritage and estate packages across London and the South East.',
+      submitLabel: 'Send tender enquiry',
+      msgLabel: 'Project scope, approximate scale and target dates',
+      msgPlaceholder: 'e.g. External masonry decoration and 40 timber sash windows, scaffold access, tender return 15 January',
+      msgRequired: true,
+      companyRequired: true,
+      uploadLabel: 'Attach tender pack, drawings or window schedule',
+    },
+    visit: {
+      title: 'Arrange a site visit or advice',
+      sub: 'Request a site survey across London and the South East, early budget guidance, or a direct call from our estimating team.',
+      submitLabel: 'Request site visit',
+      msgLabel: 'Outline brief and building details',
+      msgPlaceholder: 'e.g. Grade II listed terrace in SW1, external sash overhaul and masonry redecoration planned for spring',
+      msgRequired: true,
+      companyRequired: false,
+      uploadLabel: 'Attach site photos or outline drawings',
+    },
+    pqq: {
+      title: 'Pre-qualification & compliance pack',
+      sub: 'Download our Capability Statement immediately or request up-to-date certificates, insurance schedules and RAMS—usually issued the same day.',
+      submitLabel: 'Request PQQ pack',
+      msgLabel: 'Additional notes',
+      msgPlaceholder: 'e.g. Any specific insurer limits, portal ID or return deadline we should know about',
+      msgRequired: false,
+      companyRequired: true,
+      uploadLabel: 'Attach your blank PQQ questionnaire',
+    },
+  };
+
+  const TRADE_LABELS = {
+    'painting-decorating': 'Painting & decorating',
+    'carpentry-joinery': 'Carpentry & joinery',
+    'windows': 'Window refurbishment',
+    'timber-repairs': 'Timber repairs',
+    'heritage-conservation': 'Heritage & conservation',
+    'specialist-finishes': 'Specialist finishes',
+  };
+
+  // Live UK office availability indicator
+  const statusEl = document.getElementById('office-status');
+  const statusText = document.getElementById('office-status-text');
+  if (statusEl && statusText) {
+    try {
+      const parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/London',
+        weekday: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+      }).formatToParts(new Date());
+      const get = type => parts.find(p => p.type === type)?.value || '';
+      const day = get('weekday');
+      const mins = Number(get('hour')) * 60 + Number(get('minute'));
+      const isWeekday = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(day);
+      const isOpen = isWeekday && mins >= 8 * 60 + 30 && mins < 17 * 60 + 30;
+      statusEl.classList.toggle('is-open', isOpen);
+      statusText.textContent = isOpen
+        ? 'Office open now · Mon–Fri 8.30–5.30'
+        : 'Telephone · Mon–Fri 8.30–5.30 (UK)';
+    } catch {
+      // Keep default text
+    }
+  }
+
+  // Copy email helper
+  const copyEmailBtn = document.getElementById('copy-email');
+  copyEmailBtn?.addEventListener('click', async () => {
+    const ok = await copyText(copyEmailBtn.dataset.copy || 'info@hughanthony.co.uk');
+    if (ok) {
+      copyEmailBtn.classList.add('is-copied');
+      copyEmailBtn.textContent = 'Copied';
+      setTimeout(() => {
+        copyEmailBtn.classList.remove('is-copied');
+        copyEmailBtn.textContent = 'Copy email';
+      }, 2400);
+    }
+  });
+
+  // Form elements
   const form = document.getElementById('enq');
   const sent = document.getElementById('sent');
   const submitBtn = document.getElementById('enq-submit');
-  if (!form || !sent || !submitBtn) return;
+  const errorBanner = document.getElementById('form-errors');
+  const intentInput = document.getElementById('f-intent');
+  const projectRefInput = document.getElementById('f-project-ref');
+  const panelTitle = document.getElementById('panel-title');
+  const panelSub = document.getElementById('panel-sub');
+  const pqqQuick = document.getElementById('pqq-quick');
+  const coInput = document.getElementById('f-co');
+  const coReqMark = document.getElementById('co-req-mark');
+  const coOptNote = document.getElementById('co-opt-note');
+  const msgInput = document.getElementById('f-msg');
+  const msgLabelText = document.getElementById('msg-label-text');
+  const msgReqMark = document.getElementById('msg-req-mark');
+  const msgOptNote = document.getElementById('msg-opt-note');
+  const uploadLabel = document.getElementById('upload-label');
+  const contextBanner = document.getElementById('context-banner');
+  const contextText = document.getElementById('context-text');
+  const contextClear = document.getElementById('context-clear');
+  const tablist = document.querySelector('.intent-tabs');
+  const tabs = [...document.querySelectorAll('.intent-tabs [role="tab"]')];
+  const scopedBlocks = [...form.querySelectorAll('[data-intents]')];
+  const dropzone = document.getElementById('dropzone');
+  const fileInput = document.getElementById('f-files');
+  const fileList = document.getElementById('file-list');
+  const turnstileSlot = document.getElementById('turnstile-slot');
 
-  const resetReady = () => {
-    if (!submitBtn.disabled) return;
-    submitBtn.disabled = false;
-    submitBtn.textContent = 'Send enquiry';
-  };
-  form.addEventListener('input', resetReady);
-  form.addEventListener('change', resetReady);
+  let activeIntent = 'tender';
+  let selectedFiles = [];
+  let isSubmitting = false;
 
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    if (!form.reportValidity()) return;
+  // Optional Cloudflare Turnstile loader (activates automatically once data-sitekey is populated)
+  if (turnstileSlot && turnstileSlot.dataset.sitekey) {
+    turnstileSlot.hidden = false;
+    const widget = document.createElement('div');
+    widget.className = 'cf-turnstile';
+    widget.dataset.sitekey = turnstileSlot.dataset.sitekey;
+    widget.dataset.theme = 'dark';
+    turnstileSlot.append(widget);
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+    script.async = true;
+    script.defer = true;
+    document.head.append(script);
+  }
 
-    const data = new FormData(form);
-    const val = key => String(data.get(key) || '').trim();
-    const name = val('name');
-    const company = val('company');
-    const email = val('email');
-    const phone = val('phone');
-    const role = val('role');
-    const services = data.getAll('services').map(v => String(v).trim()).filter(Boolean);
-    const location = val('location');
-    const message = val('message');
+  function setIntent(intent, moveFocus = false) {
+    if (!INTENT_CONFIG[intent]) intent = 'tender';
+    activeIntent = intent;
+    intentInput.value = intent;
+    const cfg = INTENT_CONFIG[intent];
 
-    const subjectTopic = services.length === 1 ? services[0] : services.length > 1 ? 'Multi-trade package' : 'General enquiry';
-    const subject = `Project enquiry: ${subjectTopic}${location ? ` (${location})` : ''}`;
-    const lines = [
-      `Name: ${name}`,
-      company ? `Organisation: ${company}` : null,
-      `Role: ${role}`,
-      `Email: ${email}`,
-      phone ? `Telephone: ${phone}` : null,
-      services.length ? `Trades: ${services.join(', ')}` : null,
-      location ? `Site location / postcode: ${location}` : null,
-      '',
-      'Project scope & target dates:',
-      message
-    ].filter(line => line !== null).join('\n');
+    tabs.forEach(tab => {
+      const selected = tab.dataset.intent === intent;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.setAttribute('tabindex', selected ? '0' : '-1');
+      if (selected && moveFocus) tab.focus();
+    });
 
-    const mailtoHref = `mailto:info@hughanthony.co.uk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines)}`;
+    panelTitle.textContent = cfg.title;
+    panelSub.textContent = cfg.sub;
+    submitBtn.textContent = cfg.submitLabel;
+    pqqQuick.hidden = intent !== 'pqq';
 
-    sent.textContent = '';
-    const lead = document.createElement('p');
-    lead.textContent = `Thank you, ${name}. Your enquiry summary is prepared for our estimating team at info@hughanthony.co.uk.`;
+    coInput.required = cfg.companyRequired;
+    coReqMark.hidden = !cfg.companyRequired;
+    coOptNote.hidden = cfg.companyRequired;
 
-    const action = document.createElement('p');
-    const link = document.createElement('a');
-    link.href = mailtoHref;
-    link.textContent = 'Open in your email client to send and attach drawings';
-    action.append(link);
+    msgLabelText.textContent = cfg.msgLabel;
+    msgInput.placeholder = cfg.msgPlaceholder;
+    msgInput.required = cfg.msgRequired;
+    msgReqMark.hidden = !cfg.msgRequired;
+    msgOptNote.hidden = cfg.msgRequired;
 
-    sent.append(lead, action);
-    sent.hidden = false;
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Enquiry ready';
+    uploadLabel.textContent = '';
+    uploadLabel.append(document.createTextNode(`${cfg.uploadLabel} `));
+    const optSpan = document.createElement('span');
+    optSpan.textContent = '(optional)';
+    uploadLabel.append(optSpan);
+
+    scopedBlocks.forEach(block => {
+      const intents = (block.dataset.intents || '').split(/\s+/);
+      block.hidden = !intents.includes(intent);
+    });
+
+    clearErrors();
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => setIntent(tab.dataset.intent));
   });
+
+  tablist?.addEventListener('keydown', e => {
+    const idx = tabs.indexOf(document.activeElement);
+    if (idx === -1) return;
+    let next = -1;
+    if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+    else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = tabs.length - 1;
+    if (next !== -1) {
+      e.preventDefault();
+      setIntent(tabs[next].dataset.intent, true);
+    }
+  });
+
+  // Read context-aware deep-link parameters (?intent=tender|visit|pqq&trade=windows,timber-repairs&ref=Stornoway+House)
+  function applyUrlParams() {
+    const params = new URLSearchParams(window.location.search);
+    const paramIntent = (params.get('intent') || '').toLowerCase();
+    const paramTrades = (params.get('trade') || '')
+      .split(',')
+      .map(s => s.trim().toLowerCase())
+      .filter(Boolean);
+    const paramRef = (params.get('ref') || '').trim().slice(0, 140);
+
+    if (INTENT_CONFIG[paramIntent]) {
+      setIntent(paramIntent);
+    } else {
+      setIntent('tender');
+    }
+
+    const matchedTradeLabels = [];
+    if (paramTrades.length) {
+      form.querySelectorAll('input[name="services"][data-trade]').forEach(cb => {
+        if (paramTrades.includes(cb.dataset.trade)) {
+          cb.checked = true;
+          matchedTradeLabels.push(TRADE_LABELS[cb.dataset.trade] || cb.value);
+        }
+      });
+    }
+
+    if (paramRef) {
+      projectRefInput.value = paramRef;
+    }
+
+    const notes = [];
+    if (paramRef) notes.push(paramRef);
+    if (matchedTradeLabels.length) notes.push(matchedTradeLabels.join(', '));
+    if (!notes.length && paramIntent === 'pqq') {
+      notes.push('Pre-qualification & compliance certificates');
+    }
+
+    if (notes.length) {
+      contextText.textContent = '';
+      contextText.append(document.createTextNode('Pre-filled from '));
+      const strong = document.createElement('strong');
+      strong.textContent = notes.join(' · ');
+      contextText.append(strong, document.createTextNode(' — adjust any selections below.'));
+      contextBanner.hidden = false;
+    }
+  }
+
+  contextClear?.addEventListener('click', () => {
+    contextBanner.hidden = true;
+    projectRefInput.value = '';
+    form.querySelectorAll('input[name="services"]').forEach(cb => { cb.checked = false; });
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState({}, '', window.location.pathname);
+    }
+  });
+
+  // File dropzone management
+  function addFiles(incoming) {
+    setFieldError('attachments', '');
+    const next = [...selectedFiles];
+    let total = next.reduce((sum, f) => sum + f.size, 0);
+
+    for (const file of incoming) {
+      if (next.length >= MAX_FILES) {
+        setFieldError('attachments', `Maximum ${MAX_FILES} files attached. Paste a tender portal link below for larger drawing packs.`);
+        break;
+      }
+      const ext = file.name.includes('.') ? file.name.slice(file.name.lastIndexOf('.')).toLowerCase() : '';
+      if (!ALLOWED_EXTS.has(ext)) {
+        setFieldError('attachments', `"${file.name}" is not a supported file type. Allowed: PDF, Word, Excel, DWG/DXF, ZIP, JPG, PNG.`);
+        continue;
+      }
+      if (file.size > MAX_FILE_BYTES) {
+        setFieldError('attachments', `"${file.name}" exceeds the 10 MB per-file limit. Use the tender portal link field for larger files.`);
+        continue;
+      }
+      if (total + file.size > MAX_TOTAL_BYTES) {
+        setFieldError('attachments', 'Combined files exceed the 15 MB limit. Please use the tender portal link field for larger drawing sets.');
+        break;
+      }
+      if (!next.some(f => f.name === file.name && f.size === file.size)) {
+        next.push(file);
+        total += file.size;
+      }
+    }
+
+    selectedFiles = next;
+    fileInput.value = '';
+    renderFileList();
+  }
+
+  function renderFileList() {
+    fileList.textContent = '';
+    if (!selectedFiles.length) {
+      fileList.hidden = true;
+      return;
+    }
+    selectedFiles.forEach((file, index) => {
+      const li = document.createElement('li');
+      const info = document.createElement('span');
+      info.className = 'file-name';
+      info.textContent = file.name;
+      const size = document.createElement('span');
+      size.className = 'file-size';
+      size.textContent = formatBytes(file.size);
+      info.append(size);
+
+      const removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.className = 'file-remove';
+      removeBtn.textContent = 'Remove';
+      removeBtn.setAttribute('aria-label', `Remove ${file.name}`);
+      removeBtn.addEventListener('click', () => {
+        selectedFiles.splice(index, 1);
+        setFieldError('attachments', '');
+        renderFileList();
+      });
+
+      li.append(info, removeBtn);
+      fileList.append(li);
+    });
+    fileList.hidden = false;
+  }
+
+  fileInput?.addEventListener('change', () => {
+    if (fileInput.files?.length) addFiles([...fileInput.files]);
+  });
+
+  if (dropzone) {
+    ['dragenter', 'dragover'].forEach(ev => {
+      dropzone.addEventListener(ev, e => {
+        e.preventDefault();
+        dropzone.classList.add('is-dragover');
+      });
+    });
+    ['dragleave', 'drop'].forEach(ev => {
+      dropzone.addEventListener(ev, e => {
+        e.preventDefault();
+        dropzone.classList.remove('is-dragover');
+      });
+    });
+    dropzone.addEventListener('drop', e => {
+      const files = [...(e.dataTransfer?.files || [])];
+      if (files.length) addFiles(files);
+    });
+  }
+
+  // Inline validation helpers
+  const FIELD_MAP = {
+    name: document.getElementById('f-name'),
+    company: document.getElementById('f-co'),
+    email: document.getElementById('f-email'),
+    message: document.getElementById('f-msg'),
+    portal_url: document.getElementById('f-portal'),
+    attachments: document.getElementById('f-files'),
+  };
+
+  function setFieldError(key, msg) {
+    const errEl = document.getElementById(`err-${key}`);
+    const input = FIELD_MAP[key];
+    if (errEl) {
+      errEl.textContent = msg || '';
+      errEl.hidden = !msg;
+    }
+    if (input) {
+      if (msg) {
+        input.setAttribute('aria-invalid', 'true');
+        if (errEl) input.setAttribute('aria-describedby', errEl.id);
+      } else {
+        input.removeAttribute('aria-invalid');
+      }
+    }
+  }
+
+  function clearErrors() {
+    errorBanner.hidden = true;
+    errorBanner.textContent = '';
+    ['name', 'company', 'email', 'message', 'pqq_docs', 'portal_url', 'attachments'].forEach(k => setFieldError(k, ''));
+  }
+
+  form.addEventListener('input', e => {
+    const name = e.target?.name;
+    if (name) setFieldError(name, '');
+    if (!errorBanner.hidden) errorBanner.hidden = true;
+  });
+  form.addEventListener('change', e => {
+    if (e.target?.name === 'pqq_docs') setFieldError('pqq_docs', '');
+  });
+
+  function collectEnquiry() {
+    const val = id => (document.getElementById(id)?.value || '').trim();
+    const checked = name =>
+      [...form.querySelectorAll(`input[name="${name}"]:checked`)]
+        .filter(el => !el.closest('[hidden]'))
+        .map(el => el.value.trim())
+        .filter(Boolean);
+
+    const roleEl = form.querySelector('input[name="role"]:checked');
+    const role = roleEl && !roleEl.closest('[hidden]') ? roleEl.value : '';
+
+    return {
+      intent: activeIntent,
+      intentLabel: INTENT_CONFIG[activeIntent].title,
+      name: val('f-name'),
+      company: val('f-co'),
+      email: val('f-email'),
+      phone: val('f-phone'),
+      role,
+      services: activeIntent === 'pqq' ? [] : checked('services'),
+      context: activeIntent === 'tender' ? checked('context') : [],
+      pqqDocs: activeIntent === 'pqq' ? checked('pqq_docs') : [],
+      location: activeIntent === 'pqq' ? '' : val('f-loc'),
+      returnDate: activeIntent === 'tender' ? val('f-return-date') : '',
+      visitTiming: activeIntent === 'visit' ? val('f-visit-timing') : '',
+      pqqRef: activeIntent === 'pqq' ? val('f-pqq-ref') : '',
+      portalUrl: activeIntent === 'visit' ? '' : val('f-portal'),
+      projectRef: val('f-project-ref'),
+      message: val('f-msg'),
+      files: [...selectedFiles],
+    };
+  }
+
+  function validateEnquiry(d) {
+    const errors = {};
+    if (!d.name) errors.name = 'Please enter your name.';
+    if (INTENT_CONFIG[d.intent].companyRequired && !d.company) {
+      errors.company = 'Please enter your organisation or company name.';
+    }
+    if (!d.email || !EMAIL_RE.test(d.email)) {
+      errors.email = 'Please enter a valid email address.';
+    }
+    if (INTENT_CONFIG[d.intent].msgRequired && !d.message) {
+      errors.message =
+        d.intent === 'tender'
+          ? 'Please share an outline of the scope, approximate scale or target dates.'
+          : 'Please share a brief overview of the building and what you would like us to assess.';
+    }
+    if (d.intent === 'pqq' && !d.pqqDocs.length && !d.message) {
+      errors.pqq_docs = 'Please tick at least one document above or add a note below.';
+    }
+    if (d.portalUrl) {
+      try {
+        const u = new URL(d.portalUrl);
+        if (u.protocol !== 'https:' && u.protocol !== 'http:') throw new Error();
+      } catch {
+        errors.portal_url = 'Please enter a full link starting with https:// or http://';
+      }
+    }
+    return errors;
+  }
+
+  function formatPlainSummary(d, reference) {
+    return [
+      reference ? `Reference: ${reference}` : null,
+      `Enquiry type: ${d.intentLabel}`,
+      `Name: ${d.name}`,
+      d.company ? `Organisation: ${d.company}` : null,
+      d.role ? `Role: ${d.role}` : null,
+      `Email: ${d.email}`,
+      d.phone ? `Telephone: ${d.phone}` : null,
+      d.projectRef ? `Referred from: ${d.projectRef}` : null,
+      d.services.length ? `Trades: ${d.services.join(', ')}` : null,
+      d.location ? `Site location: ${d.location}` : null,
+      d.returnDate ? `Tender return date: ${d.returnDate}` : null,
+      d.visitTiming ? `Preferred timing: ${d.visitTiming}` : null,
+      d.context.length ? `Site context: ${d.context.join(', ')}` : null,
+      d.pqqDocs.length ? `Documents requested: ${d.pqqDocs.join(', ')}` : null,
+      d.pqqRef ? `Portal / reference: ${d.pqqRef}` : null,
+      d.portalUrl ? `Tender link: ${d.portalUrl}` : null,
+      d.files.length ? `Attachments: ${d.files.map(f => `${f.name} (${formatBytes(f.size)})`).join(', ')}` : null,
+      d.message ? '' : null,
+      d.message ? 'Scope & notes:' : null,
+      d.message || null,
+    ].filter(line => line !== null).join('\n');
+  }
+
+  function showValidationErrors(errors, summaryMsg) {
+    clearErrors();
+    let firstFocus = null;
+    for (const [key, msg] of Object.entries(errors)) {
+      setFieldError(key, msg);
+      if (!firstFocus && FIELD_MAP[key]) firstFocus = FIELD_MAP[key];
+    }
+    errorBanner.textContent = summaryMsg || 'Please check the highlighted fields below.';
+    errorBanner.hidden = false;
+    (firstFocus || errorBanner).focus({ preventScroll: false });
+    (firstFocus || errorBanner).scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function renderConfirmation(d, reference) {
+    const summaryText = formatPlainSummary(d, reference);
+    sent.className = 'sent is-success';
+    sent.textContent = '';
+
+    const head = document.createElement('div');
+    head.className = 'sent-head';
+    const h3 = document.createElement('h3');
+    h3.textContent = 'Enquiry received';
+    const refBadge = document.createElement('span');
+    refBadge.className = 'sent-ref';
+    refBadge.textContent = `Ref: ${reference}`;
+    head.append(h3, refBadge);
+
+    const lead = document.createElement('p');
+    lead.textContent = `Thank you, ${d.name}. Your enquiry has been sent directly to our Petts Wood estimating team at info@hughanthony.co.uk. We respond within one working day—same day for urgent tender deadlines.`;
+
+    const pre = document.createElement('pre');
+    pre.className = 'sent-summary';
+    pre.textContent = summaryText;
+
+    const actions = document.createElement('div');
+    actions.className = 'sent-actions';
+
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'sent-btn primary';
+    copyBtn.textContent = 'Copy summary';
+    copyBtn.addEventListener('click', async () => {
+      if (await copyText(summaryText)) {
+        copyBtn.textContent = 'Copied to clipboard';
+        setTimeout(() => { copyBtn.textContent = 'Copy summary'; }, 2400);
+      }
+    });
+
+    const resetBtn = document.createElement('button');
+    resetBtn.type = 'button';
+    resetBtn.className = 'sent-btn';
+    resetBtn.textContent = 'Send another enquiry';
+    resetBtn.addEventListener('click', () => {
+      form.reset();
+      selectedFiles = [];
+      renderFileList();
+      sent.hidden = true;
+      submitBtn.disabled = false;
+      setIntent(activeIntent);
+      document.getElementById('f-name')?.focus();
+    });
+
+    const pdfLink = document.createElement('a');
+    pdfLink.className = 'more';
+    pdfLink.href = '../Hugh-Anthony-Capability-Statement.pdf';
+    pdfLink.download = '';
+    pdfLink.textContent = 'Capability Statement (PDF)';
+
+    actions.append(copyBtn, resetBtn, pdfLink);
+    sent.append(head, lead, pre, actions);
+    sent.hidden = false;
+    sent.focus();
+    sent.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function renderFallback(d, reason) {
+    const summaryText = formatPlainSummary(d, '');
+    const subjectTopic = d.intent === 'pqq'
+      ? 'PQQ & Compliance Request'
+      : d.services.length === 1
+        ? d.services[0]
+        : d.services.length > 1
+          ? 'Multi-trade package'
+          : d.intentLabel;
+    const subject = `Project enquiry: ${subjectTopic}${d.location ? ` (${d.location})` : ''}`;
+    const mailtoHref = `mailto:info@hughanthony.co.uk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summaryText.slice(0, 1800))}`;
+
+    sent.className = 'sent is-fallback';
+    sent.textContent = '';
+
+    const head = document.createElement('div');
+    head.className = 'sent-head';
+    const h3 = document.createElement('h3');
+    h3.textContent = 'Could not send automatically';
+    head.append(h3);
+
+    const lead = document.createElement('p');
+    lead.textContent = `${reason || 'Our automated mail relay is temporarily unavailable.'} Nothing you typed has been lost—copy your prepared brief below or open it in your email client to send straight to info@hughanthony.co.uk${d.files.length ? ' (please re-attach your files when emailing directly)' : ''}.`;
+
+    const pre = document.createElement('pre');
+    pre.className = 'sent-summary';
+    pre.textContent = summaryText;
+
+    const actions = document.createElement('div');
+    actions.className = 'sent-actions';
+
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'sent-btn primary';
+    copyBtn.textContent = 'Copy prepared brief';
+    copyBtn.addEventListener('click', async () => {
+      if (await copyText(summaryText)) {
+        copyBtn.textContent = 'Brief copied';
+        setTimeout(() => { copyBtn.textContent = 'Copy prepared brief'; }, 2400);
+      }
+    });
+
+    const mailLink = document.createElement('a');
+    mailLink.className = 'sent-btn';
+    mailLink.href = mailtoHref;
+    mailLink.textContent = 'Open in email client';
+
+    const retryBtn = document.createElement('button');
+    retryBtn.type = 'button';
+    retryBtn.className = 'sent-btn';
+    retryBtn.textContent = 'Try sending again';
+    retryBtn.addEventListener('click', () => {
+      sent.hidden = true;
+      submitBtn.disabled = false;
+      submitBtn.textContent = INTENT_CONFIG[activeIntent].submitLabel;
+    });
+
+    actions.append(copyBtn, mailLink, retryBtn);
+    sent.append(head, lead, pre, actions);
+    sent.hidden = false;
+    sent.focus();
+    sent.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (isSubmitting) return;
+    sent.hidden = true;
+
+    const d = collectEnquiry();
+    const clientErrors = validateEnquiry(d);
+    if (Object.keys(clientErrors).length) {
+      showValidationErrors(clientErrors);
+      return;
+    }
+
+    clearErrors();
+    isSubmitting = true;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending enquiry…';
+
+    const fd = new FormData();
+    fd.append('intent', d.intent);
+    fd.append('name', d.name);
+    fd.append('company', d.company);
+    fd.append('email', d.email);
+    fd.append('phone', d.phone);
+    fd.append('role', d.role);
+    fd.append('location', d.location);
+    fd.append('return_date', d.returnDate);
+    fd.append('visit_timing', d.visitTiming);
+    fd.append('pqq_ref', d.pqqRef);
+    fd.append('portal_url', d.portalUrl);
+    fd.append('project_ref', d.projectRef);
+    fd.append('message', d.message);
+    fd.append('website', document.getElementById('f-website')?.value || '');
+    d.services.forEach(v => fd.append('services', v));
+    d.context.forEach(v => fd.append('context', v));
+    d.pqqDocs.forEach(v => fd.append('pqq_docs', v));
+    d.files.forEach(file => fd.append('attachments', file, file.name));
+
+    const tsInput = form.querySelector('input[name="cf-turnstile-response"]');
+    if (tsInput?.value) fd.append('cf-turnstile-response', tsInput.value);
+
+    try {
+      const res = await fetch('/api/enquiry', {
+        method: 'POST',
+        body: fd,
+        headers: { Accept: 'application/json' },
+      });
+      const result = await res.json().catch(() => null);
+
+      if (res.ok && result?.ok) {
+        submitBtn.textContent = 'Enquiry sent';
+        renderConfirmation(d, result.reference || 'HA-SUBMITTED');
+      } else if (res.status === 400 && result?.errors) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = INTENT_CONFIG[activeIntent].submitLabel;
+        showValidationErrors(result.errors, result.error);
+      } else {
+        submitBtn.disabled = false;
+        submitBtn.textContent = INTENT_CONFIG[activeIntent].submitLabel;
+        renderFallback(d, result?.error);
+      }
+    } catch {
+      submitBtn.disabled = false;
+      submitBtn.textContent = INTENT_CONFIG[activeIntent].submitLabel;
+      renderFallback(d, 'Could not reach the enquiry service.');
+    } finally {
+      isSubmitting = false;
+    }
+  });
+
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch {
+      // Fallback below
+    }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.append(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+
+  function formatBytes(bytes) {
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  }
+
+  applyUrlParams();
 })();
 </script>
 <script src="../site.js" defer></script>
