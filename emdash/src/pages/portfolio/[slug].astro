@@ -60,7 +60,9 @@ const firstGallery = parts.findIndex((part) => part.kind === "photos");
 
 const shapeClass = (shape?: string | null) => (shape?.startsWith("Portrait") ? "shape-portrait" : shape?.startsWith("Tall") ? "shape-tall" : "");
 // The cover photograph is the picture shown when the page is shared.
-const shareImage = d.featured_image?.src ?? null;
+const cover = d.featured_image;
+const storageKey = typeof cover?.meta?.storageKey === "string" ? cover.meta.storageKey : null;
+const shareImage = cover ? cover.src || (storageKey ? `/_emdash/api/media/file/${storageKey}` : null) : null;
 const description = d.search_description || d.lede || d.summary || `${d.title}: a Hugh Anthony project.`;
 const title = `${d.title} · ${SITE.name}`;
 ---
