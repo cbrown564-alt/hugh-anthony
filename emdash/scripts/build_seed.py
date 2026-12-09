@@ -180,6 +180,7 @@ PROJECT_FIELDS = [
     # Everything below is used only on a full case study page.
     {"slug": "short_title", "label": "Case study: short name for the breadcrumb", "type": "string"},
     {"slug": "lede", "label": "Case study: introduction under the heading", "type": "text"},
+    {"slug": "search_description", "label": "Case study: description for search results and shared links (optional; one sentence naming the work, the building and the client)", "type": "text"},
     {"slug": "card_scope", "label": "Case study: scope in a few words (cards)", "type": "string"},
     {"slug": "card_detail", "label": "Case study: contractor, address and date in one line (portfolio card)", "type": "string"},
     {"slug": "cover_caption", "label": "Case study: caption under the cover photograph", "type": "string"},
@@ -411,6 +412,7 @@ def case_study(slug: str, media: Media, cards: dict, order: int) -> dict:
         "title": text(one(r"<h1>(.*?)</h1>", main)),
         "short_title": text(one(r'<span aria-current="page">(.*?)</span>', main)),
         "lede": text(one(r'<p class="lede">(.*?)</p>', main)),
+        "search_description": text(one(r'<meta name="description" content="([^"]*)"', page)),
         "featured_image": media.ref(cover_src, html.unescape(cover_alt)),
         "cover_caption": text(one(r'<figure class="cover">[\s\S]*?<figcaption>(.*?)</figcaption>', main)),
         "cover_shape": "Wide (16:9)",
@@ -454,6 +456,7 @@ def stornoway(media: Media, cards: dict, order: int) -> dict:
         "title": "Stornoway House",
         "short_title": "Stornoway House",
         "lede": text(one(r'<p class="lede">(.*?)</p>', main)),
+        "search_description": text(one(r'<meta name="description" content="([^"]*)"', page)),
         "featured_image": media.ref(cover_src, html.unescape(cover_alt)),
         "cover_caption": text(one(r'<figure class="cover">[\s\S]*?<figcaption>(.*?)</figcaption>', main)),
         "cover_shape": "Panoramic (21:9)",

@@ -91,6 +91,7 @@ export interface Project {
   case_study?: boolean;
   short_title?: string;
   lede?: string;
+  search_description?: string;
   card_scope?: string;
   card_detail?: string;
   cover_caption?: string;

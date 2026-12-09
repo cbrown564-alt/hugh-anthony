@@ -263,6 +263,11 @@
 					"type": "text"
 				},
 				{
+					"slug": "search_description",
+					"label": "Case study: description for search results and shared links (optional; one sentence naming the work, the building and the client)",
+					"type": "text"
+				},
+				{
 					"slug": "card_scope",
 					"label": "Case study: scope in a few words (cards)",
 					"type": "string"
@@ -550,6 +555,7 @@
 					"title": "Theatre Royal Haymarket",
 					"short_title": "Theatre Royal Haymarket",
 					"lede": "Heritage restoration, external decoration, window refurbishment and 23.5 carat gold leaf gilding across the Haymarket and Suffolk Street elevations.",
+					"search_description": "Heritage restoration, external decoration, Repair Care window refurbishment and 23.5ct gold leaf gilding at Theatre Royal Haymarket for Coniston.",
 					"featured_image": {
 						"$media": {
 							"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/haymarket/haymarket-illuminated.webp",
@@ -925,6 +931,7 @@
 					"title": "The Cocoa Rooms, London Museum",
 					"short_title": "The Cocoa Rooms",
 					"lede": "Specialist interior decoration, Osmo R11 timber finishes and historic glazed-tile restoration at Smithfield.",
+					"search_description": "Specialist interior decoration, Osmo R11 timber finishes and historic glazed-tile repairs for PAYE at The Cocoa Rooms, London Museum, Smithfield.",
 					"featured_image": {
 						"$media": {
 							"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/cocoa-rooms/furnished-interior.webp",
@@ -1248,6 +1255,7 @@
 					"title": "Stornoway House",
 					"short_title": "Stornoway House",
 					"lede": "External redecoration of a stucco façade, carpentry repairs to the sash windows, new terrace decking and refurbished railings.",
+					"search_description": "Façade redecoration, sash window repairs, new terrace decking and refurbished railings at Stornoway House.",
 					"featured_image": {
 						"$media": {
 							"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/stornoway-house.jpg",

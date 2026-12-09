@@ -3,7 +3,7 @@
 
 For each page it compares the title, the description, the visible text, the links, the image
 descriptions (alt text), the ids that links can jump to and the menu item marked as current. It prints what differs; intended
-differences are listed in docs/emdash-port.md.
+differences are listed in emdash/README.md.
 
     npm run dev
     python3 scripts/check_parity.py [http://localhost:4321] [--full]
@@ -117,6 +117,10 @@ def facts(page: str, page_dir: str) -> dict:
     }
 
 
+# Added on every page of the CMS build on purpose, so left out of the comparison.
+ADDED_EVERYWHERE = {"text": {"Privacy & cookies"}, "links": {"/privacy"}}
+
+
 def main() -> int:
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     full = "--full" in sys.argv
@@ -126,6 +130,8 @@ def main() -> int:
         old = facts((SITE / route / "index.html").read_text(), route)
         with urllib.request.urlopen(f"{base}/{route}") as response:
             new = facts(response.read().decode(), route)
+        for key, extras in ADDED_EVERYWHERE.items():
+            new[key] = [value for value in new[key] if value not in extras]
         notes = []
         for key in ("title", "description"):
             if old[key] != new[key]:

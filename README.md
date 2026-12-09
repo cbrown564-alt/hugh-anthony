@@ -29,13 +29,25 @@ hugh-anthony/
 │   ├── gallery/                  # Before/after comparisons & filterable photo wall
 │   ├── about-us/                 # Company history, accreditations & policies
 │   └── contact-us/               # Tender & package enquiry details
+├── emdash/                       # The same site rebuilt on the EmDash CMS (not yet deployed; see emdash/README.md)
 ├── docs/                         # Non-deployed decks & client source material
 │   ├── proposal/                 # Website & Brand Refresh proposal deck
 │   ├── before-after-deck/        # Website Rebuild Before/After comparison deck
+│   ├── brand/                    # Logo & trade icon studies (round one)
+│   ├── content-to-confirm.md     # What the client still needs to supply or approve
 │   └── sources/                  # Raw client handovers (.pptx) & SEO research (gitignored)
 ├── archive/                      # Superseded prototypes (do not deploy)
 └── wrangler.jsonc                # Cloudflare Workers Static Assets configuration
 ```
+
+## Two builds
+
+- **`site/`** is the static build on staging. It stays as it is until the CMS build replaces it.
+- **`emdash/`** is the CMS build on the `emdash-port` branch: the same pages, with projects,
+  testimonials and enquiries managed in EmDash, plus canonical links, a sitemap, a working enquiry
+  form and consent-gated analytics. It has not been deployed. See [`emdash/README.md`](./emdash/README.md).
+
+The sections below describe the static build.
 
 ## Local Development & Deployment
 
