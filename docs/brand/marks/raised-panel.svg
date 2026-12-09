@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+<polygon points="12,12 108,12 92,28 28,28" fill="#A8812E" opacity=".28"/>
+<polygon points="12,12 28,28 28,92 12,108" fill="#A8812E" opacity=".16"/>
+<polygon points="108,12 108,108 92,92 92,28" fill="#1B2220" opacity=".09"/>
+<polygon points="12,108 28,92 92,92 108,108" fill="#1B2220" opacity=".15"/>
+<rect x="12" y="12" width="96" height="96" stroke="#1B2220" stroke-width="3"/>
+<rect x="28" y="28" width="64" height="64" fill="#F6F6F3" stroke="#1B2220" stroke-width="2"/>
+<path d="M108 12 L92 28 M12 108 L28 92 M108 108 L92 92" stroke="#1B2220" stroke-width="1.6"/>
+<line x1="12" y1="12" x2="28" y2="28" stroke="#A8812E" stroke-width="2.2"/>
+<polyline points="12,108 12,12 108,12" stroke="#A8812E" stroke-width="3"/>
+<g transform="translate(35.2 44.9) scale(.84)"><path d="M0 0 H8.5 L6.8 2.4 V16 H18.2 V2.4 L16.5 0 H25 L23.2 2.4 V33.6 L25 36 H16.5 L18.2 33.6 V19.2 H6.8 V33.6 L8.5 36 H0 L1.8 33.6 V2.4 Z" fill="#1B2220"/>
+<path d="M43 0 H46 L56.8 33.6 L59 36 H48.2 L50.4 33.6 L47.6 24.4 H37.8 L35.2 33.6 L37.6 36 H29.5 L31.8 33.6 Z M43.4 8.2 L39 21.4 H46.7 Z" fill="#1B2220" fill-rule="evenodd"/>
+<rect x="6.5" y="16.2" width="12" height="2.8" fill="#A8812E"/>
+<rect x="38.2" y="21.5" width="9.2" height="2.6" fill="#A8812E"/></g>
+</svg>
