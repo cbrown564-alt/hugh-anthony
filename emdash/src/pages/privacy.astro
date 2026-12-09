@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { SITE } from "../lib/site";
+import { GA_MEASUREMENT_ID, SITE } from "../lib/site";
 // Draft wording: see docs/content-to-confirm.md. The client should read and approve this page before launch.
 ---
 
@@ -37,16 +37,22 @@ import { SITE } from "../lib/site";
 				<p>The same applies if you email or telephone us instead.</p>
 
 				<h2>Cookies and measurement</h2>
-				<p>
-					The site works without cookies. It remembers one thing on your device: your answer to the question about visitor
-					statistics, so we don’t ask you again.
-				</p>
-				<p>
-					If you choose “Allow”, we use Google Analytics to count visits and to see which pages lead to enquiries, telephone
-					calls and downloads of our capability statement. Google Analytics sets cookies to tell one visit from another. If you
-					choose “No thanks”, or don’t answer, Google Analytics is not loaded at all.
-				</p>
-				<p><button class="btn" type="button" data-cookie-settings>Change your choice</button></p>
+				{GA_MEASUREMENT_ID ? (
+					<>
+						<p>
+							The site works without cookies. It remembers one thing on your device: your answer to the question about visitor
+							statistics, so we don’t ask you again.
+						</p>
+						<p>
+							If you choose “Allow”, we use Google Analytics to count visits and to see which pages lead to enquiries, telephone
+							calls and downloads of our capability statement. Google Analytics sets cookies to tell one visit from another. If you
+							choose “No thanks”, or don’t answer, Google Analytics is not loaded at all.
+						</p>
+						<p><button class="btn" type="button" data-cookie-settings>Change your choice</button></p>
+					</>
+				) : (
+					<p>This site sets no cookies and does not use visitor statistics. If that changes, this page will say so and you will be asked first.</p>
+				)}
 				<p>The site’s typefaces are loaded from Google Fonts, which sees the address your device connects from, as any website does.</p>
 
 				<h2>Your rights</h2>

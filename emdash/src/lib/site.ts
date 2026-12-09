@@ -102,3 +102,11 @@ export const ORGANISATION_JSON_LD = {
 		closes: "17:30",
 	},
 };
+
+/**
+ * Google Analytics 4 measurement ID (it looks like "G-XXXXXXXXXX"). Empty means visitor
+ * statistics are off: no banner, nothing loaded from Google. Set it here, or as
+ * PUBLIC_GA_MEASUREMENT_ID when building. Even with an ID, each visitor must choose "Allow"
+ * first (see public/analytics.js).
+ */
+export const GA_MEASUREMENT_ID: string = import.meta.env.PUBLIC_GA_MEASUREMENT_ID ?? "";

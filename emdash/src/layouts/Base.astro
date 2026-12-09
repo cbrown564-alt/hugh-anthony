@@ -2,7 +2,7 @@
 import { EmDashHead, EmDashBodyStart, EmDashBodyEnd } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import { safeJsonLdSerialize } from "emdash/page";
-import { absoluteUrl, canonicalFor, DEFAULT_SHARE_IMAGE, LAUNCHED, NAV, ORGANISATION_JSON_LD, SITE, SITE_URL } from "../lib/site";
+import { absoluteUrl, canonicalFor, DEFAULT_SHARE_IMAGE, GA_MEASUREMENT_ID, LAUNCHED, NAV, ORGANISATION_JSON_LD, SITE, SITE_URL } from "../lib/site";
 
 interface Props {
 	/** The whole <title>, e.g. "Services · Hugh Anthony". */
@@ -49,7 +49,7 @@ const pageCtx = createPublicPageContext({
 ---
 
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-ga={GA_MEASUREMENT_ID || undefined}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -120,6 +120,7 @@ const pageCtx = createPublicPageContext({
 		</footer>
 		<slot name="scripts" />
 		<script is:inline src="/site.js" defer></script>
+		<script is:inline src="/analytics.js" defer></script>
 		<EmDashBodyEnd page={pageCtx} />
 	</body>
 </html>

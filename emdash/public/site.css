@@ -1714,3 +1714,21 @@ footer .legal {
   *, *::before, *::after { animation: none !important; transition: none !important }
   .atlas-map .pin { opacity: 1 }
 }
+
+/* Visitor statistics question (public/analytics.js). Shown only when a measurement ID is set. */
+.stats-ask {
+  position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 60;
+  max-width: 720px; margin-inline: auto; padding: 18px 20px;
+  display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between;
+  background: var(--green); color: var(--green-fg); border: 1px solid var(--green-rule);
+  box-shadow: 0 12px 40px rgb(0 0 0 / .28); font-size: var(--t-sm);
+}
+.stats-ask[hidden] { display: none }
+.stats-ask p { flex: 1 1 320px; margin: 0; line-height: 1.5 }
+.stats-ask a { color: inherit; text-decoration: underline }
+.stats-ask div { display: flex; gap: 10px }
+.stats-ask button {
+  font: inherit; font-weight: 500; padding: 10px 18px; min-width: 104px; cursor: pointer;
+  background: transparent; color: inherit; border: 1px solid var(--green-fg);
+}
+.stats-ask button:hover, .stats-ask button:focus-visible { background: var(--green-fg); color: var(--green) }
