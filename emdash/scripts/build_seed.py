@@ -313,7 +313,7 @@ def index_cards() -> dict[str, dict]:
         slug = one(r'href="([^/"]+)/"', card)
         spec = re.findall(r"<dt>(.*?)</dt><dd>(.*?)</dd>", card)
         cards[slug] = {
-            "summary": text(one(r"<h3>.*?</h3>\s*<p>(.*?)</p>", card)),
+            "summary": correct(text(one(r"<h3>.*?</h3>\s*<p>(.*?)</p>", card))),
             "card_scope": text(spec[0][1]),
             "card_detail": text(spec[1][1]),
         }
@@ -325,9 +325,24 @@ def facts(page: str) -> dict[str, str]:
     return {text(dt): dd for dt, dd in re.findall(r"<dt>(.*?)</dt><dd[^>]*>([\s\S]*?)</dd>", block)}
 
 
+# Draft marker on swatches whose paint reference is not known yet, and what visitors see instead.
+SWATCH_DRAFT = "Sampled from photo · ref TBC"
+SWATCH_NOTE = "Approximate swatch, from a site photograph"
+
+# Corrections to facts carried over from the static pages. (Historic England lists the house
+# as Grade II, list entry 1291430; the static portfolio card says II*.)
+CORRECTIONS = {"Grade II* listed Regency stucco façade": "Grade II listed Regency stucco façade"}
+
+
+def correct(value: str) -> str:
+    for wrong, right in CORRECTIONS.items():
+        value = value.replace(wrong, right)
+    return value
+
+
 def finishes(dd: str) -> list[dict]:
     return [
-        {"_key": key("f"), "name": text(name), "detail": text(detail), "colour": colour}
+        {"_key": key("f"), "name": text(name), "detail": text(detail).replace(SWATCH_DRAFT, SWATCH_NOTE), "colour": colour}
         for colour, name, detail in re.findall(r'--c:(#[0-9a-fA-F]{3,8})"></i><span>(.*?)<em>(.*?)</em>', dd)
     ]
 

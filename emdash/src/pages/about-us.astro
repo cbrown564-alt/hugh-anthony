@@ -1,5 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
+import { getTestimonials } from "../lib/testimonials";
+
+// One published testimonial from the CMS sits beside the trade partners; none, and the text stands alone.
+const { testimonials, cacheHint } = await getTestimonials();
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+const quote = testimonials[0];
 ---
 
 <Base title={"About Us & Credentials · Hugh Anthony"} description={"About Hugh Anthony Interiors Limited: family-owned specialist painting, decorating, timber window refurbishment and heritage restoration contractors since 2000. Accreditations and Capability Statement PDF."}>
@@ -88,18 +94,20 @@ import Base from "../layouts/Base.astro";
   </section>
 
   <section class="block" aria-labelledby="partners-h">
-    <div class="wrap split-2">
+    <div class:list={["wrap", { "split-2": quote }]}>
       <div class="prose-col">
         <h2 id="partners-h">Recognised across the trade</h2>
         <p>We maintain long-standing technical relationships with leading heritage and commercial coating manufacturers, including <strong>Dulux Trade</strong> (Dulux Connect Directory &amp; Decorator Centre 360), <strong>KEIM Mineral Paints</strong> (credited on Grade II projects including No. 1 Palace Street) and <strong>Repair Care</strong>.</p>
         <p>Working directly with manufacturer technical teams lets us back up moisture checks, primer specifications and coating warranties on demanding commercial and listed-building briefs.</p>
       </div>
+      {quote && (
       <div>
         <blockquote class="quote-feature">
-          <p>“Clear communication, well-supervised site teams and a finish we can hand over to clients with confidence.”</p>
-          <footer>PJ Harte · Illustrative placeholder (approved contractor testimonial ready to insert)</footer>
+          <p>“{quote.data.quote}”</p>
+          <footer>{[quote.data.title, quote.data.role].filter(Boolean).join(" · ")}</footer>
         </blockquote>
       </div>
+      )}
     </div>
   </section>
 

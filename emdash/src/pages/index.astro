@@ -1,5 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
+import { getTestimonials } from "../lib/testimonials";
+
+// The ribbon shows published testimonials from the CMS, and is left out while there are none.
+const { testimonials, cacheHint } = await getTestimonials();
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 ---
 
 <Base mainId="top" title={"Hugh Anthony · Decoration, Restoration & Craftsmanship"} description={"Specialist painting, decorating, timber window refurbishment and heritage restoration contractors across London and the South East. Family run since 2000."} overHero>
@@ -24,41 +29,32 @@ img { max-width: 100% }
     </div>
   </section>
 
+  {testimonials.length > 0 && (
   <section class="testimonials" id="testimonials" aria-label="Client testimonials" data-testimonials>
     <div class="wrap testi-wrap">
       <span class="testi-mark" aria-hidden="true">“</span>
       <div class="testi-stage" aria-live="polite">
-        <figure class="testi-slide is-active" aria-hidden="false">
-          <blockquote>Hugh Anthony’s supervision and finish on our Putney residential blocks stood out from day one. Clean communication, reliable programming and zero snagging drama at handover.</blockquote>
-          <figcaption><b>PJ Harte</b><span>Main Contractor · Putney Residential Blocks (Illustrative placeholder)</span></figcaption>
-        </figure>
-        <figure class="testi-slide" aria-hidden="true">
-          <blockquote>Having external decoration, Repair Care window repairs and 23.5ct gold leaf gilding under one specialist subcontractor kept a complex West End scaffold on schedule.</blockquote>
-          <figcaption><b>Contracts Manager</b><span>Heritage Restoration Contractor · Theatre Royal Haymarket (Illustrative placeholder)</span></figcaption>
-        </figure>
-        <figure class="testi-slide" aria-hidden="true">
-          <blockquote>Their teams handled 400 timber windows across seven elevations in an occupied landmark with methodical opening-by-opening records and consistent quality throughout.</blockquote>
-          <figcaption><b>Project Director</b><span>Stonework &amp; Restoration Partner · Regent Street W1 (Illustrative placeholder)</span></figcaption>
-        </figure>
-        <figure class="testi-slide" aria-hidden="true">
-          <blockquote>The reinstated glazed tilework and oiled oak floors at Smithfield drew praise from both the conservation team and the museum client.</blockquote>
-          <figcaption><b>Senior Site Manager</b><span>Heritage Main Contractor · London Museum, Smithfield (Illustrative placeholder)</span></figcaption>
-        </figure>
+        {testimonials.map((t, i) => (
+          <figure class:list={["testi-slide", { "is-active": i === 0 }]} aria-hidden={i === 0 ? "false" : "true"}>
+            <blockquote>{t.data.quote}</blockquote>
+            <figcaption><b>{t.data.title}</b>{(t.data.role || t.data.project) && <span>{[t.data.role, t.data.project].filter(Boolean).join(" · ")}</span>}</figcaption>
+          </figure>
+        ))}
       </div>
+      {testimonials.length > 1 && (
       <div class="testi-controls">
         <div class="testi-arrows" role="group" aria-label="Testimonial navigation">
           <button type="button" data-prev aria-label="Previous testimonial">←</button>
           <button type="button" data-next aria-label="Next testimonial">→</button>
         </div>
         <div class="testi-dots" role="tablist" aria-label="Choose testimonial">
-          <button type="button" role="tab" aria-selected="true" aria-label="Testimonial 1"></button>
-          <button type="button" role="tab" aria-selected="false" aria-label="Testimonial 2"></button>
-          <button type="button" role="tab" aria-selected="false" aria-label="Testimonial 3"></button>
-          <button type="button" role="tab" aria-selected="false" aria-label="Testimonial 4"></button>
+          {testimonials.map((_, i) => <button type="button" role="tab" aria-selected={i === 0 ? "true" : "false"} aria-label={`Testimonial ${i + 1}`}></button>)}
         </div>
       </div>
+      )}
     </div>
   </section>
+  )}
 
   <section class="atlas" id="map" aria-labelledby="worked-h">
     <div class="wrap">
