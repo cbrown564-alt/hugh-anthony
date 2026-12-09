@@ -1,7 +1,8 @@
 ---
 import { EmDashHead, EmDashBodyStart, EmDashBodyEnd } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
-import { NAV, SITE } from "../lib/site";
+import { safeJsonLdSerialize } from "emdash/page";
+import { absoluteUrl, canonicalFor, DEFAULT_SHARE_IMAGE, LAUNCHED, NAV, ORGANISATION_JSON_LD, SITE, SITE_URL } from "../lib/site";
 
 interface Props {
 	/** The whole <title>, e.g. "Services · Hugh Anthony". */
@@ -18,16 +19,18 @@ interface Props {
 	content?: { collection: string; id: string; slug?: string | null };
 }
 
-const { title, description, overHero = false, mainId, content } = Astro.props;
+const { title, description, image, imageAlt, overHero = false, mainId, content } = Astro.props;
 
 const here = Astro.url.pathname.replace(/\/$/, "") || "/";
 const isCurrent = (url: string) => (url === "/" ? here === "/" : here === url || here.startsWith(`${url}/`));
 /** The page itself gets aria-current="page"; so does its section in the menus, as on the static build. */
 const nav = NAV.map((item) => ({ ...item, current: isCurrent(item.url) }));
 
-// This build repeats the live site's content, so it stays out of search results until launch.
-const NOINDEX = true;
+const canonical = canonicalFor(Astro.url.pathname);
+const shareImage = absoluteUrl(image || DEFAULT_SHARE_IMAGE.url);
+const shareAlt = image ? imageAlt : DEFAULT_SHARE_IMAGE.alt;
 
+// EmDashHead writes the description, canonical link, robots and share tags from this.
 const pageCtx = createPublicPageContext({
 	Astro,
 	kind: content ? "content" : "custom",
@@ -35,8 +38,13 @@ const pageCtx = createPublicPageContext({
 	title,
 	pageTitle: title,
 	description,
+	canonical,
+	image: shareImage,
+	// Until launch, staging stays out of search results (see LAUNCHED in lib/site.ts).
+	seo: { robots: LAUNCHED ? null : "noindex, nofollow" },
 	content,
 	siteName: SITE.name,
+	siteUrl: SITE_URL,
 });
 ---
 
@@ -45,9 +53,11 @@ const pageCtx = createPublicPageContext({
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-		{NOINDEX && <meta name="robots" content="noindex, nofollow" />}
-		<meta name="description" content={description} />
 		<title>{title}</title>
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="icon" href="/favicon.ico" sizes="32x32" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<meta name="theme-color" content="#24463a" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
@@ -57,6 +67,9 @@ const pageCtx = createPublicPageContext({
 		<link rel="stylesheet" href="/site.css" />
 		<slot name="head" />
 		<EmDashHead page={pageCtx} />
+		<meta property="og:locale" content="en_GB" />
+		{shareAlt && <meta property="og:image:alt" content={shareAlt} />}
+		<script type="application/ld+json" is:inline set:html={safeJsonLdSerialize(ORGANISATION_JSON_LD)} />
 	</head>
 	<body>
 		<EmDashBodyStart page={pageCtx} />
@@ -101,7 +114,7 @@ const pageCtx = createPublicPageContext({
 				<div class="legal">
 					<span>© 2026 {SITE.legalName}</span><span>Registered in England no. {SITE.companyNumber}</span><span
 						><a href={SITE.capabilityStatement} download>Capability Statement (PDF)</a></span
-					>
+					><span><a href="/privacy">Privacy &amp; cookies</a></span>
 				</div>
 			</div>
 		</footer>

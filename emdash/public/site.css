@@ -1677,6 +1677,11 @@ textarea { resize: vertical; min-height: 96px }
 }
 .radios input { width: auto; accent-color: var(--gold-hi) }
 .sent { grid-column: 1 / -1; font-size: var(--t-sm); color: var(--gold-hi) }
+.sent.is-error { color: #ffd9c9 }
+.field-error { display: block; margin-top: 6px; font-size: var(--t-sm); color: #ffd9c9 }
+/* Spam trap: a field people never see or reach. */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden }
+form button[disabled] { opacity: .6; cursor: progress }
 @media (max-width: 560px) { form, .radios { grid-template-columns: minmax(0, 1fr) } }
 
 /* ===== Footer ===== */

@@ -1,5 +1,16 @@
 ---
 import Base from "../layouts/Base.astro";
+import { SITE } from "../lib/site";
+
+// Without JavaScript the form posts to /api/enquiry and comes back here with the result.
+const RESULTS: Record<string, { ok: boolean; text: string }> = {
+	sent: { ok: true, text: "Thank you. Your enquiry has reached our office and we will reply by email or telephone." },
+	invalid: { ok: false, text: "Some details were missing. Please give your name, an email address and a sentence about the work, then send again." },
+	limited: { ok: false, text: `We have had several enquiries from this connection in the last hour. Please call ${SITE.phone} or email ${SITE.email} instead.` },
+	busy: { ok: false, text: `The form is very busy at the moment. Please call ${SITE.phone} or email ${SITE.email} instead.` },
+	failed: { ok: false, text: `Sorry, we could not send your enquiry just now. Please call ${SITE.phone} or email ${SITE.email} instead.` },
+};
+const result = RESULTS[Astro.url.searchParams.get("enquiry") ?? ""];
 ---
 
 <Base title={"Contact Us · Hugh Anthony"} description={"Contact Hugh Anthony Interiors Limited in Petts Wood, Orpington for commercial decorating, timber window refurbishment and heritage restoration tenders across London and the South East."}>
@@ -42,10 +53,10 @@ import Base from "../layouts/Base.astro";
         </div>
       </div>
 
-      <div class="contact-panel">
+      <div class="contact-panel" id="enquiry">
         <h2 id="form-h">Project &amp; tender enquiry</h2>
         <p class="sub">We focus on commercial, heritage, estate and larger refurbishment packages across London and the South East. Drawings and schedules can be shared once we reply.</p>
-        <form id="enq">
+        <form id="enq" method="post" action="/api/enquiry">
           <label>Name *<input id="f-name" name="name" autocomplete="name" required></label>
           <label>Organisation / Company<input id="f-co" name="company" autocomplete="organization"></label>
           <label>Email *<input id="f-email" name="email" type="email" autocomplete="email" required></label>
@@ -69,17 +80,53 @@ import Base from "../layouts/Base.astro";
           </label>
           <label>Site location / postcode<input id="f-loc" name="location" placeholder="e.g. SW1, EC1A, Kent"></label>
           <label class="full">Project scope, approximate scale &amp; target dates *<textarea id="f-msg" name="message" required placeholder="e.g. External decoration & 40 sash windows, scaffold access, tender return 15 January"></textarea></label>
+          <p class="hp" aria-hidden="true"><label>Website (leave this empty)<input name="website" tabindex="-1" autocomplete="off"></label></p>
           <button class="btn full" type="submit">Send enquiry</button>
-          <p class="sent" id="sent" role="status" aria-live="polite" hidden>Thank you, in the live build this enquiry is sent directly to info@hughanthony.co.uk with an immediate confirmation receipt.</p>
+          <p class:list={["sent", { "is-error": result && !result.ok }]} id="sent" role="status" aria-live="polite" hidden={!result}>{result?.text}</p>
         </form>
       </div>
     </div>
   </section>
 	<script slot="scripts" is:inline>
-document.getElementById('enq')?.addEventListener('submit', e => {
-  e.preventDefault();
-  if (!e.target.reportValidity()) return;
-  document.getElementById('sent').hidden = false;
-});
+(() => {
+  const form = document.getElementById('enq'), note = document.getElementById('sent');
+  if (!form || !note) return;
+  const button = form.querySelector('button[type="submit"]');
+  const show = (text, ok) => { note.textContent = text; note.classList.toggle('is-error', !ok); note.hidden = false; };
+  const clearErrors = () => form.querySelectorAll('.field-error').forEach(el => el.remove());
+  const fallback = 'Sorry, we could not send your enquiry just now. Nothing was lost on this page. Please call 020 8855 4555 or email info@hughanthony.co.uk instead.';
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    clearErrors();
+    if (!form.reportValidity()) return;
+    const data = Object.fromEntries(new FormData(form));
+    button.disabled = true; button.textContent = 'Sending…'; note.hidden = true;
+    try {
+      const response = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      const body = await response.json().catch(() => ({}));
+      if (response.ok && body.ok) {
+        // Shown only once the enquiry has been saved.
+        show(body.message, true);
+        form.reset();
+        window.haTrack?.('generate_lead', { form_name: 'contact_enquiry', service: data.service, enquirer_type: data.role });
+      } else {
+        for (const [name, text] of Object.entries(body.errors || {})) {
+          const field = form.elements[name];
+          const label = (field instanceof RadioNodeList ? field[0] : field)?.closest('label, fieldset');
+          if (!label) continue;
+          const p = document.createElement('span'); p.className = 'field-error'; p.textContent = text;
+          label.append(p);
+        }
+        show(body.message || fallback, false);
+        form.querySelector('.field-error')?.closest('label, fieldset')?.querySelector('input, select, textarea')?.focus();
+      }
+    } catch {
+      show(fallback, false);
+    } finally {
+      button.disabled = false; button.textContent = 'Send enquiry';
+    }
+  });
+})();
 	</script>
 </Base>

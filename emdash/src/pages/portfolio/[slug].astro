@@ -59,11 +59,19 @@ const galleries = parts.filter((part) => part.kind === "photos");
 const firstGallery = parts.findIndex((part) => part.kind === "photos");
 
 const shapeClass = (shape?: string | null) => (shape?.startsWith("Portrait") ? "shape-portrait" : shape?.startsWith("Tall") ? "shape-tall" : "");
+// The cover photograph is the picture shown when the page is shared.
+const shareImage = d.featured_image?.src ?? null;
 const description = d.lede || d.summary || `${d.title}: a Hugh Anthony project.`;
 const title = `${d.title} · ${SITE.name}`;
 ---
 
-<Base title={title} description={description} content={{ collection: "projects", id: d.id, slug }}>
+<Base
+	title={title}
+	description={description}
+	image={shareImage}
+	imageAlt={d.featured_image?.alt}
+	content={{ collection: "projects", id: d.id, slug }}
+>
 	<link slot="head" rel="stylesheet" href="/case-study.css" />
 
 	<div class="wrap">
