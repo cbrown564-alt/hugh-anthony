@@ -1,0 +1,85 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title={"Contact Us · Hugh Anthony"} description={"Contact Hugh Anthony Interiors Limited in Petts Wood, Orpington for commercial decorating, timber window refurbishment and heritage restoration tenders across London and the South East."}>
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Contact</span></nav>
+      <div class="page-head-grid">
+        <div>
+        <h1>Discuss your project.</h1>
+        </div>
+        <div>
+          <p class="lede">Share an outline brief, window schedule or tender enquiry and our estimating team will come back promptly with next steps, pricing or a site visit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-block" aria-labelledby="form-h">
+    <div class="wrap contact-grid">
+      <div class="contact-info">
+        <div class="info-item" style="border-top-color:var(--railing)">
+          <small>Telephone · Mon–Fri 8.30–5.30</small>
+          <b><a href="tel:02088554555">020 8855 4555</a></b>
+          <p>Call directly for early-stage tender discussions, urgent programmes or site visits.</p>
+        </div>
+        <div class="info-item">
+          <small>Email</small>
+          <b><a href="mailto:info@hughanthony.co.uk">info@hughanthony.co.uk</a></b>
+          <p>Send drawings, specifications, window schedules or pre-qualification forms directly to our office inbox.</p>
+        </div>
+        <div class="info-item">
+          <small>Office address</small>
+          <address>Suite 32, Press House<br>Crest View Drive<br>Petts Wood, Orpington<br>Kent BR5 1FE</address>
+          <p>Office visits by appointment. Operating across central London and the South East of England.</p>
+        </div>
+        <div class="info-item">
+          <small>Pre-qualification</small>
+          <p>Need our accreditations and company profile for your supply-chain system?</p>
+          <p style="margin-top:6px"><a class="more" href="/Hugh-Anthony-Capability-Statement.pdf" download>Download Capability Statement (PDF)</a></p>
+        </div>
+      </div>
+
+      <div class="contact-panel">
+        <h2 id="form-h">Project &amp; tender enquiry</h2>
+        <p class="sub">We focus on commercial, heritage, estate and larger refurbishment packages across London and the South East. Drawings and schedules can be shared once we reply.</p>
+        <form id="enq">
+          <label>Name *<input id="f-name" name="name" autocomplete="name" required></label>
+          <label>Organisation / Company<input id="f-co" name="company" autocomplete="organization"></label>
+          <label>Email *<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+          <label>Telephone<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
+          <fieldset class="radios full"><legend>I am a</legend>
+            <label><input type="radio" name="role" value="contractor" checked> Main contractor</label>
+            <label><input type="radio" name="role" value="estate"> Estate / property manager</label>
+            <label><input type="radio" name="role" value="specifier"> Architect / surveyor</label>
+            <label><input type="radio" name="role" value="owner"> Building owner</label>
+          </fieldset>
+          <label>Primary service
+            <select id="f-service" name="service">
+              <option value="Multi-trade package">Integrated / multi-trade package</option>
+              <option value="Painting & Decorating">Painting &amp; Decorating</option>
+              <option value="Carpentry & Joinery">Carpentry &amp; Joinery</option>
+              <option value="Window Refurbishment">Window Refurbishment</option>
+              <option value="Timber Repairs">Timber Repairs</option>
+              <option value="Heritage & Conservation">Heritage &amp; Conservation</option>
+              <option value="Specialist Finishes">Specialist Finishes (Gilding / Signwriting)</option>
+            </select>
+          </label>
+          <label>Site location / postcode<input id="f-loc" name="location" placeholder="e.g. SW1, EC1A, Kent"></label>
+          <label class="full">Project scope, approximate scale &amp; target dates *<textarea id="f-msg" name="message" required placeholder="e.g. External decoration & 40 sash windows, scaffold access, tender return 15 January"></textarea></label>
+          <button class="btn full" type="submit">Send enquiry</button>
+          <p class="sent" id="sent" role="status" aria-live="polite" hidden>Thank you, in the live build this enquiry is sent directly to info@hughanthony.co.uk with an immediate confirmation receipt.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+	<script slot="scripts" is:inline>
+document.getElementById('enq')?.addEventListener('submit', e => {
+  e.preventDefault();
+  if (!e.target.reportValidity()) return;
+  document.getElementById('sent').hidden = false;
+});
+	</script>
+</Base>

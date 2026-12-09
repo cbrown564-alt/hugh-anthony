@@ -1,0 +1,112 @@
+---
+import { EmDashHead, EmDashBodyStart, EmDashBodyEnd } from "emdash/ui";
+import { createPublicPageContext } from "emdash/page";
+import { NAV, SITE } from "../lib/site";
+
+interface Props {
+	/** The whole <title>, e.g. "Services · Hugh Anthony". */
+	title: string;
+	description: string;
+	/** Share image, as a site path or a full address. */
+	image?: string | null;
+	imageAlt?: string | null;
+	/** The homepage header sits over the hero photograph. */
+	overHero?: boolean;
+	/** An id for <main>, where a page links back to its own top. */
+	mainId?: string;
+	/** Set on CMS pages so the admin's editing tools know which entry this is. */
+	content?: { collection: string; id: string; slug?: string | null };
+}
+
+const { title, description, overHero = false, mainId, content } = Astro.props;
+
+const here = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isCurrent = (url: string) => (url === "/" ? here === "/" : here === url || here.startsWith(`${url}/`));
+/** The page itself gets aria-current="page"; so does its section in the menus, as on the static build. */
+const nav = NAV.map((item) => ({ ...item, current: isCurrent(item.url) }));
+
+// This build repeats the live site's content, so it stays out of search results until launch.
+const NOINDEX = true;
+
+const pageCtx = createPublicPageContext({
+	Astro,
+	kind: content ? "content" : "custom",
+	pageType: "website",
+	title,
+	pageTitle: title,
+	description,
+	content,
+	siteName: SITE.name,
+});
+---
+
+<!doctype html>
+<html lang="en-GB">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		{NOINDEX && <meta name="robots" content="noindex, nofollow" />}
+		<meta name="description" content={description} />
+		<title>{title}</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hanken+Grotesk:wght@400;500;600&display=swap"
+		/>
+		<link rel="stylesheet" href="/site.css" />
+		<slot name="head" />
+		<EmDashHead page={pageCtx} />
+	</head>
+	<body>
+		<EmDashBodyStart page={pageCtx} />
+		<header class:list={["top", { "over-hero": overHero }]}>
+			<div class="wrap">
+				<a class="brand" href="/" aria-label="Hugh Anthony home"
+					><span class="mono" aria-hidden="true">HA</span><span class="wm"
+						><b>{SITE.name}</b><small>{SITE.strapline}</small></span
+					></a
+				>
+				<nav class="nav" aria-label="Main">
+					{nav.map((item) => <a href={item.url} aria-current={item.current ? "page" : undefined}>{item.label}</a>)}
+				</nav>
+				<a class="phone" href={SITE.phoneHref}>{SITE.phone}</a>
+				<button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+			</div>
+			<nav class="mnav" id="mobile-nav" aria-label="Mobile" hidden>
+				<div class="wrap">
+					{nav.map((item) => <a href={item.url} aria-current={item.current ? "page" : undefined}>{item.label}</a>)}
+					<a class="mnav-call" href={SITE.phoneHref}>Call {SITE.phone}</a>
+				</div>
+			</nav>
+		</header>
+
+		<main id={mainId}>
+			<slot />
+		</main>
+
+		<footer>
+			<div class="wrap">
+				<div>
+					<b>Hugh Anthony Interiors Ltd</b>Family owned and run since 2000. Specialist painting, decorating, timber window
+					refurbishment and restoration across London and the South East.
+				</div>
+				<div>
+					<b>Office</b><address>Suite 32, Press House<br />Crest View Drive<br />Petts Wood, Orpington<br />Kent BR5 1FE</address>
+				</div>
+				<div>
+					<b>Contact</b><a href={SITE.phoneHref}>{SITE.phone}</a><br /><a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />{SITE.hours} · Visits by appointment
+				</div>
+				<div class="foot-links"><b>Site</b>{NAV.map((item) => <a href={item.url}>{item.label}</a>)}</div>
+				<div class="legal">
+					<span>© 2026 {SITE.legalName}</span><span>Registered in England no. {SITE.companyNumber}</span><span
+						><a href={SITE.capabilityStatement} download>Capability Statement (PDF)</a></span
+					>
+				</div>
+			</div>
+		</footer>
+		<slot name="scripts" />
+		<script is:inline src="/site.js" defer></script>
+		<EmDashBodyEnd page={pageCtx} />
+	</body>
+</html>

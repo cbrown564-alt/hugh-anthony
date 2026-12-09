@@ -1,0 +1,14 @@
+node_modules
+dist
+.astro
+.wrangler
+.emdash/migrations.json
+.emdash/types.ts
+.emdash/schema.json
+
+# Environment / Wrangler secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
