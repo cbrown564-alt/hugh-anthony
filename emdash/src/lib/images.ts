@@ -83,5 +83,17 @@ export function caseRowSizes(photo: Photo): string {
 	]);
 }
 
-/** The thumbnail beside a row of the track record. Stored at twice its drawn size for sharp screens. */
-export const THUMB = { width: 184, height: 136, sizes: "92px" } as const;
+/**
+ * The thumbnail beside a row of the track record, drawn 92 by 68 and cropped to fill.
+ *
+ * The resizer scales a photograph to fit the size asked for; it does not crop. So the size asked for
+ * keeps the photograph's own shape and is just large enough to cover the frame at twice its drawn
+ * size, for sharp screens. A wide photograph is therefore asked for wider than the frame.
+ */
+export function thumbProps(photo: Photo): { width: number; height: number; sizes: string } {
+	const frame = { width: 184, height: 136 };
+	if (!photo?.width || !photo?.height) return { ...frame, sizes: "92px" };
+	const scale = Math.max(frame.width / photo.width, frame.height / photo.height);
+	const width = Math.ceil(photo.width * scale);
+	return { width, height: Math.ceil(photo.height * scale), sizes: `${Math.floor(width / 2)}px` };
+}

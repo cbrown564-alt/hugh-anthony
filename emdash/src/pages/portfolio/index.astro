@@ -1,6 +1,6 @@
 ---
 import { Image } from "emdash/ui";
-import { caseRowSizes, THUMB } from "../../lib/images";
+import { caseRowSizes, thumbProps } from "../../lib/images";
 import Base from "../../layouts/Base.astro";
 import { getProjects, postcodeDistrict, tradeKeys } from "../../lib/projects";
 import { SERVICE_PAGES, TRADE_FILTERS } from "../../lib/site";
@@ -92,7 +92,7 @@ const trackRecord = projects.filter((p) => !p.data.case_study);
           return (
             <li class="reg-item with-thumb" id={`proj-${p.id}`} data-filter-item="register" data-cats={tradeKeys(d.trades)}>
               {d.featured_image
-                ? <Image image={d.featured_image} class="reg-thumb" loading="lazy" width={THUMB.width} height={THUMB.height} sizes={THUMB.sizes} />
+                ? <Image image={d.featured_image} class="reg-thumb" loading="lazy" {...thumbProps(d.featured_image)} />
                 : <div class="reg-thumb-empty" aria-hidden="true">{postcodeDistrict(d.area)}</div>}
               <div class="reg-title"><h4>{d.title}</h4>{d.area && <span class="reg-loc">{d.area}</span>}</div>
               <p class="reg-scope">{d.summary}</p>
