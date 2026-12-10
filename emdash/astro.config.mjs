@@ -1,7 +1,8 @@
 import cloudflare from "@astrojs/cloudflare";
+import { cacheCloudflare } from "@astrojs/cloudflare/cache";
 import react from "@astrojs/react";
 import { d1, r2 } from "@emdash-cms/cloudflare";
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 import emdash from "emdash/astro";
 
 // Every host this build is served from: staging, then the live domain.
@@ -14,9 +15,39 @@ const MEDIA_HOSTS = [
 export default defineConfig({
 	output: "server",
 	adapter: cloudflare(),
+	cache: {
+		provider: cacheCloudflare(),
+	},
+	routeRules: {
+		"/services": { maxAge: 86400, swr: 604800 },
+		"/services/[...slug]": { maxAge: 86400, swr: 604800 },
+		"/gallery": { maxAge: 86400, swr: 604800 },
+		"/privacy": { maxAge: 86400, swr: 604800 },
+	},
+	fonts: [
+		{
+			provider: fontProviders.google(),
+			name: "Marcellus",
+			cssVariable: "--font-marcellus",
+			weights: [400],
+			styles: ["normal"],
+			subsets: ["latin"],
+			fallbacks: ["Georgia", "serif"],
+		},
+		{
+			provider: fontProviders.google(),
+			name: "Hanken Grotesk",
+			cssVariable: "--font-hanken-grotesk",
+			weights: ["400 600"],
+			styles: ["normal"],
+			subsets: ["latin"],
+			fallbacks: ["Helvetica Neue", "Arial", "sans-serif"],
+		},
+	],
 	image: {
 		layout: "constrained",
 		responsiveStyles: true,
+		breakpoints: [360, 480, 640, 750, 828, 1080, 1280, 1440, 1920],
 		// Photographs are resized only for addresses listed here. EmDash adds the site's own address
 		// in dev, but not in a production build unless it is told the address, so each host the site
 		// is served from is named. Limited to the media route; never list a host without the path.

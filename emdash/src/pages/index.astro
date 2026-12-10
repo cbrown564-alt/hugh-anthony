@@ -1,10 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
+import { STATIC_SIZES, staticImg, staticLogo, staticSrc, staticSrcset } from "../lib/static-images";
 import { getTestimonials } from "../lib/testimonials";
 
 // The ribbon shows published testimonials from the CMS, and is left out while there are none.
 const { testimonials, cacheHint } = await getTestimonials();
-if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+if (Astro.cache?.enabled) Astro.cache.set({ ...cacheHint, maxAge: 3600, swr: 86400 });
 ---
 
 <Base mainId="top" title={"Hugh Anthony · Decoration, Restoration & Craftsmanship"} description={"Specialist painting, decorating, timber window refurbishment and heritage restoration contractors across London and the South East. Family run since 2000."} overHero>
@@ -15,7 +16,7 @@ img { max-width: 100% }
 [hidden] { display: none !important }
 	</style>
   <section class="hero-stage" aria-labelledby="hero-h">
-    <img class="hero-bg" src="/img/haymarket/haymarket-illuminated.webp" width="1440" height="1170" alt="Theatre Royal Haymarket illuminated at dusk following façade redecoration and 23.5ct gold leaf gilding">
+    <img class="hero-bg" {...staticImg("/img/haymarket/haymarket-illuminated.webp", STATIC_SIZES.hero, { priority: true })} alt="Theatre Royal Haymarket illuminated at dusk following façade redecoration and 23.5ct gold leaf gilding">
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="wrap">
       <h1 id="hero-h">Commercial &amp; heritage decoration for London’s <span class="gold">finest</span> buildings.</h1>
@@ -118,37 +119,37 @@ img { max-width: 100% }
       </div>
       <div class="ledger-grid">
         <ul class="ledger">
-          <li class="is-active" data-img="/img/haymarket/haymarket-elevation.webp" data-alt="Completed Haymarket façade in Dulux Trade Weathershield Regents Park Cream" data-title="Theatre Royal Haymarket" data-sub="Dulux Trade Weathershield external masonry · Coniston" data-color="#e7dec8" data-chip="Regents Park Cream">
+          <li class="is-active" data-img={staticSrc("/img/haymarket/haymarket-elevation.webp")} data-srcset={staticSrcset("/img/haymarket/haymarket-elevation.webp")} data-alt="Completed Haymarket façade in Dulux Trade Weathershield Regents Park Cream" data-title="Theatre Royal Haymarket" data-sub="Dulux Trade Weathershield external masonry · Coniston" data-color="#e7dec8" data-chip="Regents Park Cream">
             <a href="/services/painting-decorating">
               <h3>Painting &amp; Decorating</h3><span class="arrow" aria-hidden="true">→</span>
               <p>Commercial &amp; heritage interiors and exteriors, KEIM mineral silicate and wide-width vinyl.</p>
             </a>
           </li>
-          <li data-img="/img/stornoway-terrace.jpg" data-alt="New timber terrace decking and restored joinery at Stornoway House" data-title="Stornoway House, St James’s" data-sub="External joinery, sash carpentry &amp; new terrace decking" data-color="#232a2e" data-chip="Entrance door black">
+          <li data-img={staticSrc("/img/stornoway-terrace.jpg")} data-srcset={staticSrcset("/img/stornoway-terrace.jpg")} data-alt="New timber terrace decking and restored joinery at Stornoway House" data-title="Stornoway House, St James’s" data-sub="External joinery, sash carpentry &amp; new terrace decking" data-color="#232a2e" data-chip="Entrance door black">
             <a href="/services/carpentry-joinery">
               <h3>Carpentry &amp; Joinery</h3><span class="arrow" aria-hidden="true">→</span>
               <p>Architectural carpentry, door &amp; frame overhaul, panelling, decking and joinery fitting.</p>
             </a>
           </li>
-          <li data-img="/img/haymarket/window-after.webp" data-alt="Refurbished timber sash window following Repair Care work and redecoration" data-title="Window Refurbishment at Scale" data-sub="Linen Hall (400 windows) &amp; Theatre Royal Haymarket" data-color="#f1efe8" data-chip="Sash white">
+          <li data-img={staticSrc("/img/haymarket/window-after.webp")} data-srcset={staticSrcset("/img/haymarket/window-after.webp")} data-alt="Refurbished timber sash window following Repair Care work and redecoration" data-title="Window Refurbishment at Scale" data-sub="Linen Hall (400 windows) &amp; Theatre Royal Haymarket" data-color="#f1efe8" data-chip="Sash white">
             <a href="/services/windows">
               <h3>Window Refurbishment</h3><span class="arrow" aria-hidden="true">→</span>
               <p>Estate-scale sash &amp; casement restoration, draught-proofing, reglazing and phased programmes.</p>
             </a>
           </li>
-          <li data-img="/img/sash-window.jpg" data-alt="Restored historic timber sash window frame" data-title="Repair Care Timber Conservation" data-sub="544 resin repairs, 82 splices &amp; 100 new sills at Linen Hall" data-color="#c8bba3" data-chip="Primed hardwood">
+          <li data-img={staticSrc("/img/sash-window.jpg")} data-srcset={staticSrcset("/img/sash-window.jpg")} data-alt="Restored historic timber sash window frame" data-title="Repair Care Timber Conservation" data-sub="544 resin repairs, 82 splices &amp; 100 new sills at Linen Hall" data-color="#c8bba3" data-chip="Primed hardwood">
             <a href="/services/timber-repairs">
               <h3>Timber Repairs</h3><span class="arrow" aria-hidden="true">→</span>
               <p>Repair Care elastic epoxy resin repairs, scarfed timber splices and new hardwood sills.</p>
             </a>
           </li>
-          <li data-img="/img/cocoa-rooms/furnished-interior.webp" data-alt="Restored Cocoa Rooms Victorian interior at London Museum, Smithfield" data-title="The Cocoa Rooms, London Museum" data-sub="Historic interiors, Osmo R11 oak floors &amp; glazed tiles · PAYE" data-color="#27573c" data-chip="Glazed tile green">
+          <li data-img={staticSrc("/img/cocoa-rooms/furnished-interior.webp")} data-srcset={staticSrcset("/img/cocoa-rooms/furnished-interior.webp")} data-alt="Restored Cocoa Rooms Victorian interior at London Museum, Smithfield" data-title="The Cocoa Rooms, London Museum" data-sub="Historic interiors, Osmo R11 oak floors &amp; glazed tiles · PAYE" data-color="#27573c" data-chip="Glazed tile green">
             <a href="/services/heritage-conservation">
               <h3>Heritage &amp; Conservation</h3><span class="arrow" aria-hidden="true">→</span>
               <p>Grade I, II* &amp; II listed building restoration using breathable limewash and mineral systems.</p>
             </a>
           </li>
-          <li data-img="/img/haymarket/coat-of-arms-finished.webp" data-alt="Finished 23.5ct gold leaf oil gilding on the Royal Coat of Arms at Theatre Royal Haymarket" data-title="23.5ct Exterior Oil Gilding" data-sub="Royal Coat of Arms &amp; Corinthian capitals · Haymarket" data-color="#c9a240" data-chip="23.5ct Gold Leaf">
+          <li data-img={staticSrc("/img/haymarket/coat-of-arms-finished.webp")} data-srcset={staticSrcset("/img/haymarket/coat-of-arms-finished.webp")} data-alt="Finished 23.5ct gold leaf oil gilding on the Royal Coat of Arms at Theatre Royal Haymarket" data-title="23.5ct Exterior Oil Gilding" data-sub="Royal Coat of Arms &amp; Corinthian capitals · Haymarket" data-color="#c9a240" data-chip="23.5ct Gold Leaf">
             <a href="/services/specialist-finishes">
               <h3>Specialist Finishes</h3><span class="arrow" aria-hidden="true">→</span>
               <p>23.5ct gold leaf oil gilding, traditional hand-painted signwriting and glazed-tile repair.</p>
@@ -156,7 +157,7 @@ img { max-width: 100% }
           </li>
         </ul>
         <figure class="ledger-plate">
-          <img data-ledger-img src="/img/haymarket/haymarket-elevation.webp" width="1120" height="840" alt="Completed Haymarket façade in Dulux Trade Weathershield Regents Park Cream" loading="lazy">
+          <img data-ledger-img {...staticImg("/img/haymarket/haymarket-elevation.webp", STATIC_SIZES.ledger)} alt="Completed Haymarket façade in Dulux Trade Weathershield Regents Park Cream">
           <figcaption>
             <div>
               <b data-ledger-title>Theatre Royal Haymarket</b>
@@ -178,7 +179,7 @@ img { max-width: 100% }
       </div>
 
       <a class="lead-case" href="/portfolio/cocoa-rooms">
-        <img src="/img/cocoa-rooms/furnished-interior.webp" width="1440" height="1080" alt="The restored Cocoa Rooms at London Museum, Smithfield, with oiled oak floors and Victorian green and cream glazed tiles" loading="lazy">
+        <img {...staticImg("/img/cocoa-rooms/furnished-interior.webp", STATIC_SIZES.leadCase)} alt="The restored Cocoa Rooms at London Museum, Smithfield, with oiled oak floors and Victorian green and cream glazed tiles">
         <div class="lead-body">
           <div>
             <h3>The Cocoa Rooms, London Museum</h3>
@@ -196,7 +197,7 @@ img { max-width: 100% }
 
       <div class="sub-cases">
         <a class="mini-case" href="/portfolio/stornoway-house">
-          <img src="/img/stornoway-house.jpg" alt="Stornoway House Regency stucco façade and balconies in St James's" loading="lazy">
+          <img {...staticImg("/img/stornoway-house.jpg", STATIC_SIZES.miniCase)} alt="Stornoway House Regency stucco façade and balconies in St James's">
           <div>
             <h3>Stornoway House</h3>
             <p>Façade redecoration, sash window carpentry repairs, terrace decking and refurbished railings in St James’s.</p>
@@ -204,7 +205,7 @@ img { max-width: 100% }
           </div>
         </a>
         <a class="mini-case" href="/portfolio#proj-trinity">
-          <img src="/img/trinity-wharf.jpg" alt="Communal corridor finished in patterned fabric-backed vinyl wallcovering" loading="lazy">
+          <img {...staticImg("/img/trinity-wharf.jpg", STATIC_SIZES.miniCase)} alt="Communal corridor finished in patterned fabric-backed vinyl wallcovering">
           <div>
             <h3>Trinity Wharf</h3>
             <p>Internal redecoration and commercial wide-width vinyl wallcoverings across five residential buildings.</p>
@@ -225,12 +226,12 @@ img { max-width: 100% }
     </div>
     <div class="logo-gallery" aria-label="Official accreditations and trade memberships">
       <div class="wrap logo-cells">
-        <div class="logo-cell"><div class="logo-mark"><img class="tall-mark" src="/img/logos/smas.png" alt="SMAS Worksafe Registered" loading="lazy"></div><span>SSIP Health &amp; Safety</span></div>
-        <div class="logo-cell"><div class="logo-mark"><img class="tall-mark" src="/img/logos/safecontractor.png" alt="Alcumus SafeContractor Approved" loading="lazy"></div><span>SafeContractor Approved</span></div>
-        <div class="logo-cell"><div class="logo-mark"><img src="/img/logos/cscs.svg" alt="CSCS Construction Skills Certification Scheme" loading="lazy"></div><span>Carded Workforce</span></div>
-        <div class="logo-cell"><div class="logo-mark"><img src="/img/logos/citb.svg" alt="CITB Registered Employer" loading="lazy"></div><span>Registered Employer</span></div>
-        <div class="logo-cell"><div class="logo-mark"><img src="/img/logos/repair-care.png" alt="Repair Care Trained Contractor" loading="lazy"></div><span>Timber Conservation</span></div>
-        <div class="logo-cell"><div class="logo-mark"><img src="/img/logos/dulux-360.png" alt="Dulux Decorator Centre 360" loading="lazy"></div><span>Trade Partner</span></div>
+        <div class="logo-cell"><div class="logo-mark"><img class="tall-mark" {...staticLogo("/img/logos/smas.png")} alt="SMAS Worksafe Registered"></div><span>SSIP Health &amp; Safety</span></div>
+        <div class="logo-cell"><div class="logo-mark"><img class="tall-mark" {...staticLogo("/img/logos/safecontractor.png")} alt="Alcumus SafeContractor Approved"></div><span>SafeContractor Approved</span></div>
+        <div class="logo-cell"><div class="logo-mark"><img {...staticLogo("/img/logos/cscs.svg")} alt="CSCS Construction Skills Certification Scheme"></div><span>Carded Workforce</span></div>
+        <div class="logo-cell"><div class="logo-mark"><img {...staticLogo("/img/logos/citb.svg")} alt="CITB Registered Employer"></div><span>Registered Employer</span></div>
+        <div class="logo-cell"><div class="logo-mark"><img {...staticLogo("/img/logos/repair-care.png")} alt="Repair Care Trained Contractor"></div><span>Timber Conservation</span></div>
+        <div class="logo-cell"><div class="logo-mark"><img {...staticLogo("/img/logos/dulux-360.png")} alt="Dulux Decorator Centre 360"></div><span>Trade Partner</span></div>
       </div>
     </div>
   </section>
@@ -303,7 +304,7 @@ const ATLAS = [{"n": 1, "name": "Marble Arch refurbishment", "kind": "Refurbishm
     pins.forEach((p, k) => p.setAttribute('aria-pressed', k === i));
     rows.forEach((r, k) => r.setAttribute('aria-pressed', k === i));
     frame.parentElement.parentElement.classList.add('dim');
-    const ph = d.img ? `<img src="/img/${d.img}" alt="">` : '<span>Project record</span>';
+    const ph = d.img ? `<img src="/img/_opt/${d.img.replace(/\.[^.]+$/, '-400w.webp')}" loading="lazy" decoding="async" alt="">` : '<span>Project record</span>';
     const scope = esc(d.scope);
     card.innerHTML = `<div class="ph">${ph}</div><div class="tx"><p class="k">No. ${d.n} · ${esc(d.kind)}</p><h3>${esc(d.name)}</h3><p>${esc(d.place)}. ${scope}</p>${d.href ? `<span class="go">${esc(d.cta)} <i aria-hidden="true">→</i></span>` : ''}</div>`;
     if (d.href) card.setAttribute('href', d.href); else card.removeAttribute('href');

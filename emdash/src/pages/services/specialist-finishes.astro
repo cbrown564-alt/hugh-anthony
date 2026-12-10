@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import { STATIC_SIZES, staticImg } from "../../lib/static-images";
 ---
 
 <Base title={"Specialist Finishes, Gilding & Signwriting – London & South East · Hugh Anthony"} description={"Specialist architectural 23.5ct gold leaf gilding, traditional signwriting, historic glazed-tile restoration and decorative paint finishes across London and the South East."}>
@@ -16,7 +17,7 @@ import Base from "../../layouts/Base.astro";
         </div>
       </div>
       <figure>
-        <img src="/img/haymarket/coat-of-arms-finished.webp" width="1120" height="840" alt="Finished 23.5ct gold leaf oil gilding on the Royal Coat of Arms at Theatre Royal Haymarket">
+        <img {...staticImg("/img/haymarket/coat-of-arms-finished.webp", STATIC_SIZES.srvHero, { priority: true })} alt="Finished 23.5ct gold leaf oil gilding on the Royal Coat of Arms at Theatre Royal Haymarket">
         <figcaption>Theatre Royal Haymarket · 23.5ct gold leaf oil gilding to the Royal Coat of Arms and Corinthian capitals</figcaption>
       </figure>
     </section>
@@ -47,7 +48,7 @@ import Base from "../../layouts/Base.astro";
       </div>
       <div class="projects">
         <a class="proj" href="/portfolio/theatre-royal-haymarket#gilding">
-          <img src="/img/haymarket/capital-gilded-detail.webp" width="840" height="1120" alt="Close-up of freshly gilded 23.5ct gold leaf column capital at Theatre Royal Haymarket" loading="lazy">
+          <img {...staticImg("/img/haymarket/capital-gilded-detail.webp", STATIC_SIZES.projCard)} alt="Close-up of freshly gilded 23.5ct gold leaf column capital at Theatre Royal Haymarket">
           <div class="meta">
             <h3>Theatre Royal Haymarket · 23.5ct Gilding</h3>
             <p>Full preparation, sizing and 23.5 carat gold leaf oil gilding across Corinthian capitals, royal crest and façade lettering for Coniston.</p>
@@ -56,7 +57,7 @@ import Base from "../../layouts/Base.astro";
           </div>
         </a>
         <a class="proj" href="/portfolio/cocoa-rooms#tiles">
-          <img src="/img/cocoa-rooms/tile-repaired.webp" width="1120" height="840" alt="Restored Victorian glazed tiles at The Cocoa Rooms, London Museum" loading="lazy">
+          <img {...staticImg("/img/cocoa-rooms/tile-repaired.webp", STATIC_SIZES.projCard)} alt="Restored Victorian glazed tiles at The Cocoa Rooms, London Museum">
           <div class="meta">
             <h3>The Cocoa Rooms · Glazed Tile Repairs</h3>
             <p>Specialist repair and raised-pattern reinstatement to historic Victorian green and cream glazed wall tiles for PAYE at Smithfield.</p>
@@ -65,7 +66,7 @@ import Base from "../../layouts/Base.astro";
           </div>
         </a>
         <a class="proj" href="/portfolio#proj-grosvenor">
-          <img src="/img/signwriting-albany.jpg" alt="Hand-painted gold serif signwriting on a black fascia" loading="lazy">
+          <img {...staticImg("/img/signwriting-albany.jpg", STATIC_SIZES.projCard)} alt="Hand-painted gold serif signwriting on a black fascia">
           <div class="meta">
             <h3>Traditional Signwriting · Grosvenor Place &amp; The Albany</h3>
             <p>Hand-painted and gilded lettering on columns, fascias and stonework across Belgravia, Piccadilly and Denmark Place Baptist Church.</p>
@@ -74,7 +75,7 @@ import Base from "../../layouts/Base.astro";
           </div>
         </a>
         <a class="proj" href="/gallery">
-          <img src="/img/gilded-lion.jpg" alt="Gilded lion sculpture on stone plinth" loading="lazy">
+          <img {...staticImg("/img/gilded-lion.jpg", STATIC_SIZES.projCard)} alt="Gilded lion sculpture on stone plinth">
           <div class="meta">
             <h3>Architectural Gilding &amp; Feature Finishes</h3>
             <p>View more close-up photographs of our gilding, signwriting and decorative restoration work in the photo gallery.</p>

@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import { STATIC_SIZES, staticImg, staticSrc, staticSrcset } from "../lib/static-images";
 ---
 
 <Base title={"Gallery · Hugh Anthony"} description={"Visual gallery of Hugh Anthony Interiors workmanship: before and after restorations, 23.5ct gold leaf gilding, signwriting, glazed tile repairs, timber windows and London façades."}>
@@ -24,23 +25,23 @@ import Base from "../layouts/Base.astro";
         <h2 id="ba-h">Before &amp; after transformations</h2>
         <div class="ba-tabs" role="tablist" aria-label="Choose a before and after comparison">
           <button type="button" role="tab" aria-selected="true" data-ba-tab
-            data-before-img="/img/haymarket/coat-of-arms-before.webp" data-before-alt="Weathered Royal Coat of Arms before preparation" data-before-cap="Weathered, darkened exterior carving prior to preparation"
-            data-after-img="/img/haymarket/coat-of-arms-finished.webp" data-after-alt="Finished 23.5ct gold leaf Royal Coat of Arms" data-after-cap="Prepared, oil-sized and gilded in 23.5ct exterior gold leaf"
+            data-before-img={staticSrc("/img/haymarket/coat-of-arms-before.webp")} data-before-srcset={staticSrcset("/img/haymarket/coat-of-arms-before.webp")} data-before-alt="Weathered Royal Coat of Arms before preparation" data-before-cap="Weathered, darkened exterior carving prior to preparation"
+            data-after-img={staticSrc("/img/haymarket/coat-of-arms-finished.webp")} data-after-srcset={staticSrcset("/img/haymarket/coat-of-arms-finished.webp")} data-after-alt="Finished 23.5ct gold leaf Royal Coat of Arms" data-after-cap="Prepared, oil-sized and gilded in 23.5ct exterior gold leaf"
             data-desc="<b>Theatre Royal Haymarket · Coniston.</b> Exterior oil gilding delivered from the main scaffold alongside masonry decoration and Repair Care window refurbishment."
             data-color="#c9a240" data-chip="23.5ct Gold Leaf" data-href="/portfolio/theatre-royal-haymarket#gilding">23.5ct Royal Crest</button>
           <button type="button" role="tab" aria-selected="false" data-ba-tab
-            data-before-img="/img/haymarket/window-before.webp" data-before-alt="Timber window showing worn paint and failed glazing putty" data-before-cap="Weathered glazing bars, failed putty and exposed sill timber"
-            data-after-img="/img/haymarket/window-after.webp" data-after-alt="Refurbished timber window after Repair Care work and redecoration" data-after-cap="Repair Care resin consolidation, renewed putty and multi-coat finish"
+            data-before-img={staticSrc("/img/haymarket/window-before.webp")} data-before-srcset={staticSrcset("/img/haymarket/window-before.webp")} data-before-alt="Timber window showing worn paint and failed glazing putty" data-before-cap="Weathered glazing bars, failed putty and exposed sill timber"
+            data-after-img={staticSrc("/img/haymarket/window-after.webp")} data-after-srcset={staticSrcset("/img/haymarket/window-after.webp")} data-after-alt="Refurbished timber window after Repair Care work and redecoration" data-after-cap="Repair Care resin consolidation, renewed putty and multi-coat finish"
             data-desc="<b>Theatre Royal Haymarket · Window Refurbishment.</b> Opening-by-opening Repair Care conservation and exterior coating carried out from the shared façade scaffold."
             data-color="#f1efe8" data-chip="Sash white" data-href="/services/windows">Repair Care Window</button>
           <button type="button" role="tab" aria-selected="false" data-ba-tab
-            data-before-img="/img/haymarket/front-before.webp" data-before-alt="Theatre Royal Haymarket façade before external redecoration" data-before-cap="Discoloured masonry, weathered capitals and dulled façade lettering"
-            data-after-img="/img/haymarket/front-after.webp" data-after-alt="Theatre Royal Haymarket façade after redecoration in Regents Park Cream" data-after-cap="Dulux Trade Weathershield in Regents Park Cream with gilded detail"
+            data-before-img={staticSrc("/img/haymarket/front-before.webp")} data-before-srcset={staticSrcset("/img/haymarket/front-before.webp")} data-before-alt="Theatre Royal Haymarket façade before external redecoration" data-before-cap="Discoloured masonry, weathered capitals and dulled façade lettering"
+            data-after-img={staticSrc("/img/haymarket/front-after.webp")} data-after-srcset={staticSrcset("/img/haymarket/front-after.webp")} data-after-alt="Theatre Royal Haymarket façade after redecoration in Regents Park Cream" data-after-cap="Dulux Trade Weathershield in Regents Park Cream with gilded detail"
             data-desc="<b>Theatre Royal Haymarket · Façade Package.</b> Complete external decoration across both the Haymarket and Suffolk Street elevations for Coniston."
             data-color="#e7dec8" data-chip="Regents Park Cream" data-href="/portfolio/theatre-royal-haymarket">Haymarket Façade</button>
           <button type="button" role="tab" aria-selected="false" data-ba-tab
-            data-before-img="/img/cocoa-rooms/tile-damage.webp" data-before-alt="Damaged Victorian sage-green and cream glazed wall tile" data-before-cap="Historic impact damage and missing raised Victorian tile relief"
-            data-after-img="/img/cocoa-rooms/tile-repaired.webp" data-after-alt="Restored Victorian glazed tile with reinstated raised pattern" data-after-cap="Reinstated raised pattern and colour-matched sage-green glaze"
+            data-before-img={staticSrc("/img/cocoa-rooms/tile-damage.webp")} data-before-srcset={staticSrcset("/img/cocoa-rooms/tile-damage.webp")} data-before-alt="Damaged Victorian sage-green and cream glazed wall tile" data-before-cap="Historic impact damage and missing raised Victorian tile relief"
+            data-after-img={staticSrc("/img/cocoa-rooms/tile-repaired.webp")} data-after-srcset={staticSrcset("/img/cocoa-rooms/tile-repaired.webp")} data-after-alt="Restored Victorian glazed tile with reinstated raised pattern" data-after-cap="Reinstated raised pattern and colour-matched sage-green glaze"
             data-desc="<b>The Cocoa Rooms, London Museum · PAYE.</b> Specialist historic glazed-tile reinstatement delivered alongside interior decoration and Osmo R11 oak flooring."
             data-color="#27573c" data-chip="Glazed tile green" data-href="/portfolio/cocoa-rooms#tiles">Victorian Glazed Tiles</button>
         </div>
@@ -48,11 +49,11 @@ import Base from "../layouts/Base.astro";
 
       <div class="ba-pair">
         <figure>
-          <img data-ba-before-img src="/img/haymarket/coat-of-arms-before.webp" width="1120" height="840" alt="Weathered Royal Coat of Arms before preparation">
+          <img data-ba-before-img {...staticImg("/img/haymarket/coat-of-arms-before.webp", STATIC_SIZES.baPair, { priority: true })} alt="Weathered Royal Coat of Arms before preparation">
           <figcaption><b>Before</b><span data-ba-before-cap>Weathered, darkened exterior carving prior to preparation</span></figcaption>
         </figure>
         <figure>
-          <img data-ba-after-img src="/img/haymarket/coat-of-arms-finished.webp" width="1120" height="840" alt="Finished 23.5ct gold leaf Royal Coat of Arms">
+          <img data-ba-after-img {...staticImg("/img/haymarket/coat-of-arms-finished.webp", STATIC_SIZES.baPair, { eager: true })} alt="Finished 23.5ct gold leaf Royal Coat of Arms">
           <figcaption><b>After</b><span data-ba-after-cap>Prepared, oil-sized and gilded in 23.5ct exterior gold leaf</span></figcaption>
         </figure>
       </div>
@@ -84,147 +85,147 @@ import Base from "../layouts/Base.astro";
       <div class="gal-wall">
         <figure class="gal-tile" data-filter-item="gallery" data-cats="facades craft">
           <button type="button" data-lightbox data-src="/img/haymarket/haymarket-illuminated.webp" data-title="Theatre Royal Haymarket" data-cap="Regents Park Cream external masonry & 23.5ct gold leaf capitals (Coniston · SW1Y)" data-href="/portfolio/theatre-royal-haymarket" data-alt="Theatre Royal Haymarket illuminated at dusk">
-            <img src="/img/haymarket/haymarket-illuminated.webp" width="1440" height="1170" alt="Theatre Royal Haymarket illuminated at dusk">
+            <img {...staticImg("/img/haymarket/haymarket-illuminated.webp", STATIC_SIZES.galTile)} alt="Theatre Royal Haymarket illuminated at dusk">
             <span class="gal-ov"><b>Theatre Royal Haymarket</b><span>Façade &amp; 23.5ct gilding</span></span>
           </button>
         </figure>
 
         <figure class="gal-tile" data-filter-item="gallery" data-cats="craft process">
           <button type="button" data-lightbox data-src="/img/haymarket/capital-gilding-team.webp" data-title="Gilding from the Scaffold" data-cap="Hugh Anthony specialists applying 23.5ct gold leaf to a Corinthian column capital at Theatre Royal Haymarket" data-href="/portfolio/theatre-royal-haymarket#gilding" data-alt="Specialists gilding a column capital on the scaffold">
-            <img src="/img/haymarket/capital-gilding-team.webp" width="800" height="1066" style="object-position:center 22%" alt="Specialists gilding a column capital on the scaffold">
+            <img {...staticImg("/img/haymarket/capital-gilding-team.webp", STATIC_SIZES.galTile)} style="object-position:center 22%" alt="Specialists gilding a column capital on the scaffold">
             <span class="gal-ov"><b>On-site 23.5ct gilding</b><span>Corinthian column capital · SW1Y</span></span>
           </button>
         </figure>
 
         <figure class="gal-tile" data-filter-item="gallery" data-cats="craft">
           <button type="button" data-lightbox data-src="/img/haymarket/capital-gilded-detail.webp" data-title="Corinthian Column Capital" data-cap="Finished 23.5ct gold leaf detail on carved foliage and scrolls" data-href="/portfolio/theatre-royal-haymarket#gilding" data-alt="Finished gilded column capital detail">
-            <img src="/img/haymarket/capital-gilded-detail.webp" width="840" height="1120" alt="Finished gilded column capital detail">
+            <img {...staticImg("/img/haymarket/capital-gilded-detail.webp", STATIC_SIZES.galTile)} alt="Finished gilded column capital detail">
             <span class="gal-ov"><b>Gilded Corinthian capital</b><span>23.5ct exterior oil gilding</span></span>
           </button>
         </figure>
 
         <figure class="gal-tile" data-filter-item="gallery" data-cats="interiors craft">
           <button type="button" data-lightbox data-src="/img/cocoa-rooms/furnished-interior.webp" data-title="The Cocoa Rooms, London Museum" data-cap="Restored Victorian interior, Osmo R11 oak flooring and glazed wall tiles (PAYE · Smithfield)" data-href="/portfolio/cocoa-rooms" data-alt="Restored Cocoa Rooms interior at London Museum">
-            <img src="/img/cocoa-rooms/furnished-interior.webp" width="1440" height="1080" alt="Restored Cocoa Rooms interior at London Museum" loading="lazy">
+            <img {...staticImg("/img/cocoa-rooms/furnished-interior.webp", STATIC_SIZES.galTile)} alt="Restored Cocoa Rooms interior at London Museum">
             <span class="gal-ov"><b>The Cocoa Rooms, London Museum</b><span>Interiors, floors &amp; glazed tiles</span></span>
           </button>
         </figure>
 
         <figure class="gal-tile" data-filter-item="gallery" data-cats="craft process">
           <button type="button" data-lightbox data-src="/img/cocoa-rooms/tile-reinstatement.webp" data-title="Victorian Tile Relief Reinstatement" data-cap="Sculpting missing raised ribbon detail onto a damaged glazed wall tile prior to glaze colour matching" data-href="/portfolio/cocoa-rooms#tiles" data-alt="Reinstatement of raised pattern on Victorian glazed tile">
-            <img src="/img/cocoa-rooms/tile-reinstatement.webp" width="366" height="487" alt="Reinstatement of raised pattern on Victorian glazed tile" loading="lazy">
+            <img {...staticImg("/img/cocoa-rooms/tile-reinstatement.webp", STATIC_SIZES.galTile)} alt="Reinstatement of raised pattern on Victorian glazed tile">
             <span class="gal-ov"><b>Glazed tile relief reinstatement</b><span>On-site conservation · Smithfield</span></span>
           </button>
         </figure>
 
         <figure class="gal-tile" data-filter-item="gallery" data-cats="craft interiors">
           <button type="button" data-lightbox data-src="/img/cocoa-rooms/tile-repaired.webp" data-title="Completed Glazed Tile Repair" data-cap="Colour-matched sage-green and cream glaze seamlessly restoring the original Victorian tile" data-href="/portfolio/cocoa-rooms#tiles" data-alt="Repaired Victorian green and cream glazed tiles">
-            <img src="/img/cocoa-rooms/tile-repaired.webp" width="1120" height="840" alt="Repaired Victorian green and cream glazed tiles" loading="lazy">
+            <img {...staticImg("/img/cocoa-rooms/tile-repaired.webp", STATIC_SIZES.galTile)} alt="Repaired Victorian green and cream glazed tiles">
             <span class="gal-ov"><b>Completed glazed tile repair</b><span>Colour-matched Victorian glaze</span></span>
           </button>
         </figure>
 
         <figure class="gal-tile" data-filter-item="gallery" data-cats="interiors process">
           <button type="button" data-lightbox data-src="/img/cocoa-rooms/flooring-prep.webp" data-title="Historic Timber Floor Preparation" data-cap="Sanding and preparing historic oak boards at London Museum ahead of Osmo Polyx R11 satin coating" data-href="/portfolio/cocoa-rooms" data-alt="Timber floor preparation at The Cocoa Rooms">
-            <img src="/img/cocoa-rooms/flooring-prep.webp" width="1120" height="840" alt="Timber floor preparation at The Cocoa Rooms" loading="lazy">
+            <img {...staticImg("/img/cocoa-rooms/flooring-prep.webp", STATIC_SIZES.galTile)} alt="Timber floor preparation at The Cocoa Rooms">
             <span class="gal-ov"><b>Oak floor preparation</b><span>On-site sanding &amp; prep · EC1A</span></span>
           </button>
         </figure>
 
         <figure class="gal-tile" data-filter-item="gallery" data-cats="interiors">
           <button type="button" data-lightbox data-src="/img/cocoa-rooms/flooring-oiled.webp" data-title="Osmo Polyx R11 Satin Oak Flooring" data-cap="Completed slip-resistant satin oiled finish on historic timber floors at Smithfield" data-href="/portfolio/cocoa-rooms" data-alt="Oiled oak floor finish at The Cocoa Rooms">
-            <img src="/img/cocoa-rooms/flooring-oiled.webp" width="1120" height="840" alt="Oiled oak floor finish at The Cocoa Rooms" loading="lazy">
+            <img {...staticImg("/img/cocoa-rooms/flooring-oiled.webp", STATIC_SIZES.galTile)} alt="Oiled oak floor finish at The Cocoa Rooms">
             <span class="gal-ov"><b>Osmo R11 satin oak</b><span>Finished timber flooring</span></span>
           </button>
         </figure>
 
         <figure class="gal-tile" data-filter-item="gallery" data-cats="interiors process">
           <button type="button" data-lightbox data-src="/img/cocoa-rooms/doors-panelling-prep.webp" data-title="Joinery & Panelling Preparation" data-cap="Preparing historic timber doors and wall panelling at Smithfield ahead of undercoat and finish coats" data-href="/portfolio/cocoa-rooms" data-alt="Prepared historic doors and timber panelling">
-            <img src="/img/cocoa-rooms/doors-panelling-prep.webp" width="1120" height="840" alt="Prepared historic doors and timber panelling" loading="lazy">
+            <img {...staticImg("/img/cocoa-rooms/doors-panelling-prep.webp", STATIC_SIZES.galTile)} alt="Prepared historic doors and timber panelling">
             <span class="gal-ov"><b>Historic panelling preparation</b><span>On-site joinery prep</span></span>
           </button>
         </figure>
 
         <figure class="gal-tile" data-filter-item="gallery" data-cats="craft process">
           <button type="button" data-lightbox data-src="/img/haymarket/coat-of-arms-gilding.webp" data-title="Applying 23.5ct Gold Leaf" data-cap="In-progress exterior oil gilding to the Royal Coat of Arms at Theatre Royal Haymarket" data-href="/portfolio/theatre-royal-haymarket#gilding" data-alt="In-progress gold leaf gilding on Royal Coat of Arms">
-            <img src="/img/haymarket/coat-of-arms-gilding.webp" width="1120" height="840" alt="In-progress gold leaf gilding on Royal Coat of Arms" loading="lazy">
+            <img {...staticImg("/img/haymarket/coat-of-arms-gilding.webp", STATIC_SIZES.galTile)} alt="In-progress gold leaf gilding on Royal Coat of Arms">
             <span class="gal-ov"><b>Royal crest gilding in progress</b><span>23.5ct transfer &amp; loose leaf</span></span>
           </button>
         </figure>
 
         <figure class="gal-tile" data-filter-item="gallery" data-cats="windows">
           <button type="button" data-lightbox data-src="/img/haymarket/window-after.webp" data-title="Refurbished Timber Window" data-cap="Completed Repair Care resin conservation, renewed glazing putty and exterior decoration" data-href="/services/windows" data-alt="Refurbished timber window after Repair Care work">
-            <img src="/img/haymarket/window-after.webp" width="602" height="655" alt="Refurbished timber window after Repair Care work" loading="lazy">
+            <img {...staticImg("/img/haymarket/window-after.webp", STATIC_SIZES.galTile)} alt="Refurbished timber window after Repair Care work">
             <span class="gal-ov"><b>Repair Care timber window</b><span>Putty renewal &amp; decoration</span></span>
           </button>
         </figure>
 
         <figure class="gal-tile" data-filter-item="gallery" data-cats="windows">
           <button type="button" data-lightbox data-src="/img/sash-window.jpg" data-title="Restored Georgian Sash Window" data-cap="Repaired, draught-proofed and redecorated box sash window" data-href="/services/windows" data-alt="Restored white timber sash window">
-            <img src="/img/sash-window.jpg" alt="Restored white timber sash window" loading="lazy">
+            <img {...staticImg("/img/sash-window.jpg", STATIC_SIZES.galTile)} alt="Restored white timber sash window">
             <span class="gal-ov"><b>Georgian box sash</b><span>Carpentry, glazing &amp; finish</span></span>
           </button>
         </figure>
 
         <figure class="gal-tile" data-filter-item="gallery" data-cats="facades windows">
           <button type="button" data-lightbox data-src="/img/stornoway-house.jpg" data-title="Stornoway House" data-cap="Regency stucco façade redecoration, sash repairs and refurbished railings in St James's" data-href="/portfolio/stornoway-house" data-alt="Stornoway House exterior façade">
-            <img src="/img/stornoway-house.jpg" alt="Stornoway House exterior façade" loading="lazy">
+            <img {...staticImg("/img/stornoway-house.jpg", STATIC_SIZES.galTile)} alt="Stornoway House exterior façade">
             <span class="gal-ov"><b>Stornoway House</b><span>Stucco façade &amp; sashes · SW1</span></span>
           </button>
         </figure>
 
         <figure class="gal-tile" data-filter-item="gallery" data-cats="windows facades">
           <button type="button" data-lightbox data-src="/img/stornoway-door.jpg" data-title="Stornoway House Entrance & Railings" data-cap="Refurbished cast-iron railings and high-gloss black arched entrance door" data-href="/portfolio/stornoway-house" data-alt="Arched black entrance door and railings at Stornoway House">
-            <img src="/img/stornoway-door.jpg" alt="Arched black entrance door and railings at Stornoway House" loading="lazy">
+            <img {...staticImg("/img/stornoway-door.jpg", STATIC_SIZES.galTile)} alt="Arched black entrance door and railings at Stornoway House">
             <span class="gal-ov"><b>Entrance door &amp; railings</b><span>Gloss finish &amp; metalwork · SW1</span></span>
           </button>
         </figure>
 
         <figure class="gal-tile" data-filter-item="gallery" data-cats="facades">
           <button type="button" data-lightbox data-src="/img/haymarket/haymarket-elevation.webp" data-title="Haymarket Daylight Elevation" data-cap="Completed Dulux Trade Weathershield masonry decoration in Regents Park Cream" data-href="/portfolio/theatre-royal-haymarket" data-alt="Completed Haymarket elevation in daylight">
-            <img src="/img/haymarket/haymarket-elevation.webp" width="1120" height="840" alt="Completed Haymarket elevation in daylight" loading="lazy">
+            <img {...staticImg("/img/haymarket/haymarket-elevation.webp", STATIC_SIZES.galTile)} alt="Completed Haymarket elevation in daylight">
             <span class="gal-ov"><b>Haymarket daylight elevation</b><span>Dulux Trade Weathershield</span></span>
           </button>
         </figure>
 
         <figure class="gal-tile" data-filter-item="gallery" data-cats="facades">
           <button type="button" data-lightbox data-src="/img/vestry-hall.jpg" data-title="Vestry Hall, St Martin-in-the-Fields" data-cap="Breathable KEIM mineral silicate exterior redecoration beside Trafalgar Square" data-href="/portfolio#proj-vestry" data-alt="Vestry Hall pale stone façade">
-            <img src="/img/vestry-hall.jpg" alt="Vestry Hall pale stone façade" loading="lazy">
+            <img {...staticImg("/img/vestry-hall.jpg", STATIC_SIZES.galTile)} alt="Vestry Hall pale stone façade">
             <span class="gal-ov"><b>Vestry Hall, WC2</b><span>KEIM mineral silicate façade</span></span>
           </button>
         </figure>
 
         <figure class="gal-tile" data-filter-item="gallery" data-cats="craft">
           <button type="button" data-lightbox data-src="/img/signwriting-albany.jpg" data-title="Traditional Signwriting on Black" data-cap="Hand-painted gold serif fascia lettering" data-href="/services/specialist-finishes" data-alt="Gold serif signwriting reading Albany on black fascia">
-            <img src="/img/signwriting-albany.jpg" alt="Gold serif signwriting reading Albany on black fascia" loading="lazy">
+            <img {...staticImg("/img/signwriting-albany.jpg", STATIC_SIZES.galTile)} alt="Gold serif signwriting reading Albany on black fascia">
             <span class="gal-ov"><b>Architectural signwriting</b><span>Gold serif lettering on black</span></span>
           </button>
         </figure>
 
         <figure class="gal-tile" data-filter-item="gallery" data-cats="craft">
           <button type="button" data-lightbox data-src="/img/gilded-lion.jpg" data-title="Gilded Sculpture Detail" data-cap="Exterior gold leaf gilding to carved architectural sculpture" data-href="/services/specialist-finishes" data-alt="Gilded lion statue on stone plinth">
-            <img src="/img/gilded-lion.jpg" alt="Gilded lion statue on stone plinth" loading="lazy">
+            <img {...staticImg("/img/gilded-lion.jpg", STATIC_SIZES.galTile)} alt="Gilded lion statue on stone plinth">
             <span class="gal-ov"><b>Architectural gilding</b><span>Carved stone sculpture</span></span>
           </button>
         </figure>
 
         <figure class="gal-tile" data-filter-item="gallery" data-cats="interiors">
           <button type="button" data-lightbox data-src="/img/berkshire-college.jpg" data-title="Berkshire College of Agriculture" data-cap="Internal redecoration of panelled walls and ceiling in the Jacob Bancks Room" data-href="/portfolio#proj-berkshire" data-alt="Blue-green panelled Jacob Bancks Room">
-            <img src="/img/berkshire-college.jpg" alt="Blue-green panelled Jacob Bancks Room" loading="lazy">
+            <img {...staticImg("/img/berkshire-college.jpg", STATIC_SIZES.galTile)} alt="Blue-green panelled Jacob Bancks Room">
             <span class="gal-ov"><b>Jacob Bancks Room</b><span>Historic panelling · Maidenhead</span></span>
           </button>
         </figure>
 
         <figure class="gal-tile" data-filter-item="gallery" data-cats="interiors">
           <button type="button" data-lightbox data-src="/img/trinity-wharf.jpg" data-title="Trinity Wharf" data-cap="Commercial decoration and wide-width vinyl wallcoverings across five residential buildings" data-href="/portfolio#proj-trinity" data-alt="Commercial corridor with patterned vinyl wallcovering">
-            <img src="/img/trinity-wharf.jpg" alt="Commercial corridor with patterned vinyl wallcovering" loading="lazy">
+            <img {...staticImg("/img/trinity-wharf.jpg", STATIC_SIZES.galTile)} alt="Commercial corridor with patterned vinyl wallcovering">
             <span class="gal-ov"><b>Trinity Wharf</b><span>Wide-width commercial vinyl</span></span>
           </button>
         </figure>
 
         <figure class="gal-tile" data-filter-item="gallery" data-cats="facades windows">
           <button type="button" data-lightbox data-src="/img/portuguese-embassy.jpg" data-title="Portuguese Embassy" data-cap="External façade redecoration and sash carpentry repairs in Belgravia" data-href="/portfolio#proj-embassy" data-alt="Portuguese Embassy Belgravia façade">
-            <img src="/img/portuguese-embassy.jpg" alt="Portuguese Embassy Belgravia façade" loading="lazy">
+            <img {...staticImg("/img/portuguese-embassy.jpg", STATIC_SIZES.galTile)} alt="Portuguese Embassy Belgravia façade">
             <span class="gal-ov"><b>Portuguese Embassy</b><span>Belgravia stucco &amp; sashes</span></span>
           </button>
         </figure>

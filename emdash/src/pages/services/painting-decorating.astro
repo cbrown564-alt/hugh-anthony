@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import { STATIC_SIZES, staticImg } from "../../lib/static-images";
 ---
 
 <Base title={"Painting & Decorating Contractors – London & South East · Hugh Anthony"} description={"Commercial painting and decorating contractors for main contractors, estates and heritage buildings across London and the South East."}>
@@ -16,7 +17,7 @@ import Base from "../../layouts/Base.astro";
         </div>
       </div>
       <figure>
-        <img src="/img/haymarket/haymarket-elevation.webp" width="1120" height="840" alt="Completed Haymarket elevation in Dulux Trade Weathershield Regents Park Cream">
+        <img {...staticImg("/img/haymarket/haymarket-elevation.webp", STATIC_SIZES.srvHero, { priority: true })} alt="Completed Haymarket elevation in Dulux Trade Weathershield Regents Park Cream">
         <figcaption>Theatre Royal Haymarket · Dulux Trade Weathershield external redecoration for Coniston</figcaption>
       </figure>
     </section>
@@ -48,7 +49,7 @@ import Base from "../../layouts/Base.astro";
       </div>
       <div class="projects">
         <a class="proj" href="/portfolio/theatre-royal-haymarket">
-          <img src="/img/haymarket/haymarket-illuminated.webp" width="1440" height="1170" alt="Theatre Royal Haymarket illuminated at dusk" loading="lazy">
+          <img {...staticImg("/img/haymarket/haymarket-illuminated.webp", STATIC_SIZES.projCard)} alt="Theatre Royal Haymarket illuminated at dusk">
           <div class="meta">
             <h3>Theatre Royal Haymarket</h3>
             <p>Full exterior masonry redecoration in Regents Park Cream alongside window refurbishment and 23.5ct gilding across Haymarket and Suffolk Street.</p>
@@ -57,7 +58,7 @@ import Base from "../../layouts/Base.astro";
           </div>
         </a>
         <a class="proj" href="/portfolio#proj-trinity">
-          <img src="/img/trinity-wharf.jpg" alt="Trinity Wharf communal corridor in patterned vinyl wallcovering" loading="lazy">
+          <img {...staticImg("/img/trinity-wharf.jpg", STATIC_SIZES.projCard)} alt="Trinity Wharf communal corridor in patterned vinyl wallcovering">
           <div class="meta">
             <h3>Trinity Wharf</h3>
             <p>Internal redecoration and fabric-backed vinyl wallcovering across communal corridors in five residential buildings.</p>
@@ -66,7 +67,7 @@ import Base from "../../layouts/Base.astro";
           </div>
         </a>
         <a class="proj" href="/portfolio/cocoa-rooms">
-          <img src="/img/cocoa-rooms/tally-office-decorated.webp" width="1120" height="840" alt="Decorated Tally Office interior at The Cocoa Rooms, London Museum" loading="lazy">
+          <img {...staticImg("/img/cocoa-rooms/tally-office-decorated.webp", STATIC_SIZES.projCard)} alt="Decorated Tally Office interior at The Cocoa Rooms, London Museum">
           <div class="meta">
             <h3>The Cocoa Rooms, London Museum</h3>
             <p>Historic interior decoration to panelling and the Tally Office alongside Osmo R11 oiled oak floors and stairs.</p>
@@ -75,7 +76,7 @@ import Base from "../../layouts/Base.astro";
           </div>
         </a>
         <a class="proj" href="/portfolio#proj-vestry">
-          <img src="/img/vestry-hall.jpg" alt="Vestry Hall, St Martin-in-the-Fields" loading="lazy">
+          <img {...staticImg("/img/vestry-hall.jpg", STATIC_SIZES.projCard)} alt="Vestry Hall, St Martin-in-the-Fields">
           <div class="meta">
             <h3>Vestry Hall &amp; No. 1 Palace Street</h3>
             <p>Breathable KEIM mineral silicate exterior redecoration on listed London landmarks, including joint moisture checks prior to coating.</p>

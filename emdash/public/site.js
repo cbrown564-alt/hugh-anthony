@@ -75,7 +75,12 @@
     const chipName = root.querySelector('[data-ledger-chip-name]');
     const activate = li => {
       items.forEach(x => x.classList.toggle('is-active', x === li));
-      if (img && li.dataset.img) { img.src = li.dataset.img; img.alt = li.dataset.alt || ''; }
+      if (img && li.dataset.img) {
+        if (li.dataset.srcset) img.srcset = li.dataset.srcset;
+        else img.removeAttribute('srcset');
+        img.src = li.dataset.img;
+        img.alt = li.dataset.alt || '';
+      }
       if (title) title.textContent = li.dataset.title || '';
       if (sub) sub.textContent = li.dataset.sub || '';
       if (chip && li.dataset.color) chip.style.setProperty('--c', li.dataset.color);
@@ -102,8 +107,18 @@
     tabs.forEach(tab => {
       tab.addEventListener('click', () => {
         tabs.forEach(t => t.setAttribute('aria-selected', String(t === tab)));
-        if (bImg) { bImg.src = tab.dataset.beforeImg; bImg.alt = tab.dataset.beforeAlt || ''; }
-        if (aImg) { aImg.src = tab.dataset.afterImg; aImg.alt = tab.dataset.afterAlt || ''; }
+        if (bImg) {
+          if (tab.dataset.beforeSrcset) bImg.srcset = tab.dataset.beforeSrcset;
+          else bImg.removeAttribute('srcset');
+          bImg.src = tab.dataset.beforeImg;
+          bImg.alt = tab.dataset.beforeAlt || '';
+        }
+        if (aImg) {
+          if (tab.dataset.afterSrcset) aImg.srcset = tab.dataset.afterSrcset;
+          else aImg.removeAttribute('srcset');
+          aImg.src = tab.dataset.afterImg;
+          aImg.alt = tab.dataset.afterAlt || '';
+        }
         if (bCap) bCap.textContent = tab.dataset.beforeCap || '';
         if (aCap) aCap.textContent = tab.dataset.afterCap || '';
         if (desc) desc.innerHTML = tab.dataset.desc || '';

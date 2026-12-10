@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import { STATIC_SIZES, staticImg } from "../../lib/static-images";
 ---
 
 <Base title={"Window Refurbishment & Sash Restoration – London & South East · Hugh Anthony"} description={"Commercial sash and casement window refurbishment, restoration, Repair Care timber repairs, draught-proofing and reglazing across London and the South East."}>
@@ -16,7 +17,7 @@ import Base from "../../layouts/Base.astro";
         </div>
       </div>
       <figure>
-        <img src="/img/haymarket/window-after.webp" width="602" height="655" alt="Refurbished timber window with crisp white glazing bars, renewed putty and restored sill">
+        <img {...staticImg("/img/haymarket/window-after.webp", STATIC_SIZES.srvHero, { priority: true })} alt="Refurbished timber window with crisp white glazing bars, renewed putty and restored sill">
         <figcaption>Theatre Royal Haymarket · Timber window following Repair Care refurbishment and redecoration</figcaption>
       </figure>
     </section>
@@ -60,7 +61,7 @@ import Base from "../../layouts/Base.astro";
       </div>
       <div class="projects">
         <a class="proj" href="/portfolio/stornoway-house">
-          <img src="/img/sash-window.jpg" alt="Restored white timber sash window at Stornoway House" loading="lazy">
+          <img {...staticImg("/img/sash-window.jpg", STATIC_SIZES.projCard)} alt="Restored white timber sash window at Stornoway House">
           <div class="meta">
             <h3>Stornoway House</h3>
             <p>Full sash window carpentry repairs, reglazing and external redecoration alongside façade and railing works in St James’s.</p>
@@ -69,7 +70,7 @@ import Base from "../../layouts/Base.astro";
           </div>
         </a>
         <a class="proj" href="/portfolio#proj-albany">
-          <img src="/img/the-albany.jpg" alt="The Albany Georgian façade with white sash windows" loading="lazy">
+          <img {...staticImg("/img/the-albany.jpg", STATIC_SIZES.projCard)} alt="The Albany Georgian façade with white sash windows">
           <div class="meta">
             <h3>The Albany</h3>
             <p>External façade redecoration, carpentry repairs and glass replacement to Georgian sash windows off Piccadilly.</p>

@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import { STATIC_SIZES, staticImg } from "../../lib/static-images";
 ---
 
 <Base title={"Timber Repair & Restoration – London & South East · Hugh Anthony"} description={"Specialist architectural timber repair, Repair Care epoxy resin restoration and spliced timber repairs for commercial and listed buildings across London and the South East."}>
@@ -16,7 +17,7 @@ import Base from "../../layouts/Base.astro";
         </div>
       </div>
       <figure>
-        <img src="/img/haymarket/window-before.webp" width="627" height="830" alt="Deteriorated timber window sill and glazing bars prior to Repair Care resin restoration">
+        <img {...staticImg("/img/haymarket/window-before.webp", STATIC_SIZES.srvHero, { priority: true })} alt="Deteriorated timber window sill and glazing bars prior to Repair Care resin restoration">
         <figcaption>Theatre Royal Haymarket · Pre-repair inspection ahead of Repair Care resin consolidation</figcaption>
       </figure>
     </section>
@@ -47,7 +48,7 @@ import Base from "../../layouts/Base.astro";
       </div>
       <div class="projects">
         <a class="proj" href="/portfolio/theatre-royal-haymarket">
-          <img src="/img/haymarket/window-after.webp" width="602" height="655" alt="Refurbished timber window after Repair Care work at Theatre Royal Haymarket" loading="lazy">
+          <img {...staticImg("/img/haymarket/window-after.webp", STATIC_SIZES.projCard)} alt="Refurbished timber window after Repair Care work at Theatre Royal Haymarket">
           <div class="meta">
             <h3>Theatre Royal Haymarket</h3>
             <p>Repair Care timber window refurbishment, putty renewal and external decoration across both the Haymarket and Suffolk Street elevations for Coniston.</p>
@@ -56,7 +57,7 @@ import Base from "../../layouts/Base.astro";
           </div>
         </a>
         <a class="proj" href="/portfolio#proj-linen-hall">
-          <img src="/img/sash-window.jpg" alt="Restored timber sash window" loading="lazy">
+          <img {...staticImg("/img/sash-window.jpg", STATIC_SIZES.projCard)} alt="Restored timber sash window">
           <div class="meta">
             <h3>Linen Hall &amp; St Bartholomew’s Hospital</h3>
             <p>544 resin repairs, 82 splice repairs and 100 new sills at Linen Hall (PAYE), plus an 18-month timber and sash package at West Smithfield (Coniston).</p>

@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import { STATIC_SIZES, staticImg } from "../../lib/static-images";
 ---
 
 <Base title={"Heritage Restoration & Conservation – London & South East · Hugh Anthony"} description={"Specialist heritage restoration, conservation decorating and listed building refurbishment contractors across London and the South East."}>
@@ -16,7 +17,7 @@ import Base from "../../layouts/Base.astro";
         </div>
       </div>
       <figure>
-        <img src="/img/cocoa-rooms/furnished-interior.webp" width="1440" height="1080" alt="Restored Victorian interior at The Cocoa Rooms, London Museum, Smithfield">
+        <img {...staticImg("/img/cocoa-rooms/furnished-interior.webp", STATIC_SIZES.srvHero, { priority: true })} alt="Restored Victorian interior at The Cocoa Rooms, London Museum, Smithfield">
         <figcaption>The Cocoa Rooms, London Museum · Interior decoration, Osmo R11 oak floors &amp; glazed tile repairs for PAYE</figcaption>
       </figure>
     </section>
@@ -47,7 +48,7 @@ import Base from "../../layouts/Base.astro";
       </div>
       <div class="projects">
         <a class="proj" href="/portfolio/cocoa-rooms">
-          <img src="/img/cocoa-rooms/tile-repaired.webp" width="1120" height="840" alt="Restored Victorian green and cream glazed tiles at The Cocoa Rooms" loading="lazy">
+          <img {...staticImg("/img/cocoa-rooms/tile-repaired.webp", STATIC_SIZES.projCard)} alt="Restored Victorian green and cream glazed tiles at The Cocoa Rooms">
           <div class="meta">
             <h3>The Cocoa Rooms, London Museum</h3>
             <p>Glazed-tile restoration reinstating raised Victorian patterns, historic panelling decoration and Osmo R11 oak finishes at Smithfield.</p>
@@ -56,7 +57,7 @@ import Base from "../../layouts/Base.astro";
           </div>
         </a>
         <a class="proj" href="/portfolio#proj-vestry">
-          <img src="/img/vestry-hall.jpg" alt="Vestry Hall at St Martin-in-the-Fields" loading="lazy">
+          <img {...staticImg("/img/vestry-hall.jpg", STATIC_SIZES.projCard)} alt="Vestry Hall at St Martin-in-the-Fields">
           <div class="meta">
             <h3>Vestry Hall, St Martin-in-the-Fields</h3>
             <p>External façade redecoration in KEIM mineral silicate paint beside Trafalgar Square, plus KEIM heritage packages at No. 1 Palace Street, Nunhead Cemetery and Denmark Place Baptist Church.</p>

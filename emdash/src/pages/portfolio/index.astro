@@ -8,7 +8,7 @@ import { SERVICE_PAGES, TRADE_FILTERS } from "../../lib/site";
 // Projects come from the CMS. A full case study gets a card at the top and its own page;
 // every other project is a row in the track record.
 const { projects, cacheHint } = await getProjects();
-if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+if (Astro.cache?.enabled) Astro.cache.set({ ...cacheHint, maxAge: 3600, swr: 86400 });
 const caseStudies = projects.filter((p) => p.data.case_study);
 const trackRecord = projects.filter((p) => !p.data.case_study);
 ---
@@ -37,12 +37,12 @@ const trackRecord = projects.filter((p) => !p.data.case_study);
       </div>
 
       <div class="case-stack">
-        {caseStudies.map((p) => {
+        {caseStudies.map((p, i) => {
           const d = p.data;
           const chip = (d.finishes ?? []).find((f) => f?.name);
           return (
             <a class="case-row" href={`/portfolio/${p.id}`}>
-              {d.featured_image && <Image image={d.featured_image} sizes={caseRowSizes(d.featured_image)} />}
+              {d.featured_image && <Image image={d.featured_image} priority={i === 0} quality={78} sizes={caseRowSizes(d.featured_image)} />}
               <div class="case-row-body">
                 <div>
                   <h3>{d.title}</h3>
@@ -92,9 +92,9 @@ const trackRecord = projects.filter((p) => !p.data.case_study);
           return (
             <li class="reg-item with-thumb" id={`proj-${p.id}`} data-filter-item="register" data-cats={tradeKeys(d.trades)}>
               {d.featured_image
-                ? <Image image={d.featured_image} class="reg-thumb" loading="lazy" {...thumbProps(d.featured_image)} />
+                ? <Image image={d.featured_image} class="reg-thumb" loading="lazy" quality={78} {...thumbProps(d.featured_image)} />
                 : <div class="reg-thumb-empty" aria-hidden="true">{postcodeDistrict(d.area)}</div>}
-              <div class="reg-title"><h4>{d.title}</h4>{d.area && <span class="reg-loc">{d.area}</span>}</div>
+              <div class="reg-title"><h3>{d.title}</h3>{d.area && <span class="reg-loc">{d.area}</span>}</div>
               <p class="reg-scope">{d.summary}</p>
               <div class="reg-meta">{d.client && <b>{d.client}</b>}{d.status_line && <span>{d.status_line}</span>}</div>
               <div class="reg-links">{service && <a href={service.url}>{service.label}</a>}</div>

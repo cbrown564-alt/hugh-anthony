@@ -11,6 +11,9 @@ const RESULTS: Record<string, { ok: boolean; text: string }> = {
 	failed: { ok: false, text: `Sorry, we could not send your enquiry just now. Please call ${SITE.phone} or email ${SITE.email} instead.` },
 };
 const result = RESULTS[Astro.url.searchParams.get("enquiry") ?? ""];
+if (!result && Astro.cache?.enabled) {
+	Astro.cache.set({ maxAge: 3600, swr: 86400 });
+}
 ---
 
 <Base title={"Contact Us · Hugh Anthony"} description={"Contact Hugh Anthony Interiors Limited in Petts Wood, Orpington for commercial decorating, timber window refurbishment and heritage restoration tenders across London and the South East."}>

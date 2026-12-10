@@ -19,8 +19,8 @@
   --green-rule: #3d5d51;
 
   /* Strictly 2 font families */
-  --display: "Marcellus", Georgia, serif;
-  --body: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --display: var(--font-marcellus), Georgia, serif;
+  --body: var(--font-hanken-grotesk), "Helvetica Neue", Arial, sans-serif;
 
   /* Strictly 3 body font-size steps below hero/brand */
   --t-h: clamp(1.75rem, 3vw, 2.5rem);
@@ -1419,7 +1419,7 @@ a.proj:hover h3 { color: var(--gold) }
   border-bottom: 1px solid var(--rule);
 }
 .reg-item:target { background: color-mix(in srgb, var(--gold) 10%, transparent); padding-inline: 12px; margin-inline: -12px }
-.reg-title h4 { margin: 0; font: 400 1.22rem/1.22 var(--display) }
+.reg-title h3 { margin: 0; font: 400 1.22rem/1.22 var(--display) }
 .reg-title .reg-loc { display: block; margin-top: 4px; font-size: var(--t-sm); color: var(--slate) }
 .reg-scope { margin: 0; padding-top: 2px; color: var(--slate); line-height: 1.5 }
 .reg-meta { display: grid; gap: 3px; padding-top: 3px; font-size: var(--t-sm); line-height: 1.4; color: var(--slate) }

@@ -1,10 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
+import { STATIC_SIZES, staticImg, staticLogo } from "../lib/static-images";
 import { getTestimonials } from "../lib/testimonials";
 
 // One published testimonial from the CMS sits beside the trade partners; none, and the text stands alone.
 const { testimonials, cacheHint } = await getTestimonials();
-if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+if (Astro.cache?.enabled) Astro.cache.set({ ...cacheHint, maxAge: 3600, swr: 86400 });
 const quote = testimonials[0];
 ---
 
@@ -38,7 +39,7 @@ const quote = testimonials[0];
       </div>
       <div>
         <figure style="margin:0">
-          <img src="/img/haymarket/capital-gilding-team.webp" width="800" height="1066" alt="Hugh Anthony specialists carrying out 23.5ct gold leaf gilding on a column capital from the scaffold at Theatre Royal Haymarket" style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 25%">
+          <img {...staticImg("/img/haymarket/capital-gilding-team.webp", STATIC_SIZES.aboutPhoto, { priority: true })} alt="Hugh Anthony specialists carrying out 23.5ct gold leaf gilding on a column capital from the scaffold at Theatre Royal Haymarket" style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 25%">
           <figcaption style="font-size:var(--t-sm);color:var(--slate);margin-top:10px">Hugh Anthony specialists on the scaffold at Theatre Royal Haymarket</figcaption>
         </figure>
       </div>
@@ -83,12 +84,12 @@ const quote = testimonials[0];
     </div>
     <div class="logo-gallery" aria-label="Official accreditations and trade memberships">
       <div class="wrap logo-cells">
-        <div class="logo-cell"><div class="logo-mark"><img class="tall-mark" src="/img/logos/smas.png" alt="SMAS Worksafe Registered" loading="lazy"></div><span>SSIP Health &amp; Safety</span></div>
-        <div class="logo-cell"><div class="logo-mark"><img class="tall-mark" src="/img/logos/safecontractor.png" alt="Alcumus SafeContractor Approved" loading="lazy"></div><span>SafeContractor Approved</span></div>
-        <div class="logo-cell"><div class="logo-mark"><img src="/img/logos/cscs.svg" alt="CSCS Construction Skills Certification Scheme" loading="lazy"></div><span>Carded Workforce</span></div>
-        <div class="logo-cell"><div class="logo-mark"><img src="/img/logos/citb.svg" alt="CITB Registered Employer" loading="lazy"></div><span>Registered Employer</span></div>
-        <div class="logo-cell"><div class="logo-mark"><img src="/img/logos/repair-care.png" alt="Repair Care Trained Contractor" loading="lazy"></div><span>Timber Conservation</span></div>
-        <div class="logo-cell"><div class="logo-mark"><img src="/img/logos/dulux-360.png" alt="Dulux Decorator Centre 360" loading="lazy"></div><span>Trade Partner</span></div>
+        <div class="logo-cell"><div class="logo-mark"><img class="tall-mark" {...staticLogo("/img/logos/smas.png")} alt="SMAS Worksafe Registered"></div><span>SSIP Health &amp; Safety</span></div>
+        <div class="logo-cell"><div class="logo-mark"><img class="tall-mark" {...staticLogo("/img/logos/safecontractor.png")} alt="Alcumus SafeContractor Approved"></div><span>SafeContractor Approved</span></div>
+        <div class="logo-cell"><div class="logo-mark"><img {...staticLogo("/img/logos/cscs.svg")} alt="CSCS Construction Skills Certification Scheme"></div><span>Carded Workforce</span></div>
+        <div class="logo-cell"><div class="logo-mark"><img {...staticLogo("/img/logos/citb.svg")} alt="CITB Registered Employer"></div><span>Registered Employer</span></div>
+        <div class="logo-cell"><div class="logo-mark"><img {...staticLogo("/img/logos/repair-care.png")} alt="Repair Care Trained Contractor"></div><span>Timber Conservation</span></div>
+        <div class="logo-cell"><div class="logo-mark"><img {...staticLogo("/img/logos/dulux-360.png")} alt="Dulux Decorator Centre 360"></div><span>Trade Partner</span></div>
       </div>
     </div>
   </section>

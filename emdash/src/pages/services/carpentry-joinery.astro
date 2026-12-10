@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import { STATIC_SIZES, staticImg } from "../../lib/static-images";
 ---
 
 <Base title={"Carpentry & Joinery Contractors – London & South East · Hugh Anthony"} description={"Specialist carpentry and joinery contractors for commercial refurbishment, historic buildings and integrated external packages across London and the South East."}>
@@ -16,7 +17,7 @@ import Base from "../../layouts/Base.astro";
         </div>
       </div>
       <figure>
-        <img src="/img/stornoway-terrace.jpg" alt="New timber terrace decking and restored external joinery at Stornoway House, St James's">
+        <img {...staticImg("/img/stornoway-terrace.jpg", STATIC_SIZES.srvHero, { priority: true })} alt="New timber terrace decking and restored external joinery at Stornoway House, St James's">
         <figcaption>Stornoway House, St James’s · External joinery, sash repairs and new terrace decking</figcaption>
       </figure>
     </section>
@@ -47,7 +48,7 @@ import Base from "../../layouts/Base.astro";
       </div>
       <div class="projects">
         <a class="proj" href="/portfolio/stornoway-house">
-          <img src="/img/stornoway-door.jpg" alt="Restored arched entrance door and refurbished railings at Stornoway House" loading="lazy">
+          <img {...staticImg("/img/stornoway-door.jpg", STATIC_SIZES.projCard)} alt="Restored arched entrance door and refurbished railings at Stornoway House">
           <div class="meta">
             <h3>Stornoway House</h3>
             <p>Sash window carpentry repairs, new external terrace decking, entrance door restoration and full façade redecoration in St James’s.</p>
@@ -56,7 +57,7 @@ import Base from "../../layouts/Base.astro";
           </div>
         </a>
         <a class="proj" href="/portfolio#proj-barts">
-          <img src="/img/cocoa-rooms/doors-panelling-prep.webp" width="1120" height="840" alt="Prepared historic timber doors and wall panelling at Smithfield" loading="lazy">
+          <img {...staticImg("/img/cocoa-rooms/doors-panelling-prep.webp", STATIC_SIZES.projCard)} alt="Prepared historic timber doors and wall panelling at Smithfield">
           <div class="meta">
             <h3>St Bartholomew’s Hospital &amp; Smithfield</h3>
             <p>An 18-month restoration package for Coniston covering joinery, sash restoration, glazing, ironmongery and decoration at West Smithfield.</p>
