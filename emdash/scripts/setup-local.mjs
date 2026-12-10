@@ -27,7 +27,11 @@ for (let attempt = 1; attempt <= 60; attempt++) {
 	if (data.seedComplete) {
 		const media = data.result?.media;
 		console.log(`Content loaded.${media ? ` Photographs: ${media.created} stored, ${media.skipped} reused or skipped.` : ""}`);
-		console.log(`Sign in locally at ${base}/_emdash/api/setup/dev-bypass?redirect=/_emdash/admin`);
+		console.log(
+			/\/\/(localhost|127\.0\.0\.1)[:/]/.test(`${base}/`)
+				? `Sign in locally at ${base}/_emdash/api/setup/dev-bypass?redirect=/_emdash/admin`
+				: `Now create the first admin account at ${base}/_emdash/admin`,
+		);
 		break;
 	}
 	console.log(`Loading content: ${data.seedProgress?.done ?? "?"} of ${data.seedProgress?.total ?? "?"} projects`);

@@ -128,7 +128,9 @@ def main() -> int:
     differing = 0
     for route in ROUTES:
         old = facts((SITE / route / "index.html").read_text(), route)
-        with urllib.request.urlopen(f"{base}/{route}") as response:
+        # Cloudflare turns away Python's default user agent on deployed sites.
+        request = urllib.request.Request(f"{base}/{route}", headers={"User-Agent": "Mozilla/5.0 (parity check)"})
+        with urllib.request.urlopen(request) as response:
             new = facts(response.read().decode(), route)
         for key, extras in ADDED_EVERYWHERE.items():
             new[key] = [value for value in new[key] if value not in extras]
