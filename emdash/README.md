@@ -106,19 +106,34 @@ says "Not sent: email notices are not set up yet" until all three exist:
 - `ENQUIRIES_TO`: who receives the notices
 - `ENQUIRIES_FROM`: a sender on a domain verified for sending
 
-## Before the first deploy
+## Staging
 
-Nothing here has been created on Cloudflare. A deploy needs:
+This build is deployed at https://hugh-anthony-web.empty-union-f39d.workers.dev (first deployed on
+10 December 2026). The worker is named `hugh-anthony-web`, so deploying it cannot replace the static
+staging site (`hugh-anthony`).
 
-- a D1 database (`hugh-anthony-web`) and an R2 bucket (`hugh-anthony-web-media`), with the database
-  id added to `wrangler.jsonc`
-- the two bindings the Cloudflare adapter adds for production: `IMAGES` (Cloudflare Images, for
-  resizing photographs) and `SESSION` (a KV namespace)
-- the first admin account, made in the setup wizard at `/_emdash/admin` on the deployed site. The
-  setup step can load the starting content (`includeContent`, which `setup:local` uses here); the wizard
-  itself has not been run for this project, so check that it offers this before relying on it.
-- a decision on how the client signs in: a passkey, or a link sent by email, which needs email
-  sending set up
+What exists on Cloudflare, all named in `wrangler.jsonc`:
 
-The worker is named `hugh-anthony-web`, so deploying it cannot replace the static staging site
-(`hugh-anthony`).
+- D1 database `hugh-anthony-web` (Western Europe)
+- R2 bucket `hugh-anthony-web-media`
+- KV namespace `hugh-anthony-web-session` (the `SESSION` binding the Cloudflare adapter needs)
+- the `IMAGES` binding (Cloudflare Images)
+
+To deploy a change: `npm run build`, then `npx wrangler deploy`.
+
+How the starting content got there: `node scripts/setup-local.mjs <staging address>` ran the setup
+step with the seed, and the worker downloaded the photographs from the static staging site. That
+download needs the `global_fetch_strictly_public` compatibility flag; without it Cloudflare answers
+404 when one worker on this account's `workers.dev` address fetches another. The seed never
+overwrites, so running it again changes nothing that already exists.
+
+The first admin account has been created, with a passkey. A passkey belongs to the address it was
+made on, so it has to be made again when the site moves to `www.hughanthony.co.uk`.
+
+Not yet working or not yet checked on staging:
+
+- Photographs are served at full size. Every width in an image's `srcset` points at the original
+  file, so the `IMAGES` binding is not resizing anything yet.
+- The enquiry form has been tested locally only.
+- How the client signs in is undecided: a passkey, or a link sent by email, which needs email
+  sending set up.
