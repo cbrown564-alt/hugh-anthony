@@ -1,6 +1,7 @@
 ---
 import { getEmDashEntry } from "emdash";
 import { Image, PortableText } from "emdash/ui";
+import { cardSizes, coverSizes, gridSizes } from "../../lib/images";
 import Base from "../../layouts/Base.astro";
 import SashDiagram from "../../components/SashDiagram.astro";
 import { anchor, cardSpec, getProjects } from "../../lib/projects";
@@ -113,7 +114,7 @@ const title = `${d.title} · ${SITE.name}`;
 
 		{d.featured_image && (
 			<figure class:list={["cover", { panoramic: d.cover_shape?.startsWith("Panoramic") }]} style={`--focus:${d.cover_focus ?? 50}%`} {...project.edit.featured_image}>
-				<Image image={d.featured_image} priority />
+				<Image image={d.featured_image} priority sizes={coverSizes(d.featured_image, Boolean(d.cover_shape?.startsWith("Panoramic")))} />
 				{d.cover_caption && <figcaption>{d.cover_caption}</figcaption>}
 			</figure>
 		)}
@@ -179,7 +180,7 @@ const title = `${d.title} · ${SITE.name}`;
 							<div class:list={["photo-grid", `cols-${set.columns || "3"}`, shapeClass(set.shape)]}>
 								{(set.photos ?? []).filter((photo) => photo?.image).map((photo) => (
 									<figure>
-										<Image image={photo.image} loading="lazy" decoding="async" />
+										<Image image={photo.image} loading="lazy" decoding="async" sizes={gridSizes(photo.image, set.columns, shapeClass(set.shape))} />
 										{photo.caption && <figcaption>{photo.caption}</figcaption>}
 									</figure>
 								))}
@@ -215,7 +216,7 @@ const title = `${d.title} · ${SITE.name}`;
 				<div class="projects">
 					{related.map((other) => (
 						<a class="proj" href={`/portfolio/${other.id}`}>
-							{other.data.featured_image && <Image image={other.data.featured_image} loading="lazy" />}
+							{other.data.featured_image && <Image image={other.data.featured_image} loading="lazy" sizes={cardSizes(other.data.featured_image)} />}
 							<div class="meta">
 								<h3>{other.data.title}</h3>
 								<dl class="spec">

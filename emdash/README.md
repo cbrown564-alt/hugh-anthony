@@ -130,10 +130,21 @@ overwrites, so running it again changes nothing that already exists.
 The first admin account has been created, with a passkey. A passkey belongs to the address it was
 made on, so it has to be made again when the site moves to `www.hughanthony.co.uk`.
 
+Photographs are resized on request by the `IMAGES` binding. Two things make that work, and both
+need attention when the site moves or a layout changes:
+
+- `astro.config.mjs` lists every host the site is served from (`MEDIA_HOSTS`). A production build
+  only resizes photographs for hosts on that list; on any other host they are served at full size
+  with no error. Add a host there before pointing a new address at the worker.
+- `src/lib/images.ts` tells the browser how wide each photograph is drawn, so it picks a file of
+  the right size. The widths follow the breakpoints in the two style sheets; change them together.
+
+Cloudflare counts each photograph at each width once a month, and the free plan covers 5,000 of
+those (see https://developers.cloudflare.com/images/pricing/). The 38 starting photographs use a few
+hundred.
+
 Not yet working or not yet checked on staging:
 
-- Photographs are served at full size. Every width in an image's `srcset` points at the original
-  file, so the `IMAGES` binding is not resizing anything yet.
 - The enquiry form has been tested locally only.
 - How the client signs in is undecided: a passkey, or a link sent by email, which needs email
   sending set up.
