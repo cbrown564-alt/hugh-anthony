@@ -297,7 +297,9 @@
       });
       if (counter) {
         const noun = counter.dataset.countNoun || 'items';
-        counter.textContent = `Showing ${visible} of ${items.length} ${noun}`;
+        counter.textContent = group === 'gallery'
+          ? `${visible} ${noun}`
+          : `Showing ${visible} of ${items.length} ${noun}`;
       }
     };
     buttons.forEach(b => {

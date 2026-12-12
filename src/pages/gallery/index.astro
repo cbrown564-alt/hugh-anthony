@@ -1,10 +1,20 @@
 ---
 import { getEmDashEntry } from "emdash";
 import Base from "../../layouts/Base.astro";
-import galleryFallback from "../../data/fallbacks/gallery.json";
+import photos from "../../data/fallbacks/gallery.json";
 
 const { entry: page, cacheHint } = await getEmDashEntry("pages", "gallery");
 if (Astro.cache?.enabled && cacheHint) Astro.cache.set(cacheHint);
+const filters = [
+  ["all", "All work"],
+  ["facades", "Façades"],
+  ["finishes", "Specialist finishes"],
+  ["interiors", "Interiors"],
+  ["joinery", "Windows & joinery"],
+];
+// Existing EmDash installations retain the original seeded heading.
+const heading = page?.data.hero_heading;
+const title = !heading || heading === "Craft, finishes & transformations" ? "Our work" : heading;
 ---
 
 <Base
@@ -12,23 +22,73 @@ if (Astro.cache?.enabled && cacheHint) Astro.cache.set(cacheHint);
   description="Visual gallery of Hugh Anthony Interiors workmanship: before and after restorations, 23.5ct gold leaf gilding, signwriting, glazed tile repairs, timber windows and London façades."
   content={page ? { collection: "pages", id: page.data.id, slug: page.id } : undefined}
 >
-  <section class="page-head gallery-head">
-    <div class="wrap">
-      <div class="page-head-grid">
-        <div>
-          <h1 {...(page?.edit?.hero_heading ?? {})}>
-            {page?.data.hero_heading || "Craft, finishes & transformations"}
-          </h1>
+  <section class="wrap gallery" id="craft-proof" aria-labelledby="gal-h">
+    <div class="gal-head">
+      <h1 id="gal-h" {...(page?.edit?.hero_heading ?? {})}>{title}</h1>
+      <span data-filter-count="gallery" data-count-noun="photographs" aria-live="polite">
+        {photos.length} photographs
+      </span>
+    </div>
+    <div class="gal-filters" role="group" aria-label="Filter photographs by trade" data-filter-group="gallery">
+      {filters.map(([key, label]) => (
+        <button type="button" data-filter={key} aria-pressed={key === "all"}>{label}</button>
+      ))}
+    </div>
+    <div class="gal-wall">
+      {photos.map((photo, index) => (
+        <button
+          type="button" class="gal-trigger" data-filter-item="gallery" data-cats={photo.trade}
+          data-lightbox data-src={photo.src} data-title={photo.title} data-alt={photo.alt}
+          data-cap={photo.caption} data-href={photo.href} aria-haspopup="dialog"
+          data-link-label={photo.href.includes("#proj-") ? "See track record →" :
+            photo.href.startsWith("/services/") ? "View service →" : "Read case study →"}
+        >
+          <span class="gal-frame">
+            <img src={photo.src} width={photo.width} height={photo.height} alt=""
+              loading={index < 3 ? "eager" : "lazy"} decoding="async" />
+          </span>
+          <b>{photo.title}</b>
+        </button>
+      ))}
+    </div>
+    <p {...(page?.edit?.hero_sub ?? {})}>{page?.data.hero_sub}</p>
+    <a class="more" href="/portfolio/">Read full case studies &amp; track record →</a>
+  </section>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+    <div class="lb-head">
+      <div class="lb-title-group">
+        <b data-lb-title></b>
+        <span class="lb-count" data-lb-count aria-live="polite"></span>
+      </div>
+      <div class="lb-actions">
+        <div class="lb-nav" role="group" aria-label="Navigate photographs">
+          <button type="button" data-lb-prev aria-label="Previous photograph">←</button>
+          <button type="button" data-lb-next aria-label="Next photograph">→</button>
         </div>
-        <div>
-          <p class="lede" {...(page?.edit?.hero_sub ?? {})}>
-            {page?.data.hero_sub || "Finished surfaces, on-site process and before-and-after restorations across London and the South East. Select any photograph to inspect full size."}
-          </p>
-          <p class="head-link"><a class="more" href="/portfolio/">Read full case studies &amp; track record →</a></p>
-        </div>
+        <button class="lb-close" type="button" data-lb-close>Close ×</button>
+      </div>
+    </div>
+    <div class="lb-body">
+      <div class="lb-stage"><img alt=""></div>
+      <div class="lb-foot">
+        <p data-lb-cap></p>
+        <a class="more" data-lb-link href="#">View project details →</a>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="wrap railings-wrap" aria-hidden="true"><div class="railings on-green"></div></div>
+  <section class="band green-band">
+    <div class="wrap short">
+      <div>
+        <h2>Want to discuss a similar finish or package?</h2>
+        <p>Send us your drawings, photos or outline brief and we will come back with practical advice and pricing.</p>
+      </div>
+      <div class="direct">
+        <div><small>Office · Mon–Fri 8.30–5.30</small><b><a href="tel:02088554555">020 8855 4555</a></b></div>
+        <a class="btn solid" href="/contact-us/">Discuss your project</a>
       </div>
     </div>
   </section>
-
-  <Fragment set:html={galleryFallback.body} />
 </Base>

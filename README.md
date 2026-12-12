@@ -20,7 +20,7 @@ hugh-anthony/
 │       ├── index.astro           # Homepage (hero, testimonials + client logos, atlas, trades, portfolio, news)
 │       ├── services/             # /services/ hub + /services/[slug]/
 │       ├── portfolio/            # /portfolio/ hub + /portfolio/[slug]/
-│       ├── gallery/index.astro   # Before/after switcher & lightbox gallery
+│       ├── gallery/index.astro   # Photo wall with trade filters and a keyboard-accessible viewer
 │       ├── about-us/index.astro  # Primary logo, editable story, credentials & accreditations
 │       ├── contact-us/index.astro# Interactive Tender / Visit / PQQ form (kept safely in code)
 │       └── api/enquiry.ts        # POST /api/enquiry via Cloudflare Email Routing
