@@ -1,0 +1,132 @@
+---
+import { getEmDashEntry } from "emdash";
+import { PortableText } from "emdash/ui";
+import Base from "../../layouts/Base.astro";
+
+const { entry: page, cacheHint } = await getEmDashEntry("pages", "about-us");
+if (Astro.cache?.enabled && cacheHint) Astro.cache.set(cacheHint);
+
+const hasCmsStory = Array.isArray(page?.data.content) && page.data.content.length > 0;
+---
+
+<Base
+  title="About Us & Credentials · Hugh Anthony"
+  description="About Hugh Anthony Interiors Limited: family-owned specialist painting, decorating, timber window refurbishment and restoration contractors since 2000."
+  content={page ? { collection: "pages", id: page.data.id, slug: page.id } : undefined}
+>
+  <section class="page-head about-head">
+    <div class="wrap">
+      <div class="page-head-grid">
+        <div>
+          <h1 {...(page?.edit?.hero_heading ?? {})}>
+            {page?.data.hero_heading || "Specialist trade contractors trusted on London’s landmarks"}
+          </h1>
+        </div>
+        <div>
+          <p class="lede" {...(page?.edit?.hero_sub ?? {})}>
+            {page?.data.hero_sub || "Family owned and run in Orpington since 2000, delivering integrated decorating, timber window refurbishment and conservation packages across London and the South East."}
+          </p>
+          <div class="ctas">
+            <a class="btn solid" href="/contact-us/?intent=tender">Discuss a package</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="story-h">
+    <div class="wrap about-story-grid">
+      <div class="prose-col">
+        <div class="primary-brand-showcase">
+          <img src="/img/brand/primary-logo.svg" width="460" height="189" alt="Hugh Anthony — Decoration, Restoration, Craftsmanship, Est. 2000" />
+        </div>
+        <h2 id="story-h">Over twenty-five years of repeat work with leading contractors</h2>
+        {hasCmsStory ? (
+          <div {...(page?.edit?.content ?? {})}>
+            <PortableText value={page!.data.content} />
+          </div>
+        ) : (
+          <>
+            <p>Founded in 2000 by Managing Director Tony Brown, Hugh Anthony Interiors has built its reputation on turning up prepared, supervising every site closely, and leaving a finish that stands up to scrutiny by conservation officers, quantity surveyors and building owners alike.</p>
+            <p>Despite “Interiors” in our registered name, our work spans full exterior façades, <a href="/services/windows/">timber sash and casement windows</a>, structural timber repairs, interior decoration and specialist finishes such as <a href="/services/specialist-finishes/">23.5ct gold leaf gilding</a> and traditional signwriting.</p>
+            <p>Keeping these trades under one roof means main contractors and estate teams deal with a single supervisor from preparation through to handover, with no gaps between carpenter, window restorer, decorator and gilder.</p>
+          </>
+        )}
+        <p class="sector-line"><b>Who we work with:</b> Main contractors, estate managers, property management companies, heritage organisations, architects and building surveyors, commercial landlords, hospitality venues and private building owners.</p>
+      </div>
+      <figure class="about-figure">
+        <img src="/img/haymarket/capital-gilding-team.webp" width="800" height="1066" alt="Hugh Anthony specialists carrying out 23.5ct gold leaf gilding on a Corinthian column capital from the scaffold at Theatre Royal Haymarket" />
+        <figcaption>
+          <span class="chip"><i style="--c:#c9a240"></i><span>23.5ct Gold Leaf<em>Scaffold gilding · Haymarket</em></span></span>
+          <a class="more" href="/portfolio/theatre-royal-haymarket/">Theatre Royal Haymarket →</a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="wrap railings-wrap" aria-hidden="true"><div class="railings on-green"></div></div>
+  <section class="green-accred" id="credentials" aria-labelledby="cred-h">
+    <div class="wrap cred-wrap">
+      <div class="contract">
+        <div class="intro">
+          <h2 id="cred-h">Accreditations &amp; supply-chain credentials</h2>
+          <p>We work routinely inside formal main-contractor supply chains and estate frameworks. Up-to-date certificates, insurance schedules, RAMS and policy statements are issued on request, usually the same day.</p>
+          <table class="cred-table" aria-label="Company details">
+            <tbody>
+              <tr><th>Registered name</th><td>Hugh Anthony Interiors Limited</td></tr>
+              <tr><th>Company number</th><td>03979960 (England &amp; Wales)</td></tr>
+              <tr><th>Established</th><td>2000, family owned and run</td></tr>
+              <tr><th>Office</th><td>Suite 32, Press House, Crest View Drive, Petts Wood, Orpington, Kent BR5 1FE</td></tr>
+              <tr><th>Coverage</th><td>London and the South East</td></tr>
+              <tr><th>Direct contact</th><td><a href="tel:02088554555">020 8855 4555</a> · <a href="mailto:info@hughanthony.co.uk">info@hughanthony.co.uk</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <ul class="checks">
+            <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="var(--gold-hi)" stroke-width="2"/></svg><div><b>SSIP health &amp; safety</b><span>SMAS Worksafe registered and Alcumus SafeContractor approved for formal main-contractor PQQ systems.</span></div></li>
+            <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="var(--gold-hi)" stroke-width="2"/></svg><div><b>CSCS-carded site teams</b><span>CITB-registered employer with carded tradespeople and dedicated supervision from mobilisation to handover.</span></div></li>
+            <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="var(--gold-hi)" stroke-width="2"/></svg><div><b>Package-specific RAMS &amp; COSHH</b><span>Tailored risk assessments, method statements and lead-paint protocols issued before mobilisation.</span></div></li>
+            <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="var(--gold-hi)" stroke-width="2"/></svg><div><b>Employer’s &amp; Public Liability cover</b><span>Comprehensive commercial cover, with current certificates and insurer schedules supplied on request.</span></div></li>
+          </ul>
+          <div class="cred-download">
+            <div>
+              <h3>Capability statement (PDF)</h3>
+              <p>A two-page overview covering our six trades, accreditations, compliance details and flagship projects, ready for your supply-chain file.</p>
+            </div>
+            <a class="btn solid" href="/Hugh-Anthony-Capability-Statement.pdf" download>Download capability statement (PDF)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="logo-gallery" aria-label="Official accreditations and trade memberships">
+      <div class="wrap logo-cells">
+        <div class="logo-cell"><div class="logo-mark"><img class="tall-mark" src="/img/logos/smas.png" width="138" height="173" alt="SMAS Worksafe Registered" loading="lazy"></div><span>SSIP Health &amp; Safety</span></div>
+        <div class="logo-cell"><div class="logo-mark"><img class="tall-mark" src="/img/logos/safecontractor.png" width="161" height="173" alt="Alcumus SafeContractor Approved" loading="lazy"></div><span>SafeContractor Approved</span></div>
+        <div class="logo-cell"><div class="logo-mark"><img src="/img/logos/cscs.svg" width="220" height="90" alt="CSCS Construction Skills Certification Scheme" loading="lazy"></div><span>Carded Workforce</span></div>
+        <div class="logo-cell"><div class="logo-mark"><img src="/img/logos/citb.svg" width="180" height="76" alt="CITB Registered Employer" loading="lazy"></div><span>Registered Employer</span></div>
+        <div class="logo-cell"><div class="logo-mark"><img src="/img/logos/repair-care.png" width="750" height="300" alt="Repair Care Trained Contractor" loading="lazy"></div><span>Timber Conservation</span></div>
+        <div class="logo-cell"><div class="logo-mark"><img src="/img/logos/dulux-360.png" width="435" height="173" alt="Dulux Decorator Centre 360" loading="lazy"></div><span>Trade Partner</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap railings-wrap" aria-hidden="true"><div class="railings on-green"></div></div>
+  <section class="band" aria-labelledby="cta-h">
+    <div class="wrap short">
+      <div>
+        <h2 id="cta-h" {...(page?.edit?.cta_heading ?? {})}>
+          {page?.data.cta_heading || "Pricing a decoration or restoration package?"}
+        </h2>
+        <p {...(page?.edit?.cta_body ?? {})}>
+          {page?.data.cta_body || "Send us your specification, window schedule or PQQ request and our specialist team will come back promptly."}
+        </p>
+      </div>
+      <div class="direct">
+        <div><small>Office · Mon–Fri 8.30–5.30</small><b><a href="tel:02088554555">020 8855 4555</a></b></div>
+        <div><small>Email</small><b><a href="mailto:info@hughanthony.co.uk">info@hughanthony.co.uk</a></b></div>
+        <a class="btn" href="/contact-us/">Discuss a package</a>
+      </div>
+    </div>
+  </section>
+</Base>

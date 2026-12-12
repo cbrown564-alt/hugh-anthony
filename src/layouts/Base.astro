@@ -1,0 +1,248 @@
+---
+import { getMenuWithCacheHint, getSiteSettingsWithCacheHint } from "emdash";
+import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
+import { createPublicPageContext } from "emdash/page";
+import { CANONICAL_ORIGIN, getPublicOrigin, getRobotsPolicy } from "../lib/seo";
+
+interface Props {
+  title: string;
+  pageTitle?: string | null;
+  description?: string | null;
+  image?: string | null;
+  canonical?: string | null;
+  overHero?: boolean;
+  type?: "website" | "article";
+  content?: { collection: string; id: string; slug?: string | null };
+}
+
+const {
+  title,
+  pageTitle,
+  description,
+  image = "/og-image.jpg",
+  canonical,
+  overHero = false,
+  type = "website",
+  content,
+} = Astro.props;
+
+const [settingsResult, menuResult] = await Promise.all([
+  getSiteSettingsWithCacheHint(),
+  getMenuWithCacheHint("primary"),
+]);
+const settings = settingsResult.data;
+const menu = menuResult.data;
+
+if (Astro.cache?.enabled) {
+  Astro.cache.set(settingsResult.cacheHint);
+  Astro.cache.set(menuResult.cacheHint);
+}
+
+const siteTitle = settings?.title || "Hugh Anthony";
+const separator = settings?.seo?.titleSeparator?.trim() || "·";
+const fullTitle =
+  !title || title === siteTitle
+    ? `${siteTitle} ${separator} Decoration, Restoration & Craftsmanship`
+    : title.includes(siteTitle)
+      ? title
+      : `${title} ${separator} ${siteTitle}`;
+
+const metaDesc =
+  description ||
+  "Specialist painting, decorating, timber window refurbishment and restoration contractors across London and the South East. Family run since 2000.";
+
+const publicOrigin = getPublicOrigin(Astro.url);
+const robotsPolicy = getRobotsPolicy(Astro.url.hostname);
+
+const canonicalUrl =
+  canonical ?? new URL(Astro.url.pathname, publicOrigin).href;
+const ogImageUrl = image?.startsWith("http")
+  ? image
+  : new URL(image || "/og-image.jpg", publicOrigin).href;
+
+const pageCtx = createPublicPageContext({
+  Astro,
+  kind: content ? "content" : "custom",
+  pageType: type,
+  title: fullTitle,
+  pageTitle: pageTitle ?? title ?? siteTitle,
+  description: metaDesc,
+  canonical: canonicalUrl,
+  image: ogImageUrl,
+  content,
+  seo: { ogImage: ogImageUrl, robots: robotsPolicy },
+  siteName: siteTitle,
+});
+
+const defaultNav = [
+  { label: "Services", url: "/services/" },
+  { label: "Portfolio", url: "/portfolio/" },
+  { label: "Gallery", url: "/gallery/" },
+  { label: "News", url: "/news/" },
+  { label: "About", url: "/about-us/" },
+  { label: "Contact", url: "/contact-us/" },
+];
+
+const menuItems =
+  menu?.items && menu.items.length > 0
+    ? menu.items.filter((i) => i.label?.trim())
+    : defaultNav;
+
+const isLoggedIn = Boolean(Astro.locals.user);
+const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
+
+function isCurrent(url: string): boolean {
+  try {
+    const u = new URL(url, Astro.url.origin);
+    if (u.origin !== Astro.url.origin || u.hash) return false;
+    const p = u.pathname.replace(/\/+$/, "") || "/";
+    return p === currentPath || (p !== "/" && currentPath.startsWith(`${p}/`));
+  } catch {
+    return false;
+  }
+}
+
+const linkedinUrl =
+  (settings?.social as Record<string, string> | undefined)?.linkedin ||
+  "https://www.linkedin.com/company/hugh-anthony-interiors-ltd/";
+const year = new Date().getFullYear();
+
+const orgSchema =
+  currentPath === "/"
+    ? JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "HomeAndConstructionBusiness",
+        name: "Hugh Anthony Interiors Ltd",
+        alternateName: "Hugh Anthony",
+        url: `${CANONICAL_ORIGIN}/`,
+        logo: `${CANONICAL_ORIGIN}/img/brand/wordmark-green.svg`,
+        image: `${CANONICAL_ORIGIN}/og-image.jpg`,
+        telephone: "+442088554555",
+        email: "info@hughanthony.co.uk",
+        foundingDate: "2000",
+        description: metaDesc,
+        areaServed: ["London", "South East England"],
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Suite 32, Press House, Crest View Drive, Petts Wood",
+          addressLocality: "Orpington",
+          addressRegion: "Kent",
+          postalCode: "BR5 1FE",
+          addressCountry: "GB",
+        },
+        sameAs: [linkedinUrl],
+      })
+    : null;
+---
+
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content={robotsPolicy}>
+<meta name="description" content={metaDesc}>
+<meta property="og:type" content={type}>
+<meta property="og:site_name" content={siteTitle}>
+<meta property="og:url" content={canonicalUrl}>
+<meta property="og:title" content={fullTitle}>
+<meta property="og:description" content={metaDesc}>
+<meta property="og:image" content={ogImageUrl}>
+<meta name="twitter:card" content="summary_large_image">
+<title>{fullTitle}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/site.css">
+<EmDashHead page={pageCtx} />
+{orgSchema && <script type="application/ld+json" set:html={orgSchema} />}
+<slot name="head" />
+</head>
+<body>
+<EmDashBodyStart page={pageCtx} />
+
+<header class:list={["top", overHero && "over-hero"]}>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Hugh Anthony home">
+      <img class="brand-logo brand-logo-dark" src="/img/brand/wordmark-green.svg" alt="Hugh Anthony — Decoration, Restoration, Craftsmanship, Est. 2000" width="182" height="46">
+      <img class="brand-logo brand-logo-light" src="/img/brand/wordmark-white.svg" alt="" aria-hidden="true" width="182" height="46">
+    </a>
+    <nav class="nav" aria-label="Main">
+      {menuItems.map((item) => (
+        <a
+          href={item.url}
+          aria-current={isCurrent(item.url) ? "page" : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+      {isLoggedIn && (
+        <a href="/_emdash/admin" style="color:var(--gold-ink)">CMS Admin</a>
+      )}
+    </nav>
+    <a class="phone" href="tel:02088554555">020 8855 4555</a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+  </div>
+  <nav class="mnav" id="mobile-nav" aria-label="Mobile" hidden>
+    <div class="wrap">
+      {menuItems.map((item) => (
+        <a
+          href={item.url}
+          aria-current={isCurrent(item.url) ? "page" : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+      {isLoggedIn && <a href="/_emdash/admin">CMS Admin</a>}
+      <a class="mnav-call" href="tel:02088554555">Call 020 8855 4555</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <slot />
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="foot-logo-wrap" href="/" aria-label="Hugh Anthony home">
+        <img class="foot-logo foot-logo-dark" src="/img/brand/simplified-logo.svg" alt="Hugh Anthony — Decoration, Restoration, Craftsmanship, Est. 2000" width="196" height="99" loading="lazy">
+        <img class="foot-logo foot-logo-light" src="/img/brand/monochrome-white.svg" alt="" aria-hidden="true" width="196" height="99" loading="lazy">
+      </a>
+      <b>Hugh Anthony Interiors Ltd</b>Family owned and run since 2000. Specialist painting, decorating, timber window refurbishment and restoration across London and the South East.
+    </div>
+    <div>
+      <b>Office</b>
+      <address>Suite 32, Press House<br>Crest View Drive<br>Petts Wood, Orpington<br>Kent BR5 1FE</address>
+    </div>
+    <div>
+      <b>Contact</b>
+      <a href="tel:02088554555">020 8855 4555</a><br>
+      <a href="mailto:info@hughanthony.co.uk">info@hughanthony.co.uk</a><br>
+      Mon–Fri 8.30–5.30 · Visits by appointment
+    </div>
+    <div class="foot-links">
+      <b>Site</b>
+      <a href="/">Home</a>
+      <a href="/services/">Services</a>
+      <a href="/portfolio/">Portfolio</a>
+      <a href="/gallery/">Gallery</a>
+      <a href="/about-us/">About</a>
+      <a href="/news/">News</a>
+      <a href="/contact-us/">Contact</a>
+      <a href={linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    </div>
+    <div class="legal">
+      <span>© {year} Hugh Anthony Interiors Limited</span>
+      <span>Registered in England no. 03979960</span>
+      <span><a href="/Hugh-Anthony-Capability-Statement.pdf" download>Capability Statement (PDF)</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/site.js" defer></script>
+<slot name="scripts" />
+<EmDashBodyEnd page={pageCtx} />
+</body>
+</html>

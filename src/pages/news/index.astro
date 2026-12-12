@@ -1,0 +1,183 @@
+---
+import { getEmDashCollection, getEmDashEntry } from "emdash";
+import Base from "../../layouts/Base.astro";
+import CmsImage from "../../components/CmsImage.astro";
+
+const [pageRes, newsRes] = await Promise.all([
+  getEmDashEntry("pages", "news"),
+  getEmDashCollection("news", { limit: 100 }),
+]);
+
+if (Astro.cache?.enabled) {
+  if (pageRes.cacheHint) Astro.cache.set(pageRes.cacheHint);
+  if (newsRes.cacheHint) Astro.cache.set(newsRes.cacheHint);
+}
+
+const page = pageRes.entry;
+const byNewest = (a: any, b: any) => {
+  const da = String(a.data?.date_iso || "");
+  const db = String(b.data?.date_iso || "");
+  if (da && db && da !== db) return db.localeCompare(da);
+  return (a.data?.sort_order ?? 50) - (b.data?.sort_order ?? 50);
+};
+
+const newsItems = [...newsRes.entries].sort(byNewest);
+
+function toCatSlug(label: string | undefined): string {
+  return (label || "update")
+    .toLowerCase()
+    .replace(/&/g, " ")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "") || "update";
+}
+
+const categoryMap = new Map<string, string>();
+for (const post of newsItems) {
+  const label = (post.data.category || "Company Update").trim();
+  const slug = toCatSlug(label);
+  if (!categoryMap.has(slug)) categoryMap.set(slug, label);
+}
+const categories = [...categoryMap.entries()];
+
+const heroHeading =
+  page?.data.hero_heading || "Company news, team culture & community";
+const heroSub =
+  page?.data.hero_sub ||
+  "Updates from our specialist team across London and the South East—including team days, charity fundraising, sponsorships, accreditations and behind-the-scenes craft milestones.";
+const ctaHeading =
+  page?.data.cta_heading || "Pricing a decoration or restoration package?";
+const ctaBody =
+  page?.data.cta_body ||
+  "Send us your specification, window schedule or outline brief and our Orpington team will come back with a clear programme and price.";
+---
+
+<Base
+  title="Company News & Community · Hugh Anthony"
+  description="Company news, team culture, charity fundraising, sponsorships, accreditations and behind-the-scenes restoration updates from Hugh Anthony Interiors Ltd."
+  content={page ? { collection: "pages", id: page.data.id, slug: page.id } : undefined}
+>
+  <section class="page-head">
+    <div class="wrap">
+      <div class="page-head-grid">
+        <div>
+          <h1 {...(page?.edit?.hero_heading ?? {})}>{heroHeading}</h1>
+        </div>
+        <div>
+          <p class="lede" {...(page?.edit?.hero_sub ?? {})}>{heroSub}</p>
+          <p class="head-link">
+            <a
+              class="more"
+              href="https://www.linkedin.com/company/hugh-anthony-interiors-ltd/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Follow Hugh Anthony on LinkedIn ↗
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block news-section" aria-labelledby="news-archive-h">
+    <div class="wrap">
+      <h2 id="news-archive-h" class="sr-only">Latest company updates</h2>
+
+      {categories.length > 1 && (
+        <div class="filter-row">
+          <div class="filter-bar" data-filter-group="news" role="group" aria-label="Filter company news by category">
+            <button type="button" data-filter="all" aria-pressed="true">All updates</button>
+            {categories.map(([slug, label]) => (
+              <button type="button" data-filter={slug} aria-pressed="false">{label}</button>
+            ))}
+          </div>
+          <p class="filter-count" data-filter-count="news" data-count-noun="updates" aria-live="polite">
+            Showing {newsItems.length} of {newsItems.length} updates
+          </p>
+        </div>
+      )}
+
+      {newsItems.length > 0 ? (
+        <div class="news-grid" data-cms-collection="news">
+          {newsItems.map((post) => {
+            const catLabel = (post.data.category || "Company Update").trim();
+            const catSlug = toCatSlug(catLabel);
+            return (
+              <article
+                class="news-card"
+                id={`news-${post.id}`}
+                data-filter-item="news"
+                data-cats={catSlug}
+              >
+                {post.data.badge_plate && !post.data.photo ? (
+                  <figure class="news-media is-badge-plate" aria-label={post.data.photo_alt || post.data.title}>
+                    <div class="news-badge-logos">
+                      <div class="news-badge-tile">
+                        <img src="/img/logos/safecontractor.png" width="161" height="173" alt="Alcumus SafeContractor Approved" loading="lazy" />
+                      </div>
+                      <div class="news-badge-tile">
+                        <img src="/img/logos/smas.png" width="138" height="173" alt="SMAS Worksafe SSIP Accredited" loading="lazy" />
+                      </div>
+                    </div>
+                    <span class="news-badge-note">Approved &amp; Accredited · Valid Until June 2027</span>
+                  </figure>
+                ) : (post.data.photo || post.data.fallback_image_path) ? (
+                  <figure class="news-media" {...post.edit.photo}>
+                    <CmsImage
+                      image={post.data.photo}
+                      fallbackSrc={post.data.fallback_image_path}
+                      alt={post.data.photo_alt || post.data.title}
+                      class={post.data.photo_focus_upper ? "pos-upper" : undefined}
+                    />
+                  </figure>
+                ) : (
+                  <figure class="news-media is-brand-plate" {...post.edit.photo} aria-label={post.data.photo_alt || post.data.title}>
+                    <img src="/img/brand/wordmark-white.svg" width="210" height="53" alt="Hugh Anthony Interiors" loading="lazy" />
+                    <span class="news-brand-eyebrow">{catLabel} · {post.data.date_label}</span>
+                  </figure>
+                )}
+                <div class="news-body">
+                  <div class="news-meta">
+                    <span {...post.edit.category}>{catLabel}</span>
+                    <time datetime={post.data.date_iso || undefined} {...post.edit.date_label}>
+                      {post.data.date_label}
+                    </time>
+                  </div>
+                  <h3 {...post.edit.title}>{post.data.title}</h3>
+                  <p {...post.edit.summary}>{post.data.summary}</p>
+                  <div class="news-foot">
+                    {post.data.linkedin_url ? (
+                      <a class="news-link" href={post.data.linkedin_url} target="_blank" rel="noopener noreferrer">
+                        Read post on LinkedIn <span aria-hidden="true">↗</span>
+                      </a>
+                    ) : (
+                      <span class="news-source">Company update</span>
+                    )}
+                    <span class="news-source">{post.data.source_label || "Hugh Anthony"}</span>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      ) : (
+        <p class="lede">No company updates published yet. Check back soon or follow us on LinkedIn.</p>
+      )}
+    </div>
+  </section>
+
+  <div class="wrap railings-wrap" aria-hidden="true"><div class="railings on-green"></div></div>
+  <section class="band green-band" aria-labelledby="cta-h">
+    <div class="wrap short">
+      <div>
+        <h2 id="cta-h" {...(page?.edit?.cta_heading ?? {})}>{ctaHeading}</h2>
+        <p {...(page?.edit?.cta_body ?? {})}>{ctaBody}</p>
+      </div>
+      <div class="direct" style="margin-top:0">
+        <div><small>Office · Mon–Fri 8.30–5.30</small><b><a href="tel:02088554555" style="text-decoration:none">020 8855 4555</a></b></div>
+        <div><small>Email</small><b><a href="mailto:info@hughanthony.co.uk" style="text-decoration:none">info@hughanthony.co.uk</a></b></div>
+        <a class="btn" href="/contact-us/">Discuss a package</a>
+      </div>
+    </div>
+  </section>
+</Base>

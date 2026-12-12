@@ -1,0 +1,108 @@
+---
+import { getEmDashCollection, getEmDashEntry, getSeoMeta } from "emdash";
+import { PortableText } from "emdash/ui";
+import Base from "../../layouts/Base.astro";
+import CmsImage from "../../components/CmsImage.astro";
+import fallbackServices from "../../data/fallbacks/services.json";
+
+const { slug } = Astro.params;
+if (!slug) return Astro.rewrite("/404");
+
+const [{ entry: service, cacheHint }, allServicesRes] = await Promise.all([
+  getEmDashEntry("services", slug),
+  getEmDashCollection("services", { limit: 12 }),
+]);
+
+if (!service) return Astro.rewrite("/404");
+
+if (Astro.cache?.enabled) {
+  if (cacheHint) Astro.cache.set(cacheHint);
+  if (allServicesRes.cacheHint) Astro.cache.set(allServicesRes.cacheHint);
+}
+
+const seo = getSeoMeta(service, {
+  siteTitle: "Hugh Anthony",
+  siteUrl: Astro.url.origin,
+  path: `/services/${slug}/`,
+  defaultTitle: `${service.data.title} · Hugh Anthony`,
+  defaultDescription: service.data.lede || service.data.short_summary,
+});
+
+const hasCmsBody =
+  (Array.isArray(service.data.content) && service.data.content.length > 0) ||
+  (Array.isArray(service.data.scope_items) && service.data.scope_items.length > 0);
+const staticHtml = (fallbackServices as Record<string, string>)[slug];
+const allServices = [...allServicesRes.entries].sort(
+  (a: any, b: any) => (a.data?.sort_order ?? 50) - (b.data?.sort_order ?? 50)
+);
+---
+
+<Base
+  title={seo.title}
+  description={seo.description}
+  content={{ collection: "services", id: service.data.id, slug: service.id }}
+>
+  {!hasCmsBody && staticHtml ? (
+    <Fragment set:html={staticHtml} />
+  ) : (
+    <>
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a><span aria-hidden="true">/</span>
+          <a href="/services/">Services</a><span aria-hidden="true">/</span>
+          <span aria-current="page">{service.data.title}</span>
+        </nav>
+
+        <section class="srv-hero">
+          <div>
+            <h1 {...service.edit.hero_title}>{service.data.hero_title || service.data.title}</h1>
+            <p class="lede" {...service.edit.lede}>{service.data.lede || service.data.short_summary}</p>
+            <div class="ctas">
+              <a class="btn solid" href={`/contact-us/?intent=tender&trade=${slug}`}>Discuss a package</a>
+            </div>
+          </div>
+          <figure>
+            <CmsImage
+              image={service.data.hero_image}
+              fallbackSrc={service.data.fallback_image_path}
+              alt={service.data.image_alt || service.data.title}
+            />
+          </figure>
+        </section>
+      </div>
+
+      <section class="block methods" style="margin-top:clamp(40px,6vw,72px)">
+        <div class="wrap split-2">
+          <div class="prose-col" {...service.edit.content}>
+            {service.data.content && <PortableText value={service.data.content} />}
+          </div>
+          {Array.isArray(service.data.scope_items) && service.data.scope_items.length > 0 && (
+            <ul class="scope-list unnumbered">
+              {service.data.scope_items.map((item: any) => (
+                <li>
+                  <div>
+                    <b>{item.heading}</b>
+                    <span>{item.detail}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
+
+      <section class="other-services">
+        <div class="wrap">
+          <h2>All services</h2>
+          <div class="srv-pills">
+            {allServices.map((s) => (
+              <a href={`/services/${s.id}/`} aria-current={s.id === slug ? "page" : undefined}>
+                {s.data.title}
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  )}
+</Base>

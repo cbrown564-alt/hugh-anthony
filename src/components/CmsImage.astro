@@ -1,0 +1,51 @@
+---
+import { Image } from "emdash/ui";
+
+export interface EmDashImageObject {
+  id: string;
+  src?: string;
+  alt?: string;
+  width?: number;
+  height?: number;
+}
+
+interface Props {
+  image?: EmDashImageObject | null;
+  fallbackSrc?: string | null;
+  alt?: string;
+  class?: string;
+  width?: number;
+  height?: number;
+  loading?: "eager" | "lazy";
+}
+
+const {
+  image,
+  fallbackSrc,
+  alt = "",
+  class: className,
+  width,
+  height,
+  loading = "lazy",
+} = Astro.props;
+---
+
+{
+  image && typeof image === "object" && image.id ? (
+    <Image
+      image={image}
+      alt={alt || image.alt || ""}
+      class={className}
+      loading={loading}
+    />
+  ) : fallbackSrc ? (
+    <img
+      src={fallbackSrc}
+      alt={alt}
+      class={className}
+      width={width}
+      height={height}
+      loading={loading}
+    />
+  ) : null
+}

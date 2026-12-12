@@ -1,0 +1,34 @@
+---
+import { getEmDashEntry } from "emdash";
+import Base from "../../layouts/Base.astro";
+import galleryFallback from "../../data/fallbacks/gallery.json";
+
+const { entry: page, cacheHint } = await getEmDashEntry("pages", "gallery");
+if (Astro.cache?.enabled && cacheHint) Astro.cache.set(cacheHint);
+---
+
+<Base
+  title="Gallery · Hugh Anthony"
+  description="Visual gallery of Hugh Anthony Interiors workmanship: before and after restorations, 23.5ct gold leaf gilding, signwriting, glazed tile repairs, timber windows and London façades."
+  content={page ? { collection: "pages", id: page.data.id, slug: page.id } : undefined}
+>
+  <section class="page-head gallery-head">
+    <div class="wrap">
+      <div class="page-head-grid">
+        <div>
+          <h1 {...(page?.edit?.hero_heading ?? {})}>
+            {page?.data.hero_heading || "Craft, finishes & transformations"}
+          </h1>
+        </div>
+        <div>
+          <p class="lede" {...(page?.edit?.hero_sub ?? {})}>
+            {page?.data.hero_sub || "Finished surfaces, on-site process and before-and-after restorations across London and the South East. Select any photograph to inspect full size."}
+          </p>
+          <p class="head-link"><a class="more" href="/portfolio/">Read full case studies &amp; track record →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Fragment set:html={galleryFallback.body} />
+</Base>

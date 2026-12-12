@@ -1,0 +1,36 @@
+---
+import { getEmDashEntry } from "emdash";
+import Base from "../../layouts/Base.astro";
+import contactFallback from "../../data/fallbacks/contact.json";
+
+const { entry: page, cacheHint } = await getEmDashEntry("pages", "contact-us");
+if (Astro.cache?.enabled && cacheHint) Astro.cache.set(cacheHint);
+---
+
+<Base
+  title="Contact Us · Hugh Anthony"
+  description="Discuss a tender package, arrange a site survey or request pre-qualification documents from Hugh Anthony Interiors in Petts Wood, Orpington."
+  content={page ? { collection: "pages", id: page.data.id, slug: page.id } : undefined}
+>
+  <section class="page-head contact-head">
+    <div class="wrap">
+      <div class="page-head-grid">
+        <div>
+          <h1 {...(page?.edit?.hero_heading ?? {})}>
+            {page?.data.hero_heading || "Discuss your project."}
+          </h1>
+        </div>
+        <div>
+          <p class="lede" {...(page?.edit?.hero_sub ?? {})}>
+            {page?.data.hero_sub || "Send a tender pack, arrange a site survey or request pre-qualification documents. Every enquiry goes straight to our Petts Wood estimating team, with a response within one working day—same day for live tender deadlines."}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact form stays safely in code per client agreement -->
+  <Fragment set:html={contactFallback.body} />
+
+  <script slot="scripts" src="/contact-form.js" defer></script>
+</Base>

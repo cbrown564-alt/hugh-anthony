@@ -1,0 +1,119 @@
+---
+import { getEmDashEntry, getSeoMeta } from "emdash";
+import { PortableText } from "emdash/ui";
+import Base from "../../layouts/Base.astro";
+import CmsImage from "../../components/CmsImage.astro";
+import fallbackPortfolio from "../../data/fallbacks/portfolio.json";
+
+const { slug } = Astro.params;
+if (!slug) return Astro.rewrite("/404");
+
+const { entry: project, cacheHint } = await getEmDashEntry("projects", slug);
+if (!project) return Astro.rewrite("/404");
+
+if (Astro.cache?.enabled && cacheHint) Astro.cache.set(cacheHint);
+
+const seo = getSeoMeta(project, {
+  siteTitle: "Hugh Anthony",
+  siteUrl: Astro.url.origin,
+  path: `/portfolio/${slug}/`,
+  defaultTitle: `${project.data.title} · Hugh Anthony`,
+  defaultDescription: project.data.summary,
+});
+
+const hasCmsBody =
+  Array.isArray(project.data.content) && project.data.content.length > 0;
+const staticHtml = (fallbackPortfolio as Record<string, string>)[slug];
+const gallery = Array.isArray(project.data.gallery) ? project.data.gallery : [];
+---
+
+<Base
+  title={seo.title}
+  description={seo.description}
+  type="article"
+  content={{ collection: "projects", id: project.data.id, slug: project.id }}
+>
+  {!hasCmsBody && staticHtml ? (
+    <Fragment set:html={staticHtml} />
+  ) : (
+    <>
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a><span aria-hidden="true">/</span>
+          <a href="/portfolio/">Portfolio</a><span aria-hidden="true">/</span>
+          <span aria-current="page">{project.data.title}</span>
+        </nav>
+
+        <section class="srv-hero">
+          <div>
+            <h1 {...project.edit.title}>{project.data.title}</h1>
+            {project.data.summary && (
+              <p class="lede" {...project.edit.summary}>{project.data.summary}</p>
+            )}
+            <dl class="spec" style="margin-top:20px">
+              {project.data.location && (<><dt>Location</dt><dd>{project.data.location}</dd></>)}
+              {project.data.client && (<><dt>Client</dt><dd>{project.data.client}</dd></>)}
+              {project.data.scope && (<><dt>Scope</dt><dd>{project.data.scope}</dd></>)}
+              {project.data.coating_system && (<><dt>Systems</dt><dd>{project.data.coating_system}</dd></>)}
+              {project.data.completed_label && (<><dt>Completed</dt><dd>{project.data.completed_label}</dd></>)}
+            </dl>
+            {project.data.color_name && (
+              <div class="chip" style="margin-top:18px">
+                <i style={`--c:${project.data.color_hex || "#24463a"}`}></i>
+                <span>{project.data.color_name}<em>{project.data.color_note || ""}</em></span>
+              </div>
+            )}
+          </div>
+          {(project.data.featured_image || project.data.fallback_image_path) && (
+            <figure {...project.edit.featured_image}>
+              <CmsImage
+                image={project.data.featured_image}
+                fallbackSrc={project.data.fallback_image_path}
+                alt={project.data.image_alt || project.data.title}
+                loading="eager"
+              />
+            </figure>
+          )}
+        </section>
+      </div>
+
+      {hasCmsBody && (
+        <section class="block methods" style="margin-top:clamp(36px,5vw,60px)">
+          <div class="wrap prose-col" style="max-width:74ch" {...project.edit.content}>
+            <PortableText value={project.data.content} />
+          </div>
+        </section>
+      )}
+
+      {gallery.length > 0 && (
+        <section class="block" aria-labelledby="gal-case-h">
+          <div class="wrap">
+            <h2 id="gal-case-h" style="margin-bottom:24px">Project photography</h2>
+            <div class="projects">
+              {gallery.map((item: any) => (
+                <figure class="proj" style="margin:0">
+                  <CmsImage image={item.image} alt={item.caption || project.data.title} />
+                  {item.caption && <figcaption style="font-size:var(--t-sm);color:var(--slate)">{item.caption}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <div class="wrap railings-wrap" aria-hidden="true"><div class="railings on-green"></div></div>
+      <section class="band green-band">
+        <div class="wrap short">
+          <div>
+            <h2>Planning a similar restoration or decoration package?</h2>
+            <p>Share your drawings, window schedule or outline scope with our Petts Wood estimating team.</p>
+          </div>
+          <div class="direct" style="margin-top:0">
+            <div><small>Office · Mon–Fri 8.30–5.30</small><b><a href="tel:02088554555" style="text-decoration:none">020 8855 4555</a></b></div>
+            <a class="btn" href={`/contact-us/?intent=tender&project=${encodeURIComponent(project.data.title)}`}>Discuss a package</a>
+          </div>
+        </div>
+      </section>
+    </>
+  )}
+</Base>

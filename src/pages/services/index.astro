@@ -1,0 +1,178 @@
+---
+import { getEmDashCollection, getEmDashEntry } from "emdash";
+import Base from "../../layouts/Base.astro";
+import CmsImage from "../../components/CmsImage.astro";
+
+const [pageRes, servicesRes] = await Promise.all([
+  getEmDashEntry("pages", "services"),
+  getEmDashCollection("services", { limit: 20 }),
+]);
+
+if (Astro.cache?.enabled) {
+  if (pageRes.cacheHint) Astro.cache.set(pageRes.cacheHint);
+  if (servicesRes.cacheHint) Astro.cache.set(servicesRes.cacheHint);
+}
+
+const page = pageRes.entry;
+const services = [...servicesRes.entries].sort(
+  (a: any, b: any) => (a.data?.sort_order ?? 50) - (b.data?.sort_order ?? 50)
+);
+---
+
+<Base
+  title="Services · Hugh Anthony"
+  description="Specialist painting and decorating, carpentry and joinery, window restoration and replacement, timber repairs, heritage conservation and specialist finishes across London and the South East."
+  content={page ? { collection: "pages", id: page.data.id, slug: page.id } : undefined}
+>
+  <section class="page-head services-head">
+    <div class="wrap">
+      <div class="page-head-grid">
+        <div>
+          <h1 {...(page?.edit?.hero_heading ?? {})}>
+            {page?.data.hero_heading || "Six specialist trades, one point of accountability."}
+          </h1>
+        </div>
+        <div>
+          <p class="lede" {...(page?.edit?.hero_sub ?? {})}>
+            {page?.data.hero_sub || "Specialist preparation, timber conservation, decoration and fine finishing for main contractors, estates and surveyors under one dedicated supervisor."}
+          </p>
+          <div class="ctas">
+            <a class="btn solid" href="/contact-us/">Discuss a package</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trade-icons-band" aria-label="Specialist trade iconography">
+    <div class="wrap trade-icons-grid">
+      <a class="trade-icon-card" href="/services/painting-decorating/">
+        <img src="/img/brand/icons/external-decoration.webp" width="72" height="72" alt="External Decoration" />
+        <span>External Decoration</span>
+      </a>
+      <a class="trade-icon-card" href="/services/windows/">
+        <img src="/img/brand/icons/window-restoration.webp" width="72" height="72" alt="Window Restoration & Replacement" />
+        <span>Window Restoration &amp; Replacement</span>
+      </a>
+      <a class="trade-icon-card" href="/services/painting-decorating/">
+        <img src="/img/brand/icons/interior-decoration.webp" width="72" height="72" alt="Interior Decoration" />
+        <span>Interior Decoration</span>
+      </a>
+      <a class="trade-icon-card" href="/services/timber-repairs/">
+        <img src="/img/brand/icons/timber-repairs.webp" width="72" height="72" alt="Timber Repairs" />
+        <span>Timber Repairs</span>
+      </a>
+      <a class="trade-icon-card" href="/services/specialist-finishes/">
+        <img src="/img/brand/icons/specialist-finishes.webp" width="72" height="72" alt="Specialist Finishes (Gilding)" />
+        <span>Specialist Finishes (Gilding)</span>
+      </a>
+      <a class="trade-icon-card" href="/services/specialist-finishes/">
+        <img src="/img/brand/icons/signwriting.webp" width="72" height="72" alt="Signwriting" />
+        <span>Signwriting</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="all-services">
+    <div class="wrap">
+      <div class="srv-bar">
+        <h2 id="all-services">Specialist trades</h2>
+        <div class="filter-bar" data-filter-group="services" role="group" aria-label="Filter specialist trades">
+          <button type="button" data-filter="all" aria-pressed="true">All trades</button>
+          <button type="button" data-filter="exteriors" aria-pressed="false">Exteriors &amp; façades</button>
+          <button type="button" data-filter="timber" aria-pressed="false">Timber &amp; windows</button>
+          <button type="button" data-filter="heritage" aria-pressed="false">Heritage &amp; craft</button>
+        </div>
+      </div>
+
+      <div class="srv-list">
+        {services.map((srv) => (
+          <a
+            class="srv-row"
+            href={`/services/${srv.id}/`}
+            data-filter-item="services"
+            data-cats={srv.data.filter_cats || "exteriors"}
+          >
+            <figure class="srv-row-media">
+              <CmsImage
+                image={srv.data.hero_image}
+                fallbackSrc={srv.data.fallback_image_path}
+                alt={srv.data.image_alt || srv.data.title}
+                width={1120}
+                height={840}
+              />
+            </figure>
+            <div class="srv-row-body">
+              <div>
+                <div class="srv-title-row">
+                  {srv.data.icon_path && (
+                    <img class="srv-icon" src={srv.data.icon_path} width="48" height="48" alt="" aria-hidden="true" loading="lazy" />
+                  )}
+                  <h3 {...srv.edit.title}>{srv.data.title}</h3>
+                </div>
+                <p {...srv.edit.lede}>{srv.data.lede || srv.data.short_summary}</p>
+              </div>
+              <div class="srv-row-foot">
+                <dl class="spec">
+                  {srv.data.systems && (
+                    <><dt>{srv.data.systems_label || "Scope"}</dt><dd>{srv.data.systems}</dd></>
+                  )}
+                  {srv.data.featured_work && (
+                    <><dt>Featured work</dt><dd>{srv.data.featured_work}</dd></>
+                  )}
+                </dl>
+                <div class="chip-row">
+                  {srv.data.color_name && (
+                    <div class="chip">
+                      <i style={`--c:${srv.data.color_hex || "#e7dec8"}`}></i>
+                      <span>{srv.data.color_name}<em>{srv.data.color_note || ""}</em></span>
+                    </div>
+                  )}
+                  <span class="go">View service <i aria-hidden="true">→</i></span>
+                </div>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="block green" aria-labelledby="how-h">
+    <div class="wrap split-2">
+      <div class="prose-col">
+        <h2 id="how-h">Built for occupied buildings and live programmes</h2>
+        <p>Most of our packages sit inside wider refurbishment or cyclical maintenance contracts. Running all six trades under one subcontractor removes the hand-off gaps that delay scaffolding strikes and snagging.</p>
+        <p>From our base in Orpington, Kent, our CSCS-carded teams cover central London and the South East across scaffolded elevations, MEWP access, phased occupied interiors and conservation-officer sample approvals.</p>
+        <div class="ctas">
+          <a class="btn solid" href="/Hugh-Anthony-Capability-Statement.pdf" download>Download capability statement (PDF)</a>
+        </div>
+      </div>
+      <ol class="scope-list">
+        <li><span class="idx">01</span><div><b>Survey &amp; tender pricing</b><span>Clear breakdown against your drawings, window schedule or NBS specification, with practical input on sequencing and coatings.</span></div></li>
+        <li><span class="idx">02</span><div><b>Pre-start compliance &amp; samples</b><span>Package-specific RAMS, COSHH assessments, lead-paint testing and physical finish or gilding sample boards for sign-off.</span></div></li>
+        <li><span class="idx">03</span><div><b>Integrated delivery</b><span>CSCS-carded decorators, Repair Care-trained timber repairers and specialist finishers coordinated by one dedicated supervisor.</span></div></li>
+        <li><span class="idx">04</span><div><b>Clean handover &amp; maintenance records</b><span>Documented coating systems, colour references and O&amp;M details so estates and managing agents can maintain the building cleanly.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="wrap railings-wrap" aria-hidden="true"><div class="railings on-green"></div></div>
+  <section class="band" aria-labelledby="cta-h">
+    <div class="wrap short">
+      <div>
+        <h2 id="cta-h" {...(page?.edit?.cta_heading ?? {})}>
+          {page?.data.cta_heading || "Need a price for a multi-trade package?"}
+        </h2>
+        <p {...(page?.edit?.cta_body ?? {})}>
+          {page?.data.cta_body || "Send us your specification, window schedule or outline scope and we will come back with a price and programme."}
+        </p>
+      </div>
+      <div class="direct">
+        <div><small>Office · Mon–Fri 8.30–5.30</small><b><a href="tel:02088554555">020 8855 4555</a></b></div>
+        <div><small>Email</small><b><a href="mailto:info@hughanthony.co.uk">info@hughanthony.co.uk</a></b></div>
+        <a class="btn" href="/contact-us/">Send an enquiry</a>
+      </div>
+    </div>
+  </section>
+</Base>

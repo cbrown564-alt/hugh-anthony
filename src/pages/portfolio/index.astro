@@ -1,0 +1,236 @@
+---
+import { getEmDashCollection, getEmDashEntry } from "emdash";
+import Base from "../../layouts/Base.astro";
+import CmsImage from "../../components/CmsImage.astro";
+import historicalTrackRecord from "../../data/fallbacks/track-record.json";
+
+const [pageRes, projectsRes] = await Promise.all([
+  getEmDashEntry("pages", "portfolio"),
+  getEmDashCollection("projects", { limit: 60 }),
+]);
+
+if (Astro.cache?.enabled) {
+  if (pageRes.cacheHint) Astro.cache.set(pageRes.cacheHint);
+  if (projectsRes.cacheHint) Astro.cache.set(projectsRes.cacheHint);
+}
+
+const page = pageRes.entry;
+const allProjects = [...projectsRes.entries].sort(
+  (a: any, b: any) => (a.data?.sort_order ?? 50) - (b.data?.sort_order ?? 50)
+);
+
+const caseStudies = allProjects.filter((p) => p.data.has_case_study);
+const leadCase = caseStudies[0];
+const otherCases = caseStudies.slice(1);
+const cmsSlugSet = new Set(allProjects.map((p) => p.id));
+const cmsRegister = allProjects
+  .filter((p) => !p.data.has_case_study)
+  .map((proj) => ({
+    id: proj.id,
+    title: proj.data.title,
+    location: proj.data.location || "",
+    summary: proj.data.summary || "",
+    client: proj.data.client || proj.data.sector || "Completed package",
+    completed_label: proj.data.completed_label || "",
+    filter_cats: proj.data.filter_cats || "decorating",
+    primary_service_url: proj.data.primary_service_url || "/services/",
+    primary_service_label: proj.data.primary_service_label || "View service",
+    editTitle: proj.edit.title,
+    editSummary: proj.edit.summary,
+  }));
+const extraRegister = historicalTrackRecord
+  .filter((item) => !cmsSlugSet.has(item.slug))
+  .map((item) => ({
+    id: item.slug,
+    title: item.title,
+    location: item.location,
+    summary: item.summary,
+    client: item.client || item.sector || "Completed package",
+    completed_label: item.completed_label,
+    filter_cats: item.filter_cats,
+    primary_service_url: item.primary_service_url,
+    primary_service_label: item.primary_service_label,
+    editTitle: {},
+    editSummary: {},
+  }));
+const registerProjects = [...cmsRegister, ...extraRegister];
+---
+
+<Base
+  title="Portfolio & Case Studies · Hugh Anthony"
+  description="Case studies and completed project track record for Hugh Anthony Interiors across commercial decorating, timber window refurbishment, heritage conservation and specialist finishes in London and the South East."
+  content={page ? { collection: "pages", id: page.data.id, slug: page.id } : undefined}
+>
+  <section class="page-head portfolio-head">
+    <div class="wrap">
+      <div class="page-head-grid">
+        <div>
+          <h1 {...(page?.edit?.hero_heading ?? {})}>
+            {page?.data.hero_heading || "Case studies & completed track record"}
+          </h1>
+        </div>
+        <div>
+          <p class="lede" {...(page?.edit?.hero_sub ?? {})}>
+            {page?.data.hero_sub || "Full project accounts covering brief, coating systems and finishes, followed by our filterable register of completed London and South East packages."}
+          </p>
+          <p class="head-link"><a class="more" href="/gallery/">Browse visual gallery &amp; before/afters →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {caseStudies.length > 0 && (
+    <section class="block case-section" aria-labelledby="cases-h">
+      <div class="wrap">
+        <h2 id="cases-h" class="sr-only">Full case studies</h2>
+        <div class="case-stack">
+          {leadCase && (
+            <a class="case-lead" href={`/portfolio/${leadCase.id}/`}>
+              <figure class="case-media">
+                <CmsImage
+                  image={leadCase.data.featured_image}
+                  fallbackSrc={leadCase.data.fallback_image_path}
+                  alt={leadCase.data.image_alt || leadCase.data.title}
+                  width={1440}
+                  height={1170}
+                  loading="eager"
+                />
+              </figure>
+              <div class="case-body">
+                <div>
+                  <h3 {...leadCase.edit.title}>{leadCase.data.title}</h3>
+                  <p {...leadCase.edit.summary}>{leadCase.data.summary}</p>
+                </div>
+                <div class="lead-foot">
+                  <dl class="spec">
+                    {leadCase.data.scope && (<><dt>Scope</dt><dd>{leadCase.data.scope}</dd></>)}
+                    <dt>Contractor</dt>
+                    <dd>{[leadCase.data.client, leadCase.data.location, leadCase.data.completed_label].filter(Boolean).join(" · ")}</dd>
+                  </dl>
+                  <div class="chip-row">
+                    {leadCase.data.color_name && (
+                      <div class="chip">
+                        <i style={`--c:${leadCase.data.color_hex || "#e7dec8"}`}></i>
+                        <span>{leadCase.data.color_name}<em>{leadCase.data.color_note || ""}</em></span>
+                      </div>
+                    )}
+                    <span class="go">Read case study <i aria-hidden="true">→</i></span>
+                  </div>
+                </div>
+              </div>
+            </a>
+          )}
+
+          {otherCases.length > 0 && (
+            <div class="case-pair">
+              {otherCases.map((proj) => (
+                <a class="case-card" href={`/portfolio/${proj.id}/`}>
+                  <figure class="case-media">
+                    <CmsImage
+                      image={proj.data.featured_image}
+                      fallbackSrc={proj.data.fallback_image_path}
+                      alt={proj.data.image_alt || proj.data.title}
+                    />
+                  </figure>
+                  <div class="case-body">
+                    <div>
+                      <h3 {...proj.edit.title}>{proj.data.title}</h3>
+                      <p {...proj.edit.summary}>{proj.data.summary}</p>
+                    </div>
+                    <div class="lead-foot">
+                      <dl class="spec">
+                        {proj.data.scope && (<><dt>Scope</dt><dd>{proj.data.scope}</dd></>)}
+                        <dt>Client</dt>
+                        <dd>{[proj.data.client, proj.data.location].filter(Boolean).join(" · ")}</dd>
+                      </dl>
+                      <div class="chip-row">
+                        {proj.data.color_name && (
+                          <div class="chip">
+                            <i style={`--c:${proj.data.color_hex || "#27573c"}`}></i>
+                            <span>{proj.data.color_name}<em>{proj.data.color_note || ""}</em></span>
+                          </div>
+                        )}
+                        <span class="go">Read case study <i aria-hidden="true">→</i></span>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {registerProjects.length > 0 && (
+    <section class="block methods" id="recent-projects" aria-labelledby="recent-h">
+      <div class="wrap">
+        <div class="register-head">
+          <h2 id="recent-h">Completed packages &amp; track record</h2>
+          <p>Named commercial, heritage and estate schemes across London and the South East. Filter by trade to inspect comparable package experience.</p>
+        </div>
+
+        <div class="filter-row">
+          <div class="filter-bar" data-filter-group="register" role="group" aria-label="Filter track record by trade">
+            <button type="button" data-filter="all" aria-pressed="true">All packages</button>
+            <button type="button" data-filter="decorating" aria-pressed="false">Painting &amp; decorating</button>
+            <button type="button" data-filter="windows" aria-pressed="false">Windows &amp; timber</button>
+            <button type="button" data-filter="heritage" aria-pressed="false">Heritage</button>
+            <button type="button" data-filter="finishes" aria-pressed="false">Specialist finishes</button>
+          </div>
+          <p class="filter-count" data-filter-count="register" data-count-noun="packages" aria-live="polite">
+            Showing {registerProjects.length} of {registerProjects.length} packages
+          </p>
+        </div>
+
+        <ol class="reg-list">
+          <li class="reg-head" aria-hidden="true">
+            <span>Project</span>
+            <span>Scope of works</span>
+            <span>Client &amp; programme</span>
+            <span>Service</span>
+          </li>
+          {registerProjects.map((proj) => (
+            <li
+              class="reg-item"
+              id={`proj-${proj.id}`}
+              data-filter-item="register"
+              data-cats={proj.filter_cats || "decorating"}
+            >
+              <div class="reg-title">
+                <h3 {...proj.editTitle}>{proj.title}</h3>
+                {proj.location && <span class="reg-loc">{proj.location}</span>}
+              </div>
+              <p class="reg-scope" {...proj.editSummary}>{proj.summary}</p>
+              <div class="reg-meta">
+                <b>{proj.client}</b>
+                <span>{proj.completed_label}</span>
+              </div>
+              <div class="reg-links">
+                <a href={proj.primary_service_url}>
+                  {proj.primary_service_label}
+                </a>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
+
+  <div class="wrap railings-wrap" aria-hidden="true"><div class="railings on-green"></div></div>
+  <section class="band" aria-labelledby="cta-h">
+    <div class="wrap short">
+      <div>
+        <h2 id="cta-h">Pricing a similar package?</h2>
+        <p>Send us your specification, window schedule or tender pack and we will come back promptly with a clear programme and price.</p>
+      </div>
+      <div class="direct">
+        <div><small>Office · Mon–Fri 8.30–5.30</small><b><a href="tel:02088554555">020 8855 4555</a></b></div>
+        <div><small>Email</small><b><a href="mailto:info@hughanthony.co.uk">info@hughanthony.co.uk</a></b></div>
+        <a class="btn" href="/contact-us/">Discuss a package</a>
+      </div>
+    </div>
+  </section>
+</Base>
