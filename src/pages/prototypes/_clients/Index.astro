@@ -1,0 +1,20 @@
+---
+import Mark from "./Mark.astro";
+import Quote from "./Quote.astro";
+import {clients} from "./data";
+---
+<div class="directory wrap">
+  <div>
+    <h2>Clients &amp; partners</h2>
+    <img class="detail" src="/img/stucco-columns.jpg" alt="Decorative stucco columns"/>
+  </div>
+  <div>
+    {clients.map((c,i) => i < 2 ?
+      <details name="letters" open={i===0}>
+        <summary><Mark i={i}/><span>Testimonial</span></summary>
+        <Quote i={i}/>
+      </details> :
+      <div class="row"><Mark i={i}/><span>{c.subtitle.split(' · ').pop()}</span></div>
+    )}
+  </div>
+</div>
