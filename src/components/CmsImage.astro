@@ -1,6 +1,6 @@
 ---
 import { Image } from "emdash/ui";
-import { STATIC_SIZES, staticEntry } from "../lib/static-images";
+import { STATIC_SIZES, normalizeStaticPath, staticEntry } from "../lib/static-images";
 
 export interface EmDashImageObject {
   id: string;
@@ -34,8 +34,9 @@ const {
   fetchpriority,
 } = Astro.props;
 
-const entry = staticEntry(fallbackSrc);
-const resolvedSrc = entry?.src ?? fallbackSrc;
+const normalizedFallback = normalizeStaticPath(fallbackSrc);
+const entry = staticEntry(normalizedFallback);
+const resolvedSrc = entry?.src ?? normalizedFallback;
 const resolvedSrcset = entry?.srcset;
 const resolvedSizes = resolvedSrcset ? (sizes ?? STATIC_SIZES.default) : undefined;
 const resolvedWidth = width ?? entry?.width;
