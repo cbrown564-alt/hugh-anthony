@@ -17,6 +17,15 @@
       "bucket_name": "hugh-anthony-media"
     }
   ],
+  "kv_namespaces": [
+    {
+      "binding": "SESSION",
+      "id": "063aad1b7fb847c9b90791799eb7b7dd"
+    }
+  ],
+  "images": {
+    "binding": "IMAGES"
+  },
   "triggers": {
     "crons": ["* * * * *"]
   },

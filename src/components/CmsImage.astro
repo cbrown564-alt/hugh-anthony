@@ -1,5 +1,6 @@
 ---
 import { Image } from "emdash/ui";
+import { STATIC_SIZES, staticEntry } from "../lib/static-images";
 
 export interface EmDashImageObject {
   id: string;
@@ -16,6 +17,7 @@ interface Props {
   class?: string;
   width?: number;
   height?: number;
+  sizes?: string;
   loading?: "eager" | "lazy";
   fetchpriority?: "high" | "low" | "auto";
 }
@@ -27,9 +29,17 @@ const {
   class: className,
   width,
   height,
+  sizes,
   loading = "lazy",
   fetchpriority,
 } = Astro.props;
+
+const entry = staticEntry(fallbackSrc);
+const resolvedSrc = entry?.src ?? fallbackSrc;
+const resolvedSrcset = entry?.srcset;
+const resolvedSizes = resolvedSrcset ? (sizes ?? STATIC_SIZES.default) : undefined;
+const resolvedWidth = width ?? entry?.width;
+const resolvedHeight = height ?? entry?.height;
 ---
 
 {
@@ -40,13 +50,15 @@ const {
       class={className}
       loading={loading}
     />
-  ) : fallbackSrc ? (
+  ) : resolvedSrc ? (
     <img
-      src={fallbackSrc}
+      src={resolvedSrc}
+      srcset={resolvedSrcset}
+      sizes={resolvedSizes}
       alt={alt}
       class={className}
-      width={width}
-      height={height}
+      width={resolvedWidth}
+      height={resolvedHeight}
       loading={loading}
       decoding={loading === "eager" ? "sync" : "async"}
       fetchpriority={fetchpriority}

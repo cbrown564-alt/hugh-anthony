@@ -12,6 +12,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "deploy": "astro build && wrangler deploy",
+    "images:optimize": "node scripts/optimize_static_images.mjs",
     "typecheck": "astro check",
     "types": "emdash types"
   },

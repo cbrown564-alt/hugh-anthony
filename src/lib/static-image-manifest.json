@@ -1,0 +1,338 @@
+{
+	"/img/berkshire-college.jpg": {
+		"width": 900,
+		"height": 1200,
+		"src": "/img/berkshire-college.jpg",
+		"srcset": "/img/_opt/berkshire-college-400w.webp 400w, /img/_opt/berkshire-college-640w.webp 640w, /img/berkshire-college.jpg 900w"
+	},
+	"/img/cocoa-rooms/doors-panelling-prep.webp": {
+		"width": 1200,
+		"height": 1600,
+		"src": "/img/cocoa-rooms/doors-panelling-prep.webp",
+		"srcset": "/img/_opt/cocoa-rooms/doors-panelling-prep-400w.webp 400w, /img/_opt/cocoa-rooms/doors-panelling-prep-640w.webp 640w, /img/_opt/cocoa-rooms/doors-panelling-prep-960w.webp 960w, /img/cocoa-rooms/doors-panelling-prep.webp 1200w"
+	},
+	"/img/cocoa-rooms/first-floor-progress.webp": {
+		"width": 1600,
+		"height": 1200,
+		"src": "/img/cocoa-rooms/first-floor-progress.webp",
+		"srcset": "/img/_opt/cocoa-rooms/first-floor-progress-400w.webp 400w, /img/_opt/cocoa-rooms/first-floor-progress-640w.webp 640w, /img/_opt/cocoa-rooms/first-floor-progress-960w.webp 960w, /img/_opt/cocoa-rooms/first-floor-progress-1280w.webp 1280w, /img/cocoa-rooms/first-floor-progress.webp 1600w"
+	},
+	"/img/cocoa-rooms/flooring-detail.webp": {
+		"width": 1600,
+		"height": 1200,
+		"src": "/img/cocoa-rooms/flooring-detail.webp",
+		"srcset": "/img/_opt/cocoa-rooms/flooring-detail-400w.webp 400w, /img/_opt/cocoa-rooms/flooring-detail-640w.webp 640w, /img/_opt/cocoa-rooms/flooring-detail-960w.webp 960w, /img/_opt/cocoa-rooms/flooring-detail-1280w.webp 1280w, /img/cocoa-rooms/flooring-detail.webp 1600w"
+	},
+	"/img/cocoa-rooms/flooring-existing.webp": {
+		"width": 1600,
+		"height": 1200,
+		"src": "/img/cocoa-rooms/flooring-existing.webp",
+		"srcset": "/img/_opt/cocoa-rooms/flooring-existing-400w.webp 400w, /img/_opt/cocoa-rooms/flooring-existing-640w.webp 640w, /img/_opt/cocoa-rooms/flooring-existing-960w.webp 960w, /img/_opt/cocoa-rooms/flooring-existing-1280w.webp 1280w, /img/cocoa-rooms/flooring-existing.webp 1600w"
+	},
+	"/img/cocoa-rooms/flooring-oiled.webp": {
+		"width": 1600,
+		"height": 1200,
+		"src": "/img/cocoa-rooms/flooring-oiled.webp",
+		"srcset": "/img/_opt/cocoa-rooms/flooring-oiled-400w.webp 400w, /img/_opt/cocoa-rooms/flooring-oiled-640w.webp 640w, /img/_opt/cocoa-rooms/flooring-oiled-960w.webp 960w, /img/_opt/cocoa-rooms/flooring-oiled-1280w.webp 1280w, /img/cocoa-rooms/flooring-oiled.webp 1600w"
+	},
+	"/img/cocoa-rooms/flooring-prep.webp": {
+		"width": 1200,
+		"height": 1600,
+		"src": "/img/cocoa-rooms/flooring-prep.webp",
+		"srcset": "/img/_opt/cocoa-rooms/flooring-prep-400w.webp 400w, /img/_opt/cocoa-rooms/flooring-prep-640w.webp 640w, /img/_opt/cocoa-rooms/flooring-prep-960w.webp 960w, /img/cocoa-rooms/flooring-prep.webp 1200w"
+	},
+	"/img/cocoa-rooms/furnished-interior.webp": {
+		"width": 1920,
+		"height": 1440,
+		"src": "/img/_opt/cocoa-rooms/furnished-interior-1600w.webp",
+		"srcset": "/img/_opt/cocoa-rooms/furnished-interior-400w.webp 400w, /img/_opt/cocoa-rooms/furnished-interior-640w.webp 640w, /img/_opt/cocoa-rooms/furnished-interior-960w.webp 960w, /img/_opt/cocoa-rooms/furnished-interior-1280w.webp 1280w, /img/_opt/cocoa-rooms/furnished-interior-1600w.webp 1600w"
+	},
+	"/img/cocoa-rooms/tally-office-decorated.webp": {
+		"width": 1200,
+		"height": 1600,
+		"src": "/img/cocoa-rooms/tally-office-decorated.webp",
+		"srcset": "/img/_opt/cocoa-rooms/tally-office-decorated-400w.webp 400w, /img/_opt/cocoa-rooms/tally-office-decorated-640w.webp 640w, /img/_opt/cocoa-rooms/tally-office-decorated-960w.webp 960w, /img/cocoa-rooms/tally-office-decorated.webp 1200w"
+	},
+	"/img/cocoa-rooms/tally-office-progress.webp": {
+		"width": 1200,
+		"height": 1600,
+		"src": "/img/cocoa-rooms/tally-office-progress.webp",
+		"srcset": "/img/_opt/cocoa-rooms/tally-office-progress-400w.webp 400w, /img/_opt/cocoa-rooms/tally-office-progress-640w.webp 640w, /img/_opt/cocoa-rooms/tally-office-progress-960w.webp 960w, /img/cocoa-rooms/tally-office-progress.webp 1200w"
+	},
+	"/img/cocoa-rooms/tile-damage.png": {
+		"width": 366,
+		"height": 487,
+		"src": "/img/cocoa-rooms/tile-damage.png",
+		"srcset": "/img/cocoa-rooms/tile-damage.png 366w"
+	},
+	"/img/cocoa-rooms/tile-reinstatement.png": {
+		"width": 366,
+		"height": 487,
+		"src": "/img/cocoa-rooms/tile-reinstatement.png",
+		"srcset": "/img/cocoa-rooms/tile-reinstatement.png 366w"
+	},
+	"/img/cocoa-rooms/tile-repaired.webp": {
+		"width": 1200,
+		"height": 1600,
+		"src": "/img/cocoa-rooms/tile-repaired.webp",
+		"srcset": "/img/_opt/cocoa-rooms/tile-repaired-400w.webp 400w, /img/_opt/cocoa-rooms/tile-repaired-640w.webp 640w, /img/_opt/cocoa-rooms/tile-repaired-960w.webp 960w, /img/cocoa-rooms/tile-repaired.webp 1200w"
+	},
+	"/img/gilded-lion.jpg": {
+		"width": 688,
+		"height": 1200,
+		"src": "/img/gilded-lion.jpg",
+		"srcset": "/img/_opt/gilded-lion-400w.webp 400w, /img/_opt/gilded-lion-640w.webp 640w, /img/gilded-lion.jpg 688w"
+	},
+	"/img/grosvenor-place.jpg": {
+		"width": 1120,
+		"height": 1017,
+		"src": "/img/grosvenor-place.jpg",
+		"srcset": "/img/_opt/grosvenor-place-400w.webp 400w, /img/_opt/grosvenor-place-640w.webp 640w, /img/_opt/grosvenor-place-960w.webp 960w, /img/grosvenor-place.jpg 1120w"
+	},
+	"/img/haymarket/capital-before.jpg": {
+		"width": 1125,
+		"height": 1500,
+		"src": "/img/haymarket/capital-before.jpg",
+		"srcset": "/img/_opt/haymarket/capital-before-400w.webp 400w, /img/_opt/haymarket/capital-before-640w.webp 640w, /img/_opt/haymarket/capital-before-960w.webp 960w, /img/haymarket/capital-before.jpg 1125w"
+	},
+	"/img/haymarket/capital-gilded-detail.webp": {
+		"width": 1200,
+		"height": 1600,
+		"src": "/img/haymarket/capital-gilded-detail.webp",
+		"srcset": "/img/_opt/haymarket/capital-gilded-detail-400w.webp 400w, /img/_opt/haymarket/capital-gilded-detail-640w.webp 640w, /img/_opt/haymarket/capital-gilded-detail-960w.webp 960w, /img/haymarket/capital-gilded-detail.webp 1200w"
+	},
+	"/img/haymarket/capital-gilding-team.jpg": {
+		"width": 800,
+		"height": 1066,
+		"src": "/img/haymarket/capital-gilding-team.jpg",
+		"srcset": "/img/_opt/haymarket/capital-gilding-team-400w.webp 400w, /img/_opt/haymarket/capital-gilding-team-640w.webp 640w, /img/haymarket/capital-gilding-team.jpg 800w"
+	},
+	"/img/haymarket/capital-prepared.jpg": {
+		"width": 1125,
+		"height": 1500,
+		"src": "/img/haymarket/capital-prepared.jpg",
+		"srcset": "/img/_opt/haymarket/capital-prepared-400w.webp 400w, /img/_opt/haymarket/capital-prepared-640w.webp 640w, /img/_opt/haymarket/capital-prepared-960w.webp 960w, /img/haymarket/capital-prepared.jpg 1125w"
+	},
+	"/img/haymarket/coat-of-arms-before.webp": {
+		"width": 1600,
+		"height": 1200,
+		"src": "/img/haymarket/coat-of-arms-before.webp",
+		"srcset": "/img/_opt/haymarket/coat-of-arms-before-400w.webp 400w, /img/_opt/haymarket/coat-of-arms-before-640w.webp 640w, /img/_opt/haymarket/coat-of-arms-before-960w.webp 960w, /img/_opt/haymarket/coat-of-arms-before-1280w.webp 1280w, /img/haymarket/coat-of-arms-before.webp 1600w"
+	},
+	"/img/haymarket/coat-of-arms-finished.webp": {
+		"width": 1600,
+		"height": 1200,
+		"src": "/img/haymarket/coat-of-arms-finished.webp",
+		"srcset": "/img/_opt/haymarket/coat-of-arms-finished-400w.webp 400w, /img/_opt/haymarket/coat-of-arms-finished-640w.webp 640w, /img/_opt/haymarket/coat-of-arms-finished-960w.webp 960w, /img/_opt/haymarket/coat-of-arms-finished-1280w.webp 1280w, /img/haymarket/coat-of-arms-finished.webp 1600w"
+	},
+	"/img/haymarket/coat-of-arms-gilding.webp": {
+		"width": 1200,
+		"height": 1600,
+		"src": "/img/haymarket/coat-of-arms-gilding.webp",
+		"srcset": "/img/_opt/haymarket/coat-of-arms-gilding-400w.webp 400w, /img/_opt/haymarket/coat-of-arms-gilding-640w.webp 640w, /img/_opt/haymarket/coat-of-arms-gilding-960w.webp 960w, /img/haymarket/coat-of-arms-gilding.webp 1200w"
+	},
+	"/img/haymarket/coat-of-arms-prepared.webp": {
+		"width": 1200,
+		"height": 1600,
+		"src": "/img/haymarket/coat-of-arms-prepared.webp",
+		"srcset": "/img/_opt/haymarket/coat-of-arms-prepared-400w.webp 400w, /img/_opt/haymarket/coat-of-arms-prepared-640w.webp 640w, /img/_opt/haymarket/coat-of-arms-prepared-960w.webp 960w, /img/haymarket/coat-of-arms-prepared.webp 1200w"
+	},
+	"/img/haymarket/front-after.jpg": {
+		"width": 631,
+		"height": 721,
+		"src": "/img/haymarket/front-after.jpg",
+		"srcset": "/img/_opt/haymarket/front-after-400w.webp 400w, /img/haymarket/front-after.jpg 631w"
+	},
+	"/img/haymarket/front-before.jpg": {
+		"width": 610,
+		"height": 641,
+		"src": "/img/haymarket/front-before.jpg",
+		"srcset": "/img/_opt/haymarket/front-before-400w.webp 400w, /img/haymarket/front-before.jpg 610w"
+	},
+	"/img/haymarket/haymarket-elevation.jpg": {
+		"width": 1448,
+		"height": 1086,
+		"src": "/img/haymarket/haymarket-elevation.jpg",
+		"srcset": "/img/_opt/haymarket/haymarket-elevation-400w.webp 400w, /img/_opt/haymarket/haymarket-elevation-640w.webp 640w, /img/_opt/haymarket/haymarket-elevation-960w.webp 960w, /img/_opt/haymarket/haymarket-elevation-1280w.webp 1280w, /img/haymarket/haymarket-elevation.jpg 1448w"
+	},
+	"/img/haymarket/haymarket-illuminated.jpg": {
+		"width": 1440,
+		"height": 1170,
+		"src": "/img/haymarket/haymarket-illuminated.jpg",
+		"srcset": "/img/_opt/haymarket/haymarket-illuminated-400w.webp 400w, /img/_opt/haymarket/haymarket-illuminated-640w.webp 640w, /img/_opt/haymarket/haymarket-illuminated-960w.webp 960w, /img/_opt/haymarket/haymarket-illuminated-1280w.webp 1280w, /img/haymarket/haymarket-illuminated.jpg 1440w"
+	},
+	"/img/haymarket/suffolk-street-elevation.jpg": {
+		"width": 724,
+		"height": 856,
+		"src": "/img/haymarket/suffolk-street-elevation.jpg",
+		"srcset": "/img/_opt/haymarket/suffolk-street-elevation-400w.webp 400w, /img/_opt/haymarket/suffolk-street-elevation-640w.webp 640w, /img/haymarket/suffolk-street-elevation.jpg 724w"
+	},
+	"/img/haymarket/window-after.jpg": {
+		"width": 602,
+		"height": 655,
+		"src": "/img/haymarket/window-after.jpg",
+		"srcset": "/img/_opt/haymarket/window-after-400w.webp 400w, /img/haymarket/window-after.jpg 602w"
+	},
+	"/img/haymarket/window-before.jpg": {
+		"width": 627,
+		"height": 830,
+		"src": "/img/haymarket/window-before.jpg",
+		"srcset": "/img/_opt/haymarket/window-before-400w.webp 400w, /img/haymarket/window-before.jpg 627w"
+	},
+	"/img/holborn-bars.jpg": {
+		"width": 1200,
+		"height": 907,
+		"src": "/img/holborn-bars.jpg",
+		"srcset": "/img/_opt/holborn-bars-400w.webp 400w, /img/_opt/holborn-bars-640w.webp 640w, /img/_opt/holborn-bars-960w.webp 960w, /img/holborn-bars.jpg 1200w"
+	},
+	"/img/logos/citb.svg": {
+		"width": 180,
+		"height": 76,
+		"src": "/img/logos/citb.svg"
+	},
+	"/img/logos/cscs.svg": {
+		"width": 220,
+		"height": 90,
+		"src": "/img/logos/cscs.svg"
+	},
+	"/img/logos/dulux-360.png": {
+		"width": 320,
+		"height": 127,
+		"src": "/img/_opt/logos/dulux-360.webp"
+	},
+	"/img/logos/repair-care.png": {
+		"width": 320,
+		"height": 128,
+		"src": "/img/_opt/logos/repair-care.webp"
+	},
+	"/img/logos/safecontractor.png": {
+		"width": 149,
+		"height": 160,
+		"src": "/img/_opt/logos/safecontractor.webp"
+	},
+	"/img/logos/smas.png": {
+		"width": 128,
+		"height": 160,
+		"src": "/img/_opt/logos/smas.webp"
+	},
+	"/img/news/gilding-lesson.jpg": {
+		"width": 800,
+		"height": 1066,
+		"src": "/img/news/gilding-lesson.jpg",
+		"srcset": "/img/_opt/news/gilding-lesson-400w.webp 400w, /img/_opt/news/gilding-lesson-640w.webp 640w, /img/news/gilding-lesson.jpg 800w"
+	},
+	"/img/news/team-engagement-day.webp": {
+		"width": 800,
+		"height": 472,
+		"src": "/img/news/team-engagement-day.webp",
+		"srcset": "/img/_opt/news/team-engagement-day-400w.webp 400w, /img/_opt/news/team-engagement-day-640w.webp 640w, /img/news/team-engagement-day.webp 800w"
+	},
+	"/img/portuguese-embassy.jpg": {
+		"width": 640,
+		"height": 480,
+		"src": "/img/portuguese-embassy.jpg",
+		"srcset": "/img/_opt/portuguese-embassy-400w.webp 400w, /img/portuguese-embassy.jpg 640w"
+	},
+	"/img/sash-window.jpg": {
+		"width": 1200,
+		"height": 762,
+		"src": "/img/sash-window.jpg",
+		"srcset": "/img/_opt/sash-window-400w.webp 400w, /img/_opt/sash-window-640w.webp 640w, /img/_opt/sash-window-960w.webp 960w, /img/sash-window.jpg 1200w"
+	},
+	"/img/signwriting-albany.jpg": {
+		"width": 900,
+		"height": 1200,
+		"src": "/img/signwriting-albany.jpg",
+		"srcset": "/img/_opt/signwriting-albany-400w.webp 400w, /img/_opt/signwriting-albany-640w.webp 640w, /img/signwriting-albany.jpg 900w"
+	},
+	"/img/signwriting-transform.jpg": {
+		"width": 900,
+		"height": 1200,
+		"src": "/img/signwriting-transform.jpg",
+		"srcset": "/img/_opt/signwriting-transform-400w.webp 400w, /img/_opt/signwriting-transform-640w.webp 640w, /img/signwriting-transform.jpg 900w"
+	},
+	"/img/st-bartholomews/great-hall.jpg": {
+		"width": 480,
+		"height": 663,
+		"src": "/img/st-bartholomews/great-hall.jpg",
+		"srcset": "/img/_opt/st-bartholomews/great-hall-400w.webp 400w, /img/st-bartholomews/great-hall.jpg 480w"
+	},
+	"/img/st-bartholomews/ironmongery.jpg": {
+		"width": 480,
+		"height": 355,
+		"src": "/img/st-bartholomews/ironmongery.jpg",
+		"srcset": "/img/_opt/st-bartholomews/ironmongery-400w.webp 400w, /img/st-bartholomews/ironmongery.jpg 480w"
+	},
+	"/img/st-bartholomews/north-wing.jpg": {
+		"width": 480,
+		"height": 334,
+		"src": "/img/st-bartholomews/north-wing.jpg",
+		"srcset": "/img/_opt/st-bartholomews/north-wing-400w.webp 400w, /img/st-bartholomews/north-wing.jpg 480w"
+	},
+	"/img/st-bartholomews/sash.jpg": {
+		"width": 480,
+		"height": 651,
+		"src": "/img/st-bartholomews/sash.jpg",
+		"srcset": "/img/_opt/st-bartholomews/sash-400w.webp 400w, /img/st-bartholomews/sash.jpg 480w"
+	},
+	"/img/st-bartholomews/timber-decay.jpg": {
+		"width": 800,
+		"height": 1066,
+		"src": "/img/st-bartholomews/timber-decay.jpg",
+		"srcset": "/img/_opt/st-bartholomews/timber-decay-400w.webp 400w, /img/_opt/st-bartholomews/timber-decay-640w.webp 640w, /img/st-bartholomews/timber-decay.jpg 800w"
+	},
+	"/img/st-bartholomews/workshop.jpg": {
+		"width": 480,
+		"height": 363,
+		"src": "/img/st-bartholomews/workshop.jpg",
+		"srcset": "/img/_opt/st-bartholomews/workshop-400w.webp 400w, /img/st-bartholomews/workshop.jpg 480w"
+	},
+	"/img/stornoway-door.jpg": {
+		"width": 1200,
+		"height": 900,
+		"src": "/img/stornoway-door.jpg",
+		"srcset": "/img/_opt/stornoway-door-400w.webp 400w, /img/_opt/stornoway-door-640w.webp 640w, /img/_opt/stornoway-door-960w.webp 960w, /img/stornoway-door.jpg 1200w"
+	},
+	"/img/stornoway-house.jpg": {
+		"width": 1191,
+		"height": 1200,
+		"src": "/img/stornoway-house.jpg",
+		"srcset": "/img/_opt/stornoway-house-400w.webp 400w, /img/_opt/stornoway-house-640w.webp 640w, /img/_opt/stornoway-house-960w.webp 960w, /img/stornoway-house.jpg 1191w"
+	},
+	"/img/stornoway-pediment.jpg": {
+		"width": 1200,
+		"height": 900,
+		"src": "/img/stornoway-pediment.jpg",
+		"srcset": "/img/_opt/stornoway-pediment-400w.webp 400w, /img/_opt/stornoway-pediment-640w.webp 640w, /img/_opt/stornoway-pediment-960w.webp 960w, /img/stornoway-pediment.jpg 1200w"
+	},
+	"/img/stornoway-terrace.jpg": {
+		"width": 900,
+		"height": 1200,
+		"src": "/img/stornoway-terrace.jpg",
+		"srcset": "/img/_opt/stornoway-terrace-400w.webp 400w, /img/_opt/stornoway-terrace-640w.webp 640w, /img/stornoway-terrace.jpg 900w"
+	},
+	"/img/stucco-columns.jpg": {
+		"width": 1200,
+		"height": 900,
+		"src": "/img/stucco-columns.jpg",
+		"srcset": "/img/_opt/stucco-columns-400w.webp 400w, /img/_opt/stucco-columns-640w.webp 640w, /img/_opt/stucco-columns-960w.webp 960w, /img/stucco-columns.jpg 1200w"
+	},
+	"/img/the-albany.jpg": {
+		"width": 1200,
+		"height": 758,
+		"src": "/img/the-albany.jpg",
+		"srcset": "/img/_opt/the-albany-400w.webp 400w, /img/_opt/the-albany-640w.webp 640w, /img/_opt/the-albany-960w.webp 960w, /img/the-albany.jpg 1200w"
+	},
+	"/img/trinity-wharf.jpg": {
+		"width": 1200,
+		"height": 900,
+		"src": "/img/trinity-wharf.jpg",
+		"srcset": "/img/_opt/trinity-wharf-400w.webp 400w, /img/_opt/trinity-wharf-640w.webp 640w, /img/_opt/trinity-wharf-960w.webp 960w, /img/trinity-wharf.jpg 1200w"
+	},
+	"/img/vestry-hall.jpg": {
+		"width": 1200,
+		"height": 638,
+		"src": "/img/vestry-hall.jpg",
+		"srcset": "/img/_opt/vestry-hall-400w.webp 400w, /img/_opt/vestry-hall-640w.webp 640w, /img/_opt/vestry-hall-960w.webp 960w, /img/vestry-hall.jpg 1200w"
+	}
+}
