@@ -42,7 +42,7 @@ const hasCmsStory = Array.isArray(page?.data.content) && page.data.content.lengt
         </div>
         <h2 id="story-h">Over twenty-five years of repeat work with leading contractors</h2>
         {hasCmsStory ? (
-          <div {...(page?.edit?.content ?? {})}>
+          <div class="prose-col" {...(page?.edit?.content ?? {})}>
             <PortableText value={page!.data.content} />
           </div>
         ) : (

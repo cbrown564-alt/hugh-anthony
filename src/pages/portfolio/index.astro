@@ -104,8 +104,9 @@ const registerProjects = [...cmsRegister, ...extraRegister];
                 <div class="lead-foot">
                   <dl class="spec">
                     {leadCase.data.scope && (<><dt>Scope</dt><dd>{leadCase.data.scope}</dd></>)}
-                    <dt>Contractor</dt>
-                    <dd>{[leadCase.data.client, leadCase.data.location, leadCase.data.completed_label].filter(Boolean).join(" · ")}</dd>
+                    {leadCase.data.client && (<><dt>Client</dt><dd>{leadCase.data.client}</dd></>)}
+                    {leadCase.data.location && (<><dt>Location</dt><dd>{leadCase.data.location}</dd></>)}
+                    {leadCase.data.completed_label && (<><dt>Completion</dt><dd>{leadCase.data.completed_label}</dd></>)}
                   </dl>
                   <div class="chip-row">
                     {leadCase.data.color_name && (
@@ -140,8 +141,8 @@ const registerProjects = [...cmsRegister, ...extraRegister];
                     <div class="lead-foot">
                       <dl class="spec">
                         {proj.data.scope && (<><dt>Scope</dt><dd>{proj.data.scope}</dd></>)}
-                        <dt>Client</dt>
-                        <dd>{[proj.data.client, proj.data.location].filter(Boolean).join(" · ")}</dd>
+                        {proj.data.client && (<><dt>Client</dt><dd>{proj.data.client}</dd></>)}
+                        {proj.data.location && (<><dt>Location</dt><dd>{proj.data.location}</dd></>)}
                       </dl>
                       <div class="chip-row">
                         {proj.data.color_name && (

@@ -164,6 +164,66 @@
           "searchable": true
         },
         {
+          "slug": "cover_caption",
+          "label": "Cover caption",
+          "type": "string"
+        },
+        {
+          "slug": "period",
+          "label": "Project period",
+          "type": "string"
+        },
+        {
+          "slug": "finishes",
+          "label": "Additional finishes",
+          "type": "repeater",
+          "validation": {
+            "maxItems": 24,
+            "subFields": [
+              {
+                "slug": "name",
+                "label": "Finish",
+                "type": "string"
+              },
+              {
+                "slug": "hex",
+                "label": "Swatch hex",
+                "type": "string"
+              },
+              {
+                "slug": "note",
+                "label": "Product or detail",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "schedule",
+          "label": "Schedule of works",
+          "type": "repeater",
+          "validation": {
+            "maxItems": 24,
+            "subFields": [
+              {
+                "slug": "element",
+                "label": "Element",
+                "type": "string"
+              },
+              {
+                "slug": "work",
+                "label": "Work carried out",
+                "type": "text"
+              },
+              {
+                "slug": "system",
+                "label": "System or product",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        {
           "slug": "gallery",
           "label": "Project Photos",
           "type": "repeater",
@@ -172,13 +232,27 @@
             "subFields": [
               {
                 "slug": "image",
-                "label": "Photo",
-                "type": "image",
-                "required": true
+                "label": "Photo (overrides bundled image)",
+                "type": "image"
+              },
+              {
+                "slug": "path",
+                "label": "Bundled image path",
+                "type": "string"
+              },
+              {
+                "slug": "alt",
+                "label": "Image description",
+                "type": "string"
               },
               {
                 "slug": "caption",
                 "label": "Caption",
+                "type": "string"
+              },
+              {
+                "slug": "group",
+                "label": "Group heading",
                 "type": "string"
               }
             ]
@@ -1170,7 +1244,7 @@
           "fallback_image_path": "/img/haymarket/haymarket-illuminated.webp",
           "image_alt": "Theatre Royal Haymarket illuminated at dusk with Regents Park Cream façade and 23.5ct gilded capitals",
           "summary": "Complete external façade restoration and Dulux Trade Weathershield decoration across the Haymarket and Suffolk Street elevations, paired with Repair Care timber window refurbishment and 23.5ct gold leaf exterior oil gilding.",
-          "location": "18 Suffolk Street, SW1Y",
+          "location": "18 Suffolk Street, London SW1Y 4HT",
           "client": "Coniston",
           "sector": "Listed theatre",
           "scope": "Façade decoration · Repair Care windows · 23.5ct gilding",
@@ -1185,7 +1259,234 @@
           "filter_cats": "decorating windows heritage finishes",
           "primary_service_url": "/services/specialist-finishes/",
           "primary_service_label": "Specialist finishes",
-          "sort_order": 1
+          "sort_order": 1,
+          "cover_caption": "Completed Haymarket façade at dusk, following external redecoration and specialist gilding.",
+          "period": "May – September 2026",
+          "finishes": [
+            {
+              "name": "Traditional black",
+              "hex": "#1f2321",
+              "note": "Detailing & ironwork"
+            },
+            {
+              "name": "23.5ct gold leaf",
+              "hex": "#c8a23c",
+              "note": "Traditional oil gilding"
+            }
+          ],
+          "schedule": [
+            {
+              "element": "Façades & masonry",
+              "work": "Masonry and stucco repairs and full external redecoration across the front Haymarket and rear Suffolk Street elevations, metalwork, rainwater goods and high-level features.",
+              "system": "Dulux Trade Weathershield · Regents Park Cream & traditional black"
+            },
+            {
+              "element": "Windows & doors",
+              "work": "Timber repairs retaining original fabric wherever possible, replacement cills, replacement glazing, renewal of glazing putty and full redecoration.",
+              "system": "Repair Care resin systems"
+            },
+            {
+              "element": "Specialist gilding",
+              "work": "Surface preparation and oil gilding to ornate column and pilaster capitals, Theatre Royal Haymarket lettering, four decorative crests and the Royal Coat of Arms.",
+              "system": "23.5ct gold leaf · traditional oil gilding"
+            }
+          ],
+          "content": [
+            {
+              "_type": "block",
+              "_key": "para0",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span0",
+                  "text": "Working on behalf of Coniston, Hugh Anthony Interiors undertook an extensive programme of external restoration and redecoration works at the prestigious Theatre Royal Haymarket between May and September 2026.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "para1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span1",
+                  "text": "Our works encompassed both the front Haymarket and rear Suffolk Street elevations, including masonry and stucco repairs, external decoration, timber window and door refurbishment, metalwork, rainwater goods and high-level architectural features.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "para2",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span2",
+                  "text": "The window refurbishment works included specialist timber repairs using Repair Care resin systems, replacement glazing, renewal of glazing putty, replacement cills and full redecoration, retaining existing timber wherever possible.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "para3",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span3",
+                  "text": "The façade was finished using Dulux Trade Weathershield coating systems in Regents Park Cream, complemented by traditional black detailing.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "para4",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span4",
+                  "text": "A particularly significant feature of the project was the specialist gilding of the ornate column and pilaster capitals, Theatre Royal Haymarket lettering, four decorative crests and the prominent Royal Coat of Arms.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "para5",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span5",
+                  "text": "Using traditional oil gilding techniques and 23.5 carat gold leaf, our specialist team carefully prepared and gilded the intricate architectural detailing, restoring the richness and splendour of these historic features.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "para6",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span6",
+                  "text": "We are proud to have contributed to the restoration of this iconic London theatre, demonstrating our expertise in combining traditional craftsmanship with modern repair and protective coating systems to preserve Britain’s architectural heritage.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "para7",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "source",
+                  "href": "https://www.linkedin.com/posts/chris-azzopardi-82ba7139a_hughanthonyinteriors-coniston-theatreroyalhaymarket-activity-7528486005406863361-QycG"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span7",
+                  "text": "View practical completion post on LinkedIn",
+                  "marks": [
+                    "source"
+                  ]
+                }
+              ]
+            }
+          ],
+          "gallery": [
+            {
+              "path": "/img/haymarket/coat-of-arms-before.webp",
+              "alt": "The Royal Coat of Arms with its dark, worn finish before treatment",
+              "caption": "1 · Before work",
+              "group": "Royal Coat of Arms · four stages"
+            },
+            {
+              "path": "/img/haymarket/coat-of-arms-prepared.webp",
+              "alt": "The pale prepared surface of the Royal Coat of Arms behind a scaffold pole",
+              "caption": "2 · Surface prepared",
+              "group": "Royal Coat of Arms · four stages"
+            },
+            {
+              "path": "/img/haymarket/coat-of-arms-gilding.webp",
+              "alt": "The Royal Coat of Arms taking on a gold finish during the gilding process",
+              "caption": "3 · Gilding in progress",
+              "group": "Royal Coat of Arms · four stages"
+            },
+            {
+              "path": "/img/haymarket/coat-of-arms-finished.webp",
+              "alt": "The completed Royal Coat of Arms with reflective 23.5ct gold detailing on the lion, unicorn and crown",
+              "caption": "4 · After 23.5ct gilding",
+              "group": "Royal Coat of Arms · four stages"
+            },
+            {
+              "path": "/img/haymarket/capital-gilding-team.webp",
+              "alt": "Two Hugh Anthony specialists gilding an ornate column capital from the scaffold",
+              "caption": "Specialists gilding an ornate column capital",
+              "group": "Column capitals"
+            },
+            {
+              "path": "/img/haymarket/capital-gilded-detail.webp",
+              "alt": "Close view of a finished gilded capital with ornate scrolls and carved leaves",
+              "caption": "Finished gilded capital detail",
+              "group": "Column capitals"
+            },
+            {
+              "path": "/img/haymarket/front-before.webp",
+              "alt": "Front of the theatre with darkened capitals and lettering before redecoration",
+              "caption": "Haymarket façade before work",
+              "group": "Haymarket façade · before and after"
+            },
+            {
+              "path": "/img/haymarket/front-after.webp",
+              "alt": "Front of the theatre after redecoration in Regents Park Cream with gilded capitals and lettering",
+              "caption": "Haymarket façade after work",
+              "group": "Haymarket façade · before and after"
+            },
+            {
+              "path": "/img/haymarket/window-before.webp",
+              "alt": "Timber window showing worn paint and deteriorated glazing putty",
+              "caption": "Window before Repair Care refurbishment",
+              "group": "Timber window refurbishment"
+            },
+            {
+              "path": "/img/haymarket/window-after.webp",
+              "alt": "Refurbished timber window with clean white glazing bars, renewed putty and cill",
+              "caption": "Window after refurbishment and redecoration",
+              "group": "Timber window refurbishment"
+            },
+            {
+              "path": "/img/haymarket/haymarket-elevation.webp",
+              "alt": "Street-level daylight view of the completed front elevation with cream masonry and gold capitals",
+              "caption": "Completed Haymarket elevation in daylight",
+              "group": "Completed elevations"
+            },
+            {
+              "path": "/img/haymarket/suffolk-street-elevation.webp",
+              "alt": "Rear Suffolk Street elevation after redecoration, with rows of white sash windows",
+              "caption": "Redecorated rear Suffolk Street elevation",
+              "group": "Completed elevations"
+            }
+          ]
         },
         "taxonomies": {
           "trade": [
@@ -1206,12 +1507,11 @@
           "fallback_image_path": "/img/cocoa-rooms/furnished-interior.webp",
           "image_alt": "The restored Cocoa Rooms at London Museum, Smithfield, with oiled oak floors and Victorian green and cream glazed tiles",
           "summary": "Historic interior decoration to wall panelling and the Tally Office, Osmo Polyx High Solid R11 satin timber finishes to oak floors and stairs, and specialist Victorian glazed-tile restoration at Smithfield.",
-          "location": "Smithfield, EC1A",
+          "location": "Smithfield, London EC1A 9LB",
           "client": "PAYE",
           "sector": "Museums & heritage",
           "scope": "Historic interiors · Osmo R11 oak floors · glazed tile repair",
           "coating_system": "Osmo Polyx High Solid R11 Satin · Historic interior coatings · Specialist tile repair",
-          "completed_label": "London Museum · Smithfield",
           "color_hex": "#27573c",
           "color_name": "Glazed tile green",
           "color_note": "Sampled from historic tilework",
@@ -1221,7 +1521,213 @@
           "filter_cats": "decorating heritage finishes",
           "primary_service_url": "/services/heritage-conservation/",
           "primary_service_label": "Heritage conservation",
-          "sort_order": 2
+          "sort_order": 2,
+          "cover_caption": "Furnished interior of The Cocoa Rooms following specialist timber finishes, interior decoration and glazed-tile restoration.",
+          "finishes": [
+            {
+              "name": "Tally Office cream",
+              "hex": "#e7dfbf",
+              "note": "Sampled from photo"
+            },
+            {
+              "name": "Oiled oak floor",
+              "hex": "#6e4b30",
+              "note": "Osmo Polyx High Solid · R11 satin"
+            }
+          ],
+          "schedule": [
+            {
+              "element": "Historic interiors",
+              "work": "Preparation and decoration of architectural timber mouldings, staircase enclosures, timber panelling, doors and the historic Tally Office.",
+              "system": "Heritage interior finishes"
+            },
+            {
+              "element": "Timber floors & stairs",
+              "work": "Local floor preparation and specialist finishes to new oak flooring, existing timber floors and staircases, including treads and risers across the first floor.",
+              "system": "Osmo oil · Osmo Polyx High Solid clear satin (R11 slip-resistant)"
+            },
+            {
+              "element": "Glazed tile restoration",
+              "work": "Intricate repairs to original decorative glazed tiles, reinstating damaged raised patterns and colour matching existing finishes.",
+              "system": "Specialist fine-art glazed tile repair"
+            }
+          ],
+          "content": [
+            {
+              "_type": "block",
+              "_key": "para0",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span0",
+                  "text": "Working on behalf of PAYE, Hugh Anthony Interiors contributed to the restoration of the historic Cocoa Rooms as part of the widely publicised redevelopment of London Museum at Smithfield.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "para1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span1",
+                  "text": "Our works included the preparation and decoration of architectural timber mouldings, staircase enclosures, timber panelling, doors and the historic Tally Office.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "para2",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span2",
+                  "text": "Across the first floor, specialist timber finishes were applied to new oak flooring, existing timber floors and staircases, including treads and risers. The timber was treated with Osmo oil and finished with Osmo Polyx High Solid in clear satin, providing an R11 slip-resistant finish whilst enhancing the natural grain and character of the timber.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "para3",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span3",
+                  "text": "Our specialist team also undertook intricate repairs to the original decorative glazed tiles, carefully reinstating damaged raised patterns and colour matching the existing finishes whilst preserving the character and detail of the original craftsmanship.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "para4",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span4",
+                  "text": "The specialist tile repairs were showcased by PAYE, highlighting the importance of traditional skills and specialist expertise in preserving our built heritage.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "para5",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span5",
+                  "text": "We are proud to have contributed to this prestigious restoration project, demonstrating our commitment to quality, attention to detail and traditional craftsmanship.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "para6",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "source",
+                  "href": "https://www.linkedin.com/posts/steven-pickett-42877924b_specialist-glazed-tile-repairs-activity-7527143479605370881-RIJn"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span6",
+                  "text": "View glazed-tile repair post on LinkedIn",
+                  "marks": [
+                    "source"
+                  ]
+                }
+              ]
+            }
+          ],
+          "gallery": [
+            {
+              "path": "/img/cocoa-rooms/doors-panelling-prep.webp",
+              "alt": "Preparation of timber doors and historic panelling inside The Cocoa Rooms",
+              "caption": "Preparation of timber doors and panelling",
+              "group": "Historic interior decoration"
+            },
+            {
+              "path": "/img/cocoa-rooms/tally-office-progress.webp",
+              "alt": "The historic Tally Office and adjacent staircase enclosure during decoration works",
+              "caption": "Tally Office and staircase during works",
+              "group": "Historic interior decoration"
+            },
+            {
+              "path": "/img/cocoa-rooms/tally-office-decorated.webp",
+              "alt": "Decorated Tally Office enclosure in cream above green and cream tongue-and-groove timber panelling",
+              "caption": "Decorated Tally Office and panelling",
+              "group": "Historic interior decoration"
+            },
+            {
+              "path": "/img/cocoa-rooms/flooring-existing.webp",
+              "alt": "Existing historic timber flooring across the first floor before treatment",
+              "caption": "Existing timber flooring",
+              "group": "Specialist timber finishes"
+            },
+            {
+              "path": "/img/cocoa-rooms/flooring-prep.webp",
+              "alt": "Local preparation to the historic timber floorboards prior to oiling",
+              "caption": "Local floor preparation",
+              "group": "Specialist timber finishes"
+            },
+            {
+              "path": "/img/cocoa-rooms/flooring-oiled.webp",
+              "alt": "First-floor timber flooring finished in Osmo oil and Osmo Polyx High Solid clear satin",
+              "caption": "Oiled timber flooring",
+              "group": "Specialist timber finishes"
+            },
+            {
+              "path": "/img/cocoa-rooms/flooring-detail.webp",
+              "alt": "Close detail of the finished Osmo satin timber floor grain",
+              "caption": "Detail of finished timber flooring",
+              "group": "Specialist timber finishes"
+            },
+            {
+              "path": "/img/cocoa-rooms/first-floor-progress.webp",
+              "alt": "First-floor timber and decoration works in progress at The Cocoa Rooms",
+              "caption": "First-floor works in progress",
+              "group": "Specialist timber finishes"
+            },
+            {
+              "path": "/img/cocoa-rooms/tile-damage.webp",
+              "alt": "Damaged Victorian sage-green and cream decorative glazed tile showing missing raised relief pattern",
+              "caption": "1 · Original damage",
+              "group": "Preserving the original detail"
+            },
+            {
+              "path": "/img/cocoa-rooms/tile-reinstatement.webp",
+              "alt": "Reinstatement of the raised ribbon pattern sculpted onto the historic glazed tile",
+              "caption": "2 · Reinstatement of raised detailing",
+              "group": "Preserving the original detail"
+            },
+            {
+              "path": "/img/cocoa-rooms/tile-repaired.webp",
+              "alt": "Completed glazed tile repair with colour-matched sage-green and cream glaze seamlessly restoring the original relief",
+              "caption": "3 · After repair",
+              "group": "Preserving the original detail"
+            }
+          ]
         },
         "taxonomies": {
           "trade": [
@@ -1239,23 +1745,73 @@
           "title": "Stornoway House",
           "fallback_image_path": "/img/stornoway-house.jpg",
           "image_alt": "Stornoway House Regency stucco façade and balconies in St James's",
-          "summary": "External redecoration of a Grade II* listed Regency stucco façade, sash window carpentry repairs and glazing overhaul, new external terrace decking and refurbishment of cast-iron railings and entrance doors.",
+          "summary": "External redecoration of a stucco façade, carpentry repairs to the sash windows, new terrace decking and refurbished railings.",
           "location": "St James’s, SW1",
-          "client": "Listed building",
           "sector": "Listed buildings",
           "scope": "Stucco façade · sash carpentry · terrace decking · railings",
           "coating_system": "External masonry system · High-gloss joinery & ironwork",
-          "completed_label": "Listed building · SW1",
           "color_hex": "#232a2e",
           "color_name": "Entrance door black",
-          "color_note": "Listed building · SW1",
+          "color_note": "Door & railings",
           "featured": true,
           "lead_featured": false,
           "has_case_study": true,
           "filter_cats": "decorating windows heritage",
           "primary_service_url": "/services/windows/",
           "primary_service_label": "Window restoration",
-          "sort_order": 3
+          "sort_order": 3,
+          "cover_caption": "Garden elevation after redecoration.",
+          "schedule": [
+            {
+              "element": "Façade",
+              "work": "Wash down, cut out and make good cracks to stucco, full redecoration of elevations and cornices."
+            },
+            {
+              "element": "Sash windows",
+              "work": "Cut out decayed timber, splice and resin repairs to sills and rails, ease and adjust, redecorate."
+            },
+            {
+              "element": "Terraces",
+              "work": "Remove existing and install new decking to terraces."
+            },
+            {
+              "element": "Railings",
+              "work": "Prepare, treat corrosion and redecorate railings and balcony ironwork."
+            }
+          ],
+          "content": [
+            {
+              "_type": "block",
+              "_key": "para0",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span0",
+                  "text": "Most decay in a sash window starts where water sits. Rather than replace the window, we cut out only the rotten timber and splice in new wood using the Repair Care system, so the original sashes, glass and mouldings stay in the building.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "gallery": [
+            {
+              "path": "/img/stornoway-door.jpg",
+              "alt": "Arched entrance door of Stornoway House in white stucco with black railings, after redecoration",
+              "caption": "Entrance after redecoration"
+            },
+            {
+              "path": "/img/stornoway-terrace.jpg",
+              "alt": "First-floor terrace of Stornoway House with new timber decking beside white stucco walls and French doors",
+              "caption": "New decking to the terrace"
+            },
+            {
+              "path": "/img/stornoway-pediment.jpg",
+              "alt": "The pediment and cornice of Stornoway House against a blue sky, freshly painted",
+              "caption": "Pediment and cornices redecorated"
+            }
+          ]
         },
         "taxonomies": {
           "trade": [

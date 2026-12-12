@@ -31,7 +31,11 @@ export interface Project {
   primary_service_label?: string;
   sort_order?: number;
   content?: PortableTextBlock[];
-  gallery?: { "image": { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } }; "caption"?: string | null }[];
+  gallery?: { "image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null; "path"?: string | null; "alt"?: string | null; "caption"?: string | null; "group"?: string | null }[];
+  cover_caption?: string;
+  period?: string;
+  finishes?: { "name"?: string | null; "hex"?: string | null; "note"?: string | null }[];
+  schedule?: { "element"?: string | null; "work"?: string | null; "system"?: string | null }[];
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;

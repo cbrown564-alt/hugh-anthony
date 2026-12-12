@@ -1,9 +1,9 @@
 ---
-import { getEmDashEntry, getSeoMeta } from "emdash";
+import { getEmDashCollection, getEmDashEntry, getSeoMeta } from "emdash";
 import { PortableText } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
 import CmsImage from "../../components/CmsImage.astro";
-import fallbackPortfolio from "../../data/fallbacks/portfolio.json";
+import "../../styles/case-study.css";
 
 const { slug } = Astro.params;
 if (!slug) return Astro.rewrite("/404");
@@ -11,109 +11,171 @@ if (!slug) return Astro.rewrite("/404");
 const { entry: project, cacheHint } = await getEmDashEntry("projects", slug);
 if (!project) return Astro.rewrite("/404");
 
-if (Astro.cache?.enabled && cacheHint) Astro.cache.set(cacheHint);
-
+const { data, edit } = project;
 const seo = getSeoMeta(project, {
   siteTitle: "Hugh Anthony",
   siteUrl: Astro.url.origin,
-  path: `/portfolio/${slug}/`,
-  defaultTitle: `${project.data.title} · Hugh Anthony`,
-  defaultDescription: project.data.summary,
+  path: Astro.url.pathname,
+  defaultTitle: data.title + " · Hugh Anthony",
+  defaultDescription: data.summary,
 });
 
-const hasCmsBody =
-  Array.isArray(project.data.content) && project.data.content.length > 0;
-const staticHtml = (fallbackPortfolio as Record<string, string>)[slug];
-const gallery = Array.isArray(project.data.gallery) ? project.data.gallery : [];
+const projects = await getEmDashCollection("projects", { limit: 60 });
+if (Astro.cache?.enabled) {
+  if (cacheHint) Astro.cache.set(cacheHint);
+  if (projects.cacheHint) Astro.cache.set(projects.cacheHint);
+}
+const related = projects.entries
+  .filter((entry) => entry.id !== project.id && entry.data.has_case_study)
+  .sort((a, b) => (a.data.sort_order ?? 50) - (b.data.sort_order ?? 50))
+  .slice(0, 2);
+
+const facts = ([
+  ["Location", data.location, edit.location],
+  ["Client", data.client, edit.client],
+  ["Sector", data.sector, edit.sector],
+  ["Project period", data.period, edit.period],
+  ["Completion", data.completed_label, edit.completed_label],
+  ["Our trades", data.scope, edit.scope],
+] as const).filter(([, value]) => value);
+
+const finishes = [
+  { name: data.color_name, hex: data.color_hex, note: data.color_note },
+  ...(data.finishes ?? []),
+].filter((finish) => finish.name);
+const schedule = (data.schedule ?? []).filter((row) => row.element || row.work || row.system);
+const photos = (data.gallery ?? []).filter((photo) => photo.image?.id || photo.path);
+// Consecutive photos with the same heading stay together in the editor's order.
+const groups: { title: string; photos: typeof photos }[] = [];
+for (const photo of photos) {
+  const title = photo.group?.trim() ?? "";
+  const previous = groups.at(-1);
+  if (previous?.title === title) previous.photos.push(photo);
+  else groups.push({ title, photos: [photo] });
+}
 ---
 
 <Base
   title={seo.title}
   description={seo.description}
   type="article"
-  content={{ collection: "projects", id: project.data.id, slug: project.id }}
+  content={{ collection: "projects", id: data.id, slug: project.id }}
 >
-  {!hasCmsBody && staticHtml ? (
-    <Fragment set:html={staticHtml} />
-  ) : (
-    <>
-      <div class="wrap">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span aria-hidden="true">/</span>
-          <a href="/portfolio/">Portfolio</a><span aria-hidden="true">/</span>
-          <span aria-current="page">{project.data.title}</span>
-        </nav>
+  <article class="wrap study">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span>
+      <a href="/portfolio/">Portfolio</a><span aria-hidden="true">/</span>
+      <span aria-current="page">{data.title}</span>
+    </nav>
 
-        <section class="srv-hero">
-          <div>
-            <h1 {...project.edit.title}>{project.data.title}</h1>
-            {project.data.summary && (
-              <p class="lede" {...project.edit.summary}>{project.data.summary}</p>
-            )}
-            <dl class="spec" style="margin-top:20px">
-              {project.data.location && (<><dt>Location</dt><dd>{project.data.location}</dd></>)}
-              {project.data.client && (<><dt>Client</dt><dd>{project.data.client}</dd></>)}
-              {project.data.scope && (<><dt>Scope</dt><dd>{project.data.scope}</dd></>)}
-              {project.data.coating_system && (<><dt>Systems</dt><dd>{project.data.coating_system}</dd></>)}
-              {project.data.completed_label && (<><dt>Completed</dt><dd>{project.data.completed_label}</dd></>)}
-            </dl>
-            {project.data.color_name && (
-              <div class="chip" style="margin-top:18px">
-                <i style={`--c:${project.data.color_hex || "#24463a"}`}></i>
-                <span>{project.data.color_name}<em>{project.data.color_note || ""}</em></span>
-              </div>
-            )}
-          </div>
-          {(project.data.featured_image || project.data.fallback_image_path) && (
-            <figure {...project.edit.featured_image}>
-              <CmsImage
-                image={project.data.featured_image}
-                fallbackSrc={project.data.fallback_image_path}
-                alt={project.data.image_alt || project.data.title}
-                loading="eager"
-              />
-            </figure>
-          )}
-        </section>
+    <header class="cs-head">
+      <div>
+        <h1 {...edit.title}>{data.title}</h1>
+        {data.summary && <p class="lede" {...edit.summary}>{data.summary}</p>}
       </div>
-
-      {hasCmsBody && (
-        <section class="block methods" style="margin-top:clamp(36px,5vw,60px)">
-          <div class="wrap prose-col" style="max-width:74ch" {...project.edit.content}>
-            <PortableText value={project.data.content} />
+      {(data.featured_image?.id || data.fallback_image_path) && (
+        <figure class="cover">
+          <div {...edit.featured_image}>
+            <CmsImage image={data.featured_image} fallbackSrc={data.fallback_image_path}
+              alt={data.featured_image?.alt || data.image_alt || data.title} loading="eager" fetchpriority="high" />
           </div>
-        </section>
+          {data.cover_caption && <figcaption {...edit.cover_caption}>{data.cover_caption}</figcaption>}
+        </figure>
       )}
 
-      {gallery.length > 0 && (
-        <section class="block" aria-labelledby="gal-case-h">
-          <div class="wrap">
-            <h2 id="gal-case-h" style="margin-bottom:24px">Project photography</h2>
-            <div class="projects">
-              {gallery.map((item: any) => (
-                <figure class="proj" style="margin:0">
-                  <CmsImage image={item.image} alt={item.caption || project.data.title} />
-                  {item.caption && <figcaption style="font-size:var(--t-sm);color:var(--slate)">{item.caption}</figcaption>}
+      {facts.length > 0 && (
+        <dl class="facts">
+          {facts.map(([label, value, attrs]) => <><dt>{label}</dt><dd {...attrs}>{value}</dd></>)}
+        </dl>
+      )}
+    </header>
+
+    {(!!data.content?.length || !!finishes.length || data.coating_system) && (
+      <section class="study-overview" id="overview">
+        {!!data.content?.length && (
+          <div class="prose-col">
+            <h2>Project overview</h2>
+            <div class="prose-col" {...edit.content}><PortableText value={data.content} /></div>
+          </div>
+        )}
+        {(!!finishes.length || data.coating_system) && (
+          <div class="study-finishes">
+            <h2>Finishes</h2>
+            {data.coating_system && <p {...edit.coating_system}>{data.coating_system}</p>}
+            {finishes.map((finish) => (
+              <div class="chip">
+                {finish.hex && /^#[0-9a-f]{6}$/i.test(finish.hex) && <i style={{ "--c": finish.hex }}></i>}
+                <span>{finish.name}{finish.note && <em>{finish.note}</em>}</span>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+    )}
+
+    {schedule.length > 0 && (
+      <section class="study-schedule">
+        <h2>Schedule of works</h2>
+        <ol {...edit.schedule}>
+          {schedule.map((row) => (
+            <li>
+              {row.element && <h3>{row.element}</h3>}
+              {row.work && <p>{row.work}</p>}
+              {row.system && <p class="system">{row.system}</p>}
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    {groups.length > 0 && (
+      <section class="study-photos" id="photographs" {...edit.gallery}>
+        <h2>Project photographs</h2>
+        {groups.map((group) => (
+          <div class="photo-group">
+            {group.title && <h3>{group.title}</h3>}
+            <div class="photo-grid">
+              {group.photos.map((photo) => (
+                <figure>
+                  <CmsImage image={photo.image} fallbackSrc={photo.path}
+                    alt={photo.image?.alt || photo.alt || photo.caption || data.title} />
+                  {photo.caption && <figcaption>{photo.caption}</figcaption>}
                 </figure>
               ))}
             </div>
           </div>
-        </section>
-      )}
-
-      <div class="wrap railings-wrap" aria-hidden="true"><div class="railings on-green"></div></div>
-      <section class="band green-band">
-        <div class="wrap short">
-          <div>
-            <h2>Planning a similar restoration or decoration package?</h2>
-            <p>Share your drawings, window schedule or outline scope with our Petts Wood estimating team.</p>
-          </div>
-          <div class="direct" style="margin-top:0">
-            <div><small>Office · Mon–Fri 8.30–5.30</small><b><a href="tel:02088554555" style="text-decoration:none">020 8855 4555</a></b></div>
-            <a class="btn" href={`/contact-us/?intent=tender&project=${encodeURIComponent(project.data.title)}`}>Discuss a package</a>
-          </div>
-        </div>
+        ))}
       </section>
-    </>
+    )}
+  </article>
+
+  {related.length > 0 && (
+    <section class="wrap study-related">
+      <div class="next"><h2>More projects</h2><a class="more" href="/portfolio/">All projects</a></div>
+      <div class="projects">
+        {related.map(({ id, data: other }) => (
+          <a class="proj" href={"/portfolio/" + id + "/"}>
+            <CmsImage image={other.featured_image} fallbackSrc={other.fallback_image_path}
+              alt={other.featured_image?.alt || other.image_alt || other.title} />
+            <h3>{other.title}</h3>
+            {other.scope && <p>{other.scope}</p>}
+          </a>
+        ))}
+      </div>
+    </section>
   )}
+
+  <div class="wrap railings-wrap" aria-hidden="true"><div class="railings on-green"></div></div>
+  <section class="band green-band">
+    <div class="wrap short">
+      <div>
+        <h2>Planning a similar restoration or decoration package?</h2>
+        <p>Share your drawings, window schedule or outline scope with our Petts Wood estimating team.</p>
+      </div>
+      <div class="direct">
+        <div><small>Office · Mon–Fri 8.30–5.30</small><b><a href="tel:02088554555">020 8855 4555</a></b></div>
+        <a class="btn" href={"/contact-us/?intent=tender&project=" + encodeURIComponent(data.title)}>Discuss a package</a>
+      </div>
+    </div>
+  </section>
 </Base>

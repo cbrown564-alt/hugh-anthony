@@ -806,7 +806,7 @@ section.block { padding-block: clamp(56px, 7.5vw, 96px) }
   padding-top: clamp(28px, 4vw, 48px);
 }
 .head-link { margin-top: 14px }
-.case-section { padding-top: clamp(32px, 4.5vw, 48px) }
+section.case-section { padding-top: clamp(32px, 4.5vw, 48px) }
 .page-head h1 { font-size: var(--t-page); line-height: 1.04 }
 .page-head .lede { color: var(--slate); max-width: 48ch }
 @media (max-width: 860px) { .page-head-grid { grid-template-columns: minmax(0, 1fr) } }
@@ -842,7 +842,7 @@ section.block { padding-block: clamp(56px, 7.5vw, 96px) }
   align-self: center;
 }
 .ledger h3 { font-size: 1.2rem; line-height: 1.25; transition: color 180ms var(--ease) }
-.ledger .arrow { color: var(--gold); transition: transform 180ms var(--ease) }
+.ledger .arrow { margin-right: 4px; color: var(--gold); transition: transform 180ms var(--ease) }
 .ledger p { grid-column: 2 / -1; color: var(--slate); max-width: 52ch; font-size: 0.9375rem }
 .ledger li.is-active h3, .ledger a:hover h3 { color: var(--gold-ink) }
 .ledger li.is-active .arrow, .ledger a:hover .arrow { transform: translateX(4px) }
@@ -954,19 +954,6 @@ section.block { padding-block: clamp(56px, 7.5vw, 96px) }
 .ba-foot p { color: var(--slate); max-width: 58ch }
 .ba-foot p b { color: var(--railing); font-weight: 600 }
 .ba-right { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px }
-@media (max-width: 720px) {
-  .ba-tabs {
-    display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    max-width: 100%;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-  .ba-tabs::-webkit-scrollbar { display: none }
-  .ba-tabs button { flex: none; white-space: nowrap; border-bottom: 0; margin-bottom: 0 }
-  .ba-tabs button:last-child { border-right: 0; margin-right: 0 }
-}
 @media (max-width: 680px) {
   .ba-pair { gap: 10px }
   .ba-pair figcaption { flex-direction: column; gap: 3px; padding-top: 6px }
@@ -1217,14 +1204,14 @@ a.proj:hover h3 { color: var(--gold) }
 }
 .mini-case {
   display: grid;
-  grid-template-columns: 196px minmax(0, 1fr);
+  grid-template-columns: min(38%, 196px) minmax(0, 1fr);
   gap: 20px;
   align-items: center;
   text-decoration: none;
   color: inherit;
 }
 .mini-case img {
-  width: 196px;
+  width: 100%;
   height: 148px;
   object-fit: cover;
   display: block;
@@ -1473,7 +1460,7 @@ a.proj:hover h3 { color: var(--gold) }
 }
 .atlas-map .hint.off { opacity: 0 }
 
-@media (max-width: 1000px) {
+@media (max-width: 1080px) {
   .atlas-map .pin b { display: none }
   .atlas-map .pin.l, .atlas-map .pin.r, .atlas-map .pin.t, .atlas-map .pin.b { translate: -50% -50% }
   .atlas-map .dist { font-size: 40px }
@@ -1552,6 +1539,7 @@ a.proj:hover h3 { color: var(--gold) }
   gap: clamp(28px, 5vw, 64px);
   align-items: start;
 }
+.contract .intro { min-width: 0; overflow-wrap: anywhere }
 .contract h2 { font-size: var(--t-h); line-height: 1.08 }
 .contract .intro p { margin-top: 16px; max-width: 46ch }
 .checks {
@@ -1602,6 +1590,7 @@ a.proj:hover h3 { color: var(--gold) }
   align-items: center;
   padding-block: 24px clamp(36px, 5vw, 64px);
 }
+.srv-hero:not(:has(figure)) { grid-template-columns: minmax(0, 1fr); max-width: 72ch }
 .srv-hero h1 { font-size: var(--t-page); line-height: 1.05 }
 .srv-hero .lede { color: var(--slate); margin-top: 18px; max-width: 46ch }
 .srv-hero figure { margin: 0 }
@@ -1722,22 +1711,14 @@ a.proj:hover h3 { color: var(--gold) }
 .filter-bar button:hover { background: var(--stone); color: var(--railing) }
 .filter-bar button[aria-pressed="true"] { background: var(--railing); color: var(--stucco) }
 @media (max-width: 720px) {
-  .filter-bar {
-    display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    max-width: 100%;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
+  .filter-bar, .ba-tabs { display: flex; width: 100% }
+  .filter-bar button, .ba-tabs button {
+    flex: 1 1 8rem;
+    min-height: 44px;
+    padding: 8px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
   }
-  .filter-bar::-webkit-scrollbar { display: none }
-  .filter-bar button {
-    flex: none;
-    white-space: nowrap;
-    border-bottom: 0;
-    margin-bottom: 0;
-  }
-  .filter-bar button:last-child { border-right: 0; margin-right: 0 }
 }
 
 /* Recent site works register */
@@ -1818,6 +1799,11 @@ a.proj:hover h3 { color: var(--gold) }
   object-fit: cover;
   display: block;
   transition: filter 200ms var(--ease), transform 220ms var(--ease);
+}
+@media (min-width: 861px) {
+  .case-lead .case-media { position: relative; min-height: clamp(320px, 35vw, 430px) }
+  .srv-row-media { position: relative; min-height: clamp(240px, 28vw, 330px) }
+  .case-lead .case-media img, .srv-row-media img { position: absolute; inset: 0; max-height: none }
 }
 .case-pair {
   display: grid;
@@ -2921,7 +2907,13 @@ footer .legal {
   border-top: 1px solid var(--rule);
   font-size: var(--t-sm);
 }
-@media (max-width: 760px) { footer .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+footer a[href^="mailto:"] { overflow-wrap: anywhere }
+@media (max-width: 1020px) { footer .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+@media (max-width: 460px) {
+  footer .wrap { grid-template-columns: minmax(0, 1fr) }
+  .foot-links { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .foot-links b { grid-column: 1 / -1 }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important }

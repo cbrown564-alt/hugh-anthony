@@ -40,6 +40,14 @@ Sarah and Tony manage all site content at **`/_emdash/admin`** (built-in EmDash 
 - **Specialist Trades** (`/services/{slug}/`) — Editable trade copy, scope capabilities, and hero photos.
 - **Pages** — Editable headings, intros, and body copy for Home, About Us, Services, Portfolio, Gallery, and Contact Us (the `/contact-us/` form itself stays in code).
 
+### Editing a case study
+
+Open **Projects** in EmDash. All detail pages use `src/pages/portfolio/[slug].astro`. The **Full Case Study Page** switch selects projects for the portfolio and related links. The title, summary and lead swatch also appear on project cards.
+
+Use **Full Case Study Story** for the overview, **Additional finishes** for extra swatches and **Schedule of works** for one row per element. In **Project Photos**, keep photos with the same group heading together. Drag rows to set their order. A Media Library photo takes precedence over the bundled path in that row. Leave optional sections empty to omit them.
+
+New installations get these fields and the three initial stories from `seed/seed.json`. Existing databases need the project field changes and a one-time import of the stories, schedules and photo rows. Preserve any editorial changes before importing. A code deployment alone does not update stored content.
+
 ## Local Development
 
 ```bash
