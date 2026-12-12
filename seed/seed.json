@@ -1,0 +1,1344 @@
+{
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "meta": {
+    "name": "Hugh Anthony Interiors",
+    "description": "Specialist painting, decorating, timber window refurbishment and restoration contractors across London and the South East.",
+    "author": "Conor Brown"
+  },
+  "settings": {
+    "title": "Hugh Anthony",
+    "tagline": "Decoration · Restoration · Craftsmanship",
+    "seo": {
+      "titleSeparator": "·"
+    },
+    "social": {
+      "linkedin": "https://www.linkedin.com/company/hugh-anthony-interiors-ltd/"
+    }
+  },
+  "collections": [
+    {
+      "slug": "projects",
+      "label": "Projects",
+      "labelSingular": "Project",
+      "description": "Portfolio case studies and completed packages. Switch on 'Feature on homepage' to highlight in Selected Portfolio.",
+      "icon": "briefcase",
+      "sortOrder": 1,
+      "admin": {
+        "listColumns": [
+          "location",
+          "client",
+          "featured"
+        ]
+      },
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "urlPattern": "/portfolio/{slug}/",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Project Name",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "featured_image",
+          "label": "Cover Photo (Media Library)",
+          "type": "image"
+        },
+        {
+          "slug": "fallback_image_path",
+          "label": "Bundled Asset Path (Optional)",
+          "type": "string"
+        },
+        {
+          "slug": "image_alt",
+          "label": "Cover Photo Alt Text",
+          "type": "string"
+        },
+        {
+          "slug": "summary",
+          "label": "Short Summary",
+          "type": "text",
+          "searchable": true
+        },
+        {
+          "slug": "location",
+          "label": "Location",
+          "type": "string",
+          "searchable": true
+        },
+        {
+          "slug": "client",
+          "label": "Client / Main Contractor",
+          "type": "string",
+          "searchable": true
+        },
+        {
+          "slug": "sector",
+          "label": "Sector",
+          "type": "string",
+          "searchable": true
+        },
+        {
+          "slug": "scope",
+          "label": "Scope of Works",
+          "type": "string",
+          "searchable": true
+        },
+        {
+          "slug": "coating_system",
+          "label": "Coating / Repair System",
+          "type": "string",
+          "searchable": true
+        },
+        {
+          "slug": "completed_label",
+          "label": "Completion Date / Programme",
+          "type": "string"
+        },
+        {
+          "slug": "color_hex",
+          "label": "Paint Swatch Hex (e.g. #e7dec8)",
+          "type": "string"
+        },
+        {
+          "slug": "color_name",
+          "label": "Paint Swatch Name",
+          "type": "string"
+        },
+        {
+          "slug": "color_note",
+          "label": "Paint Swatch Subtitle",
+          "type": "string"
+        },
+        {
+          "slug": "featured",
+          "label": "Feature on Homepage",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
+          "slug": "lead_featured",
+          "label": "Flagship Lead Card",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
+          "slug": "has_case_study",
+          "label": "Full Case Study Page",
+          "type": "boolean",
+          "defaultValue": true
+        },
+        {
+          "slug": "filter_cats",
+          "label": "Filter Categories (space-separated: decorating windows heritage finishes)",
+          "type": "string"
+        },
+        {
+          "slug": "primary_service_url",
+          "label": "Primary Service Link (e.g. /services/windows/)",
+          "type": "string"
+        },
+        {
+          "slug": "primary_service_label",
+          "label": "Primary Service Label",
+          "type": "string"
+        },
+        {
+          "slug": "sort_order",
+          "label": "Display Order",
+          "type": "integer",
+          "defaultValue": 50
+        },
+        {
+          "slug": "content",
+          "label": "Full Case Study Story",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "gallery",
+          "label": "Project Photos",
+          "type": "repeater",
+          "validation": {
+            "maxItems": 24,
+            "subFields": [
+              {
+                "slug": "image",
+                "label": "Photo",
+                "type": "image",
+                "required": true
+              },
+              {
+                "slug": "caption",
+                "label": "Caption",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "news",
+      "label": "News & Community",
+      "labelSingular": "News Update",
+      "description": "Company news, team outings, charity events, sponsorships, milestones and LinkedIn posts.",
+      "icon": "newspaper",
+      "sortOrder": 2,
+      "admin": {
+        "listColumns": [
+          "category",
+          "date_label",
+          "sort_order"
+        ]
+      },
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Headline",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "category",
+          "label": "Category (e.g. Team & Culture, Charity, Sponsorship, Company Milestone)",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "date_label",
+          "label": "Date Label (e.g. August 2026)",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "date_iso",
+          "label": "ISO Date (e.g. 2026-08)",
+          "type": "string"
+        },
+        {
+          "slug": "summary",
+          "label": "Short Introduction",
+          "type": "text",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "photo",
+          "label": "Photograph (Media Library)",
+          "type": "image"
+        },
+        {
+          "slug": "fallback_image_path",
+          "label": "Bundled Photo Path (Optional)",
+          "type": "string"
+        },
+        {
+          "slug": "photo_alt",
+          "label": "Photo Alt Text",
+          "type": "string"
+        },
+        {
+          "slug": "photo_focus_upper",
+          "label": "Focus Upper Crop (for portraits)",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
+          "slug": "badge_plate",
+          "label": "Show SafeContractor & SMAS Badge Plate",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
+          "slug": "linkedin_url",
+          "label": "LinkedIn Post URL",
+          "type": "url"
+        },
+        {
+          "slug": "source_label",
+          "label": "Source Label (e.g. LinkedIn)",
+          "type": "string",
+          "defaultValue": "LinkedIn"
+        },
+        {
+          "slug": "sort_order",
+          "label": "Display Order (lower shows first)",
+          "type": "integer",
+          "defaultValue": 10
+        }
+      ]
+    },
+    {
+      "slug": "testimonials",
+      "label": "Testimonials",
+      "labelSingular": "Testimonial",
+      "description": "Approved client quotes displayed in the Who We Work With & Testimonials banner.",
+      "icon": "quotes",
+      "sortOrder": 3,
+      "admin": {
+        "listColumns": [
+          "author_name",
+          "role_company",
+          "sort_order"
+        ]
+      },
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "fields": [
+        {
+          "slug": "author_name",
+          "label": "Author Name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "role_company",
+          "label": "Role & Company (e.g. Managing Director · PAYE)",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "quote",
+          "label": "Testimonial Quote",
+          "type": "text",
+          "required": true
+        },
+        {
+          "slug": "sort_order",
+          "label": "Display Order",
+          "type": "integer",
+          "defaultValue": 10
+        }
+      ]
+    },
+    {
+      "slug": "clients",
+      "label": "Clients & Partners",
+      "labelSingular": "Client / Partner",
+      "description": "Client and supply-chain partner logos shown alongside the testimonials banner.",
+      "icon": "handshake",
+      "sortOrder": 4,
+      "admin": {
+        "listColumns": [
+          "name",
+          "subtitle",
+          "sort_order"
+        ]
+      },
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "fields": [
+        {
+          "slug": "name",
+          "label": "Organisation Name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "subtitle",
+          "label": "Relationship / Role Subtitle",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "logo",
+          "label": "Logo Image (Media Library — SVG or PNG)",
+          "type": "image"
+        },
+        {
+          "slug": "fallback_logo_path",
+          "label": "Bundled Logo Path (Optional)",
+          "type": "string"
+        },
+        {
+          "slug": "plate_style",
+          "label": "Plate Style (white, green, or wordmark)",
+          "type": "string",
+          "defaultValue": "white"
+        },
+        {
+          "slug": "sort_order",
+          "label": "Display Order",
+          "type": "integer",
+          "defaultValue": 10
+        }
+      ]
+    },
+    {
+      "slug": "services",
+      "label": "Specialist Trades",
+      "labelSingular": "Service",
+      "description": "The six specialist trade pages under /services/.",
+      "icon": "wrench",
+      "sortOrder": 5,
+      "admin": {
+        "listColumns": [
+          "title",
+          "sort_order"
+        ]
+      },
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "urlPattern": "/services/{slug}/",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Service Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "hero_title",
+          "label": "Page Hero Heading",
+          "type": "string"
+        },
+        {
+          "slug": "short_summary",
+          "label": "Short Overview (Homepage & Services Hub)",
+          "type": "text",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "lede",
+          "label": "Page Intro Paragraph",
+          "type": "text"
+        },
+        {
+          "slug": "icon_path",
+          "label": "Trade Icon Path",
+          "type": "string"
+        },
+        {
+          "slug": "hero_image",
+          "label": "Hero Photo (Media Library)",
+          "type": "image"
+        },
+        {
+          "slug": "fallback_image_path",
+          "label": "Bundled Photo Path",
+          "type": "string"
+        },
+        {
+          "slug": "image_alt",
+          "label": "Photo Alt Text",
+          "type": "string"
+        },
+        {
+          "slug": "systems_label",
+          "label": "Spec Label (e.g. Systems / Scope / Methods)",
+          "type": "string",
+          "defaultValue": "Scope"
+        },
+        {
+          "slug": "systems",
+          "label": "Systems / Methods Summary",
+          "type": "string"
+        },
+        {
+          "slug": "featured_work",
+          "label": "Featured Work Summary",
+          "type": "string"
+        },
+        {
+          "slug": "color_hex",
+          "label": "Swatch Hex",
+          "type": "string"
+        },
+        {
+          "slug": "color_name",
+          "label": "Swatch Name",
+          "type": "string"
+        },
+        {
+          "slug": "color_note",
+          "label": "Swatch Note",
+          "type": "string"
+        },
+        {
+          "slug": "ledger_title",
+          "label": "Homepage Ledger Preview Title",
+          "type": "string"
+        },
+        {
+          "slug": "ledger_sub",
+          "label": "Homepage Ledger Preview Subtitle",
+          "type": "string"
+        },
+        {
+          "slug": "filter_cats",
+          "label": "Filter Categories",
+          "type": "string"
+        },
+        {
+          "slug": "sort_order",
+          "label": "Display Order",
+          "type": "integer",
+          "defaultValue": 10
+        },
+        {
+          "slug": "content",
+          "label": "Detailed Service Overview",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "scope_items",
+          "label": "Scope Capabilities List",
+          "type": "repeater",
+          "validation": {
+            "maxItems": 12,
+            "subFields": [
+              {
+                "slug": "heading",
+                "label": "Capability Title",
+                "type": "string",
+                "required": true
+              },
+              {
+                "slug": "detail",
+                "label": "Description",
+                "type": "text",
+                "required": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "pages",
+      "label": "Pages",
+      "labelSingular": "Page",
+      "description": "Editable copy for Home, About Us, Services, Portfolio, Gallery and Contact Us (the Contact form itself stays safely in code).",
+      "icon": "file-text",
+      "sortOrder": 6,
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "urlPattern": "/{slug}/",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Page Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "hero_heading",
+          "label": "Main Heading (H1)",
+          "type": "string"
+        },
+        {
+          "slug": "hero_sub",
+          "label": "Lead Introduction",
+          "type": "text"
+        },
+        {
+          "slug": "hero_image",
+          "label": "Hero Image (Media Library)",
+          "type": "image"
+        },
+        {
+          "slug": "cta_heading",
+          "label": "Bottom Call-to-Action Heading",
+          "type": "string"
+        },
+        {
+          "slug": "cta_body",
+          "label": "Bottom Call-to-Action Text",
+          "type": "text"
+        },
+        {
+          "slug": "content",
+          "label": "Body Content",
+          "type": "portableText",
+          "searchable": true
+        }
+      ]
+    }
+  ],
+  "taxonomies": [
+    {
+      "name": "trade",
+      "label": "Specialist Trades",
+      "labelSingular": "Trade",
+      "hierarchical": false,
+      "collections": [
+        "projects"
+      ],
+      "terms": [
+        {
+          "slug": "external-decoration",
+          "label": "External Decoration"
+        },
+        {
+          "slug": "window-restoration",
+          "label": "Window Restoration & Replacement"
+        },
+        {
+          "slug": "interior-decoration",
+          "label": "Interior Decoration"
+        },
+        {
+          "slug": "timber-repairs",
+          "label": "Timber Repairs"
+        },
+        {
+          "slug": "specialist-finishes",
+          "label": "Specialist Finishes (Gilding)"
+        },
+        {
+          "slug": "signwriting",
+          "label": "Signwriting"
+        },
+        {
+          "slug": "heritage-conservation",
+          "label": "Heritage & Conservation"
+        }
+      ]
+    }
+  ],
+  "menus": [
+    {
+      "name": "primary",
+      "label": "Primary Navigation",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Services",
+          "url": "/services/"
+        },
+        {
+          "type": "custom",
+          "label": "Portfolio",
+          "url": "/portfolio/"
+        },
+        {
+          "type": "custom",
+          "label": "Gallery",
+          "url": "/gallery/"
+        },
+        {
+          "type": "custom",
+          "label": "News",
+          "url": "/news/"
+        },
+        {
+          "type": "custom",
+          "label": "About",
+          "url": "/about-us/"
+        },
+        {
+          "type": "custom",
+          "label": "Contact",
+          "url": "/contact-us/"
+        }
+      ]
+    }
+  ],
+  "content": {
+    "pages": [
+      {
+        "id": "page-home",
+        "slug": "home",
+        "status": "published",
+        "data": {
+          "title": "Home",
+          "hero_heading": "Commercial & heritage decoration for London’s finest buildings.",
+          "hero_sub": "Specialist painting, timber window refurbishment and restoration contractors for main contractors, estates and building owners since 2000.",
+          "cta_heading": "Pricing a decoration or restoration package?",
+          "cta_body": "Send us your specification, window schedule or outline brief and we will come back with a price and programme across London and the South East."
+        }
+      },
+      {
+        "id": "page-about",
+        "slug": "about-us",
+        "status": "published",
+        "data": {
+          "title": "About Us & Credentials",
+          "hero_heading": "Specialist trade contractors trusted on London’s landmarks",
+          "hero_sub": "Family owned and run in Orpington since 2000, delivering integrated decorating, timber window refurbishment and conservation packages across London and the South East.",
+          "cta_heading": "Pricing a decoration or restoration package?",
+          "cta_body": "Send us your specification, window schedule or PQQ request and our specialist team will come back promptly.",
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Founded in 2000 by Managing Director Tony Brown, Hugh Anthony Interiors has built its reputation on turning up prepared, supervising every site closely, and leaving a finish that stands up to scrutiny by conservation officers, quantity surveyors and building owners alike."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Despite “Interiors” in our registered name, our work spans full exterior façades, timber sash and casement windows, structural timber repairs, interior decoration and specialist finishes including 23.5ct gold leaf gilding and traditional hand-painted signwriting."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Keeping these trades under one roof means main contractors and estate teams deal with a single supervisor from preparation through to handover, with no gaps between carpenter, window restorer, decorator and gilder."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "page-services",
+        "slug": "services",
+        "status": "published",
+        "data": {
+          "title": "Services",
+          "hero_heading": "Six specialist trades, one point of accountability.",
+          "hero_sub": "Specialist preparation, timber conservation, decoration and fine finishing for main contractors, estates and surveyors under one dedicated supervisor.",
+          "cta_heading": "Need a price for a multi-trade package?",
+          "cta_body": "Send us your specification, window schedule or outline scope and we will come back with a price and programme."
+        }
+      },
+      {
+        "id": "page-portfolio",
+        "slug": "portfolio",
+        "status": "published",
+        "data": {
+          "title": "Portfolio & Case Studies",
+          "hero_heading": "Case studies & completed track record",
+          "hero_sub": "Full project accounts covering brief, coating systems and finishes, followed by our filterable register of completed London and South East packages."
+        }
+      },
+      {
+        "id": "page-gallery",
+        "slug": "gallery",
+        "status": "published",
+        "data": {
+          "title": "Gallery",
+          "hero_heading": "Craft, finishes & transformations",
+          "hero_sub": "Finished surfaces, on-site process and before-and-after restorations across London and the South East. Select any photograph to inspect full size."
+        }
+      },
+      {
+        "id": "page-news",
+        "slug": "news",
+        "status": "published",
+        "data": {
+          "title": "Company News & Community",
+          "hero_heading": "Company news, team culture & community",
+          "hero_sub": "Updates from our specialist team across London and the South East—including team days, charity fundraising, sponsorships, accreditations and behind-the-scenes craft milestones."
+        }
+      },
+      {
+        "id": "page-contact",
+        "slug": "contact-us",
+        "status": "published",
+        "data": {
+          "title": "Contact Us",
+          "hero_heading": "Discuss a package, site visit or PQQ",
+          "hero_sub": "Send us your drawings, window schedule or compliance request and our Orpington team will come back with a clear programme and price."
+        }
+      }
+    ],
+    "testimonials": [
+      {
+        "id": "testi-paye",
+        "slug": "dominic-peachey-paye",
+        "status": "published",
+        "data": {
+          "author_name": "Dominic Peachey",
+          "role_company": "Managing Director · PAYE",
+          "quote": "Hugh Anthony have been our decorating partner for over 20 years. Their work is consistently high quality, and they have been a reliable partner on every project we have shared. We have no hesitation in recommending them.",
+          "sort_order": 1
+        }
+      },
+      {
+        "id": "testi-pjharte",
+        "slug": "gerald-harte-pj-harte",
+        "status": "published",
+        "data": {
+          "author_name": "Gerald Harte",
+          "role_company": "Director · PJ Harte Ltd",
+          "quote": "We have worked with Hugh Anthony for many years and have always found them to be professional, reliable and easy to deal with. They understand our requirements and consistently provide a high standard of service.",
+          "sort_order": 2
+        }
+      }
+    ],
+    "clients": [
+      {
+        "id": "client-paye",
+        "slug": "paye",
+        "status": "published",
+        "data": {
+          "name": "PAYE",
+          "subtitle": "PAYE · 20+ year partner",
+          "fallback_logo_path": "/img/clients/paye.png",
+          "plate_style": "white",
+          "sort_order": 1
+        }
+      },
+      {
+        "id": "client-pjharte",
+        "slug": "pj-harte",
+        "status": "published",
+        "data": {
+          "name": "PJ Harte Ltd",
+          "subtitle": "PJ Harte Ltd · Main contractor",
+          "fallback_logo_path": "/img/clients/pj-harte.jpg",
+          "plate_style": "green",
+          "sort_order": 2
+        }
+      },
+      {
+        "id": "client-coniston",
+        "slug": "coniston",
+        "status": "published",
+        "data": {
+          "name": "Coniston",
+          "subtitle": "Coniston Ltd · Heritage contractor",
+          "plate_style": "wordmark",
+          "sort_order": 3
+        }
+      },
+      {
+        "id": "client-keim",
+        "slug": "keim",
+        "status": "published",
+        "data": {
+          "name": "KEIM",
+          "subtitle": "KEIM UK · Mineral paint partner",
+          "plate_style": "wordmark",
+          "sort_order": 4
+        }
+      },
+      {
+        "id": "client-wrights",
+        "slug": "wrights-of-lymm",
+        "status": "published",
+        "data": {
+          "name": "Wrights of Lymm",
+          "subtitle": "23.5ct gold leaf supplier",
+          "plate_style": "wordmark",
+          "sort_order": 5
+        }
+      }
+    ],
+    "news": [
+      {
+        "id": "news-engagement-day",
+        "slug": "staff-subcontractors-engagement-day",
+        "status": "published",
+        "data": {
+          "title": "Staff & Sub-Contractors Engagement Day",
+          "category": "Team & Culture",
+          "date_label": "August 2026",
+          "date_iso": "2026-08-05",
+          "summary": "A brilliant day getting the whole Hugh Anthony team and our sub-contractors together away from site—good company, plenty of laughs, and a chance to thank the people behind every project.",
+          "fallback_image_path": "/img/news/team-engagement-day.webp",
+          "photo_alt": "Hugh Anthony Interiors staff and sub-contractors gathered together at the team engagement day",
+          "photo_focus_upper": false,
+          "badge_plate": false,
+          "linkedin_url": "https://www.linkedin.com/posts/chris-azzopardi-82ba7139a_teamwork-staffengagement-hughanthonyinteriors-share-7490703476453429249-kvaR/",
+          "source_label": "LinkedIn",
+          "sort_order": 1
+        }
+      },
+      {
+        "id": "news-gilding-lesson",
+        "slug": "hands-on-gilding-lesson",
+        "status": "published",
+        "data": {
+          "title": "Behind the Scenes: A Hands-On Gilding Lesson",
+          "category": "Craft & Skills",
+          "date_label": "June 2026",
+          "date_iso": "2026-06-25",
+          "summary": "Director James Brown stepped onto the scaffold for a gilding lesson with one of our specialist gilders—proving there is far more to traditional 23.5ct gold leaf than simply sticking gold onto a capital.",
+          "fallback_image_path": "/img/news/gilding-lesson.webp",
+          "photo_alt": "James Brown learning traditional gold-leaf gilding on a classical column capital alongside a specialist gilder",
+          "photo_focus_upper": true,
+          "badge_plate": false,
+          "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:activity:7475861966201393152/",
+          "source_label": "LinkedIn",
+          "sort_order": 2
+        }
+      },
+      {
+        "id": "news-haymarket-craft",
+        "slug": "sharing-the-craft-theatre-royal-haymarket",
+        "status": "published",
+        "data": {
+          "title": "Sharing the Craft at Theatre Royal Haymarket",
+          "category": "Community & Craft",
+          "date_label": "August 2026",
+          "date_iso": "2026-08-25",
+          "summary": "Working alongside Coniston Limited and specialist gilder Janet Carey, the client and site teams were each invited to lay a small piece of 23.5ct gold leaf—leaving everyone a tiny permanent part in the frontage.",
+          "fallback_image_path": "/img/haymarket/coat-of-arms-finished.webp",
+          "photo_alt": "23.5ct gold leaf gilded Royal Coat of Arms at Theatre Royal Haymarket",
+          "photo_focus_upper": false,
+          "badge_plate": false,
+          "linkedin_url": "https://www.linkedin.com/posts/restoring-gilded-details-at-theatre-royal-ugcPost-7497934881956630528-BCXx/",
+          "source_label": "LinkedIn · Coniston",
+          "sort_order": 3
+        }
+      },
+      {
+        "id": "news-accreditations-2027",
+        "slug": "safecontractor-smas-accreditation-2027",
+        "status": "published",
+        "data": {
+          "title": "SafeContractor & SMAS Worksafe (SSIP) Accreditation",
+          "category": "Company Milestone",
+          "date_label": "June 2026",
+          "date_iso": "2026-06-25",
+          "summary": "We are proud to have achieved both SafeContractor approval and SMAS Worksafe (SSIP) accreditation through June 2027, recognising our specialist team’s ongoing commitment to safety and compliance.",
+          "photo_alt": "SafeContractor Approved and SMAS Worksafe SSIP Accredited until June 2027",
+          "photo_focus_upper": false,
+          "badge_plate": true,
+          "linkedin_url": "https://www.linkedin.com/posts/bassettsarah_were-delighted-to-announce-that-hugh-anthony-share-7475859124140896257-rGKj/",
+          "source_label": "LinkedIn",
+          "sort_order": 4
+        }
+      },
+      {
+        "id": "news-haymarket-completion",
+        "slug": "theatre-royal-haymarket-practical-completion",
+        "status": "published",
+        "data": {
+          "title": "Theatre Royal Haymarket Reaches Practical Completion",
+          "category": "Project Milestone",
+          "date_label": "November 2026",
+          "date_iso": "2026-11-17",
+          "summary": "Practical completion achieved on the Grade I listed Theatre Royal Haymarket for Coniston, concluding façade restoration, Repair Care timber window refurbishment and 23.5ct gold leaf gilding across both elevations.",
+          "fallback_image_path": "/img/haymarket/haymarket-illuminated.webp",
+          "photo_alt": "Theatre Royal Haymarket illuminated at dusk following practical completion",
+          "photo_focus_upper": false,
+          "badge_plate": false,
+          "linkedin_url": "https://www.linkedin.com/posts/chris-azzopardi-82ba7139a_hughanthonyinteriors-coniston-theatreroyalhaymarket-activity-7528486005406863361-QycG",
+          "source_label": "LinkedIn · Chris Azzopardi",
+          "sort_order": 5
+        }
+      },
+      {
+        "id": "news-cocoa-rooms-tiles",
+        "slug": "specialist-glazed-tile-repairs-cocoa-rooms",
+        "status": "published",
+        "data": {
+          "title": "Specialist Victorian Glazed-Tile Restoration at The Cocoa Rooms",
+          "category": "Craft & Skills",
+          "date_label": "November 2026",
+          "date_iso": "2026-11-13",
+          "summary": "A closer look at our specialist team’s colour-matched Victorian glazed-tile reinstatement at The Cocoa Rooms, London Museum, Smithfield—blending conservation repairs seamlessly into the historic brickwork.",
+          "fallback_image_path": "/img/cocoa-rooms/tile-repaired.webp",
+          "photo_alt": "Colour-matched Victorian green and cream glazed-tile repairs at The Cocoa Rooms, London Museum",
+          "photo_focus_upper": false,
+          "badge_plate": false,
+          "linkedin_url": "https://www.linkedin.com/posts/steven-pickett-42877924b_specialist-glazed-tile-repairs-activity-7527143479605370881-RIJn",
+          "source_label": "LinkedIn · Steven Pickett",
+          "sort_order": 6
+        }
+      },
+      {
+        "id": "news-st-barts-completion",
+        "slug": "st-bartholomews-hospital-18-month-completion",
+        "status": "published",
+        "data": {
+          "title": "18-Month Restoration Completed at St Bartholomew’s Hospital",
+          "category": "Project Milestone",
+          "date_label": "December 2025",
+          "date_iso": "2025-12-17",
+          "summary": "After 18 months on site at historic St Bartholomew’s Hospital, our specialist team completed sash-window repairs, replacement glazing, draught-proofing and full internal and external decoration.",
+          "fallback_image_path": "/img/sash-window.jpg",
+          "photo_alt": "Restored heritage timber sash window following repair, draught-proofing and redecoration",
+          "photo_focus_upper": false,
+          "badge_plate": false,
+          "linkedin_url": "https://www.linkedin.com/posts/job-complete-after-18-months-on-site-we-ugcPost-7407117969136254976-IdoY/",
+          "source_label": "LinkedIn",
+          "sort_order": 7
+        }
+      },
+      {
+        "id": "news-cray-valley-sponsorship",
+        "slug": "cray-valley-paper-mills-under-8s-sponsorship",
+        "status": "published",
+        "data": {
+          "title": "Cray Valley Paper Mills Under-8s Sponsorship & FA Cup Run",
+          "category": "Community & Sponsorship",
+          "date_label": "November 2023",
+          "date_iso": "2023-11-06",
+          "summary": "Proud to back local grassroots football as under-8s kit sponsor for Cray Valley Paper Mills—congratulating the club on its memorable FA Cup draw against Charlton Athletic.",
+          "photo_alt": "Hugh Anthony Interiors sponsorship of Cray Valley Paper Mills Under-8s",
+          "photo_focus_upper": false,
+          "badge_plate": false,
+          "linkedin_url": "https://www.linkedin.com/posts/hugh-anthony-interiors-ltd_facup-crayvalley-papermills-activity-7127292559852232704-gbqn",
+          "source_label": "LinkedIn",
+          "sort_order": 8
+        }
+      }
+    ],
+    "services": [
+      {
+        "id": "srv-painting",
+        "slug": "painting-decorating",
+        "status": "published",
+        "data": {
+          "title": "Painting & Decorating",
+          "hero_title": "Commercial & Heritage Painting & Decorating",
+          "short_summary": "Commercial & heritage interiors and exteriors, KEIM mineral silicate and wide-width vinyl.",
+          "lede": "Commercial and heritage interior and exterior decoration for main contractors, estates, offices, residential blocks and landmark buildings.",
+          "icon_path": "/img/brand/icons/external-decoration.webp",
+          "fallback_image_path": "/img/haymarket/haymarket-elevation.webp",
+          "image_alt": "Completed Theatre Royal Haymarket façade in Dulux Trade Weathershield Regents Park Cream",
+          "systems_label": "Systems",
+          "systems": "KEIM mineral silicate · Dulux Trade · wide-width vinyl",
+          "featured_work": "Theatre Royal Haymarket · Trinity Wharf · The Cocoa Rooms",
+          "color_hex": "#e7dec8",
+          "color_name": "Regents Park Cream",
+          "color_note": "Dulux Trade Weathershield",
+          "ledger_title": "Theatre Royal Haymarket",
+          "ledger_sub": "Dulux Trade Weathershield external masonry · Coniston",
+          "filter_cats": "exteriors interiors",
+          "sort_order": 1
+        }
+      },
+      {
+        "id": "srv-carpentry",
+        "slug": "carpentry-joinery",
+        "status": "published",
+        "data": {
+          "title": "Carpentry & Joinery",
+          "hero_title": "Architectural Carpentry & Joinery",
+          "short_summary": "Architectural carpentry, door & frame overhaul, panelling, decking and joinery fitting.",
+          "lede": "Architectural carpentry, historic door and frame repairs, panelling, terrace decking, ironmongery and coordinated joinery installation.",
+          "icon_path": "/img/brand/icons/interior-decoration.webp",
+          "fallback_image_path": "/img/stornoway-door.jpg",
+          "image_alt": "Restored arched entrance door and refurbished iron railings at Stornoway House, St James's",
+          "systems_label": "Scope",
+          "systems": "Historic doors & frames · panelling · decking · ironmongery",
+          "featured_work": "Stornoway House · St Bartholomew’s Hospital",
+          "color_hex": "#232a2e",
+          "color_name": "Entrance door black",
+          "color_note": "Stornoway House, St James’s",
+          "ledger_title": "Stornoway House, St James’s",
+          "ledger_sub": "External joinery, sash carpentry & new terrace decking",
+          "filter_cats": "exteriors timber",
+          "sort_order": 2
+        }
+      },
+      {
+        "id": "srv-windows",
+        "slug": "windows",
+        "status": "published",
+        "data": {
+          "title": "Window Restoration & Replacement",
+          "hero_title": "Specialist Window Refurbishment, Restoration & Replacement",
+          "short_summary": "Sash & casement restoration, refurbishment, draught-proofing, and supply & installation of replacement windows.",
+          "lede": "Restoration and refurbishment of existing windows, repairs, and supply and installation of new and replacement windows across London and the South East.",
+          "icon_path": "/img/brand/icons/window-restoration.webp",
+          "fallback_image_path": "/img/sash-window.jpg",
+          "image_alt": "Restored timber sash window with crisp painted glazing bars and sill",
+          "systems_label": "Scope",
+          "systems": "Sash & casement overhaul · draught-proofing · supply & installation",
+          "featured_work": "Linen Hall (400 windows) · The Albany · Haymarket",
+          "color_hex": "#f1efe8",
+          "color_name": "Sash white",
+          "color_note": "Scheduled timber window programmes",
+          "ledger_title": "Window Restoration & Replacement",
+          "ledger_sub": "Linen Hall (400 windows) & Theatre Royal Haymarket",
+          "filter_cats": "exteriors timber",
+          "sort_order": 3
+        }
+      },
+      {
+        "id": "srv-timber",
+        "slug": "timber-repairs",
+        "status": "published",
+        "data": {
+          "title": "Timber Repairs",
+          "hero_title": "Repair Care Timber Conservation & Repairs",
+          "short_summary": "Repair Care elastic epoxy resin repairs, scarfed timber splices and new hardwood sills.",
+          "lede": "Repair Care elastic epoxy resin repairs, spliced timber sections, new hardwood sills and targeted structural joinery conservation before coating.",
+          "icon_path": "/img/brand/icons/timber-repairs.webp",
+          "fallback_image_path": "/img/haymarket/window-after.webp",
+          "image_alt": "Refurbished timber window following Repair Care epoxy resin repairs and redecoration",
+          "systems_label": "Methods",
+          "systems": "Repair Care trained · epoxy resin · scarfed splices · new sills",
+          "featured_work": "Linen Hall (544 resin repairs, 82 splices, 100 sills)",
+          "color_hex": "#c8bba3",
+          "color_name": "Primed hardwood",
+          "color_note": "Repair Care trained contractors",
+          "ledger_title": "Repair Care Timber Conservation",
+          "ledger_sub": "544 resin repairs, 82 splices & 100 new sills at Linen Hall",
+          "filter_cats": "timber heritage",
+          "sort_order": 4
+        }
+      },
+      {
+        "id": "srv-heritage",
+        "slug": "heritage-conservation",
+        "status": "published",
+        "data": {
+          "title": "Heritage & Conservation",
+          "hero_title": "Heritage & Listed Building Conservation",
+          "short_summary": "Grade I, II* & II listed building restoration using breathable limewash and mineral systems.",
+          "lede": "Sensitive restoration and redecoration for Grade I, II* and II listed buildings using breathable limewash, mineral silicate and period timber systems.",
+          "icon_path": "/img/brand/icons/signwriting.webp",
+          "fallback_image_path": "/img/cocoa-rooms/furnished-interior.webp",
+          "image_alt": "Restored Victorian interior at The Cocoa Rooms, London Museum, Smithfield",
+          "systems_label": "Systems",
+          "systems": "Breathable limewash · KEIM mineral silicate · Osmo R11 oak",
+          "featured_work": "The Cocoa Rooms, London Museum · Vestry Hall · No. 1 Palace Street",
+          "color_hex": "#27573c",
+          "color_name": "Glazed tile green",
+          "color_note": "The Cocoa Rooms · PAYE",
+          "ledger_title": "The Cocoa Rooms, London Museum",
+          "ledger_sub": "Historic interiors, Osmo R11 oak floors & glazed tiles · PAYE",
+          "filter_cats": "exteriors heritage",
+          "sort_order": 5
+        }
+      },
+      {
+        "id": "srv-finishes",
+        "slug": "specialist-finishes",
+        "status": "published",
+        "data": {
+          "title": "Specialist Finishes",
+          "hero_title": "23.5ct Gold Leaf Gilding, Signwriting & Specialist Finishes",
+          "short_summary": "23.5ct gold leaf oil gilding, traditional hand-painted signwriting and glazed-tile repair.",
+          "lede": "23.5ct gold leaf exterior oil gilding, traditional hand-painted signwriting, Victorian glazed-tile reinstatement and bespoke decorative work.",
+          "icon_path": "/img/brand/icons/specialist-finishes.webp",
+          "fallback_image_path": "/img/haymarket/coat-of-arms-finished.webp",
+          "image_alt": "Finished 23.5ct gold leaf oil gilding on the Royal Coat of Arms at Theatre Royal Haymarket",
+          "systems_label": "Crafts",
+          "systems": "23.5ct gold leaf gilding · hand-painted signwriting · glazed tiles",
+          "featured_work": "Theatre Royal Haymarket · The Albany · Grosvenor Place",
+          "color_hex": "#c9a240",
+          "color_name": "23.5ct Gold Leaf",
+          "color_note": "Royal Coat of Arms & Corinthian capitals",
+          "ledger_title": "23.5ct Exterior Oil Gilding",
+          "ledger_sub": "Royal Coat of Arms & Corinthian capitals · Haymarket",
+          "filter_cats": "heritage",
+          "sort_order": 6
+        }
+      }
+    ],
+    "projects": [
+      {
+        "id": "proj-haymarket",
+        "slug": "theatre-royal-haymarket",
+        "status": "published",
+        "data": {
+          "title": "Theatre Royal Haymarket",
+          "fallback_image_path": "/img/haymarket/haymarket-illuminated.webp",
+          "image_alt": "Theatre Royal Haymarket illuminated at dusk with Regents Park Cream façade and 23.5ct gilded capitals",
+          "summary": "Complete external façade restoration and Dulux Trade Weathershield decoration across the Haymarket and Suffolk Street elevations, paired with Repair Care timber window refurbishment and 23.5ct gold leaf exterior oil gilding.",
+          "location": "18 Suffolk Street, SW1Y",
+          "client": "Coniston",
+          "sector": "Listed theatre",
+          "scope": "Façade decoration · Repair Care windows · 23.5ct gilding",
+          "coating_system": "Dulux Trade Weathershield (Regents Park Cream) · Repair Care · 23.5ct Gold Leaf",
+          "completed_label": "Completed Nov 2026",
+          "color_hex": "#e7dec8",
+          "color_name": "Regents Park Cream",
+          "color_note": "Dulux Trade Weathershield & 23.5ct gold",
+          "featured": true,
+          "lead_featured": false,
+          "has_case_study": true,
+          "filter_cats": "decorating windows heritage finishes",
+          "primary_service_url": "/services/specialist-finishes/",
+          "primary_service_label": "Specialist finishes",
+          "sort_order": 1
+        },
+        "taxonomies": {
+          "trade": [
+            "external-decoration",
+            "window-restoration",
+            "timber-repairs",
+            "specialist-finishes",
+            "heritage-conservation"
+          ]
+        }
+      },
+      {
+        "id": "proj-cocoa-rooms",
+        "slug": "cocoa-rooms",
+        "status": "published",
+        "data": {
+          "title": "The Cocoa Rooms, London Museum",
+          "fallback_image_path": "/img/cocoa-rooms/furnished-interior.webp",
+          "image_alt": "The restored Cocoa Rooms at London Museum, Smithfield, with oiled oak floors and Victorian green and cream glazed tiles",
+          "summary": "Historic interior decoration to wall panelling and the Tally Office, Osmo Polyx High Solid R11 satin timber finishes to oak floors and stairs, and specialist Victorian glazed-tile restoration at Smithfield.",
+          "location": "Smithfield, EC1A",
+          "client": "PAYE",
+          "sector": "Museums & heritage",
+          "scope": "Historic interiors · Osmo R11 oak floors · glazed tile repair",
+          "coating_system": "Osmo Polyx High Solid R11 Satin · Historic interior coatings · Specialist tile repair",
+          "completed_label": "London Museum · Smithfield",
+          "color_hex": "#27573c",
+          "color_name": "Glazed tile green",
+          "color_note": "Sampled from historic tilework",
+          "featured": true,
+          "lead_featured": true,
+          "has_case_study": true,
+          "filter_cats": "decorating heritage finishes",
+          "primary_service_url": "/services/heritage-conservation/",
+          "primary_service_label": "Heritage conservation",
+          "sort_order": 2
+        },
+        "taxonomies": {
+          "trade": [
+            "interior-decoration",
+            "heritage-conservation",
+            "specialist-finishes"
+          ]
+        }
+      },
+      {
+        "id": "proj-stornoway",
+        "slug": "stornoway-house",
+        "status": "published",
+        "data": {
+          "title": "Stornoway House",
+          "fallback_image_path": "/img/stornoway-house.jpg",
+          "image_alt": "Stornoway House Regency stucco façade and balconies in St James's",
+          "summary": "External redecoration of a Grade II* listed Regency stucco façade, sash window carpentry repairs and glazing overhaul, new external terrace decking and refurbishment of cast-iron railings and entrance doors.",
+          "location": "St James’s, SW1",
+          "client": "Listed building",
+          "sector": "Listed buildings",
+          "scope": "Stucco façade · sash carpentry · terrace decking · railings",
+          "coating_system": "External masonry system · High-gloss joinery & ironwork",
+          "completed_label": "Listed building · SW1",
+          "color_hex": "#232a2e",
+          "color_name": "Entrance door black",
+          "color_note": "Listed building · SW1",
+          "featured": true,
+          "lead_featured": false,
+          "has_case_study": true,
+          "filter_cats": "decorating windows heritage",
+          "primary_service_url": "/services/windows/",
+          "primary_service_label": "Window restoration",
+          "sort_order": 3
+        },
+        "taxonomies": {
+          "trade": [
+            "external-decoration",
+            "window-restoration",
+            "heritage-conservation"
+          ]
+        }
+      },
+      {
+        "id": "proj-trinity",
+        "slug": "trinity-wharf",
+        "status": "published",
+        "data": {
+          "title": "Trinity Wharf",
+          "fallback_image_path": "/img/trinity-wharf.jpg",
+          "image_alt": "Communal corridor finished in patterned fabric-backed vinyl wallcovering",
+          "summary": "Internal redecoration and commercial wide-width fabric-backed vinyl wallcovering across communal corridors of five residential buildings.",
+          "location": "London",
+          "client": "Residential blocks",
+          "sector": "Residential blocks",
+          "scope": "Internal redecoration & wide-width vinyl wallcoverings",
+          "completed_label": "5-building programme",
+          "color_hex": "#a39e94",
+          "color_name": "Wallcovering grey",
+          "color_note": "5 residential blocks",
+          "featured": true,
+          "lead_featured": false,
+          "has_case_study": false,
+          "filter_cats": "decorating",
+          "primary_service_url": "/services/painting-decorating/",
+          "primary_service_label": "Painting & decorating",
+          "sort_order": 4
+        },
+        "taxonomies": {
+          "trade": [
+            "interior-decoration"
+          ]
+        }
+      },
+      {
+        "id": "proj-linen-hall",
+        "slug": "linen-hall",
+        "status": "published",
+        "data": {
+          "title": "Linen Hall",
+          "summary": "400 timber windows adjusted and painted, 544 Repair Care resin repairs, 82 splice repairs and 100 new sills across seven elevations and six levels (scaffold & cradle access).",
+          "location": "Regent Street, W1",
+          "client": "PAYE Stonework & Restoration",
+          "sector": "Crown Estate portfolio",
+          "scope": "400 timber windows · 544 Repair Care resin repairs · 82 splices · 100 new sills",
+          "completed_label": "Crown Estate portfolio",
+          "featured": false,
+          "lead_featured": false,
+          "has_case_study": false,
+          "filter_cats": "windows decorating heritage",
+          "primary_service_url": "/services/windows/",
+          "primary_service_label": "Window restoration",
+          "sort_order": 5
+        }
+      },
+      {
+        "id": "proj-palace-street",
+        "slug": "no-1-palace-street",
+        "status": "published",
+        "data": {
+          "title": "No. 1 Palace Street",
+          "summary": "Grade II exterior redecoration applying KEIM Soldalit-ME mineral silicate system onto lime render, including joint moisture checks prior to coating.",
+          "location": "Victoria, SW1",
+          "client": "PAYE",
+          "sector": "Grade II residences",
+          "scope": "Grade II exterior KEIM Soldalit-ME mineral silicate redecoration onto lime render",
+          "coating_system": "KEIM Soldalit-ME mineral silicate",
+          "completed_label": "KEIM credited scheme",
+          "featured": false,
+          "lead_featured": false,
+          "has_case_study": false,
+          "filter_cats": "decorating heritage",
+          "primary_service_url": "/services/heritage-conservation/",
+          "primary_service_label": "Heritage conservation",
+          "sort_order": 6
+        }
+      }
+    ]
+  }
+}

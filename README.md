@@ -1,66 +1,72 @@
-# Hugh Anthony — Website & Project Repository
+# Hugh Anthony — Website & EmDash CMS (Cloudflare Workers)
 
-Static website and project collateral for **Hugh Anthony Interiors Ltd** (specialist commercial & heritage painting, decorating, timber window refurbishment, and restoration contractors across London and the South East).
+Astro + **EmDash CMS** website for **Hugh Anthony Interiors Ltd** (specialist commercial & heritage painting, decorating, window restoration & replacement, timber repairs, and specialist finishes across London and the South East), deployed to **Cloudflare Workers** with **D1** (SQLite database), **R2** (media library), and **Cloudflare Email Routing** (`/api/enquiry`).
 
-## Repository Structure
+## Architecture Overview
 
 ```text
 hugh-anthony/
-├── site/                         # Production static website (deployed via Cloudflare Workers)
-│   ├── index.html                # Homepage (hero, testimonials, London project map, selected work)
-│   ├── site.css                  # Shared design system & layout stylesheet
-│   ├── site.js                   # Progressive interactions (mobile nav, tabs, filters, lightbox)
-│   ├── _headers                  # Cloudflare response headers (currently staging noindex)
-│   ├── _redirects                # Legacy root case-study URL 301 redirects
-│   ├── og-image.jpg              # Default Open Graph social preview card
-│   ├── Hugh-Anthony-Capability-Statement.pdf
-│   ├── img/                      # Photography, project galleries & accreditation logos
-│   ├── services/                 # Services hub + 6 dedicated trade pages
-│   │   ├── painting-decorating/
-│   │   ├── carpentry-joinery/
-│   │   ├── windows/
-│   │   ├── timber-repairs/
-│   │   ├── heritage-conservation/
-│   │   └── specialist-finishes/
-│   ├── portfolio/                # Portfolio index & full project case studies
-│   │   ├── theatre-royal-haymarket/
-│   │   ├── cocoa-rooms/
-│   │   └── stornoway-house/
-│   ├── gallery/                  # Before/after comparisons & filterable photo wall
-│   ├── about-us/                 # Company history, accreditations & policies
-│   └── contact-us/               # Tender & package enquiry details
-├── worker/
-│   └── index.js                  # Cloudflare Worker API (/api/enquiry via Cloudflare Email Routing)
-├── docs/                         # Non-deployed decks & client source material
-│   ├── proposal/                 # Website & Brand Refresh proposal deck
-│   ├── before-after-deck/        # Website Rebuild Before/After comparison deck
-│   └── sources/                  # Raw client handovers (.pptx) & SEO research (gitignored)
-├── archive/                      # Superseded prototypes (do not deploy)
-└── wrangler.jsonc                # Cloudflare Workers Static Assets + send_email configuration
+├── astro.config.mjs              # Astro SSR + @astrojs/cloudflare + EmDash (D1 + R2)
+├── wrangler.jsonc                # Cloudflare Workers bindings (DB, MEDIA, ENQUIRY_EMAIL, crons)
+├── seed/
+│   └── seed.json                 # EmDash schema + seeded collections (projects, news, testimonials, clients, services, pages)
+├── src/
+│   ├── live.config.ts            # EmDash live content collection loader
+│   ├── worker.ts                 # Cloudflare Worker entrypoint (EmDash handler + scheduled publishing)
+│   ├── layouts/Base.astro        # Shared branded header/footer + EmDash Head/Body hooks
+│   ├── components/CmsImage.astro # Media Library (<Image>) with bundled fallback support
+│   ├── data/fallbacks/           # Preserved rich layouts, London Atlas, and historical track record
+│   └── pages/
+│       ├── index.astro           # Homepage (hero, testimonials + client logos, atlas, trades, portfolio, news)
+│       ├── services/             # /services/ hub + /services/[slug]/
+│       ├── portfolio/            # /portfolio/ hub + /portfolio/[slug]/
+│       ├── gallery/index.astro   # Before/after switcher & lightbox gallery
+│       ├── about-us/index.astro  # Primary logo, editable story, credentials & accreditations
+│       ├── contact-us/index.astro# Interactive Tender / Visit / PQQ form (kept safely in code)
+│       └── api/enquiry.ts        # POST /api/enquiry via Cloudflare Email Routing
+├── public/                       # Static brand assets, CSS/JS, icons, photos, capability statement PDF
+├── docs/                         # Proposal & before/after decks (non-deployed)
+└── archive/                      # Superseded prototypes (do not deploy)
 ```
 
-## Local Development & Deployment
+## EmDash CMS Collections (`/_emdash/admin`)
 
-The site is pure static HTML, CSS, and vanilla JavaScript with zero build step, paired with a zero-dependency Cloudflare Worker ([`worker/index.js`](./worker/index.js)) that handles `POST /api/enquiry` with MIME attachments via Cloudflare Email Routing. Cloudflare Workers serves [`site/`](./site) directly as static assets via [`wrangler.jsonc`](./wrangler.jsonc).
+Sarah and Tony manage all site content at **`/_emdash/admin`** (built-in EmDash authentication, visual click-to-edit, drafts, revisions, Media Library on R2, and SEO panel):
+
+- **Projects** (`/portfolio/{slug}/`) — Case studies, photos, paint swatches, and homepage featured flags (includes `no-1-palace-street` ready for KEIM).
+- **News & Community** (`/#news`) — Team outings, charity events, sponsorships, milestones, photo upload, and direct LinkedIn links.
+- **Testimonials** — Approved client quotes displayed in the homepage banner.
+- **Clients & Partners** — Client logos and partner marks displayed alongside the testimonials banner.
+- **Specialist Trades** (`/services/{slug}/`) — Editable trade copy, scope capabilities, and hero photos.
+- **Pages** — Editable headings, intros, and body copy for Home, About Us, Services, Portfolio, Gallery, and Contact Us (the `/contact-us/` form itself stays in code).
+
+## Local Development
 
 ```bash
-# Preview locally with Cloudflare Workers runtime (honours _headers and _redirects)
-npx wrangler dev
-
-# Deploy to Cloudflare Workers
-npx wrangler deploy
+pnpm install
+pnpm dev
 ```
 
-You can also serve `site/` with any static file server during quick edits (e.g. `npx serve site`).
+- **Public site:** `http://localhost:4321/`
+- **EmDash Admin UI:** `http://localhost:4321/_emdash/admin`
+- **Dev quick-login (localhost only):** `http://localhost:4321/_emdash/api/setup/dev-bypass?redirect=/_emdash/admin`
+- **Production build:** `pnpm build`
 
-## Pre-Launch Cutover Checklist (`hughanthony.co.uk`)
+## Cloudflare Production Deployment (D1 + R2 + Email Routing)
 
-Before pointing the production domain at Cloudflare:
-1. Remove `X-Robots-Tag: noindex, nofollow` from [`site/_headers`](./site/_headers) and `<meta name="robots" content="noindex, nofollow">` from `site/**/*.html`.
-2. Update `og:url` and `og:image` hostnames from `https://hugh-anthony.empty-union-f39d.workers.dev` to `https://www.hughanthony.co.uk` (or canonical domain).
-3. Finalise remaining draft placeholders (`[...]` / `CONFIRM` tags on `site/portfolio/stornoway-house/index.html` and illustrative testimonial placeholders on `site/index.html`).
-4. **Enable Cloudflare Email Routing for `hughanthony.co.uk`:**
-   - Verify `info@hughanthony.co.uk` as an Email Routing **Destination Address** in the Cloudflare dashboard (matches `send_email[].destination_address` and `vars.ENQUIRY_TO` in [`wrangler.jsonc`](./wrangler.jsonc)).
-   - Ensure `hughanthony.co.uk` is onboarded to Cloudflare Email Routing so `vars.ENQUIRY_FROM` (`website@hughanthony.co.uk`) is authorised to send.
-5. **(Optional) Enable Cloudflare Turnstile on `/contact-us/`:**
-   - Create a Turnstile widget for `hughanthony.co.uk`, set `data-sitekey="..."` on `#turnstile-slot` in `site/contact-us/index.html`, and run `npx wrangler secret put TURNSTILE_SECRET_KEY`.
+1. Create the D1 database and R2 media bucket (once):
+   ```bash
+   npx wrangler d1 create hugh-anthony-db
+   npx wrangler r2 bucket create hugh-anthony-media
+   ```
+   Add the returned `database_id` to `d1_databases[0]` in [`wrangler.jsonc`](./wrangler.jsonc).
+2. Build and deploy:
+   ```bash
+   pnpm deploy
+   ```
+3. Visit `https://<your-domain>/_emdash/admin` on first boot to complete the EmDash setup wizard (create Sarah/Tony's admin login and apply the bundled seed content).
+4. **Pre-Launch Cutover Checklist (`hughanthony.co.uk`):**
+   - Remove `noindex, nofollow` from [`public/_headers`](./public/_headers) and [`src/layouts/Base.astro`](./src/layouts/Base.astro).
+   - Add any legacy Wix URLs to [`public/_redirects`](./public/_redirects).
+   - Verify `info@hughanthony.co.uk` as a Cloudflare Email Routing Destination Address and onboard `hughanthony.co.uk` so `website@hughanthony.co.uk` can send enquiries.
+   - *(Optional)* Configure Cloudflare Turnstile on `/contact-us/` (`data-sitekey` + `npx wrangler secret put TURNSTILE_SECRET_KEY`).
