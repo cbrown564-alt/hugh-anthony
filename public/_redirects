@@ -1,0 +1,24 @@
+# Legacy Wix URLs (from Entry Page Traffic export Dec 2025 – Dec 2026)
+/homepage / 301
+/homepage/ / 301
+/about-us/careers /about-us/ 301
+/about-us/careers/ /about-us/ 301
+
+# Canonical trailing-slash redirects for Wix entry pages & News
+/about-us /about-us/ 301
+/contact-us /contact-us/ 301
+/portfolio /portfolio/ 301
+/gallery /gallery/ 301
+/services /services/ 301
+/news /news/ 301
+
+# Legacy root case-study URLs
+/stornoway-house /portfolio/stornoway-house/ 301
+/stornoway-house/ /portfolio/stornoway-house/ 301
+/stornoway-house.html /portfolio/stornoway-house/ 301
+/cocoa-rooms /portfolio/cocoa-rooms/ 301
+/cocoa-rooms/ /portfolio/cocoa-rooms/ 301
+/cocoa-rooms.html /portfolio/cocoa-rooms/ 301
+/theatre-royal-haymarket /portfolio/theatre-royal-haymarket/ 301
+/theatre-royal-haymarket/ /portfolio/theatre-royal-haymarket/ 301
+/theatre-royal-haymarket.html /portfolio/theatre-royal-haymarket/ 301
