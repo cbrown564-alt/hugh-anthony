@@ -11,12 +11,14 @@
       header?.classList.toggle('menu-open', !open);
     });
   }
-  if (header?.classList.contains('over-hero')) {
-    const hero = document.querySelector('.hero-stage');
+  if (header) {
+    const isOverHero = header.classList.contains('over-hero');
+    const hero = isOverHero ? document.querySelector('.hero-stage') : null;
+    const threshold = isOverHero ? 48 : 12;
     const syncHeader = () => {
-      const heroScrolled = hero ? hero.getBoundingClientRect().top < -48 : false;
+      const heroScrolled = hero ? hero.getBoundingClientRect().top < -threshold : false;
       const y = window.scrollY || document.documentElement.scrollTop || 0;
-      header.classList.toggle('scrolled', y > 48 || heroScrolled);
+      header.classList.toggle('scrolled', y > threshold || heroScrolled);
     };
     syncHeader();
     window.addEventListener('scroll', syncHeader, { passive: true });

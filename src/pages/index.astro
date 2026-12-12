@@ -65,7 +65,7 @@ const ctaBody =
 <Base
   title="Hugh Anthony · Decoration, Restoration & Craftsmanship"
   description={heroSub}
-  overHero={true}
+  overHero={false}
   content={home ? { collection: "pages", id: home.data.id, slug: home.id } : undefined}
 >
   <section class="hero-stage" aria-labelledby="hero-h">
@@ -77,18 +77,24 @@ const ctaBody =
       width={1440}
       height={1170}
       loading="eager"
+      fetchpriority="high"
     />
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="wrap">
-      <h1 id="hero-h" {...(home?.edit?.hero_heading ?? {})}>
-        {heroHeading}
-      </h1>
+      <div class="hero-lead">
+        <h1 id="hero-h" {...(home?.edit?.hero_heading ?? {})}>
+          {heroHeading}
+        </h1>
+      </div>
       <div class="hero-right">
         <p class="hero-sub" {...(home?.edit?.hero_sub ?? {})}>
           {heroSub}
         </p>
         <div class="hero-actions">
-          <a class="btn solid" href="/contact-us/">Discuss a package</a>
+          <a class="btn solid hero-cta" href="/contact-us/">
+            <span>Discuss a package</span>
+            <span class="hero-cta-arrow" aria-hidden="true">→</span>
+          </a>
           <a class="text-link" href="/Hugh-Anthony-Capability-Statement.pdf" download>Capability statement (PDF)</a>
         </div>
       </div>
