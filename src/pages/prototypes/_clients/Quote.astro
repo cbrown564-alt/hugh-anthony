@@ -1,9 +1,0 @@
----
-import { quotes } from "./data";
-const {i, hidden} = Astro.props;
-const entry = quotes[i];
----
-<figure hidden={hidden}>
-  <blockquote>“{entry.quote}”</blockquote>
-  <figcaption><strong>{entry.author_name}</strong> <span>{entry.role_company}</span></figcaption>
-</figure>

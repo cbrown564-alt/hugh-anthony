@@ -1,8 +1,0 @@
----
-import { clients } from "./data";
-const {i} = Astro.props;
-const client = clients[i];
----
-<span class={`mark mark-${i}`}>
-  {client.fallback_logo_path ? <img src={client.fallback_logo_path} alt={client.name}/> : client.name}
-</span>

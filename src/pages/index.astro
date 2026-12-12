@@ -49,6 +49,14 @@ const subProjects = allProjects
   .slice(0, 2);
 
 const firstService = services[0];
+const testimonialTabLabel = (item: any, idx: number) => {
+  const roleCompany = String(item?.data?.role_company || "");
+  if (roleCompany.includes("·")) {
+    const company = roleCompany.split("·").pop()?.trim();
+    if (company) return company;
+  }
+  return clients[idx]?.data?.name || item?.data?.author_name || `Testimonial ${idx + 1}`;
+};
 const heroHeading =
   home?.data.hero_heading ||
   "Commercial & heritage decoration for London’s finest buildings.";
@@ -103,84 +111,66 @@ const ctaBody =
   </section>
 
   {(testimonials.length > 0 || clients.length > 0) && (
-    <section class="testimonials" id="testimonials" aria-label="Who we work with and client testimonials" data-testimonials>
-      <div class="wrap">
-        <p class="testi-eyebrow">Who we work with &amp; testimonials</p>
-        {testimonials.length > 0 && (
-          <div class="testi-wrap">
-            <span class="testi-mark" aria-hidden="true">“</span>
-            <div class="testi-stage" aria-live="polite">
+    <section class="clients-spotlight" id="testimonials" aria-label="Testimonials, clients and partners">
+      {testimonials.length > 0 && (
+        <client-banner class="spot">
+          <div class="wrap">
+            <h2 class="label">In our clients’ words</h2>
+            <div class="voices" aria-live="off">
               {testimonials.map((item, idx) => (
-                <figure
-                  class:list={["testi-slide", idx === 0 && "is-active"]}
-                  aria-hidden={idx === 0 ? "false" : "true"}
-                >
-                  <blockquote {...item.edit.quote}>{item.data.quote}</blockquote>
+                <figure aria-hidden={idx === 0 ? "false" : "true"}>
+                  <blockquote {...item.edit.quote}>“{item.data.quote}”</blockquote>
                   <figcaption>
-                    <b {...item.edit.author_name}>{item.data.author_name}</b>
+                    <strong {...item.edit.author_name}>{item.data.author_name}</strong>
                     <span {...item.edit.role_company}>{item.data.role_company}</span>
                   </figcaption>
                 </figure>
               ))}
             </div>
             {testimonials.length > 1 && (
-              <div class="testi-controls">
-                <div class="testi-arrows" role="group" aria-label="Testimonial navigation">
-                  <button type="button" data-prev aria-label="Previous testimonial">←</button>
-                  <button type="button" data-next aria-label="Next testimonial">→</button>
-                </div>
-                <div class="testi-dots" role="tablist" aria-label="Choose testimonial">
-                  {testimonials.map((_, idx) => (
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={idx === 0 ? "true" : "false"}
-                      aria-label={`Testimonial ${idx + 1}`}
-                    />
-                  ))}
-                </div>
+              <div class="choose">
+                <button type="button" class="playback" aria-label="Pause testimonial rotation">Pause</button>
+                {testimonials.map((item, idx) => (
+                  <button
+                    type="button"
+                    data-quote={idx}
+                    aria-pressed={idx === 0 ? "true" : "false"}
+                  >
+                    {testimonialTabLabel(item, idx)}
+                  </button>
+                ))}
               </div>
             )}
           </div>
-        )}
+        </client-banner>
+      )}
 
-        {clients.length > 0 && (
-          <div class="clients-bar" aria-label="Selected clients and supply-chain partners">
-            <div class="clients-head">
-              <p>Trusted by main contractors, restoration specialists and estates across London and the South East</p>
-            </div>
-            <div class="client-strip">
-              {clients.map((client) => {
-                const hasLogo =
-                  (client.data.logo && typeof client.data.logo === "object" && client.data.logo.id) ||
-                  Boolean(client.data.fallback_logo_path);
-                const plateClass =
-                  !hasLogo || client.data.plate_style === "wordmark"
-                    ? "client-plate is-wordmark"
-                    : client.data.plate_style === "green"
-                      ? "client-plate is-green"
-                      : "client-plate";
-                return (
-                  <div class="client-card">
-                    <div class={plateClass} {...client.edit.logo}>
-                      {hasLogo ? (
-                        <CmsImage
-                          image={client.data.logo}
-                          fallbackSrc={client.data.fallback_logo_path}
-                          alt={client.data.name}
-                        />
-                      ) : (
-                        <span {...client.edit.name}>{client.data.name}</span>
-                      )}
-                    </div>
-                    <span {...client.edit.subtitle}>{client.data.subtitle}</span>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        )}
-      </div>
+      {clients.length > 0 && (
+        <div class="wrap partner-strip" aria-label="Clients and partners">
+          <h3 class="label">Clients &amp; partners</h3>
+          {clients.map((client, idx) => {
+            const hasLogo =
+              (client.data.logo && typeof client.data.logo === "object" && client.data.logo.id) ||
+              Boolean(client.data.fallback_logo_path);
+            return (
+              <span
+                class:list={["mark", `mark-${idx}`, `mark-slug-${client.id}`]}
+                {...(hasLogo ? client.edit.logo : client.edit.name)}
+              >
+                {hasLogo ? (
+                  <CmsImage
+                    image={client.data.logo}
+                    fallbackSrc={client.data.fallback_logo_path}
+                    alt={client.data.name}
+                  />
+                ) : (
+                  client.data.name
+                )}
+              </span>
+            );
+          })}
+        </div>
+      )}
     </section>
   )}
 

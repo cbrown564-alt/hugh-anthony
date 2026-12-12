@@ -30,42 +30,62 @@
     }
   }
 
-  // Rotating testimonial banner (pauses on hover/focus; respects reduced motion)
-  document.querySelectorAll('[data-testimonials]').forEach(root => {
-    const slides = [...root.querySelectorAll('.testi-slide')];
-    const dots = [...root.querySelectorAll('.testi-dots button')];
-    const prev = root.querySelector('[data-prev]');
-    const next = root.querySelector('[data-next]');
-    if (slides.length < 2) return;
-    let idx = 0, timer = 0, paused = false;
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Rotating Spotlight testimonial banner (respects reduced motion, focus, tab visibility)
+  if (!customElements.get('client-banner')) {
+    customElements.define('client-banner', class extends HTMLElement {
+      connectedCallback() {
+        const voices = this.querySelector('.voices');
+        const buttons = [...this.querySelectorAll('[data-quote]')];
+        const toggle = this.querySelector('.playback');
+        if (!voices || !toggle || buttons.length < 2) return;
+        const motion = matchMedia('(prefers-reduced-motion: reduce)');
+        let playing = !motion.matches;
+        let active = 0;
+        this.events = new AbortController();
+        const options = { signal: this.events.signal };
 
-    const show = n => {
-      idx = (n + slides.length) % slides.length;
-      slides.forEach((s, i) => {
-        const active = i === idx;
-        s.classList.toggle('is-active', active);
-        s.setAttribute('aria-hidden', String(!active));
-      });
-      dots.forEach((d, i) => d.setAttribute('aria-selected', String(i === idx)));
-    };
-    const start = () => {
-      if (reduced || paused) return;
-      clearInterval(timer);
-      timer = setInterval(() => show(idx + 1), 6500);
-    };
-    const stop = () => clearInterval(timer);
+        const update = () => {
+          clearTimeout(this.timer);
+          toggle.textContent = playing ? 'Pause' : 'Play';
+          toggle.setAttribute('aria-label', toggle.textContent + ' testimonial rotation');
+          voices.setAttribute('aria-live', playing ? 'off' : 'polite');
+          buttons.forEach((button, i) => {
+            button.setAttribute('aria-pressed', String(i === active));
+            if (voices.children[i]) {
+              voices.children[i].setAttribute('aria-hidden', String(i !== active));
+            }
+          });
+          if (playing && !document.hidden) {
+            this.timer = setTimeout(() => {
+              active = (active + 1) % buttons.length;
+              update();
+            }, 12000);
+          }
+        };
 
-    prev?.addEventListener('click', () => { show(idx - 1); start(); });
-    next?.addEventListener('click', () => { show(idx + 1); start(); });
-    dots.forEach((d, i) => d.addEventListener('click', () => { show(i); start(); }));
-    root.addEventListener('mouseenter', () => { paused = true; stop(); });
-    root.addEventListener('mouseleave', () => { paused = false; start(); });
-    root.addEventListener('focusin', () => { paused = true; stop(); });
-    root.addEventListener('focusout', () => { paused = false; start(); });
-    show(0);
-    start();
-  });
+        toggle.onclick = () => { playing = !playing; update(); };
+        buttons.forEach((button, i) => {
+          button.onclick = () => { active = i; playing = false; update(); };
+        });
+        this.addEventListener('focusin', e => {
+          if (e.target && e.target.matches && e.target.matches(':focus-visible')) {
+            playing = false;
+            update();
+          }
+        }, options);
+        motion.addEventListener('change', () => {
+          if (motion.matches) { playing = false; update(); }
+        }, options);
+        document.addEventListener('visibilitychange', update, options);
+        update();
+      }
+
+      disconnectedCallback() {
+        clearTimeout(this.timer);
+        if (this.events) this.events.abort();
+      }
+    });
+  }
 
   // Interactive architectural trade ledger preview (Home — 2A)
   document.querySelectorAll('[data-ledger]').forEach(root => {
