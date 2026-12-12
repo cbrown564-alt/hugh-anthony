@@ -558,7 +558,7 @@
 					"search_description": "Heritage restoration, external decoration, Repair Care window refurbishment and 23.5ct gold leaf gilding at Theatre Royal Haymarket for Coniston.",
 					"featured_image": {
 						"$media": {
-							"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/haymarket/haymarket-illuminated.webp",
+							"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/haymarket/haymarket-illuminated.jpg",
 							"alt": "The completed Haymarket façade illuminated at dusk, with gilded lettering and column capitals above six columns",
 							"filename": "haymarket-illuminated.webp"
 						}
@@ -786,7 +786,7 @@
 									"_key": "p00026",
 									"image": {
 										"$media": {
-											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/haymarket/capital-gilding-team.webp",
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/haymarket/capital-gilding-team.jpg",
 											"alt": "Two Hugh Anthony specialists gilding an ornate column capital from the scaffold",
 											"filename": "capital-gilding-team.webp"
 										}
@@ -821,7 +821,7 @@
 									"_key": "p00029",
 									"image": {
 										"$media": {
-											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/haymarket/front-before.webp",
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/haymarket/front-before.jpg",
 											"alt": "Front of the theatre with darkened capitals and lettering before redecoration",
 											"filename": "front-before.webp"
 										}
@@ -832,7 +832,7 @@
 									"_key": "p00030",
 									"image": {
 										"$media": {
-											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/haymarket/front-after.webp",
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/haymarket/front-after.jpg",
 											"alt": "Front of the theatre after redecoration in Regents Park Cream with gilded capitals and lettering",
 											"filename": "front-after.webp"
 										}
@@ -856,7 +856,7 @@
 									"_key": "p00032",
 									"image": {
 										"$media": {
-											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/haymarket/window-before.webp",
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/haymarket/window-before.jpg",
 											"alt": "Timber window showing worn paint and deteriorated glazing putty",
 											"filename": "window-before.webp"
 										}
@@ -867,7 +867,7 @@
 									"_key": "p00033",
 									"image": {
 										"$media": {
-											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/haymarket/window-after.webp",
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/haymarket/window-after.jpg",
 											"alt": "Refurbished timber window with clean white glazing bars, renewed putty and cill",
 											"filename": "window-after.webp"
 										}
@@ -891,7 +891,7 @@
 									"_key": "p00035",
 									"image": {
 										"$media": {
-											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/haymarket/haymarket-elevation.webp",
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/haymarket/haymarket-elevation.jpg",
 											"alt": "Street-level daylight view of the completed front elevation with cream masonry and gold capitals",
 											"filename": "haymarket-elevation.webp"
 										}
@@ -902,7 +902,7 @@
 									"_key": "p00036",
 									"image": {
 										"$media": {
-											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/haymarket/suffolk-street-elevation.webp",
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/haymarket/suffolk-street-elevation.jpg",
 											"alt": "Rear Suffolk Street elevation after redecoration, with rows of white sash windows",
 											"filename": "suffolk-street-elevation.webp"
 										}
@@ -1205,7 +1205,7 @@
 									"_key": "p00066",
 									"image": {
 										"$media": {
-											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/cocoa-rooms/tile-damage.webp",
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/cocoa-rooms/tile-damage.png",
 											"alt": "Damaged Victorian sage-green and cream decorative glazed tile showing missing raised relief pattern",
 											"filename": "tile-damage.webp"
 										}
@@ -1216,7 +1216,7 @@
 									"_key": "p00067",
 									"image": {
 										"$media": {
-											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/cocoa-rooms/tile-reinstatement.webp",
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/cocoa-rooms/tile-reinstatement.png",
 											"alt": "Reinstatement of the raised ribbon pattern sculpted onto the historic glazed tile",
 											"filename": "tile-reinstatement.webp"
 										}

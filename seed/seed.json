@@ -828,7 +828,7 @@
         "status": "published",
         "data": {
           "title": "Gallery",
-          "hero_heading": "Craft, finishes & transformations",
+          "hero_heading": "Our work",
           "hero_sub": "Finished surfaces, on-site process and before-and-after restorations across London and the South East. Select any photograph to inspect full size."
         }
       },
@@ -966,7 +966,7 @@
           "date_label": "June 2026",
           "date_iso": "2026-06-25",
           "summary": "Director James Brown stepped onto the scaffold for a gilding lesson with one of our specialist gilders—proving there is far more to traditional 23.5ct gold leaf than simply sticking gold onto a capital.",
-          "fallback_image_path": "/img/news/gilding-lesson.webp",
+          "fallback_image_path": "/img/news/gilding-lesson.jpg",
           "photo_alt": "James Brown learning traditional gold-leaf gilding on a classical column capital alongside a specialist gilder",
           "photo_focus_upper": true,
           "badge_plate": false,
@@ -1022,7 +1022,7 @@
           "date_label": "November 2026",
           "date_iso": "2026-11-17",
           "summary": "Practical completion achieved on the Grade I listed Theatre Royal Haymarket for Coniston, concluding façade restoration, Repair Care timber window refurbishment and 23.5ct gold leaf gilding across both elevations.",
-          "fallback_image_path": "/img/haymarket/haymarket-illuminated.webp",
+          "fallback_image_path": "/img/haymarket/haymarket-illuminated.jpg",
           "photo_alt": "Theatre Royal Haymarket illuminated at dusk following practical completion",
           "photo_focus_upper": false,
           "badge_plate": false,
@@ -1099,7 +1099,7 @@
           "short_summary": "Commercial & heritage interiors and exteriors, KEIM mineral silicate and wide-width vinyl.",
           "lede": "Commercial and heritage interior and exterior decoration for main contractors, estates, offices, residential blocks and landmark buildings.",
           "icon_path": "/img/brand/icons/external-decoration.webp",
-          "fallback_image_path": "/img/haymarket/haymarket-elevation.webp",
+          "fallback_image_path": "/img/haymarket/haymarket-elevation.jpg",
           "image_alt": "Completed Theatre Royal Haymarket façade in Dulux Trade Weathershield Regents Park Cream",
           "systems_label": "Systems",
           "systems": "KEIM mineral silicate · Dulux Trade · wide-width vinyl",
@@ -1171,7 +1171,7 @@
           "short_summary": "Repair Care elastic epoxy resin repairs, scarfed timber splices and new hardwood sills.",
           "lede": "Repair Care elastic epoxy resin repairs, spliced timber sections, new hardwood sills and targeted structural joinery conservation before coating.",
           "icon_path": "/img/brand/icons/timber-repairs.webp",
-          "fallback_image_path": "/img/haymarket/window-after.webp",
+          "fallback_image_path": "/img/haymarket/window-after.jpg",
           "image_alt": "Refurbished timber window following Repair Care epoxy resin repairs and redecoration",
           "systems_label": "Methods",
           "systems": "Repair Care trained · epoxy resin · scarfed splices · new sills",
@@ -1241,7 +1241,7 @@
         "status": "published",
         "data": {
           "title": "Theatre Royal Haymarket",
-          "fallback_image_path": "/img/haymarket/haymarket-illuminated.webp",
+          "fallback_image_path": "/img/haymarket/haymarket-illuminated.jpg",
           "image_alt": "Theatre Royal Haymarket illuminated at dusk with Regents Park Cream façade and 23.5ct gilded capitals",
           "summary": "Complete external façade restoration and Dulux Trade Weathershield decoration across the Haymarket and Suffolk Street elevations, paired with Repair Care timber window refurbishment and 23.5ct gold leaf exterior oil gilding.",
           "location": "18 Suffolk Street, London SW1Y 4HT",
@@ -1439,7 +1439,7 @@
               "group": "Royal Coat of Arms · four stages"
             },
             {
-              "path": "/img/haymarket/capital-gilding-team.webp",
+              "path": "/img/haymarket/capital-gilding-team.jpg",
               "alt": "Two Hugh Anthony specialists gilding an ornate column capital from the scaffold",
               "caption": "Specialists gilding an ornate column capital",
               "group": "Column capitals"
@@ -1451,37 +1451,37 @@
               "group": "Column capitals"
             },
             {
-              "path": "/img/haymarket/front-before.webp",
+              "path": "/img/haymarket/front-before.jpg",
               "alt": "Front of the theatre with darkened capitals and lettering before redecoration",
               "caption": "Haymarket façade before work",
               "group": "Haymarket façade · before and after"
             },
             {
-              "path": "/img/haymarket/front-after.webp",
+              "path": "/img/haymarket/front-after.jpg",
               "alt": "Front of the theatre after redecoration in Regents Park Cream with gilded capitals and lettering",
               "caption": "Haymarket façade after work",
               "group": "Haymarket façade · before and after"
             },
             {
-              "path": "/img/haymarket/window-before.webp",
+              "path": "/img/haymarket/window-before.jpg",
               "alt": "Timber window showing worn paint and deteriorated glazing putty",
               "caption": "Window before Repair Care refurbishment",
               "group": "Timber window refurbishment"
             },
             {
-              "path": "/img/haymarket/window-after.webp",
+              "path": "/img/haymarket/window-after.jpg",
               "alt": "Refurbished timber window with clean white glazing bars, renewed putty and cill",
               "caption": "Window after refurbishment and redecoration",
               "group": "Timber window refurbishment"
             },
             {
-              "path": "/img/haymarket/haymarket-elevation.webp",
+              "path": "/img/haymarket/haymarket-elevation.jpg",
               "alt": "Street-level daylight view of the completed front elevation with cream masonry and gold capitals",
               "caption": "Completed Haymarket elevation in daylight",
               "group": "Completed elevations"
             },
             {
-              "path": "/img/haymarket/suffolk-street-elevation.webp",
+              "path": "/img/haymarket/suffolk-street-elevation.jpg",
               "alt": "Rear Suffolk Street elevation after redecoration, with rows of white sash windows",
               "caption": "Redecorated rear Suffolk Street elevation",
               "group": "Completed elevations"
@@ -1710,13 +1710,13 @@
               "group": "Specialist timber finishes"
             },
             {
-              "path": "/img/cocoa-rooms/tile-damage.webp",
+              "path": "/img/cocoa-rooms/tile-damage.png",
               "alt": "Damaged Victorian sage-green and cream decorative glazed tile showing missing raised relief pattern",
               "caption": "1 · Original damage",
               "group": "Preserving the original detail"
             },
             {
-              "path": "/img/cocoa-rooms/tile-reinstatement.webp",
+              "path": "/img/cocoa-rooms/tile-reinstatement.png",
               "alt": "Reinstatement of the raised ribbon pattern sculpted onto the historic glazed tile",
               "caption": "2 · Reinstatement of raised detailing",
               "group": "Preserving the original detail"

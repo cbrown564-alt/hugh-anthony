@@ -22,3 +22,16 @@
 /theatre-royal-haymarket /portfolio/theatre-royal-haymarket/ 301
 /theatre-royal-haymarket/ /portfolio/theatre-royal-haymarket/ 301
 /theatre-royal-haymarket.html /portfolio/theatre-royal-haymarket/ 301
+
+# Legacy re-encoded .webp paths -> untouched original JPEG/PNG assets
+/img/haymarket/haymarket-illuminated.webp /img/haymarket/haymarket-illuminated.jpg 301
+/img/haymarket/haymarket-elevation.webp /img/haymarket/haymarket-elevation.jpg 301
+/img/haymarket/capital-gilding-team.webp /img/haymarket/capital-gilding-team.jpg 301
+/img/haymarket/front-before.webp /img/haymarket/front-before.jpg 301
+/img/haymarket/front-after.webp /img/haymarket/front-after.jpg 301
+/img/haymarket/suffolk-street-elevation.webp /img/haymarket/suffolk-street-elevation.jpg 301
+/img/haymarket/window-before.webp /img/haymarket/window-before.jpg 301
+/img/haymarket/window-after.webp /img/haymarket/window-after.jpg 301
+/img/news/gilding-lesson.webp /img/news/gilding-lesson.jpg 301
+/img/cocoa-rooms/tile-damage.webp /img/cocoa-rooms/tile-damage.png 301
+/img/cocoa-rooms/tile-reinstatement.webp /img/cocoa-rooms/tile-reinstatement.png 301

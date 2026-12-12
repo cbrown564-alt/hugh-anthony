@@ -15,8 +15,9 @@ const IMG_DIR = path.join(ROOT, "public", "img");
 const OPT_DIR = path.join(IMG_DIR, "_opt");
 const MANIFEST_PATH = path.join(ROOT, "src", "lib", "static-image-manifest.json");
 
-const PHOTO_WIDTHS = [400, 640, 960, 1280];
-const PHOTO_QUALITY = 78;
+const PHOTO_WIDTHS = [400, 640, 960, 1280, 1600];
+const PHOTO_QUALITY = 85;
+const PASSTHROUGH_MAX_BYTES = 550 * 1024;
 const LOGO_MAX_WIDTH = 320;
 const LOGO_MAX_HEIGHT = 160;
 
@@ -87,7 +88,7 @@ for (const file of files) {
 	const width = meta.width ?? 1200;
 	const height = meta.height ?? 900;
 	const baseName = rel.replace(/\.[^.]+$/, "");
-	const targetWidths = [...PHOTO_WIDTHS.filter((w) => w < width), Math.min(width, 1440)];
+	const targetWidths = [...PHOTO_WIDTHS.filter((w) => w < width), Math.min(width, 1600)];
 	const uniqueWidths = [...new Set(targetWidths)].sort((a, b) => a - b);
 
 	const srcsetParts = [];
@@ -96,6 +97,13 @@ for (const file of files) {
 	origTotal += origSize;
 
 	for (const w of uniqueWidths) {
+		// Preserve already web-sized originals at native width without re-encoding (avoids generation loss)
+		if (w === width && origSize <= PASSTHROUGH_MAX_BYTES) {
+			srcsetParts.push(`${publicPath} ${width}w`);
+			fallbackSrc = publicPath;
+			if (w === uniqueWidths[uniqueWidths.length - 1]) optTotal += origSize;
+			continue;
+		}
 		const outRel = `${baseName}-${w}w.webp`;
 		const outFull = path.join(OPT_DIR, outRel);
 		fs.mkdirSync(path.dirname(outFull), { recursive: true });

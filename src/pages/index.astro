@@ -71,7 +71,7 @@ const ctaBody =
   <section class="hero-stage" aria-labelledby="hero-h">
     <CmsImage
       image={home?.data.hero_image}
-      fallbackSrc="/img/haymarket/haymarket-illuminated.webp"
+      fallbackSrc="/img/haymarket/haymarket-illuminated.jpg"
       alt="Theatre Royal Haymarket illuminated at dusk following façade redecoration and 23.5ct gold leaf gilding"
       class="hero-bg"
       width={1440}
@@ -200,7 +200,7 @@ const ctaBody =
             {services.map((srv, idx) => (
               <li
                 class:list={[idx === 0 && "is-active"]}
-                data-img={srv.data.hero_image?.src || srv.data.fallback_image_path || "/img/haymarket/haymarket-elevation.webp"}
+                data-img={srv.data.hero_image?.src || srv.data.fallback_image_path || "/img/haymarket/haymarket-elevation.jpg"}
                 data-alt={srv.data.image_alt || srv.data.title}
                 data-title={srv.data.ledger_title || srv.data.title}
                 data-sub={srv.data.ledger_sub || srv.data.systems || ""}
@@ -222,7 +222,7 @@ const ctaBody =
             <figure class="ledger-plate">
               <img
                 data-ledger-img
-                src={firstService.data.hero_image?.src || firstService.data.fallback_image_path || "/img/haymarket/haymarket-elevation.webp"}
+                src={firstService.data.hero_image?.src || firstService.data.fallback_image_path || "/img/haymarket/haymarket-elevation.jpg"}
                 width="1120"
                 height="840"
                 alt={firstService.data.image_alt || firstService.data.title}
