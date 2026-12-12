@@ -1,0 +1,64 @@
+---
+/**
+ * How a sash window is repaired: one drawing with three views (parts, where rot starts, what is
+ * repaired). The drawing is fixed; editors choose its heading and introduction on the project.
+ */
+interface Props {
+	heading: string;
+	intro?: string | null;
+}
+const { heading, intro } = Astro.props;
+---
+
+<section class="story" id="sash" aria-labelledby="method">
+	<div><h2 id="method">{heading}</h2></div>
+	<div>
+		{intro && <div class="prose" style="margin-bottom:24px"><p>{intro}</p></div>}
+		<figure class="sdfig" id="sdfig" data-state="parts">
+		  <div class="seg" role="group" aria-label="Diagram view">
+		    <button type="button" data-v="parts" aria-pressed="true">Parts of a sash</button>
+		    <button type="button" data-v="decay" aria-pressed="false">Where rot starts</button>
+		    <button type="button" data-v="repair" aria-pressed="false">What we repair</button>
+		  </div>
+		  <div class="sdscroll"><svg class="sd" viewBox="-70 20 820 465" role="img" aria-labelledby="sd-cap">
+		    <defs><pattern id="rotHatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="rot-bg" width="5" height="5"/><line class="rot-line" x1="0" y1="0" x2="0" y2="5"/></pattern></defs>
+		    <g class="frame">
+		      <rect class="timber" x="190" y="40" width="260" height="406"/>
+		      <rect class="cavity" x="416" y="62" width="34" height="384"/>
+		      <rect class="timber" x="224" y="62" width="192" height="384"/>
+		      <polygon class="timber" points="176,446 464,446 472,470 168,470"/>
+		      <circle class="timber" cx="433" cy="78" r="7"/>
+		      <line x1="426" y1="78" x2="426" y2="150"/><line x1="440" y1="78" x2="440" y2="220"/>
+		      <rect class="timber" x="434" y="220" width="12" height="80" rx="2"/>
+		    </g>
+		    <g class="sash">
+		      <rect class="timber" x="228" y="66" width="184" height="196"/><rect class="glass" x="240" y="78" width="160" height="172"/>
+		      <path d="M293.3 78V250M346.7 78V250M240 164H400"/>
+		    </g>
+		    <g class="sash">
+		      <rect class="timber" x="228" y="254" width="184" height="188"/><rect class="glass" x="240" y="266" width="160" height="154"/>
+		      <path d="M293.3 266V420M346.7 266V420M240 343H400"/>
+		    </g>
+		    <g class="layer s-parts"><line class="ldr" x1="176" y1="51" x2="200" y2="51"/><circle class="pt" cx="200" cy="51" r="2.2"/><text class="lbl " x="172" y="55" text-anchor="end">Head</text><line class="ldr" x1="176" y1="72" x2="232" y2="72"/><circle class="pt" cx="232" cy="72" r="2.2"/><text class="lbl " x="172" y="76" text-anchor="end">Top rail</text><line class="ldr" x1="176" y1="120" x2="293" y2="120"/><circle class="pt" cx="293" cy="120" r="2.2"/><text class="lbl " x="172" y="124" text-anchor="end">Glazing bar</text><line class="ldr" x1="176" y1="258" x2="232" y2="258"/><circle class="pt" cx="232" cy="258" r="2.2"/><text class="lbl " x="172" y="262" text-anchor="end">Meeting rails</text><line class="ldr" x1="176" y1="330" x2="234" y2="330"/><circle class="pt" cx="234" cy="330" r="2.2"/><text class="lbl " x="172" y="334" text-anchor="end">Stile</text><line class="ldr" x1="176" y1="431" x2="234" y2="431"/><circle class="pt" cx="234" cy="431" r="2.2"/><text class="lbl " x="172" y="435" text-anchor="end">Bottom rail</text><line class="ldr" x1="176" y1="462" x2="190" y2="462"/><circle class="pt" cx="190" cy="462" r="2.2"/><text class="lbl " x="172" y="466" text-anchor="end">Sill</text><line class="ldr" x1="474" y1="78" x2="440" y2="78"/><circle class="pt" cx="440" cy="78" r="2.2"/><text class="lbl " x="478" y="82" text-anchor="start">Pulley</text><line class="ldr" x1="474" y1="130" x2="426" y2="130"/><circle class="pt" cx="426" cy="130" r="2.2"/><text class="lbl " x="478" y="134" text-anchor="start">Sash cord</text><line class="ldr" x1="474" y1="260" x2="446" y2="260"/><circle class="pt" cx="446" cy="260" r="2.2"/><text class="lbl " x="478" y="264" text-anchor="start">Weight</text><line class="ldr" x1="474" y1="170" x2="412" y2="170"/><circle class="pt" cx="412" cy="170" r="2.2"/><text class="lbl " x="478" y="174" text-anchor="start">Upper sash</text><line class="ldr" x1="474" y1="350" x2="412" y2="350"/><circle class="pt" cx="412" cy="350" r="2.2"/><text class="lbl " x="478" y="354" text-anchor="start">Lower sash</text><line class="ldr" x1="474" y1="400" x2="450" y2="400"/><circle class="pt" cx="450" cy="400" r="2.2"/><text class="lbl " x="478" y="404" text-anchor="start">Box frame, cut away</text></g>
+		    <g class="layer s-decay"><rect class="rot" x="228" y="420" width="40" height="22"/><rect class="rot" x="372" y="420" width="40" height="22"/><rect class="rot" x="228" y="392" width="12" height="28"/><rect class="rot" x="400" y="392" width="12" height="28"/><polygon class="rot" points="172,458 468,458 472,470 168,470"/><line class="ldr" x1="176" y1="406" x2="234" y2="400"/><circle class="pt" cx="234" cy="400" r="2.2"/><text class="lbl rotlbl" x="172" y="410" text-anchor="end">Water runs down the stiles</text><line class="ldr" x1="176" y1="431" x2="248" y2="431"/><circle class="pt" cx="248" cy="431" r="2.2"/><text class="lbl rotlbl" x="172" y="435" text-anchor="end">End grain at the joints soaks it up</text><line class="ldr" x1="474" y1="431" x2="392" y2="431"/><circle class="pt" cx="392" cy="431" r="2.2"/><text class="lbl rotlbl" x="478" y="435" text-anchor="start">Paint fails first at the bottom rail</text><line class="ldr" x1="474" y1="466" x2="466" y2="464"/><circle class="pt" cx="466" cy="464" r="2.2"/><text class="lbl rotlbl" x="478" y="470" text-anchor="start">Sill nosing holds standing water</text></g>
+		    <g class="layer s-repair"><polygon class="new" points="228,420 272,420 260,442 228,442"/><polygon class="new" points="412,420 368,420 380,442 412,442"/><polygon class="new" points="228,402 240,394 240,420 228,420"/><polygon class="new" points="412,402 400,394 400,420 412,420"/><polygon class="new" points="172,458 468,458 472,470 168,470"/><line class="ldr" x1="176" y1="406" x2="234" y2="404"/><circle class="pt" cx="234" cy="404" r="2.2"/><text class="lbl newlbl" x="172" y="410" text-anchor="end">New timber, scarf-jointed</text><line class="ldr" x1="176" y1="431" x2="250" y2="431"/><circle class="pt" cx="250" cy="431" r="2.2"/><text class="lbl newlbl" x="172" y="435" text-anchor="end">Only the decayed wood is cut out</text><line class="ldr" x1="474" y1="431" x2="390" y2="431"/><circle class="pt" cx="390" cy="431" r="2.2"/><text class="lbl newlbl" x="478" y="435" text-anchor="start">Resin-bonded, primed, redecorated</text><line class="ldr" x1="474" y1="466" x2="466" y2="464"/><circle class="pt" cx="466" cy="464" r="2.2"/><text class="lbl newlbl" x="478" y="470" text-anchor="start">Sill nosing renewed</text><line class="ldr" x1="474" y1="170" x2="400" y2="170"/><circle class="pt" cx="400" cy="170" r="2.2"/><text class="lbl keeplbl" x="478" y="174" text-anchor="start">Original sash, glass and mouldings kept</text></g>
+		  </svg></div>
+		  <figcaption id="sd-cap">Rot starts at the sill nosing, the bottom rail and the joints at its ends. We cut out only that timber and splice in new, so the rest of the original window is kept.</figcaption>
+		</figure>
+	</div>
+</section>
+
+<script is:inline>
+	(() => {
+		const fig = document.getElementById("sdfig");
+		if (!fig) return;
+		const sc = fig.querySelector(".sdscroll");
+		if (sc.scrollWidth > sc.clientWidth) sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2;
+		fig.querySelectorAll(".seg button").forEach((b) =>
+			b.addEventListener("click", () => {
+				fig.dataset.state = b.dataset.v;
+				fig.querySelectorAll(".seg button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+			}),
+		);
+	})();
+</script>

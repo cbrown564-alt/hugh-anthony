@@ -1,0 +1,99 @@
+---
+import Base from "../../layouts/Base.astro";
+import { STATIC_SIZES, staticImg } from "../../lib/static-images";
+---
+
+<Base title={"Carpentry & Joinery Contractors – London & South East · Hugh Anthony"} description={"Specialist carpentry and joinery contractors for commercial refurbishment, historic buildings and integrated external packages across London and the South East."}>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/services">Services</a><span aria-hidden="true">/</span><span aria-current="page">Carpentry &amp; Joinery</span></nav>
+
+    <section class="srv-hero">
+      <div>
+        <h1>Specialist Carpentry &amp; Joinery Contractors</h1>
+        <p class="lede">Architectural carpentry, historic woodwork repair, joinery installation and ironmongery delivered alongside our window and decorating teams on London and South East refurbishment contracts.</p>
+        <div class="ctas">
+          <a class="btn solid" href="/contact-us">Discuss a carpentry package</a>
+          <a class="more" href="/portfolio">View completed work</a>
+        </div>
+      </div>
+      <figure>
+        <img {...staticImg("/img/stornoway-terrace.jpg", STATIC_SIZES.srvHero, { priority: true })} alt="New timber terrace decking and restored external joinery at Stornoway House, St James's">
+        <figcaption>Stornoway House, St James’s · External joinery, sash repairs and new terrace decking</figcaption>
+      </figure>
+    </section>
+  </div>
+
+  <section class="block methods" aria-labelledby="scope-h">
+    <div class="wrap split-2">
+      <div class="prose-col">
+        <h2 id="scope-h">Carpentry integrated into the wider works package</h2>
+        <p>On commercial and heritage refurbishment projects, carpentry defects are often uncovered once scaffolding is up and old paint is stripped back. Having our own carpenters on site means sills, beads, doors, panelling and trims are repaired cleanly before the decorators move in.</p>
+        <p>Where bespoke joinery sections, such as matching profiles, sashes or heritage doors, need workshop fabrication, we measure, coordinate supply with specialist joinery partners, and handle installation, ironmongery and final decoration under one package.</p>
+      </div>
+      <ul class="scope-list unnumbered">
+        <li><div><b>Architectural &amp; heritage carpentry</b><span>Repair and renewal of external fascias, mouldings, architraves, skirtings, box frames and timber wall panelling.</span></div></li>
+        <li><div><b>Doors, frames &amp; ironmongery</b><span>Overhaul, easing, splicing and replacement of external entrance doors, internal doors and period architectural ironmongery.</span></div></li>
+        <li><div><b>Sash &amp; casement joinery installation</b><span>Fitting new replacement sashes, parting beads, staff beads and bespoke timber sections matched to existing profiles.</span></div></li>
+        <li><div><b>Terraces, balconies &amp; timber flooring</b><span>External timber terrace decking, balcony repairs and preparatory carpentry ahead of specialist oiled or painted finishes.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="proof-h">
+    <div class="wrap">
+      <div class="head">
+        <div>
+        <h2 id="proof-h">Carpentry &amp; joinery in practice</h2></div>
+        <p>From an 18-month restoration package at West Smithfield to terrace decking and sash carpentry in St James’s.</p>
+      </div>
+      <div class="projects">
+        <a class="proj" href="/portfolio/stornoway-house">
+          <img {...staticImg("/img/stornoway-door.jpg", STATIC_SIZES.projCard)} alt="Restored arched entrance door and refurbished railings at Stornoway House">
+          <div class="meta">
+            <h3>Stornoway House</h3>
+            <p>Sash window carpentry repairs, new external terrace decking, entrance door restoration and full façade redecoration in St James’s.</p>
+            <dl class="spec"><dt>Scope</dt><dd>Sash carpentry · decking · façade</dd><dt>Location</dt><dd>St James’s, SW1</dd></dl>
+            <p class="chip"><i style="--c:#232a2e"></i><span>Entrance door black<em>Approximate swatch, from a site photograph</em></span></p>
+          </div>
+        </a>
+        <a class="proj" href="/portfolio#proj-barts">
+          <img {...staticImg("/img/cocoa-rooms/doors-panelling-prep.webp", STATIC_SIZES.projCard)} alt="Prepared historic timber doors and wall panelling at Smithfield">
+          <div class="meta">
+            <h3>St Bartholomew’s Hospital &amp; Smithfield</h3>
+            <p>An 18-month restoration package for Coniston covering joinery, sash restoration, glazing, ironmongery and decoration at West Smithfield.</p>
+            <dl class="spec"><dt>Contractor</dt><dd>Coniston · West Smithfield EC1A</dd><dt>Duration</dt><dd>18-month package</dd></dl>
+            <p class="chip"><i style="--c:#6e4b30"></i><span>Oiled oak &amp; joinery<em>West Smithfield · EC1A</em></span></p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="other-services">
+    <div class="wrap">
+      <h2>All services</h2>
+      <div class="srv-pills">
+        <a href="/services/painting-decorating">Painting &amp; Decorating</a>
+        <a href="/services/carpentry-joinery" aria-current="page">Carpentry &amp; Joinery</a>
+        <a href="/services/windows">Window Refurbishment</a>
+        <a href="/services/timber-repairs">Timber Repairs</a>
+        <a href="/services/heritage-conservation">Heritage &amp; Conservation</a>
+        <a href="/services/specialist-finishes">Specialist Finishes</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap" aria-hidden="true"><div class="railings on-green"></div></div>
+  <section class="band">
+    <div class="wrap short">
+      <div>
+        <h2>Scoping a carpentry &amp; decorating package?</h2>
+        <p>Send us your schedule of works or drawings to confirm what we handle directly and where we coordinate bespoke joinery supply.</p>
+      </div>
+      <div class="direct" style="margin-top:0">
+        <div><small>Office · Mon–Fri 8.30–5.30</small><b><a href="tel:02088554555" style="text-decoration:none">020 8855 4555</a></b></div>
+        <a class="btn" href="/contact-us">Discuss your project</a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,121 @@
+---
+import { Image } from "emdash/ui";
+import { caseRowSizes, thumbProps } from "../../lib/images";
+import Base from "../../layouts/Base.astro";
+import { getProjects, postcodeDistrict, tradeKeys } from "../../lib/projects";
+import { SERVICE_PAGES, TRADE_FILTERS } from "../../lib/site";
+
+// Projects come from the CMS. A full case study gets a card at the top and its own page;
+// every other project is a row in the track record.
+const { projects, cacheHint } = await getProjects();
+if (Astro.cache?.enabled) Astro.cache.set({ ...cacheHint, maxAge: 3600, swr: 86400 });
+const caseStudies = projects.filter((p) => p.data.case_study);
+const trackRecord = projects.filter((p) => !p.data.case_study);
+---
+
+<Base title={"Portfolio & Case Studies · Hugh Anthony"} description={"Case studies and completed project track record for Hugh Anthony Interiors across commercial decorating, timber window refurbishment, heritage conservation and specialist finishes in London and the South East."}>
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Portfolio</span></nav>
+      <div class="page-head-grid">
+        <div>
+          <h1>Case studies &amp; completed track record.</h1>
+        </div>
+        <div>
+          <p class="lede">Full project accounts detailing brief, contractor, coating systems and finishes, followed by our filterable register of completed London and South East packages.</p>
+          <p style="margin-top:14px"><a class="more" href="/gallery">Browse visual gallery &amp; before/afters →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="cases-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="cases-h">Full case studies</h2>
+        <p>Detailed accounts of flagship refurbishment and conservation packages, including schedules of works, systems specified and finished palettes.</p>
+      </div>
+
+      <div class="case-stack">
+        {caseStudies.map((p, i) => {
+          const d = p.data;
+          const chip = (d.finishes ?? []).find((f) => f?.name);
+          return (
+            <a class="case-row" href={`/portfolio/${p.id}`}>
+              {d.featured_image && <Image image={d.featured_image} priority={i === 0} quality={78} sizes={caseRowSizes(d.featured_image)} />}
+              <div class="case-row-body">
+                <div>
+                  <h3>{d.title}</h3>
+                  {d.summary && <p>{d.summary}</p>}
+                </div>
+                <div class="lead-foot">
+                  <dl class="spec">
+                    {d.card_scope && <><dt>Scope</dt><dd>{d.card_scope}</dd></>}
+                    {d.card_detail && <><dt>{d.main_contractor || d.end_client ? "Contractor" : "Sector"}</dt><dd>{d.card_detail}</dd></>}
+                  </dl>
+                  <div class="chip-row">
+                    {chip && <div class="chip"><i style={chip.colour ? `--c:${chip.colour}` : undefined}></i><span>{chip.name}{chip.detail && <em>{chip.detail}</em>}</span></div>}
+                    <span class="more">Read case study →</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="block methods" id="recent-projects" aria-labelledby="recent-h">
+    <div class="wrap">
+      <div class="register-head">
+        <h2 id="recent-h" style="font-size:var(--t-h);line-height:1.08">Completed packages &amp; track record</h2>
+        <p>Named commercial, heritage and estate schemes across London and the South East. Filter by trade to inspect comparable package experience.</p>
+      </div>
+
+      <div class="filter-bar" data-filter-group="register" role="group" aria-label="Filter track record by trade">
+        <button type="button" data-filter="all" aria-pressed="true">All packages</button>
+        {TRADE_FILTERS.map((t) => <button type="button" data-filter={t.key} aria-pressed="false">{t.label}</button>)}
+      </div>
+
+      <ol class="reg-list">
+        <li class="reg-head" aria-hidden="true">
+          <span></span>
+          <span>Project</span>
+          <span>Scope of works</span>
+          <span>Client &amp; status</span>
+          <span>Service</span>
+        </li>
+        {trackRecord.map((p) => {
+          const d = p.data;
+          const service = d.service ? SERVICE_PAGES[d.service] : undefined;
+          return (
+            <li class="reg-item with-thumb" id={`proj-${p.id}`} data-filter-item="register" data-cats={tradeKeys(d.trades)}>
+              {d.featured_image
+                ? <Image image={d.featured_image} class="reg-thumb" loading="lazy" quality={78} {...thumbProps(d.featured_image)} />
+                : <div class="reg-thumb-empty" aria-hidden="true">{postcodeDistrict(d.area)}</div>}
+              <div class="reg-title"><h3>{d.title}</h3>{d.area && <span class="reg-loc">{d.area}</span>}</div>
+              <p class="reg-scope">{d.summary}</p>
+              <div class="reg-meta">{d.client && <b>{d.client}</b>}{d.status_line && <span>{d.status_line}</span>}</div>
+              <div class="reg-links">{service && <a href={service.url}>{service.label}</a>}</div>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  </section>
+
+  <div class="wrap" aria-hidden="true"><div class="railings on-green"></div></div>
+  <section class="band green-band">
+    <div class="wrap short">
+      <div>
+        <h2>Looking for comparable experience for a tender?</h2>
+        <p>Tell us the sector, building type and scope. We can share relevant references and our capability statement the same day.</p>
+      </div>
+      <div class="direct" style="margin-top:0">
+        <div><small>Office · Mon–Fri 8.30–5.30</small><b><a href="tel:02088554555" style="text-decoration:none">020 8855 4555</a></b></div>
+        <a class="btn" href="/contact-us">Discuss your project</a>
+      </div>
+    </div>
+  </section>
+</Base>

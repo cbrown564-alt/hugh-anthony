@@ -1,0 +1,68 @@
+---
+import Base from "../layouts/Base.astro";
+import { GA_MEASUREMENT_ID, SITE } from "../lib/site";
+// Draft wording: see docs/content-to-confirm.md. The client should read and approve this page before launch.
+---
+
+<Base title="Privacy & cookies · Hugh Anthony" description="How Hugh Anthony Interiors Limited uses the details you send through this website, and the cookies the site uses.">
+	<section class="page-head">
+		<div class="wrap">
+			<div class="page-head-grid">
+				<div><h1>Privacy &amp; cookies</h1></div>
+				<div><p class="lede">What we do with the details you send us through this website, and what the site stores on your device.</p></div>
+			</div>
+		</div>
+	</section>
+
+	<section class="block">
+		<div class="wrap">
+			<div class="prose-col">
+				<h2>Who we are</h2>
+				<p>
+					This website is run by {SITE.legalName}, registered in England no. {SITE.companyNumber}, Suite 32, Press House, Crest View
+					Drive, Petts Wood, Orpington, Kent BR5 1FE. For anything on this page, email{" "}
+					<a href={`mailto:${SITE.email}`}>{SITE.email}</a> or call <a href={SITE.phoneHref}>{SITE.phone}</a>.
+				</p>
+
+				<h2>Enquiries you send us</h2>
+				<p>
+					When you use the enquiry form we receive what you type into it: your name, email address, and, if you give them, your
+					telephone number, organisation, site location and the details of the work. We use these only to reply to you and to
+					price or plan the work you asked about. We do not sell them or pass them to anyone for marketing.
+				</p>
+				<p>
+					Enquiries are stored in this website’s content system, which is hosted by Cloudflare, and are read by our office staff.
+					We keep an enquiry for as long as we need it to deal with your request and any work that follows from it.
+				</p>
+				<p>The same applies if you email or telephone us instead.</p>
+
+				<h2>Cookies and measurement</h2>
+				{GA_MEASUREMENT_ID ? (
+					<>
+						<p>
+							The site works without cookies. It remembers one thing on your device: your answer to the question about visitor
+							statistics, so we don’t ask you again.
+						</p>
+						<p>
+							If you choose “Allow”, we use Google Analytics to count visits and to see which pages lead to enquiries, telephone
+							calls and downloads of our capability statement. Google Analytics sets cookies to tell one visit from another. If you
+							choose “No thanks”, or don’t answer, Google Analytics is not loaded at all.
+						</p>
+						<p><button class="btn" type="button" data-cookie-settings>Change your choice</button></p>
+					</>
+				) : (
+					<p>This site sets no cookies and does not use visitor statistics. If that changes, this page will say so and you will be asked first.</p>
+				)}
+				<p>The site’s typefaces are loaded from Google Fonts, which sees the address your device connects from, as any website does.</p>
+
+				<h2>Your rights</h2>
+				<p>
+					You can ask us what details we hold about you, ask us to correct them or ask us to delete them. Email{" "}
+					<a href={`mailto:${SITE.email}`}>{SITE.email}</a> and we will reply within one month. If you are unhappy with how we have
+					handled your details you can complain to the Information Commissioner’s Office at{" "}
+					<a href="https://ico.org.uk/make-a-complaint/" rel="noopener">ico.org.uk</a>.
+				</p>
+			</div>
+		</div>
+	</section>
+</Base>

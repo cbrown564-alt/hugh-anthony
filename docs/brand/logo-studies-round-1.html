@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hugh Anthony · Brand mark studies, round one</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root { --stucco:#F6F6F3; --green:#24463A; --railing:#1B2220; --leaf-gold:#A8812E; --slate:#56686A; --rule:#d9d9d2; }
+* { box-sizing: border-box }
+body { margin:0; background:var(--stucco); color:var(--railing); font:400 16px/1.55 "Hanken Grotesk", system-ui, sans-serif }
+.wrap { max-width:1120px; margin:0 auto; padding:0 28px }
+h1, h2, .lockup b { font-family: Marcellus, Georgia, serif; font-weight:400 }
+.top { padding:56px 0 36px; border-bottom:1px solid var(--rule) }
+.top small { letter-spacing:.14em; text-transform:uppercase; color:var(--slate); font-size:12px }
+.top h1 { font-size:clamp(2rem,4.4vw,3.2rem); line-height:1.05; margin:10px 0 16px }
+.top p { max-width:68ch; color:var(--slate); margin:0 0 8px }
+.light { --ink:#1B2220; --gold:#A8812E; --bg:#F6F6F3; --mute:#56686A; --tint:#ECECE6; --leaf:rgba(168,129,46,.22); background:var(--bg); color:var(--ink) }
+.dark { --ink:#F6F6F3; --gold:#D8B35A; --bg:#24463A; --mute:#B8CCC2; --tint:#2E5446; --leaf:rgba(216,179,90,.25); background:var(--bg); color:var(--ink) }
+.mono { --ink:#1B2220; --gold:#1B2220; --bg:#FFFFFF; --mute:#1B2220; background:var(--bg); color:var(--ink) }
+.direction { padding:48px 0; border-bottom:1px solid var(--rule) }
+.direction > header { display:flex; gap:20px; align-items:baseline; margin-bottom:24px }
+.letter { font:400 2.6rem/1 Marcellus, Georgia, serif; color:var(--leaf-gold); min-width:1.2ch }
+.direction h2 { font-size:1.9rem; line-height:1.1; margin:0 0 6px }
+.direction header p { margin:0; color:var(--slate); max-width:62ch }
+.boards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px }
+.board { border:1px solid var(--rule); display:grid; justify-items:center; gap:18px; padding:36px 20px 16px }
+.board svg { height:168px; width:auto; max-width:100% }
+.board span { font-size:12px; letter-spacing:.08em; text-transform:uppercase; opacity:.7 }
+.row { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:16px; margin-top:16px }
+.lockups { display:grid; gap:16px }
+.lockup { border:1px solid var(--rule); display:flex; align-items:center; gap:18px; padding:22px 26px }
+.lockup svg { height:60px; width:auto; flex:none }
+.lockup b { display:block; font-size:1.55rem; letter-spacing:.09em; text-transform:uppercase; line-height:1.1 }
+.lockup small { display:block; margin-top:5px; font-size:.78rem; letter-spacing:.06em; opacity:.75 }
+.sizes { border:1px solid var(--rule); display:flex; align-items:flex-end; justify-content:space-around; gap:12px; padding:22px 16px 14px }
+.sizes figure { margin:0; display:grid; justify-items:center; gap:10px }
+.sizes .px { height:64px; display:flex; align-items:flex-end }
+.sizes figcaption { font-size:12px; color:var(--slate) }
+.notes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; margin:24px 0 0 }
+.notes dt { font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--slate); margin-bottom:6px }
+.notes dd { margin:0 }
+.part { padding:48px 0; border-bottom:1px solid var(--rule) }
+.part h2 { font-size:1.9rem; margin:0 0 6px }
+.part > .wrap > p { color:var(--slate); max-width:68ch; margin:0 0 24px }
+.icons { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px }
+.icon { margin:0; border:1px solid var(--rule) }
+.icon .pair { display:grid; grid-template-columns:1fr 1fr }
+.icon .pair div { display:grid; place-items:center; padding:26px 10px }
+.icon .pair svg { width:72px; height:72px }
+.icon .small { display:flex; gap:18px; align-items:center; justify-content:center; padding:12px; border-top:1px solid var(--rule) }
+.icon figcaption { padding:14px 16px 18px; border-top:1px solid var(--rule) }
+.icon figcaption b { display:block } .icon figcaption span { font-size:13px; color:var(--slate) } .icon figcaption p { margin:8px 0 0; font-size:14px }
+.palette { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0; border:1px solid var(--rule) }
+.swatch { padding:64px 16px 16px; display:grid; gap:3px; align-content:end; min-height:190px }
+.swatch.light { color:#F6F6F3 } .swatch.dark { color:#1B2220 }
+.swatch code { font:500 13px ui-monospace, Menlo, monospace } .swatch span { font-size:12.5px; line-height:1.4; opacity:.9 }
+.questions li { margin-bottom:8px; max-width:70ch }
+footer { padding:28px 0 56px; color:var(--slate); font-size:14px }
+@media (max-width:860px) { .boards, .notes, .row { grid-template-columns:minmax(0,1fr) } .icons { grid-template-columns:repeat(2,minmax(0,1fr)) } .palette { grid-template-columns:repeat(2,minmax(0,1fr)) } .lockup b { font-size:1.2rem } }
+@media print { .direction, .part { break-inside:avoid } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="m-portico-keystone" viewBox="0 0 120 120" fill="none"><path d="M18 106 V56 A42 42 0 0 1 102 56 V106" stroke="var(--ink)" stroke-width="3.2"/>
+<path d="M26 106 V56 A34 34 0 0 1 94 56 V106" stroke="var(--ink)" stroke-width="1.4" opacity=".55"/>
+<path d="M60 56 V22 M60 56 L77 26.6 M60 56 L43 26.6 M60 56 L89.4 39 M60 56 L30.6 39" stroke="var(--mute)" stroke-width="1.2"/>
+<path d="M52 56 A8 8 0 0 1 68 56" stroke="var(--ink)" stroke-width="1.4" fill="var(--bg)"/>
+<line x1="26" y1="56" x2="94" y2="56" stroke="var(--gold)" stroke-width="2.2"/>
+<line x1="10" y1="106" x2="110" y2="106" stroke="var(--ink)" stroke-width="3"/>
+<g transform="translate(33.5 65) scale(.9)"><path d="M0 0 H8.5 L6.8 2.4 V16 H18.2 V2.4 L16.5 0 H25 L23.2 2.4 V33.6 L25 36 H16.5 L18.2 33.6 V19.2 H6.8 V33.6 L8.5 36 H0 L1.8 33.6 V2.4 Z" fill="var(--ink)"/>
+<path d="M43 0 H46 L56.8 33.6 L59 36 H48.2 L50.4 33.6 L47.6 24.4 H37.8 L35.2 33.6 L37.6 36 H29.5 L31.8 33.6 Z M43.4 8.2 L39 21.4 H46.7 Z" fill="var(--ink)" fill-rule="evenodd"/>
+<rect x="6.5" y="16.2" width="12" height="2.8" fill="var(--gold)"/>
+<rect x="38.2" y="21.5" width="9.2" height="2.6" fill="var(--gold)"/></g>
+<polygon points="51.5,8 68.5,8 65.2,28 54.8,28" fill="var(--gold)" stroke="var(--bg)" stroke-width="2"/></symbol>
+<symbol id="m-raised-panel" viewBox="0 0 120 120" fill="none"><polygon points="12,12 108,12 92,28 28,28" fill="var(--gold)" opacity=".28"/>
+<polygon points="12,12 28,28 28,92 12,108" fill="var(--gold)" opacity=".16"/>
+<polygon points="108,12 108,108 92,92 92,28" fill="var(--ink)" opacity=".09"/>
+<polygon points="12,108 28,92 92,92 108,108" fill="var(--ink)" opacity=".15"/>
+<rect x="12" y="12" width="96" height="96" stroke="var(--ink)" stroke-width="3"/>
+<rect x="28" y="28" width="64" height="64" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+<path d="M108 12 L92 28 M12 108 L28 92 M108 108 L92 92" stroke="var(--ink)" stroke-width="1.6"/>
+<line x1="12" y1="12" x2="28" y2="28" stroke="var(--gold)" stroke-width="2.2"/>
+<polyline points="12,108 12,12 108,12" stroke="var(--gold)" stroke-width="3"/>
+<g transform="translate(35.2 44.9) scale(.84)"><path d="M0 0 H8.5 L6.8 2.4 V16 H18.2 V2.4 L16.5 0 H25 L23.2 2.4 V33.6 L25 36 H16.5 L18.2 33.6 V19.2 H6.8 V33.6 L8.5 36 H0 L1.8 33.6 V2.4 Z" fill="var(--ink)"/>
+<path d="M43 0 H46 L56.8 33.6 L59 36 H48.2 L50.4 33.6 L47.6 24.4 H37.8 L35.2 33.6 L37.6 36 H29.5 L31.8 33.6 Z M43.4 8.2 L39 21.4 H46.7 Z" fill="var(--ink)" fill-rule="evenodd"/>
+<rect x="6.5" y="16.2" width="12" height="2.8" fill="var(--gold)"/>
+<rect x="38.2" y="21.5" width="9.2" height="2.6" fill="var(--gold)"/></g></symbol>
+<symbol id="m-stucco-portico" viewBox="0 0 120 120" fill="none"><polygon points="14,40 60,12 106,40" stroke="var(--gold)" stroke-width="3.2" stroke-linejoin="miter"/>
+<polygon points="30,36 60,18 90,36" fill="var(--gold)" opacity=".22"/>
+<polygon points="60,23 64,27.5 60,32 56,27.5" fill="var(--gold)"/>
+<rect x="16" y="42" width="88" height="7" fill="var(--ink)"/>
+<rect x="22" y="49" width="20" height="4" fill="var(--ink)"/><rect x="78" y="49" width="20" height="4" fill="var(--ink)"/>
+<rect x="26" y="53" width="12" height="44" fill="var(--ink)"/><rect x="82" y="53" width="12" height="44" fill="var(--ink)"/>
+<rect x="20" y="97" width="24" height="5" fill="var(--ink)"/><rect x="76" y="97" width="24" height="5" fill="var(--ink)"/>
+<rect x="38" y="71" width="44" height="4.5" fill="var(--gold)"/>
+<line x1="12" y1="104.5" x2="108" y2="104.5" stroke="var(--ink)" stroke-width="3"/>
+<line x1="6" y1="110" x2="114" y2="110" stroke="var(--ink)" stroke-width="1.4" opacity=".55"/></symbol>
+<symbol id="m-fascia-cartouche" viewBox="0 0 132 120" fill="none"><path d="M26 16 H106 A12 12 0 0 0 118 28 V92 A12 12 0 0 0 106 104 H26 A12 12 0 0 0 14 92 V28 A12 12 0 0 0 26 16 Z" stroke="var(--ink)" stroke-width="3.2"/>
+<path d="M30 23 H102 A9 9 0 0 0 111 32 V88 A9 9 0 0 0 102 97 H30 A9 9 0 0 0 21 88 V32 A9 9 0 0 0 30 23 Z" stroke="var(--gold)" stroke-width="1.6"/>
+<circle cx="66" cy="31" r="2" fill="var(--gold)"/><circle cx="66" cy="89" r="2" fill="var(--gold)"/>
+<g transform="translate(36.5 42)"><path d="M0 0 H8.5 L6.8 2.4 V16 H18.2 V2.4 L16.5 0 H25 L23.2 2.4 V33.6 L25 36 H16.5 L18.2 33.6 V19.2 H6.8 V33.6 L8.5 36 H0 L1.8 33.6 V2.4 Z" fill="var(--ink)"/>
+<path d="M43 0 H46 L56.8 33.6 L59 36 H48.2 L50.4 33.6 L47.6 24.4 H37.8 L35.2 33.6 L37.6 36 H29.5 L31.8 33.6 Z M43.4 8.2 L39 21.4 H46.7 Z" fill="var(--ink)" fill-rule="evenodd"/>
+<rect x="6.5" y="16.2" width="12" height="2.8" fill="var(--gold)"/>
+<rect x="38.2" y="21.5" width="9.2" height="2.6" fill="var(--gold)"/></g></symbol>
+<symbol id="i-external" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M8 46V4h34v5h-4v3c-6 0-7 3-9 7s-5 6-10 6v4h-4v4H8"/><path d="M8 14l-4 4M8 22l-4 4M8 30l-4 4M8 38l-4 4" opacity=".55"/></symbol>
+<symbol id="i-sash-windows" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="9" y="3" width="30" height="41"/><path d="M5 44h38"/><rect x="12" y="6" width="24" height="18"/><path d="M20 6v18M28 6v18M12 15h24"/><rect x="12" y="23" width="24" height="18" fill="var(--tint)"/><path d="M20 23v18M28 23v18M12 32h24"/></symbol>
+<symbol id="i-interiors" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="6" width="36" height="36"/><rect x="12" y="12" width="24" height="24"/><path d="M6 6l6 6M42 6l-6 6M6 42l6-6M42 42l-6-6"/><rect x="15.5" y="15.5" width="17" height="17" opacity=".45"/></symbol>
+<symbol id="i-fine-finishes" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="13" width="30" height="30"/><path d="M12 6h29v23l-7 7H12z" fill="var(--leaf)" stroke="var(--gold)"/><path d="M41 29h-7v7" stroke="var(--gold)"/></symbol></svg>
+<div class="top"><div class="wrap">
+  <small>Hugh Anthony · New logo &amp; brand iconography · Round one · December 2026</small>
+  <h1>Four directions for the mark</h1>
+  <p>The four ideas sketched in the proposal, each drawn up and tested the same way: in full colour, reversed on green, in one colour, beside the name, and at the small sizes a browser tab and an email signature need.</p>
+  <p>These are studies to choose between, not finished artwork. The website keeps its current “HA” box until one is chosen. In the finished files the name will be drawn lettering, not a typeface.</p>
+</div></div>
+<div class="wrap">
+<section class="direction" id="portico-keystone">
+  <header><span class="letter">A</span><div><h2>Portico & Keystone</h2><p>A fanlight arch with a gold keystone, the initials standing in the doorway.</p></div></header>
+  <div class="boards">
+    <div class="board light"><svg class="" viewBox="0 0 120 120" role="img" aria-label="portico-keystone mark"><use href="#m-portico-keystone"/></svg><span>Full colour on Stucco</span></div>
+    <div class="board dark"><svg class="" viewBox="0 0 120 120" role="img" aria-label="portico-keystone mark"><use href="#m-portico-keystone"/></svg><span>Reversed on Heritage Green</span></div>
+    <div class="board mono"><svg class="" viewBox="0 0 120 120" role="img" aria-label="portico-keystone mark"><use href="#m-portico-keystone"/></svg><span>One colour</span></div>
+  </div>
+  <div class="row">
+    <div class="lockups">
+      <div class="lockup light"><svg class="" viewBox="0 0 120 120" role="img" aria-label="portico-keystone mark"><use href="#m-portico-keystone"/></svg><div><b>Hugh Anthony</b><small>Interiors &amp; Exteriors, Est. 2000</small></div></div>
+      <div class="lockup dark"><svg class="" viewBox="0 0 120 120" role="img" aria-label="portico-keystone mark"><use href="#m-portico-keystone"/></svg><div><b>Hugh Anthony</b><small>Interiors &amp; Exteriors, Est. 2000</small></div></div>
+    </div>
+    <div class="sizes light"><figure><div class="px"><svg class="" style="height:64px;width:64.0px" viewBox="0 0 120 120" role="img" aria-label="portico-keystone mark"><use href="#m-portico-keystone"/></svg></div><figcaption>64 px</figcaption></figure><figure><div class="px"><svg class="" style="height:32px;width:32.0px" viewBox="0 0 120 120" role="img" aria-label="portico-keystone mark"><use href="#m-portico-keystone"/></svg></div><figcaption>32 px</figcaption></figure><figure><div class="px"><svg class="" style="height:16px;width:16.0px" viewBox="0 0 120 120" role="img" aria-label="portico-keystone mark"><use href="#m-portico-keystone"/></svg></div><figcaption>16 px</figcaption></figure></div>
+  </div>
+  <dl class="notes">
+    <div><dt>Where it comes from</dt><dd>Drawn from the arched entrance and fanlight at Stornoway House. The keystone is the one gold element, so it reads as the gilded detail on an otherwise painted façade.</dd></div>
+    <div><dt>What works</dt><dd>The most architectural of the four and the most distinctive at letterhead size.</dd></div>
+    <div><dt>What to watch</dt><dd>The fanlight bars and the inner arch close up below about 32 pixels. A simplified small version (arch, keystone, initials) would be needed for the browser tab and email signature.</dd></div>
+  </dl>
+</section>
+<section class="direction" id="raised-panel">
+  <header><span class="letter">B</span><div><h2>Raised Panel</h2><p>A square Georgian door panel with mitred, bevelled edges and Roman initials.</p></div></header>
+  <div class="boards">
+    <div class="board light"><svg class="" viewBox="0 0 120 120" role="img" aria-label="raised-panel mark"><use href="#m-raised-panel"/></svg><span>Full colour on Stucco</span></div>
+    <div class="board dark"><svg class="" viewBox="0 0 120 120" role="img" aria-label="raised-panel mark"><use href="#m-raised-panel"/></svg><span>Reversed on Heritage Green</span></div>
+    <div class="board mono"><svg class="" viewBox="0 0 120 120" role="img" aria-label="raised-panel mark"><use href="#m-raised-panel"/></svg><span>One colour</span></div>
+  </div>
+  <div class="row">
+    <div class="lockups">
+      <div class="lockup light"><svg class="" viewBox="0 0 120 120" role="img" aria-label="raised-panel mark"><use href="#m-raised-panel"/></svg><div><b>Hugh Anthony</b><small>Interiors &amp; Exteriors, Est. 2000</small></div></div>
+      <div class="lockup dark"><svg class="" viewBox="0 0 120 120" role="img" aria-label="raised-panel mark"><use href="#m-raised-panel"/></svg><div><b>Hugh Anthony</b><small>Interiors &amp; Exteriors, Est. 2000</small></div></div>
+    </div>
+    <div class="sizes light"><figure><div class="px"><svg class="" style="height:64px;width:64.0px" viewBox="0 0 120 120" role="img" aria-label="raised-panel mark"><use href="#m-raised-panel"/></svg></div><figcaption>64 px</figcaption></figure><figure><div class="px"><svg class="" style="height:32px;width:32.0px" viewBox="0 0 120 120" role="img" aria-label="raised-panel mark"><use href="#m-raised-panel"/></svg></div><figcaption>32 px</figcaption></figure><figure><div class="px"><svg class="" style="height:16px;width:16.0px" viewBox="0 0 120 120" role="img" aria-label="raised-panel mark"><use href="#m-raised-panel"/></svg></div><figcaption>16 px</figcaption></figure></div>
+  </div>
+  <dl class="notes">
+    <div><dt>Where it comes from</dt><dd>The bevel is lit from the top left in gold, as a gilded or freshly glossed panel catches the light. It speaks to joinery and decorating together.</dd></div>
+    <div><dt>What works</dt><dd>Keeps its shape at small sizes better than A or D, and being square it drops straight into a browser tab icon, a van sticker or a site sign.</dd></div>
+    <div><dt>What to watch</dt><dd>The closest to the “HA” box the site uses now, so the least change. It says craft more than buildings.</dd></div>
+  </dl>
+</section>
+<section class="direction" id="stucco-portico">
+  <header><span class="letter">C</span><div><h2>Stucco Portico</h2><p>Two columns and a gilded pediment. The columns and gold bar make an H; the pediment makes an A.</p></div></header>
+  <div class="boards">
+    <div class="board light"><svg class="" viewBox="0 0 120 120" role="img" aria-label="stucco-portico mark"><use href="#m-stucco-portico"/></svg><span>Full colour on Stucco</span></div>
+    <div class="board dark"><svg class="" viewBox="0 0 120 120" role="img" aria-label="stucco-portico mark"><use href="#m-stucco-portico"/></svg><span>Reversed on Heritage Green</span></div>
+    <div class="board mono"><svg class="" viewBox="0 0 120 120" role="img" aria-label="stucco-portico mark"><use href="#m-stucco-portico"/></svg><span>One colour</span></div>
+  </div>
+  <div class="row">
+    <div class="lockups">
+      <div class="lockup light"><svg class="" viewBox="0 0 120 120" role="img" aria-label="stucco-portico mark"><use href="#m-stucco-portico"/></svg><div><b>Hugh Anthony</b><small>Interiors &amp; Exteriors, Est. 2000</small></div></div>
+      <div class="lockup dark"><svg class="" viewBox="0 0 120 120" role="img" aria-label="stucco-portico mark"><use href="#m-stucco-portico"/></svg><div><b>Hugh Anthony</b><small>Interiors &amp; Exteriors, Est. 2000</small></div></div>
+    </div>
+    <div class="sizes light"><figure><div class="px"><svg class="" style="height:64px;width:64.0px" viewBox="0 0 120 120" role="img" aria-label="stucco-portico mark"><use href="#m-stucco-portico"/></svg></div><figcaption>64 px</figcaption></figure><figure><div class="px"><svg class="" style="height:32px;width:32.0px" viewBox="0 0 120 120" role="img" aria-label="stucco-portico mark"><use href="#m-stucco-portico"/></svg></div><figcaption>32 px</figcaption></figure><figure><div class="px"><svg class="" style="height:16px;width:16.0px" viewBox="0 0 120 120" role="img" aria-label="stucco-portico mark"><use href="#m-stucco-portico"/></svg></div><figcaption>16 px</figcaption></figure></div>
+  </div>
+  <dl class="notes">
+    <div><dt>Where it comes from</dt><dd>A stucco portico of the kind on the firm’s Regency and Victorian jobs, built so that the building itself is the monogram. No lettering inside the mark.</dd></div>
+    <div><dt>What works</dt><dd>Simple, bold shapes that survive being very small, embroidered or cut in vinyl.</dd></div>
+    <div><dt>What to watch</dt><dd>The monogram is a discovery rather than a statement: some people will see only a portico. It needs the name beside it every time.</dd></div>
+  </dl>
+</section>
+<section class="direction" id="fascia-cartouche">
+  <header><span class="letter">D</span><div><h2>Fascia Cartouche</h2><p>A Regency signwriter’s tablet with scooped corners and a gilded inner line.</p></div></header>
+  <div class="boards">
+    <div class="board light"><svg class="" viewBox="0 0 132 120" role="img" aria-label="fascia-cartouche mark"><use href="#m-fascia-cartouche"/></svg><span>Full colour on Stucco</span></div>
+    <div class="board dark"><svg class="" viewBox="0 0 132 120" role="img" aria-label="fascia-cartouche mark"><use href="#m-fascia-cartouche"/></svg><span>Reversed on Heritage Green</span></div>
+    <div class="board mono"><svg class="" viewBox="0 0 132 120" role="img" aria-label="fascia-cartouche mark"><use href="#m-fascia-cartouche"/></svg><span>One colour</span></div>
+  </div>
+  <div class="row">
+    <div class="lockups">
+      <div class="lockup light"><svg class="" viewBox="0 0 132 120" role="img" aria-label="fascia-cartouche mark"><use href="#m-fascia-cartouche"/></svg><div><b>Hugh Anthony</b><small>Interiors &amp; Exteriors, Est. 2000</small></div></div>
+      <div class="lockup dark"><svg class="" viewBox="0 0 132 120" role="img" aria-label="fascia-cartouche mark"><use href="#m-fascia-cartouche"/></svg><div><b>Hugh Anthony</b><small>Interiors &amp; Exteriors, Est. 2000</small></div></div>
+    </div>
+    <div class="sizes light"><figure><div class="px"><svg class="" style="height:64px;width:70.4px" viewBox="0 0 132 120" role="img" aria-label="fascia-cartouche mark"><use href="#m-fascia-cartouche"/></svg></div><figcaption>64 px</figcaption></figure><figure><div class="px"><svg class="" style="height:32px;width:35.2px" viewBox="0 0 132 120" role="img" aria-label="fascia-cartouche mark"><use href="#m-fascia-cartouche"/></svg></div><figcaption>32 px</figcaption></figure><figure><div class="px"><svg class="" style="height:16px;width:17.6px" viewBox="0 0 132 120" role="img" aria-label="fascia-cartouche mark"><use href="#m-fascia-cartouche"/></svg></div><figcaption>16 px</figcaption></figure></div>
+  </div>
+  <dl class="notes">
+    <div><dt>Where it comes from</dt><dd>Taken from painted and gilded shopfront fascias, which ties the mark to the gilding and signwriting work.</dd></div>
+    <div><dt>What works</dt><dd>Wide rather than square, so it sits well in the website header and across the top of a tender document.</dd></div>
+    <div><dt>What to watch</dt><dd>Less obviously about buildings than A or C. The thin gold line needs a heavier version for very small sizes.</dd></div>
+  </dl>
+</section></div>
+<section class="part"><div class="wrap">
+  <h2>Trade icons</h2>
+  <p>One icon for each group of trades, drawn in a single line weight so they sit together on the services pages, the capability statement and tender documents. Shown large on light and dark, then at 32 and 24 pixels.</p>
+  <div class="icons"><figure class="icon"><div class="pair"><div class="light"><svg viewBox="0 0 48 48"><use href="#i-external"/></svg></div><div class="dark"><svg viewBox="0 0 48 48"><use href="#i-external"/></svg></div></div>
+<div class="small light"><svg viewBox="0 0 48 48" style="width:32px;height:32px"><use href="#i-external"/></svg><svg viewBox="0 0 48 48" style="width:24px;height:24px"><use href="#i-external"/></svg></div>
+<figcaption><b>External</b><span>Façades & limewash</span><p>A cornice moulding in profile, with the wall hatched behind it.</p></figcaption></figure><figure class="icon"><div class="pair"><div class="light"><svg viewBox="0 0 48 48"><use href="#i-sash-windows"/></svg></div><div class="dark"><svg viewBox="0 0 48 48"><use href="#i-sash-windows"/></svg></div></div>
+<div class="small light"><svg viewBox="0 0 48 48" style="width:32px;height:32px"><use href="#i-sash-windows"/></svg><svg viewBox="0 0 48 48" style="width:24px;height:24px"><use href="#i-sash-windows"/></svg></div>
+<figcaption><b>Sash Windows</b><span>Repair Care splice</span><p>A six-over-six sash with the lower sash raised.</p></figcaption></figure><figure class="icon"><div class="pair"><div class="light"><svg viewBox="0 0 48 48"><use href="#i-interiors"/></svg></div><div class="dark"><svg viewBox="0 0 48 48"><use href="#i-interiors"/></svg></div></div>
+<div class="small light"><svg viewBox="0 0 48 48" style="width:32px;height:32px"><use href="#i-interiors"/></svg><svg viewBox="0 0 48 48" style="width:24px;height:24px"><use href="#i-interiors"/></svg></div>
+<figcaption><b>Interiors</b><span>Panelling & papers</span><p>A raised and fielded wall panel.</p></figcaption></figure><figure class="icon"><div class="pair"><div class="light"><svg viewBox="0 0 48 48"><use href="#i-fine-finishes"/></svg></div><div class="dark"><svg viewBox="0 0 48 48"><use href="#i-fine-finishes"/></svg></div></div>
+<div class="small light"><svg viewBox="0 0 48 48" style="width:32px;height:32px"><use href="#i-fine-finishes"/></svg><svg viewBox="0 0 48 48" style="width:24px;height:24px"><use href="#i-fine-finishes"/></svg></div>
+<figcaption><b>Fine Finishes</b><span>Gilding & signwriting</span><p>A sheet of gold leaf lifting from its backing.</p></figcaption></figure></div>
+</div></section>
+<section class="part"><div class="wrap">
+  <h2>Palette</h2>
+  <p>The five colours from the proposal. The new website uses the same set, with the gold (#A47C29) and slate (#4F6162) each a shade deeper. Contrast figures are against Stucco; 4.5:1 is the minimum for ordinary text.</p>
+  <div class="palette"><div class="swatch dark" style="background:#F6F6F3"><b>Stucco</b><code>#F6F6F3</code><span>Page background</span></div><div class="swatch light" style="background:#24463A"><b>Heritage Green</b><code>#24463A</code><span>Bands, footer, reversed logo. 9.6:1 against Stucco</span></div><div class="swatch light" style="background:#1B2220"><b>Railing Ink</b><code>#1B2220</code><span>Text and the mark. 15:1 against Stucco</span></div><div class="swatch dark" style="background:#A8812E"><b>Gold Leaf</b><code>#A8812E</code><span>Accents and large lettering only: 3.3:1 against Stucco, too low for small text</span></div><div class="swatch light" style="background:#56686A"><b>Georgian Slate</b><code>#56686A</code><span>Secondary text. 5.4:1 against Stucco</span></div></div>
+</div></section>
+<section class="part"><div class="wrap">
+  <h2>What we need back</h2>
+  <ol class="questions">
+    <li>Which one or two directions feel most like the firm? Which can be ruled out?</li>
+    <li>Should the mark say “buildings” (A, C) or “craft” (B, D) first?</li>
+    <li>Where will the logo be used most: vans and site boards, tender documents, workwear? That decides how simple it has to be.</li>
+    <li>Is “Interiors &amp; Exteriors, Est. 2000” the right line under the name, or should it be the trades?</li>
+    <li>Do the four icon groups match how the firm describes its work?</li>
+  </ol>
+</div></section>
+<footer><div class="wrap">Vector files for each study are in <code>docs/brand/marks</code> and <code>docs/brand/icons</code>.</div></footer>
+</body>
+</html>

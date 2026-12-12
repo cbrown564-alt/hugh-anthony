@@ -1,0 +1,1749 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "Hugh Anthony",
+		"description": "Hugh Anthony Interiors: projects and case studies.",
+		"author": "Hugh Anthony Interiors Limited"
+	},
+	"settings": {
+		"title": "Hugh Anthony",
+		"tagline": "Decoration, Restoration & Craftsmanship",
+		"timezone": "Europe/London"
+	},
+	"blockTypes": [
+		{
+			"slug": "photo_set",
+			"label": "Photographs",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "section_heading",
+							"label": "Section heading (starts a new section; leave blank to continue the one above)",
+							"type": "string"
+						},
+						{
+							"slug": "nav_label",
+							"label": "Short name for the jump links (optional)",
+							"type": "string"
+						},
+						{
+							"slug": "anchor",
+							"label": "Link name for this section, one word (optional; other pages link to it, so leave it once set)",
+							"type": "string"
+						},
+						{
+							"slug": "sub_heading",
+							"label": "Small heading above these photographs (optional)",
+							"type": "string"
+						},
+						{
+							"slug": "columns",
+							"label": "Photographs per row",
+							"type": "select",
+							"defaultValue": "3",
+							"validation": {
+								"options": [
+									"2",
+									"3",
+									"4"
+								]
+							}
+						},
+						{
+							"slug": "shape",
+							"label": "Shape",
+							"type": "select",
+							"defaultValue": "Landscape (4:3)",
+							"validation": {
+								"options": [
+									"Landscape (4:3)",
+									"Portrait (3:4)",
+									"Tall (4:5)"
+								]
+							}
+						},
+						{
+							"slug": "photos",
+							"label": "Photographs",
+							"type": "repeater",
+							"validation": {
+								"subFields": [
+									{
+										"slug": "image",
+										"label": "Photograph",
+										"type": "image",
+										"required": true
+									},
+									{
+										"slug": "caption",
+										"label": "Caption",
+										"type": "string"
+									}
+								]
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "text_section",
+			"label": "Text section",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "heading",
+							"label": "Heading",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "body",
+							"label": "Text",
+							"type": "portableText"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "client_quote",
+			"label": "Client feedback",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "quote",
+							"label": "What they said (their words, with their permission)",
+							"type": "text",
+							"required": true
+						},
+						{
+							"slug": "name",
+							"label": "Name",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "role",
+							"label": "Role and company",
+							"type": "string"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "sash_diagram",
+			"label": "Sash window repair diagram",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "heading",
+							"label": "Heading",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "intro",
+							"label": "Introduction",
+							"type": "text"
+						}
+					]
+				}
+			]
+		}
+	],
+	"collections": [
+		{
+			"slug": "projects",
+			"label": "Projects",
+			"labelSingular": "Project",
+			"urlPattern": "/portfolio/{slug}",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Building or project name",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "area",
+					"label": "Area and postcode district (e.g. Belgravia, SW1)",
+					"type": "string"
+				},
+				{
+					"slug": "summary",
+					"label": "Summary of the job (shown in the portfolio)",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "featured_image",
+					"label": "Cover photograph",
+					"type": "image"
+				},
+				{
+					"slug": "client",
+					"label": "Client, main contractor or building type (bold line in the track record)",
+					"type": "string"
+				},
+				{
+					"slug": "status_line",
+					"label": "Completion date or a short note (second line in the track record)",
+					"type": "string"
+				},
+				{
+					"slug": "trades",
+					"label": "Trades (the portfolio filters)",
+					"type": "multiSelect",
+					"validation": {
+						"options": [
+							"Painting & Decorating",
+							"Windows & Timber",
+							"Heritage",
+							"Specialist Finishes"
+						]
+					}
+				},
+				{
+					"slug": "service",
+					"label": "Main service",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Painting & decorating",
+							"Carpentry & joinery",
+							"Window refurbishment",
+							"Timber repairs",
+							"Heritage conservation",
+							"Specialist finishes"
+						]
+					}
+				},
+				{
+					"slug": "sort_order",
+					"label": "Position in lists (lower numbers come first)",
+					"type": "integer",
+					"indexed": true
+				},
+				{
+					"slug": "case_study",
+					"label": "Full case study (gives the project its own page)",
+					"type": "boolean"
+				},
+				{
+					"slug": "short_title",
+					"label": "Case study: short name for the breadcrumb",
+					"type": "string"
+				},
+				{
+					"slug": "lede",
+					"label": "Case study: introduction under the heading",
+					"type": "text"
+				},
+				{
+					"slug": "search_description",
+					"label": "Case study: description for search results and shared links (optional; one sentence naming the work, the building and the client)",
+					"type": "text"
+				},
+				{
+					"slug": "card_scope",
+					"label": "Case study: scope in a few words (cards)",
+					"type": "string"
+				},
+				{
+					"slug": "card_detail",
+					"label": "Case study: contractor, address and date in one line (portfolio card)",
+					"type": "string"
+				},
+				{
+					"slug": "cover_caption",
+					"label": "Case study: caption under the cover photograph",
+					"type": "string"
+				},
+				{
+					"slug": "cover_shape",
+					"label": "Case study: cover photograph shape",
+					"type": "select",
+					"defaultValue": "Wide (16:9)",
+					"validation": {
+						"options": [
+							"Wide (16:9)",
+							"Panoramic (21:9)"
+						]
+					}
+				},
+				{
+					"slug": "cover_focus",
+					"label": "Case study: which part of the cover to keep in view (0 top, 50 middle, 100 bottom)",
+					"type": "integer"
+				},
+				{
+					"slug": "location",
+					"label": "Case study: address",
+					"type": "text"
+				},
+				{
+					"slug": "main_contractor",
+					"label": "Case study: main contractor",
+					"type": "string"
+				},
+				{
+					"slug": "end_client",
+					"label": "Case study: client",
+					"type": "string"
+				},
+				{
+					"slug": "building",
+					"label": "Case study: building (e.g. listing grade)",
+					"type": "string"
+				},
+				{
+					"slug": "sector",
+					"label": "Case study: sector",
+					"type": "string"
+				},
+				{
+					"slug": "period",
+					"label": "Case study: project period",
+					"type": "string"
+				},
+				{
+					"slug": "project_status",
+					"label": "Case study: status",
+					"type": "string"
+				},
+				{
+					"slug": "trades_line",
+					"label": "Case study: our trades",
+					"type": "string"
+				},
+				{
+					"slug": "finishes",
+					"label": "Case study: finishes and colours",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "name",
+								"label": "Name",
+								"type": "string",
+								"required": true
+							},
+							{
+								"slug": "detail",
+								"label": "Product or reference",
+								"type": "string"
+							},
+							{
+								"slug": "colour",
+								"label": "Colour (hex, e.g. #27573c)",
+								"type": "string"
+							}
+						]
+					}
+				},
+				{
+					"slug": "content",
+					"label": "Case study: project overview",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "link_label",
+					"label": "Case study: link under the overview (wording)",
+					"type": "string"
+				},
+				{
+					"slug": "link_url",
+					"label": "Case study: link under the overview (address)",
+					"type": "url"
+				},
+				{
+					"slug": "schedule",
+					"label": "Case study: schedule of works",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "ref",
+								"label": "Ref",
+								"type": "string"
+							},
+							{
+								"slug": "element",
+								"label": "Element",
+								"type": "string",
+								"required": true
+							},
+							{
+								"slug": "work",
+								"label": "Work",
+								"type": "text"
+							},
+							{
+								"slug": "system",
+								"label": "System or product",
+								"type": "string"
+							}
+						]
+					}
+				},
+				{
+					"slug": "sections",
+					"label": "Case study: photographs and further sections",
+					"type": "blocks",
+					"validation": {
+						"allowedTypes": [
+							"photo_set",
+							"text_section",
+							"client_quote",
+							"sash_diagram"
+						],
+						"maxItems": 30
+					}
+				},
+				{
+					"slug": "cta_heading",
+					"label": "Case study: closing question (e.g. Pricing a similar package?)",
+					"type": "string"
+				}
+			]
+		},
+		{
+			"slug": "testimonials",
+			"label": "Testimonials",
+			"labelSingular": "Testimonial",
+			"routable": false,
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Name of the person quoted",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "quote",
+					"label": "What they said (their words, with their permission)",
+					"type": "text",
+					"required": true
+				},
+				{
+					"slug": "role",
+					"label": "Role and company",
+					"type": "string"
+				},
+				{
+					"slug": "project",
+					"label": "Project it refers to (optional)",
+					"type": "string"
+				},
+				{
+					"slug": "sort_order",
+					"label": "Position (lower numbers come first)",
+					"type": "integer",
+					"indexed": true
+				}
+			]
+		},
+		{
+			"slug": "enquiries",
+			"label": "Enquiries",
+			"labelSingular": "Enquiry",
+			"routable": false,
+			"supports": [
+				"drafts"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Name",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "email",
+					"label": "Email",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "phone",
+					"label": "Telephone",
+					"type": "string"
+				},
+				{
+					"slug": "company",
+					"label": "Organisation",
+					"type": "string"
+				},
+				{
+					"slug": "role",
+					"label": "They are a",
+					"type": "string"
+				},
+				{
+					"slug": "service",
+					"label": "Service",
+					"type": "string"
+				},
+				{
+					"slug": "location",
+					"label": "Site location",
+					"type": "string"
+				},
+				{
+					"slug": "message",
+					"label": "Scope, scale and dates",
+					"type": "text"
+				},
+				{
+					"slug": "stage",
+					"label": "Status",
+					"type": "select",
+					"defaultValue": "New",
+					"validation": {
+						"options": [
+							"New",
+							"Replied",
+							"Qualified",
+							"Not suitable",
+							"Closed"
+						]
+					}
+				},
+				{
+					"slug": "notification_status",
+					"label": "Email notice to the office",
+					"type": "string"
+				}
+			]
+		}
+	],
+	"content": {
+		"projects": [
+			{
+				"id": "project-theatre-royal-haymarket",
+				"slug": "theatre-royal-haymarket",
+				"status": "published",
+				"data": {
+					"title": "Theatre Royal Haymarket",
+					"short_title": "Theatre Royal Haymarket",
+					"lede": "Heritage restoration, external decoration, window refurbishment and 23.5 carat gold leaf gilding across the Haymarket and Suffolk Street elevations.",
+					"search_description": "Heritage restoration, external decoration, Repair Care window refurbishment and 23.5ct gold leaf gilding at Theatre Royal Haymarket for Coniston.",
+					"featured_image": {
+						"$media": {
+							"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/haymarket/haymarket-illuminated.webp",
+							"alt": "The completed Haymarket façade illuminated at dusk, with gilded lettering and column capitals above six columns",
+							"filename": "haymarket-illuminated.webp"
+						}
+					},
+					"cover_caption": "Completed Haymarket façade at dusk, following external redecoration and specialist gilding.",
+					"cover_shape": "Wide (16:9)",
+					"cover_focus": 42,
+					"location": "18 Suffolk Street, London SW1Y 4HT",
+					"trades_line": "External decorating · Repair Care timber repairs · 23.5ct oil gilding",
+					"finishes": [
+						{
+							"_key": "f00001",
+							"name": "Regents Park Cream",
+							"detail": "Dulux Trade Weathershield",
+							"colour": "#e7dec8"
+						},
+						{
+							"_key": "f00002",
+							"name": "Traditional black",
+							"detail": "Detailing & ironwork",
+							"colour": "#1f2321"
+						},
+						{
+							"_key": "f00003",
+							"name": "23.5ct gold leaf",
+							"detail": "Traditional oil gilding",
+							"colour": "#c8a23c"
+						}
+					],
+					"content": [
+						{
+							"_type": "block",
+							"_key": "b00004",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s00005",
+									"text": "Working on behalf of Coniston, Hugh Anthony Interiors undertook an extensive programme of external restoration and redecoration works at the prestigious Theatre Royal Haymarket between May and September 2026.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b00006",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s00007",
+									"text": "Our works encompassed both the front Haymarket and rear Suffolk Street elevations, including masonry and stucco repairs, external decoration, timber window and door refurbishment, metalwork, rainwater goods and high-level architectural features.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b00008",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s00009",
+									"text": "The window refurbishment works included specialist timber repairs using Repair Care resin systems, replacement glazing, renewal of glazing putty, replacement cills and full redecoration, retaining existing timber wherever possible.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b00010",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s00011",
+									"text": "The façade was finished using Dulux Trade Weathershield coating systems in Regents Park Cream, complemented by traditional black detailing.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b00012",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s00013",
+									"text": "A particularly significant feature of the project was the specialist gilding of the ornate column and pilaster capitals, Theatre Royal Haymarket lettering, four decorative crests and the prominent Royal Coat of Arms.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b00014",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s00015",
+									"text": "Using traditional oil gilding techniques and 23.5 carat gold leaf, our specialist team carefully prepared and gilded the intricate architectural detailing, restoring the richness and splendour of these historic features.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b00016",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s00017",
+									"text": "We are proud to have contributed to the restoration of this iconic London theatre, demonstrating our expertise in combining traditional craftsmanship with modern repair and protective coating systems to preserve Britain’s architectural heritage.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"link_label": "View practical completion post on LinkedIn",
+					"link_url": "https://www.linkedin.com/posts/chris-azzopardi-82ba7139a_hughanthonyinteriors-coniston-theatreroyalhaymarket-activity-7528486005406863361-QycG",
+					"schedule": [
+						{
+							"_key": "r00018",
+							"ref": "1.0",
+							"element": "Façades & masonry",
+							"work": "Masonry and stucco repairs and full external redecoration across the front Haymarket and rear Suffolk Street elevations, metalwork, rainwater goods and high-level features.",
+							"system": "Dulux Trade Weathershield · Regents Park Cream & traditional black"
+						},
+						{
+							"_key": "r00019",
+							"ref": "2.0",
+							"element": "Windows & doors",
+							"work": "Timber repairs retaining original fabric wherever possible, replacement cills, replacement glazing, renewal of glazing putty and full redecoration.",
+							"system": "Repair Care resin systems"
+						},
+						{
+							"_key": "r00020",
+							"ref": "3.0",
+							"element": "Specialist gilding",
+							"work": "Surface preparation and oil gilding to ornate column and pilaster capitals, Theatre Royal Haymarket lettering, four decorative crests and the Royal Coat of Arms.",
+							"system": "23.5ct gold leaf · traditional oil gilding"
+						}
+					],
+					"sections": [
+						{
+							"_type": "photo_set",
+							"_version": 1,
+							"_key": "ps00025",
+							"section_heading": "Specialist gilding",
+							"nav_label": "Specialist gilding",
+							"anchor": "gilding",
+							"sub_heading": "Royal Coat of Arms · four stages",
+							"columns": "4",
+							"shape": "Tall (4:5)",
+							"photos": [
+								{
+									"_key": "p00021",
+									"image": {
+										"$media": {
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/haymarket/coat-of-arms-before.webp",
+											"alt": "The Royal Coat of Arms with its dark, worn finish before treatment",
+											"filename": "coat-of-arms-before.webp"
+										}
+									},
+									"caption": "1 · Before work"
+								},
+								{
+									"_key": "p00022",
+									"image": {
+										"$media": {
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/haymarket/coat-of-arms-prepared.webp",
+											"alt": "The pale prepared surface of the Royal Coat of Arms behind a scaffold pole",
+											"filename": "coat-of-arms-prepared.webp"
+										}
+									},
+									"caption": "2 · Surface prepared"
+								},
+								{
+									"_key": "p00023",
+									"image": {
+										"$media": {
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/haymarket/coat-of-arms-gilding.webp",
+											"alt": "The Royal Coat of Arms taking on a gold finish during the gilding process",
+											"filename": "coat-of-arms-gilding.webp"
+										}
+									},
+									"caption": "3 · Gilding in progress"
+								},
+								{
+									"_key": "p00024",
+									"image": {
+										"$media": {
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/haymarket/coat-of-arms-finished.webp",
+											"alt": "The completed Royal Coat of Arms with reflective 23.5ct gold detailing on the lion, unicorn and crown",
+											"filename": "coat-of-arms-finished.webp"
+										}
+									},
+									"caption": "4 · After 23.5ct gilding"
+								}
+							]
+						},
+						{
+							"_type": "photo_set",
+							"_version": 1,
+							"_key": "ps00028",
+							"section_heading": "",
+							"nav_label": "",
+							"anchor": "",
+							"sub_heading": "Column capitals",
+							"columns": "2",
+							"shape": "Tall (4:5)",
+							"photos": [
+								{
+									"_key": "p00026",
+									"image": {
+										"$media": {
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/haymarket/capital-gilding-team.webp",
+											"alt": "Two Hugh Anthony specialists gilding an ornate column capital from the scaffold",
+											"filename": "capital-gilding-team.webp"
+										}
+									},
+									"caption": "Specialists gilding an ornate column capital"
+								},
+								{
+									"_key": "p00027",
+									"image": {
+										"$media": {
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/haymarket/capital-gilded-detail.webp",
+											"alt": "Close view of a finished gilded capital with ornate scrolls and carved leaves",
+											"filename": "capital-gilded-detail.webp"
+										}
+									},
+									"caption": "Finished gilded capital detail"
+								}
+							]
+						},
+						{
+							"_type": "photo_set",
+							"_version": 1,
+							"_key": "ps00031",
+							"section_heading": "External decoration and window refurbishment",
+							"nav_label": "External decoration and windows",
+							"anchor": "decoration",
+							"sub_heading": "Haymarket façade · before and after",
+							"columns": "2",
+							"shape": "Tall (4:5)",
+							"photos": [
+								{
+									"_key": "p00029",
+									"image": {
+										"$media": {
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/haymarket/front-before.webp",
+											"alt": "Front of the theatre with darkened capitals and lettering before redecoration",
+											"filename": "front-before.webp"
+										}
+									},
+									"caption": "Haymarket façade before work"
+								},
+								{
+									"_key": "p00030",
+									"image": {
+										"$media": {
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/haymarket/front-after.webp",
+											"alt": "Front of the theatre after redecoration in Regents Park Cream with gilded capitals and lettering",
+											"filename": "front-after.webp"
+										}
+									},
+									"caption": "Haymarket façade after work"
+								}
+							]
+						},
+						{
+							"_type": "photo_set",
+							"_version": 1,
+							"_key": "ps00034",
+							"section_heading": "",
+							"nav_label": "",
+							"anchor": "",
+							"sub_heading": "Timber window refurbishment",
+							"columns": "2",
+							"shape": "Tall (4:5)",
+							"photos": [
+								{
+									"_key": "p00032",
+									"image": {
+										"$media": {
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/haymarket/window-before.webp",
+											"alt": "Timber window showing worn paint and deteriorated glazing putty",
+											"filename": "window-before.webp"
+										}
+									},
+									"caption": "Window before Repair Care refurbishment"
+								},
+								{
+									"_key": "p00033",
+									"image": {
+										"$media": {
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/haymarket/window-after.webp",
+											"alt": "Refurbished timber window with clean white glazing bars, renewed putty and cill",
+											"filename": "window-after.webp"
+										}
+									},
+									"caption": "Window after refurbishment and redecoration"
+								}
+							]
+						},
+						{
+							"_type": "photo_set",
+							"_version": 1,
+							"_key": "ps00037",
+							"section_heading": "",
+							"nav_label": "",
+							"anchor": "",
+							"sub_heading": "Completed elevations",
+							"columns": "2",
+							"shape": "Landscape (4:3)",
+							"photos": [
+								{
+									"_key": "p00035",
+									"image": {
+										"$media": {
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/haymarket/haymarket-elevation.webp",
+											"alt": "Street-level daylight view of the completed front elevation with cream masonry and gold capitals",
+											"filename": "haymarket-elevation.webp"
+										}
+									},
+									"caption": "Completed Haymarket elevation in daylight"
+								},
+								{
+									"_key": "p00036",
+									"image": {
+										"$media": {
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/haymarket/suffolk-street-elevation.webp",
+											"alt": "Rear Suffolk Street elevation after redecoration, with rows of white sash windows",
+											"filename": "suffolk-street-elevation.webp"
+										}
+									},
+									"caption": "Redecorated rear Suffolk Street elevation"
+								}
+							]
+						}
+					],
+					"cta_heading": "Pricing a heritage façade or gilding package?",
+					"sort_order": 10,
+					"case_study": true,
+					"summary": "Complete external façade restoration and Dulux Trade Weathershield decoration across the Haymarket and Suffolk Street elevations, paired with Repair Care timber window refurbishment and 23.5ct gold leaf exterior oil gilding.",
+					"card_scope": "Façade decoration · Repair Care windows · 23.5ct gilding",
+					"card_detail": "Coniston · 18 Suffolk Street, SW1Y · Completed Nov 2026",
+					"main_contractor": "Coniston",
+					"period": "May – September 2026",
+					"project_status": "Practical completion · November 2026"
+				}
+			},
+			{
+				"id": "project-cocoa-rooms",
+				"slug": "cocoa-rooms",
+				"status": "published",
+				"data": {
+					"title": "The Cocoa Rooms, London Museum",
+					"short_title": "The Cocoa Rooms",
+					"lede": "Specialist interior decoration, Osmo R11 timber finishes and historic glazed-tile restoration at Smithfield.",
+					"search_description": "Specialist interior decoration, Osmo R11 timber finishes and historic glazed-tile repairs for PAYE at The Cocoa Rooms, London Museum, Smithfield.",
+					"featured_image": {
+						"$media": {
+							"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/cocoa-rooms/furnished-interior.webp",
+							"alt": "Furnished interior of The Cocoa Rooms at London Museum, Smithfield, with oiled historic floorboards and restored Victorian cream and green glazed tiles",
+							"filename": "furnished-interior.webp"
+						}
+					},
+					"cover_caption": "Furnished interior of The Cocoa Rooms following specialist timber finishes, interior decoration and glazed-tile restoration.",
+					"cover_shape": "Wide (16:9)",
+					"cover_focus": 55,
+					"location": "London Museum, Smithfield\nWest Poultry Avenue, London EC1A 9LB",
+					"trades_line": "Interior decorating · Osmo timber finishes · specialist glazed-tile repair",
+					"finishes": [
+						{
+							"_key": "f00038",
+							"name": "Glazed tile green",
+							"detail": "Sampled from historic tilework",
+							"colour": "#27573c"
+						},
+						{
+							"_key": "f00039",
+							"name": "Tally Office cream",
+							"detail": "Approximate swatch, from a site photograph",
+							"colour": "#e7dfbf"
+						},
+						{
+							"_key": "f00040",
+							"name": "Oiled oak floor",
+							"detail": "Osmo Polyx High Solid · R11 satin",
+							"colour": "#6e4b30"
+						}
+					],
+					"content": [
+						{
+							"_type": "block",
+							"_key": "b00041",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s00042",
+									"text": "Working on behalf of PAYE, Hugh Anthony Interiors contributed to the restoration of the historic Cocoa Rooms as part of the widely publicised redevelopment of London Museum at Smithfield.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b00043",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s00044",
+									"text": "Our works included the preparation and decoration of architectural timber mouldings, staircase enclosures, timber panelling, doors and the historic Tally Office.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b00045",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s00046",
+									"text": "Across the first floor, specialist timber finishes were applied to new oak flooring, existing timber floors and staircases, including treads and risers. The timber was treated with Osmo oil and finished with Osmo Polyx High Solid in clear satin, providing an R11 slip-resistant finish whilst enhancing the natural grain and character of the timber.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b00047",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s00048",
+									"text": "Our specialist team also undertook intricate repairs to the original decorative glazed tiles, carefully reinstating damaged raised patterns and colour matching the existing finishes whilst preserving the character and detail of the original craftsmanship.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b00049",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s00050",
+									"text": "The specialist tile repairs were showcased by PAYE, highlighting the importance of traditional skills and specialist expertise in preserving our built heritage.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b00051",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s00052",
+									"text": "We are proud to have contributed to this prestigious restoration project, demonstrating our commitment to quality, attention to detail and traditional craftsmanship.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"link_label": "View glazed-tile repair post on LinkedIn",
+					"link_url": "https://www.linkedin.com/posts/steven-pickett-42877924b_specialist-glazed-tile-repairs-activity-7527143479605370881-RIJn",
+					"schedule": [
+						{
+							"_key": "r00053",
+							"ref": "1.0",
+							"element": "Historic interiors",
+							"work": "Preparation and decoration of architectural timber mouldings, staircase enclosures, timber panelling, doors and the historic Tally Office.",
+							"system": "Heritage interior finishes"
+						},
+						{
+							"_key": "r00054",
+							"ref": "2.0",
+							"element": "Timber floors & stairs",
+							"work": "Local floor preparation and specialist finishes to new oak flooring, existing timber floors and staircases, including treads and risers across the first floor.",
+							"system": "Osmo oil · Osmo Polyx High Solid clear satin (R11 slip-resistant)"
+						},
+						{
+							"_key": "r00055",
+							"ref": "3.0",
+							"element": "Glazed tile restoration",
+							"work": "Intricate repairs to original decorative glazed tiles, reinstating damaged raised patterns and colour matching existing finishes.",
+							"system": "Specialist fine-art glazed tile repair"
+						}
+					],
+					"sections": [
+						{
+							"_type": "photo_set",
+							"_version": 1,
+							"_key": "ps00059",
+							"section_heading": "Historic interior decoration",
+							"nav_label": "Interior decoration",
+							"anchor": "decoration",
+							"sub_heading": "",
+							"columns": "3",
+							"shape": "Portrait (3:4)",
+							"photos": [
+								{
+									"_key": "p00056",
+									"image": {
+										"$media": {
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/cocoa-rooms/doors-panelling-prep.webp",
+											"alt": "Preparation of timber doors and historic panelling inside The Cocoa Rooms",
+											"filename": "doors-panelling-prep.webp"
+										}
+									},
+									"caption": "Preparation of timber doors and panelling"
+								},
+								{
+									"_key": "p00057",
+									"image": {
+										"$media": {
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/cocoa-rooms/tally-office-progress.webp",
+											"alt": "The historic Tally Office and adjacent staircase enclosure during decoration works",
+											"filename": "tally-office-progress.webp"
+										}
+									},
+									"caption": "Tally Office and staircase during works"
+								},
+								{
+									"_key": "p00058",
+									"image": {
+										"$media": {
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/cocoa-rooms/tally-office-decorated.webp",
+											"alt": "Decorated Tally Office enclosure in cream above green and cream tongue-and-groove timber panelling",
+											"filename": "tally-office-decorated.webp"
+										}
+									},
+									"caption": "Decorated Tally Office and panelling"
+								}
+							]
+						},
+						{
+							"_type": "photo_set",
+							"_version": 1,
+							"_key": "ps00065",
+							"section_heading": "Specialist timber finishes",
+							"nav_label": "Timber finishes",
+							"anchor": "timber",
+							"sub_heading": "",
+							"columns": "3",
+							"shape": "Landscape (4:3)",
+							"photos": [
+								{
+									"_key": "p00060",
+									"image": {
+										"$media": {
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/cocoa-rooms/flooring-existing.webp",
+											"alt": "Existing historic timber flooring across the first floor before treatment",
+											"filename": "flooring-existing.webp"
+										}
+									},
+									"caption": "Existing timber flooring"
+								},
+								{
+									"_key": "p00061",
+									"image": {
+										"$media": {
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/cocoa-rooms/flooring-prep.webp",
+											"alt": "Local preparation to the historic timber floorboards prior to oiling",
+											"filename": "flooring-prep.webp"
+										}
+									},
+									"caption": "Local floor preparation"
+								},
+								{
+									"_key": "p00062",
+									"image": {
+										"$media": {
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/cocoa-rooms/flooring-oiled.webp",
+											"alt": "First-floor timber flooring finished in Osmo oil and Osmo Polyx High Solid clear satin",
+											"filename": "flooring-oiled.webp"
+										}
+									},
+									"caption": "Oiled timber flooring"
+								},
+								{
+									"_key": "p00063",
+									"image": {
+										"$media": {
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/cocoa-rooms/flooring-detail.webp",
+											"alt": "Close detail of the finished Osmo satin timber floor grain",
+											"filename": "flooring-detail.webp"
+										}
+									},
+									"caption": "Detail of finished timber flooring"
+								},
+								{
+									"_key": "p00064",
+									"image": {
+										"$media": {
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/cocoa-rooms/first-floor-progress.webp",
+											"alt": "First-floor timber and decoration works in progress at The Cocoa Rooms",
+											"filename": "first-floor-progress.webp"
+										}
+									},
+									"caption": "First-floor works in progress"
+								}
+							]
+						},
+						{
+							"_type": "photo_set",
+							"_version": 1,
+							"_key": "ps00069",
+							"section_heading": "Preserving the original detail",
+							"nav_label": "Glazed tile repair",
+							"anchor": "tiles",
+							"sub_heading": "",
+							"columns": "3",
+							"shape": "Portrait (3:4)",
+							"photos": [
+								{
+									"_key": "p00066",
+									"image": {
+										"$media": {
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/cocoa-rooms/tile-damage.webp",
+											"alt": "Damaged Victorian sage-green and cream decorative glazed tile showing missing raised relief pattern",
+											"filename": "tile-damage.webp"
+										}
+									},
+									"caption": "1 · Original damage"
+								},
+								{
+									"_key": "p00067",
+									"image": {
+										"$media": {
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/cocoa-rooms/tile-reinstatement.webp",
+											"alt": "Reinstatement of the raised ribbon pattern sculpted onto the historic glazed tile",
+											"filename": "tile-reinstatement.webp"
+										}
+									},
+									"caption": "2 · Reinstatement of raised detailing"
+								},
+								{
+									"_key": "p00068",
+									"image": {
+										"$media": {
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/cocoa-rooms/tile-repaired.webp",
+											"alt": "Completed glazed tile repair with colour-matched sage-green and cream glaze seamlessly restoring the original relief",
+											"filename": "tile-repaired.webp"
+										}
+									},
+									"caption": "3 · After repair"
+								}
+							]
+						}
+					],
+					"cta_heading": "Pricing a specialist heritage or tile-repair package?",
+					"sort_order": 20,
+					"case_study": true,
+					"summary": "Historic interior decoration to wall panelling and the Tally Office, Osmo Polyx High Solid R11 satin timber finishes to oak floors and stairs, and specialist glazed-tile reinstatement at Smithfield.",
+					"card_scope": "Historic interiors · Osmo R11 oak floors · glazed tile repair",
+					"card_detail": "PAYE · London Museum, Smithfield EC1A",
+					"end_client": "PAYE",
+					"sector": "Heritage and cultural buildings"
+				}
+			},
+			{
+				"id": "project-stornoway-house",
+				"slug": "stornoway-house",
+				"status": "published",
+				"data": {
+					"title": "Stornoway House",
+					"short_title": "Stornoway House",
+					"lede": "External redecoration of a stucco façade, carpentry repairs to the sash windows, new terrace decking and refurbished railings.",
+					"search_description": "Façade redecoration, sash window repairs, new terrace decking and refurbished railings at Stornoway House.",
+					"featured_image": {
+						"$media": {
+							"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/stornoway-house.jpg",
+							"alt": "Stornoway House from the garden side: a white stucco Regency building with a curved bay and iron balconies",
+							"filename": "stornoway-house.jpg"
+						}
+					},
+					"cover_caption": "Garden elevation after redecoration.",
+					"cover_shape": "Panoramic (21:9)",
+					"cover_focus": 35,
+					"location": "St James’s, London SW1",
+					"trades_line": "Decorating · carpentry · metalwork prep",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "b00073",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s00074",
+									"text": "We were appointed to redecorate the exterior, repair the sash windows in place rather than replace them, renew the terrace decking and bring the railings back to good order.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"schedule": [
+						{
+							"_key": "r00075",
+							"ref": "1.0",
+							"element": "Façade",
+							"work": "Wash down, cut out and make good cracks to stucco, full redecoration of elevations and cornices."
+						},
+						{
+							"_key": "r00076",
+							"ref": "2.0",
+							"element": "Sash windows",
+							"work": "Cut out decayed timber, splice and resin repairs to sills and rails, ease and adjust, redecorate."
+						},
+						{
+							"_key": "r00077",
+							"ref": "3.0",
+							"element": "Terraces",
+							"work": "Remove existing and install new decking to terraces."
+						},
+						{
+							"_key": "r00078",
+							"ref": "4.0",
+							"element": "Railings",
+							"work": "Prepare, treat corrosion and redecorate railings and balcony ironwork."
+						}
+					],
+					"sections": [
+						{
+							"_type": "sash_diagram",
+							"_version": 1,
+							"_key": "sd00079",
+							"heading": "How we repair a sash window",
+							"intro": "Most decay in a sash window starts where water sits. Rather than replace the window, we cut out only the rotten timber and splice in new wood using the Repair Care system, so the original sashes, glass and mouldings stay in the building."
+						},
+						{
+							"_type": "photo_set",
+							"_version": 1,
+							"_key": "ps00080",
+							"section_heading": "",
+							"nav_label": "",
+							"anchor": "",
+							"sub_heading": "",
+							"columns": "3",
+							"shape": "Tall (4:5)",
+							"photos": [
+								{
+									"_key": "p00070",
+									"image": {
+										"$media": {
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/stornoway-terrace.jpg",
+											"alt": "First-floor terrace of Stornoway House with new timber decking beside white stucco walls and French doors",
+											"filename": "stornoway-terrace.jpg"
+										}
+									},
+									"caption": "New decking to the terrace"
+								},
+								{
+									"_key": "p00071",
+									"image": {
+										"$media": {
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/stornoway-pediment.jpg",
+											"alt": "The pediment and cornice of Stornoway House against a blue sky, freshly painted",
+											"filename": "stornoway-pediment.jpg"
+										}
+									},
+									"caption": "Pediment and cornices redecorated"
+								},
+								{
+									"_key": "p00072",
+									"image": {
+										"$media": {
+											"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/stornoway-door.jpg",
+											"alt": "Arched entrance door of Stornoway House in white stucco with black railings, after redecoration",
+											"filename": "stornoway-door.jpg"
+										}
+									},
+									"caption": "Entrance door and railings redecorated"
+								}
+							]
+						}
+					],
+					"cta_heading": "Pricing a similar package?",
+					"sort_order": 30,
+					"case_study": true,
+					"summary": "External redecoration of a Grade II listed Regency stucco façade, sash window carpentry repairs and glazing overhaul, new external terrace decking and refurbishment of cast-iron railings and entrance doors.",
+					"card_scope": "Stucco façade · sash carpentry · terrace decking · railings",
+					"card_detail": "Listed buildings · St James’s, SW1"
+				}
+			},
+			{
+				"id": "project-linen-hall",
+				"slug": "linen-hall",
+				"status": "published",
+				"data": {
+					"title": "Linen Hall",
+					"area": "Regent Street, W1",
+					"summary": "400 timber windows adjusted and painted, 544 Repair Care resin repairs, 82 splice repairs and 100 new sills across seven elevations and six levels (scaffold & cradle access).",
+					"client": "PAYE Stonework & Restoration",
+					"status_line": "Crown Estate portfolio",
+					"trades": [
+						"Windows & Timber",
+						"Painting & Decorating",
+						"Heritage"
+					],
+					"service": "Window refurbishment",
+					"sort_order": 110,
+					"case_study": false,
+					"featured_image": {
+						"$media": {
+							"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/sash-window.jpg",
+							"alt": "Restored timber sash window",
+							"filename": "sash-window.jpg"
+						}
+					}
+				}
+			},
+			{
+				"id": "project-palace-street",
+				"slug": "palace-street",
+				"status": "published",
+				"data": {
+					"title": "No. 1 Palace Street",
+					"area": "Victoria, SW1",
+					"summary": "Grade II exterior redecoration applying KEIM Soldalit-ME mineral silicate system onto lime render, including joint moisture checks prior to coating.",
+					"client": "PAYE",
+					"status_line": "KEIM credited scheme",
+					"trades": [
+						"Painting & Decorating",
+						"Heritage"
+					],
+					"service": "Heritage conservation",
+					"sort_order": 120,
+					"case_study": false
+				}
+			},
+			{
+				"id": "project-barts",
+				"slug": "barts",
+				"status": "published",
+				"data": {
+					"title": "St Bartholomew’s Hospital",
+					"area": "West Smithfield, EC1A",
+					"summary": "An 18-month restoration package covering sash window restoration, glazing upgrades, joinery, ironmongery and internal/external decoration.",
+					"client": "Coniston",
+					"status_line": "Completed Dec 2025",
+					"trades": [
+						"Windows & Timber",
+						"Painting & Decorating",
+						"Heritage"
+					],
+					"service": "Carpentry & joinery",
+					"sort_order": 130,
+					"case_study": false,
+					"featured_image": {
+						"$media": {
+							"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/cocoa-rooms/doors-panelling-prep.webp",
+							"alt": "Historic joinery preparation at West Smithfield",
+							"filename": "doors-panelling-prep.webp"
+						}
+					}
+				}
+			},
+			{
+				"id": "project-trinity",
+				"slug": "trinity",
+				"status": "published",
+				"data": {
+					"title": "Trinity Wharf",
+					"area": "London",
+					"summary": "Internal redecoration and commercial wide-width fabric-backed vinyl wallcovering across communal corridors of five residential buildings.",
+					"client": "Residential blocks",
+					"status_line": "5-building programme",
+					"trades": [
+						"Painting & Decorating"
+					],
+					"service": "Painting & decorating",
+					"sort_order": 140,
+					"case_study": false,
+					"featured_image": {
+						"$media": {
+							"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/trinity-wharf.jpg",
+							"alt": "Trinity Wharf communal corridor wallcovering",
+							"filename": "trinity-wharf.jpg"
+						}
+					}
+				}
+			},
+			{
+				"id": "project-embassy",
+				"slug": "embassy",
+				"status": "published",
+				"data": {
+					"title": "Portuguese Embassy",
+					"area": "Belgrave Square, SW1",
+					"summary": "External redecoration of the white stucco corner façade and windows, with targeted carpentry repairs to sash windows.",
+					"client": "Embassy & chancery",
+					"status_line": "Belgravia, SW1",
+					"trades": [
+						"Painting & Decorating",
+						"Windows & Timber",
+						"Heritage"
+					],
+					"service": "Painting & decorating",
+					"sort_order": 150,
+					"case_study": false,
+					"featured_image": {
+						"$media": {
+							"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/portuguese-embassy.jpg",
+							"alt": "Portuguese Embassy Belgravia façade",
+							"filename": "portuguese-embassy.jpg"
+						}
+					}
+				}
+			},
+			{
+				"id": "project-vestry",
+				"slug": "vestry",
+				"status": "published",
+				"data": {
+					"title": "Vestry Hall, St Martin-in-the-Fields",
+					"area": "Trafalgar Square, WC2",
+					"summary": "External redecoration of the historic pale stone façade in vapour-permeable KEIM mineral silicate paint.",
+					"client": "Churches & civic",
+					"status_line": "KEIM Mineral Paints",
+					"trades": [
+						"Painting & Decorating",
+						"Heritage"
+					],
+					"service": "Heritage conservation",
+					"sort_order": 160,
+					"case_study": false,
+					"featured_image": {
+						"$media": {
+							"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/vestry-hall.jpg",
+							"alt": "Vestry Hall at St Martin-in-the-Fields",
+							"filename": "vestry-hall.jpg"
+						}
+					}
+				}
+			},
+			{
+				"id": "project-grosvenor",
+				"slug": "grosvenor",
+				"status": "published",
+				"data": {
+					"title": "Grosvenor Place",
+					"area": "Belgravia, SW1",
+					"summary": "External redecoration of the listed stucco terrace façade with traditional hand-painted signwriting to the entrance columns.",
+					"client": "Listed terrace",
+					"status_line": "Façade & signwriting",
+					"trades": [
+						"Painting & Decorating",
+						"Heritage",
+						"Specialist Finishes"
+					],
+					"service": "Specialist finishes",
+					"sort_order": 170,
+					"case_study": false,
+					"featured_image": {
+						"$media": {
+							"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/grosvenor-place.jpg",
+							"alt": "Grosvenor Place stucco terrace",
+							"filename": "grosvenor-place.jpg"
+						}
+					}
+				}
+			},
+			{
+				"id": "project-albany",
+				"slug": "albany",
+				"status": "published",
+				"data": {
+					"title": "The Albany",
+					"area": "Piccadilly, W1",
+					"summary": "External façade redecoration, sash window carpentry repairs and glass replacement across listed Georgian residences.",
+					"client": "Listed residences",
+					"status_line": "Piccadilly, W1",
+					"trades": [
+						"Painting & Decorating",
+						"Windows & Timber",
+						"Heritage"
+					],
+					"service": "Window refurbishment",
+					"sort_order": 180,
+					"case_study": false,
+					"featured_image": {
+						"$media": {
+							"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/the-albany.jpg",
+							"alt": "The Albany Georgian façade",
+							"filename": "the-albany.jpg"
+						}
+					}
+				}
+			},
+			{
+				"id": "project-holborn",
+				"slug": "holborn",
+				"status": "published",
+				"data": {
+					"title": "Holborn Bars",
+					"area": "Holborn, EC1",
+					"summary": "Specialist decorating works at Alfred Waterhouse’s Grade II* listed terracotta landmark above Holborn.",
+					"client": "Listed commercial offices",
+					"status_line": "Holborn, EC1",
+					"trades": [
+						"Painting & Decorating",
+						"Heritage"
+					],
+					"service": "Heritage conservation",
+					"sort_order": 190,
+					"case_study": false,
+					"featured_image": {
+						"$media": {
+							"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/holborn-bars.jpg",
+							"alt": "Holborn Bars terracotta building",
+							"filename": "holborn-bars.jpg"
+						}
+					}
+				}
+			},
+			{
+				"id": "project-berkshire",
+				"slug": "berkshire",
+				"status": "published",
+				"data": {
+					"title": "Berkshire College of Agriculture",
+					"area": "Maidenhead, Berkshire",
+					"summary": "Internal redecoration of historic panelled walls, moulded joinery and ceiling to the Jacob Bancks Room.",
+					"client": "Schools & colleges",
+					"status_line": "South East England",
+					"trades": [
+						"Painting & Decorating",
+						"Heritage"
+					],
+					"service": "Painting & decorating",
+					"sort_order": 200,
+					"case_study": false,
+					"featured_image": {
+						"$media": {
+							"url": "https://hugh-anthony.empty-union-f39d.workers.dev/img/berkshire-college.jpg",
+							"alt": "Jacob Bancks Room panelling at Berkshire College",
+							"filename": "berkshire-college.jpg"
+						}
+					}
+				}
+			},
+			{
+				"id": "project-putney",
+				"slug": "putney",
+				"status": "published",
+				"data": {
+					"title": "Putney residential blocks",
+					"area": "Putney, SW15",
+					"summary": "External redecoration across two residential blocks, including Crittall windows, timber frames and masonry elevations.",
+					"client": "PJ Harte",
+					"status_line": "Completed Nov 2026",
+					"trades": [
+						"Painting & Decorating",
+						"Windows & Timber"
+					],
+					"service": "Painting & decorating",
+					"sort_order": 210,
+					"case_study": false
+				}
+			},
+			{
+				"id": "project-courtlands",
+				"slug": "courtlands",
+				"status": "published",
+				"data": {
+					"title": "Courtlands Estate, Richmond",
+					"area": "Sheen Road, TW10",
+					"summary": "Estate-wide external refurbishment covering masonry, render, balconies, rainwater goods, windows and doors.",
+					"client": "Residential estate",
+					"status_line": "Completed Oct 2026",
+					"trades": [
+						"Painting & Decorating",
+						"Windows & Timber"
+					],
+					"service": "Painting & decorating",
+					"sort_order": 220,
+					"case_study": false
+				}
+			},
+			{
+				"id": "project-denmark-place",
+				"slug": "denmark-place",
+				"status": "published",
+				"data": {
+					"title": "Denmark Place Baptist Church",
+					"area": "Camberwell, SE5",
+					"summary": "Masonry repairs and KEIM mineral silicate redecoration, plus doors, handrails and traditional hand-painted signwriting.",
+					"client": "PAYE",
+					"status_line": "Completed Aug 2026",
+					"trades": [
+						"Painting & Decorating",
+						"Heritage",
+						"Specialist Finishes"
+					],
+					"service": "Specialist finishes",
+					"sort_order": 230,
+					"case_study": false
+				}
+			},
+			{
+				"id": "project-regents-park",
+				"slug": "regents-park",
+				"status": "published",
+				"data": {
+					"title": "High-level external decoration",
+					"area": "Regent’s Park, NW1",
+					"summary": "Scaffold-free high-level external decoration delivered using a truck-mounted MEWP access platform.",
+					"client": "MEWP access package",
+					"status_line": "Completed Jul 2026",
+					"trades": [
+						"Painting & Decorating"
+					],
+					"service": "Painting & decorating",
+					"sort_order": 240,
+					"case_study": false
+				}
+			},
+			{
+				"id": "project-nunhead",
+				"slug": "nunhead",
+				"status": "published",
+				"data": {
+					"title": "Nunhead Cemetery",
+					"area": "Linden Grove, SE15",
+					"summary": "External heritage decoration including timber details, rainwater goods and KEIM mineral masonry coatings.",
+					"client": "PAYE",
+					"status_line": "Completed Jun 2026",
+					"trades": [
+						"Painting & Decorating",
+						"Heritage"
+					],
+					"service": "Heritage conservation",
+					"sort_order": 250,
+					"case_study": false
+				}
+			},
+			{
+				"id": "project-marble-arch",
+				"slug": "marble-arch",
+				"status": "published",
+				"data": {
+					"title": "Marble Arch refurbishment",
+					"area": "Marble Arch, W1",
+					"summary": "Timber repairs, internal and external window decoration, and external masonry and metalwork.",
+					"client": "Commercial refurbishment",
+					"status_line": "Completed May 2026",
+					"trades": [
+						"Windows & Timber",
+						"Painting & Decorating"
+					],
+					"service": "Timber repairs",
+					"sort_order": 260,
+					"case_study": false
+				}
+			}
+		]
+	}
+}
