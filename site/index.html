@@ -26,14 +26,14 @@ img { max-width: 100% }
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="site.css">
 
 </head>
 <body>
 <header class="top over-hero">
   <div class="wrap">
-    <a class="brand" href="./" aria-label="Hugh Anthony home"><span class="mono" aria-hidden="true">HA</span><span class="wm"><b>Hugh Anthony</b><small>Interiors &amp; Exteriors, Est. 2000</small></span></a>
+    <a class="brand" href="./" aria-label="Hugh Anthony home"><img class="brand-logo brand-logo-dark" src="img/brand/wordmark-green.svg" alt="Hugh Anthony — Decoration, Restoration, Craftsmanship, Est. 2000" width="182" height="46"><img class="brand-logo brand-logo-light" src="img/brand/wordmark-white.svg" alt="" aria-hidden="true" width="182" height="46"></a>
     <nav class="nav" aria-label="Main">
       <a href="./" aria-current="page">Home</a>
       <a href="services/">Services</a>
@@ -74,37 +74,59 @@ img { max-width: 100% }
     </div>
   </section>
 
-  <section class="testimonials" id="testimonials" aria-label="Client testimonials" data-testimonials>
-    <div class="wrap testi-wrap">
-      <span class="testi-mark" aria-hidden="true">“</span>
-      <div class="testi-stage" aria-live="polite">
-        <figure class="testi-slide is-active" aria-hidden="false">
-          <blockquote>Hugh Anthony’s supervision and finish on our Putney residential blocks stood out from day one. Clean communication, reliable programming and zero snagging drama at handover.</blockquote>
-          <figcaption><b>PJ Harte</b><span>Main Contractor · Putney Residential Blocks (Illustrative placeholder)</span></figcaption>
-        </figure>
-        <figure class="testi-slide" aria-hidden="true">
-          <blockquote>Having external decoration, Repair Care window repairs and 23.5ct gold leaf gilding under one specialist subcontractor kept a complex West End scaffold on schedule.</blockquote>
-          <figcaption><b>Contracts Manager</b><span>Heritage Restoration Contractor · Theatre Royal Haymarket (Illustrative placeholder)</span></figcaption>
-        </figure>
-        <figure class="testi-slide" aria-hidden="true">
-          <blockquote>Their teams handled 400 timber windows across seven elevations in an occupied landmark with methodical opening-by-opening records and consistent quality throughout.</blockquote>
-          <figcaption><b>Project Director</b><span>Stonework &amp; Restoration Partner · Regent Street W1 (Illustrative placeholder)</span></figcaption>
-        </figure>
-        <figure class="testi-slide" aria-hidden="true">
-          <blockquote>The reinstated glazed tilework and oiled oak floors at Smithfield drew praise from both the conservation team and the museum client.</blockquote>
-          <figcaption><b>Senior Site Manager</b><span>Heritage Main Contractor · London Museum, Smithfield (Illustrative placeholder)</span></figcaption>
-        </figure>
-      </div>
-      <div class="testi-controls">
-        <div class="testi-arrows" role="group" aria-label="Testimonial navigation">
-          <button type="button" data-prev aria-label="Previous testimonial">←</button>
-          <button type="button" data-next aria-label="Next testimonial">→</button>
+  <section class="testimonials" id="testimonials" aria-label="Who we work with and client testimonials" data-testimonials>
+    <div class="wrap">
+      <p class="testi-eyebrow">Who we work with &amp; testimonials</p>
+      <div class="testi-wrap">
+        <span class="testi-mark" aria-hidden="true">“</span>
+        <div class="testi-stage" aria-live="polite">
+          <figure class="testi-slide is-active" aria-hidden="false">
+            <blockquote>Hugh Anthony have been our decorating partner for over 20 years. Their work is consistently high quality, and they have been a reliable partner on every project we have shared. We have no hesitation in recommending them.</blockquote>
+            <figcaption><b>Dominic Peachey</b><span>Managing Director · PAYE</span></figcaption>
+          </figure>
+          <figure class="testi-slide" aria-hidden="true">
+            <blockquote>We have worked with Hugh Anthony for many years and have always found them to be professional, reliable and easy to deal with. They understand our requirements and consistently provide a high standard of service.</blockquote>
+            <figcaption><b>Gerald Harte</b><span>Director · PJ Harte Ltd</span></figcaption>
+          </figure>
         </div>
-        <div class="testi-dots" role="tablist" aria-label="Choose testimonial">
-          <button type="button" role="tab" aria-selected="true" aria-label="Testimonial 1"></button>
-          <button type="button" role="tab" aria-selected="false" aria-label="Testimonial 2"></button>
-          <button type="button" role="tab" aria-selected="false" aria-label="Testimonial 3"></button>
-          <button type="button" role="tab" aria-selected="false" aria-label="Testimonial 4"></button>
+        <div class="testi-controls">
+          <div class="testi-arrows" role="group" aria-label="Testimonial navigation">
+            <button type="button" data-prev aria-label="Previous testimonial">←</button>
+            <button type="button" data-next aria-label="Next testimonial">→</button>
+          </div>
+          <div class="testi-dots" role="tablist" aria-label="Choose testimonial">
+            <button type="button" role="tab" aria-selected="true" aria-label="Testimonial 1"></button>
+            <button type="button" role="tab" aria-selected="false" aria-label="Testimonial 2"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="clients-bar" aria-label="Selected clients and supply-chain partners">
+        <div class="clients-head">
+          <p>Trusted by main contractors, restoration specialists and estates across London and the South East</p>
+        </div>
+        <div class="client-strip">
+          <div class="client-card">
+            <div class="client-plate"><img src="img/clients/paye.png" width="103" height="120" alt="PAYE Stonework &amp; Restoration"></div>
+            <span>PAYE · 20+ year partner</span>
+          </div>
+          <div class="client-card">
+            <div class="client-plate is-green"><img src="img/clients/pj-harte.jpg" width="348" height="173" alt="PJ Harte Ltd"></div>
+            <span>PJ Harte Ltd · Main contractor</span>
+          </div>
+          <div class="client-card">
+            <!-- Swap .is-wordmark for approved client logo <img> when artwork is confirmed -->
+            <div class="client-plate is-wordmark">Coniston</div>
+            <span>Coniston Ltd · Heritage contractor</span>
+          </div>
+          <div class="client-card">
+            <div class="client-plate is-wordmark">KEIM</div>
+            <span>KEIM UK · Mineral paint partner</span>
+          </div>
+          <div class="client-card">
+            <div class="client-plate is-wordmark">Wrights of Lymm</div>
+            <span>23.5ct gold leaf supplier</span>
+          </div>
         </div>
       </div>
     </div>
@@ -148,8 +170,7 @@ img { max-width: 100% }
           </svg>
             <div class="cartouche" aria-hidden="true">
               <svg class="north" viewBox="0 0 18 30"><path d="M9 1l6 20-6-4-6 4z" fill="currentColor"/><path d="M9 1v16" stroke="var(--stucco)" stroke-width="1"/><text x="9" y="29.5" text-anchor="middle" font-family="var(--display)" font-size="8" fill="currentColor">N</text></svg>
-              <span class="mono">HA</span>
-              <b>Hugh Anthony</b>
+              <img src="img/brand/wordmark-green.svg" alt="" style="width:132px;height:auto;margin:4px auto 8px;display:block">
               <small>Work in central London<br>2000 to the present</small>
               <span class="bar"><i></i><i></i><i></i><i></i></span>
               <span class="bar-l"><span>0</span><span>250 m</span><span>500 m</span></span>
@@ -174,36 +195,42 @@ img { max-width: 100% }
         <ul class="ledger">
           <li class="is-active" data-img="img/haymarket/haymarket-elevation.webp" data-alt="Completed Haymarket façade in Dulux Trade Weathershield Regents Park Cream" data-title="Theatre Royal Haymarket" data-sub="Dulux Trade Weathershield external masonry · Coniston" data-color="#e7dec8" data-chip="Regents Park Cream">
             <a href="services/painting-decorating/">
+              <img class="ledger-icon" src="img/brand/icons/external-decoration.webp" width="44" height="44" alt="" aria-hidden="true" loading="lazy">
               <h3>Painting &amp; Decorating</h3><span class="arrow" aria-hidden="true">→</span>
               <p>Commercial &amp; heritage interiors and exteriors, KEIM mineral silicate and wide-width vinyl.</p>
             </a>
           </li>
           <li data-img="img/stornoway-terrace.jpg" data-alt="New timber terrace decking and restored joinery at Stornoway House" data-title="Stornoway House, St James’s" data-sub="External joinery, sash carpentry &amp; new terrace decking" data-color="#232a2e" data-chip="Entrance door black">
             <a href="services/carpentry-joinery/">
+              <img class="ledger-icon" src="img/brand/icons/interior-decoration.webp" width="44" height="44" alt="" aria-hidden="true" loading="lazy">
               <h3>Carpentry &amp; Joinery</h3><span class="arrow" aria-hidden="true">→</span>
               <p>Architectural carpentry, door &amp; frame overhaul, panelling, decking and joinery fitting.</p>
             </a>
           </li>
-          <li data-img="img/haymarket/window-after.webp" data-alt="Refurbished timber sash window following Repair Care work and redecoration" data-title="Window Refurbishment at Scale" data-sub="Linen Hall (400 windows) &amp; Theatre Royal Haymarket" data-color="#f1efe8" data-chip="Sash white">
+          <li data-img="img/haymarket/window-after.webp" data-alt="Refurbished timber sash window following Repair Care work and redecoration" data-title="Window Restoration &amp; Replacement" data-sub="Linen Hall (400 windows) &amp; Theatre Royal Haymarket" data-color="#f1efe8" data-chip="Sash white">
             <a href="services/windows/">
-              <h3>Window Refurbishment</h3><span class="arrow" aria-hidden="true">→</span>
-              <p>Estate-scale sash &amp; casement restoration, draught-proofing, reglazing and phased programmes.</p>
+              <img class="ledger-icon" src="img/brand/icons/window-restoration.webp" width="44" height="44" alt="" aria-hidden="true" loading="lazy">
+              <h3>Window Restoration &amp; Replacement</h3><span class="arrow" aria-hidden="true">→</span>
+              <p>Sash &amp; casement restoration, refurbishment, draught-proofing, and supply &amp; installation of replacement windows.</p>
             </a>
           </li>
           <li data-img="img/sash-window.jpg" data-alt="Restored historic timber sash window frame" data-title="Repair Care Timber Conservation" data-sub="544 resin repairs, 82 splices &amp; 100 new sills at Linen Hall" data-color="#c8bba3" data-chip="Primed hardwood">
             <a href="services/timber-repairs/">
+              <img class="ledger-icon" src="img/brand/icons/timber-repairs.webp" width="44" height="44" alt="" aria-hidden="true" loading="lazy">
               <h3>Timber Repairs</h3><span class="arrow" aria-hidden="true">→</span>
               <p>Repair Care elastic epoxy resin repairs, scarfed timber splices and new hardwood sills.</p>
             </a>
           </li>
           <li data-img="img/cocoa-rooms/furnished-interior.webp" data-alt="Restored Cocoa Rooms Victorian interior at London Museum, Smithfield" data-title="The Cocoa Rooms, London Museum" data-sub="Historic interiors, Osmo R11 oak floors &amp; glazed tiles · PAYE" data-color="#27573c" data-chip="Glazed tile green">
             <a href="services/heritage-conservation/">
+              <img class="ledger-icon" src="img/brand/icons/signwriting.webp" width="44" height="44" alt="" aria-hidden="true" loading="lazy">
               <h3>Heritage &amp; Conservation</h3><span class="arrow" aria-hidden="true">→</span>
               <p>Grade I, II* &amp; II listed building restoration using breathable limewash and mineral systems.</p>
             </a>
           </li>
           <li data-img="img/haymarket/coat-of-arms-finished.webp" data-alt="Finished 23.5ct gold leaf oil gilding on the Royal Coat of Arms at Theatre Royal Haymarket" data-title="23.5ct Exterior Oil Gilding" data-sub="Royal Coat of Arms &amp; Corinthian capitals · Haymarket" data-color="#c9a240" data-chip="23.5ct Gold Leaf">
             <a href="services/specialist-finishes/">
+              <img class="ledger-icon" src="img/brand/icons/specialist-finishes.webp" width="44" height="44" alt="" aria-hidden="true" loading="lazy">
               <h3>Specialist Finishes</h3><span class="arrow" aria-hidden="true">→</span>
               <p>23.5ct gold leaf oil gilding, traditional hand-painted signwriting and glazed-tile repair.</p>
             </a>
@@ -269,6 +296,84 @@ img { max-width: 100% }
     </div>
   </section>
 
+  <section class="block news-section" id="news" aria-labelledby="news-h">
+    <div class="wrap">
+      <div class="head">
+        <div><h2 id="news-h">Company news &amp; community</h2></div>
+        <div>
+          <p>The people, milestones and team culture behind our sites—from engagement days and accreditations to behind-the-scenes craft updates.</p>
+          <p style="margin-top:12px"><a class="more" href="https://www.linkedin.com/company/hugh-anthony-interiors-ltd/" target="_blank" rel="noopener noreferrer">Follow Hugh Anthony on LinkedIn ↗</a></p>
+        </div>
+      </div>
+
+      <div class="news-grid" data-cms-collection="news">
+        <article class="news-card">
+          <figure class="news-media">
+            <img src="img/news/team-engagement-day.webp" width="800" height="472" alt="Hugh Anthony Interiors staff and sub-contractors gathered together at the team engagement day" loading="lazy">
+          </figure>
+          <div class="news-body">
+            <div class="news-meta"><span>Team &amp; Culture</span><time datetime="2026-08">August 2026</time></div>
+            <h3>Staff &amp; Sub-Contractors Engagement Day</h3>
+            <p>A brilliant day getting the whole Hugh Anthony team and our sub-contractors together away from site—good company, plenty of laughs, and a chance to thank the people behind every project.</p>
+            <div class="news-foot">
+              <a class="news-link" href="https://www.linkedin.com/posts/chris-azzopardi-82ba7139a_teamwork-staffengagement-hughanthonyinteriors-share-7490703476453429249-kvaR/" target="_blank" rel="noopener noreferrer">Read post on LinkedIn <span aria-hidden="true">↗</span></a>
+              <span class="news-source">LinkedIn</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-card">
+          <figure class="news-media">
+            <img class="pos-upper" src="img/news/gilding-lesson.webp" width="800" height="1066" alt="James Brown learning traditional gold-leaf gilding on a classical column capital alongside a specialist gilder" loading="lazy">
+          </figure>
+          <div class="news-body">
+            <div class="news-meta"><span>Team &amp; Skills</span><time datetime="2026-07">July 2026</time></div>
+            <h3>Behind the Scenes: A Hands-On Gilding Lesson</h3>
+            <p>Director James Brown stepped onto the scaffold for a gilding lesson with one of our specialist gilders—proving there is far more to traditional 23.5ct gold leaf than simply sticking gold onto a capital.</p>
+            <div class="news-foot">
+              <a class="news-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7475861966201393152/" target="_blank" rel="noopener noreferrer">Read post on LinkedIn <span aria-hidden="true">↗</span></a>
+              <span class="news-source">LinkedIn</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-card">
+          <figure class="news-media">
+            <img src="img/haymarket/coat-of-arms-finished.webp" width="1120" height="840" alt="23.5ct gold leaf gilded Royal Coat of Arms at Theatre Royal Haymarket" loading="lazy">
+          </figure>
+          <div class="news-body">
+            <div class="news-meta"><span>Community &amp; Craft</span><time datetime="2026-09">September 2026</time></div>
+            <h3>Sharing the Craft at Theatre Royal Haymarket</h3>
+            <p>Working alongside Coniston Limited and specialist gilder Janet Carey, the client and site teams were each invited to lay a small piece of 23.5ct gold leaf—leaving everyone a tiny permanent part in the frontage.</p>
+            <div class="news-foot">
+              <a class="news-link" href="https://www.linkedin.com/posts/restoring-gilded-details-at-theatre-royal-ugcPost-7497934881956630528-BCXx/" target="_blank" rel="noopener noreferrer">Read post on LinkedIn <span aria-hidden="true">↗</span></a>
+              <span class="news-source">LinkedIn · Coniston</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-card">
+          <figure class="news-media is-badge-plate" aria-label="SafeContractor Approved and SMAS Worksafe SSIP Accredited until June 2027">
+            <div class="news-badge-logos">
+              <div class="news-badge-tile"><img src="img/logos/safecontractor.png" width="161" height="173" alt="Alcumus SafeContractor Approved" loading="lazy"></div>
+              <div class="news-badge-tile"><img src="img/logos/smas.png" width="138" height="173" alt="SMAS Worksafe SSIP Accredited" loading="lazy"></div>
+            </div>
+            <span class="news-badge-note">Approved &amp; Accredited · Valid Until June 2027</span>
+          </figure>
+          <div class="news-body">
+            <div class="news-meta"><span>Company Milestone</span><time datetime="2026-07">July 2026</time></div>
+            <h3>SafeContractor &amp; SMAS Worksafe (SSIP) Accreditation</h3>
+            <p>We are proud to have achieved both SafeContractor approval and SMAS Worksafe (SSIP) accreditation through June 2027, recognising our specialist team’s ongoing commitment to safety and compliance.</p>
+            <div class="news-foot">
+              <a class="news-link" href="https://www.linkedin.com/posts/bassettsarah_were-delighted-to-announce-that-hugh-anthony-share-7475859124140896257-rGKj/" target="_blank" rel="noopener noreferrer">Read post on LinkedIn <span aria-hidden="true">↗</span></a>
+              <span class="news-source">LinkedIn</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="accred-bar" id="contractors" aria-labelledby="cred-h">
     <div class="wrap accred-bar-head">
       <h2 id="cred-h">Accreditations &amp; pre-qualification</h2>
@@ -307,10 +412,10 @@ img { max-width: 100% }
 
 <footer>
   <div class="wrap">
-    <div><b>Hugh Anthony Interiors Ltd</b>Family owned and run since 2000. Specialist painting, decorating, timber window refurbishment and restoration across London and the South East.</div>
+    <div><a class="foot-logo-wrap" href="./" aria-label="Hugh Anthony home"><img class="foot-logo foot-logo-dark" src="img/brand/simplified-logo.svg" alt="Hugh Anthony — Decoration, Restoration, Craftsmanship, Est. 2000" width="196" height="99" loading="lazy"><img class="foot-logo foot-logo-light" src="img/brand/monochrome-white.svg" alt="" aria-hidden="true" width="196" height="99" loading="lazy"></a><b>Hugh Anthony Interiors Ltd</b>Family owned and run since 2000. Specialist painting, decorating, timber window refurbishment and restoration across London and the South East.</div>
     <div><b>Office</b><address>Suite 32, Press House<br>Crest View Drive<br>Petts Wood, Orpington<br>Kent BR5 1FE</address></div>
     <div><b>Contact</b><a href="tel:02088554555">020 8855 4555</a><br><a href="mailto:info@hughanthony.co.uk">info@hughanthony.co.uk</a><br>Mon–Fri 8.30–5.30 · Visits by appointment</div>
-    <div class="foot-links"><b>Site</b><a href="./">Home</a><a href="services/">Services</a><a href="portfolio/">Portfolio</a><a href="gallery/">Gallery</a><a href="about-us/">About</a><a href="contact-us/">Contact</a></div>
+    <div class="foot-links"><b>Site</b><a href="./">Home</a><a href="services/">Services</a><a href="portfolio/">Portfolio</a><a href="gallery/">Gallery</a><a href="about-us/">About</a><a href="#news">News</a><a href="contact-us/">Contact</a><a href="https://www.linkedin.com/company/hugh-anthony-interiors-ltd/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
     <div class="legal"><span>© 2026 Hugh Anthony Interiors Limited</span><span>Registered in England no. 03979960</span><span><a href="Hugh-Anthony-Capability-Statement.pdf" download>Capability Statement (PDF)</a></span></div>
   </div>
 </footer>
