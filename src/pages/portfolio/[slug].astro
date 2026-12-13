@@ -3,6 +3,7 @@ import { getEmDashCollection, getEmDashEntry, getSeoMeta } from "emdash";
 import { PortableText } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
 import CmsImage from "../../components/CmsImage.astro";
+import GildingStudy from "../../components/GildingStudy.astro";
 import "../../styles/case-study.css";
 
 const { slug } = Astro.params;
@@ -131,7 +132,10 @@ for (const photo of photos) {
     {groups.length > 0 && (
       <section class="study-photos" id="photographs" {...edit.gallery}>
         <h2>Project photographs</h2>
-        {groups.map((group) => (
+        {groups.map((group) => slug === "theatre-royal-haymarket" &&
+          group.title === "Royal Coat of Arms · four stages" && group.photos.length === 4 ? (
+          <GildingStudy photos={group.photos} />
+        ) : (
           <div class="photo-group">
             {group.title && <h3>{group.title}</h3>}
             <div class="photo-grid">

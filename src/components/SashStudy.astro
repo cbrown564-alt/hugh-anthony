@@ -1,0 +1,137 @@
+---
+const parts = [
+  ["Box frame", "The fixed timber surround houses the weights that balance the sashes. Look along the sides for the channels that guide each sash."],
+  ["Upper sash", "The upper sash sits in the outer channel. It slides down to open the window at the top."],
+  ["Lower sash", "The lower sash slides up on the room side. When the window closes, its top rail meets the bottom rail of the upper sash."],
+];
+---
+<section id="sash" aria-labelledby="sash-title">
+  <div class="wrap">
+    <div class="copy">
+      <small>Window restoration</small>
+      <h2 id="sash-title">Inside a box sash</h2>
+      <p>Two glazed frames slide past each other in separate channels. <span hidden>Use the slider to bring them together.</span></p>
+      <div class="choices" role="group" aria-label="Inspect a window part" hidden>
+        {parts.map(([name], i) => <button type="button" aria-pressed={i === 0}><span>0{i+1}</span> {name}</button>)}
+      </div>
+      <div class="details" aria-live="polite">
+        {parts.map(([name, text]) => <p><strong>{name}. </strong>{text}</p>)}
+      </div>
+    </div>
+    <div class="drawing">
+      <svg viewBox="0 0 600 460" role="img" aria-label="Illustrated box sash window viewed from indoors, with a six-pane upper sash behind a six-pane lower sash.">
+        <defs>
+          <linearGradient id="glass" x2=".8" y2="1">
+            <stop stop-color="#b9d1c9" stop-opacity=".65"/><stop offset=".46" stop-color="#73928c" stop-opacity=".42"/>
+            <stop offset=".47" stop-color="#abc6bb" stop-opacity=".52"/><stop offset="1" stop-color="#39584f" stop-opacity=".4"/>
+          </linearGradient>
+          <linearGradient id="timber">
+            <stop stop-color="#e6d7b6"/><stop offset=".46" stop-color="#fffae8"/><stop offset="1" stop-color="#d9caab"/>
+          </linearGradient>
+          <g id="six-lights" stroke="#847861" stroke-width=".8">
+            <path fill="#ad9e80" d="M0 0l11 5v159L0 159zM0 0h192l11 5H11z"/>
+            <g transform="translate(11 5)">
+              <path fill="url(#timber)" fill-rule="evenodd" d="M0 0h192v159H0zM13 12v130h166V12z"/>
+              <rect x="13" y="12" width="166" height="130" fill="url(#glass)" stroke="#bcae90" stroke-width="4"/>
+              <path d="M68 12v130m56 0V12M13 77h166" stroke="#837964" stroke-width="7"/>
+              <path d="M67 12v130m56 0V12M13 76h166" stroke="#f5ecd4" stroke-width="4"/>
+              <path d="M13 0v12m166 0V0M13 142v17m166 0v-17"/>
+            </g>
+          </g>
+        </defs>
+        <g transform="translate(0 90) skewY(-8)">
+          <g class="model" style="--dx:130px;--dy:0px">
+            <g class="part selected" style="--dx:0px">
+              <path fill="#b9a98b" d="M184 0l28 14v354l-28-14z"/>
+              <path fill="#fff5da" d="M184 0h230l28 14H212z"/>
+              <path fill="url(#timber)" fill-rule="evenodd" stroke="#a89a7b" d="M212 14h230v354H212zM231 32v316h192V32z"/>
+              <path fill="#968369" d="M423 32v316l-24-12V32z"/>
+              <path fill="#d2c19e" d="M231 348l-24-12h192l24 12z"/>
+              <path stroke="#e9dcc0" stroke-width="4" d="M411 32v310"/>
+              <path fill="#ae9e7d" d="M177 347l28 14v12l-28-14z"/>
+              <path fill="#f3e7cb" d="M205 361h243v12H205z"/>
+              <path stroke="#bcae92" fill="none" d="M217 356V19h220v337"/>
+            </g>
+            <g class="part" style="--dx:-140px;--dy:12px">
+              <use href="#six-lights" x="208" y="21"/>
+            </g>
+            <g class="part" style="--dx:-280px;--dy:24px">
+              <use href="#six-lights" x="220" y="184"/>
+              <path d="M314 190h26v5h-26z" fill="#d8b35a" stroke="#806126"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+      <div class="control" hidden>
+        <input type="range" min="0" max="100" value="100" aria-label="Separate the window parts" />
+        <div><span>Assembled</span><span>Exploded view</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const sash = document.querySelector<HTMLElement>("#sash");
+  if (sash) {
+    const slider = sash.querySelector("input")!;
+    const choices = sash.querySelectorAll("button");
+    const parts = sash.querySelectorAll(".part");
+    const notes = sash.querySelectorAll<HTMLElement>(".details p");
+    const update = () => {
+      sash.style.setProperty("--spread", String(slider.valueAsNumber / 100));
+      slider.setAttribute("aria-valuetext", slider.value === "0" ? "Assembled" : slider.value + "% separated");
+    };
+    function inspect(index: number) {
+      choices.forEach((choice, i) => {
+        choice.setAttribute("aria-pressed", String(i === index));
+        parts[i].classList.toggle("selected", i === index);
+        notes[i].hidden = i !== index;
+      });
+    }
+    sash.querySelectorAll<HTMLElement>("[hidden]").forEach(el => el.hidden = false);
+    choices.forEach((button, i) => button.addEventListener("click", () => {
+      sash!.classList.add("assembling");
+      slider.value = "100";
+      update();
+      inspect(i);
+    }));
+    slider.oninput = () => {
+      sash.classList.remove("assembling");
+      update();
+    };
+    update();
+    inspect(0);
+  }
+</script>
+<style>
+  #sash { background: var(--band); color: var(--band-fg); scroll-margin-top: 90px }
+  .wrap { display: grid; grid-template-columns: 39% 55%; justify-content: space-between; align-items: center; padding-block: clamp(32px, 5vw, 72px) }
+  small { font: 600 .72rem var(--body); text-transform: uppercase; letter-spacing: .16em; color: var(--gold-hi) }
+  h2 { font-size: clamp(1.7rem, 3vw, 2.8rem); margin: 12px 0; line-height: 1.15 }
+  p { color: var(--band-mute); line-height: 1.6 }
+  .choices { margin-block: 24px 16px }
+  button { background: none; color: inherit; width: 100%; padding: 14px 0; border: 0; border-top: 1px solid var(--green-rule); text-align: left; font: 500 1rem var(--body); cursor: pointer }
+  button span { font-family: var(--display); padding-right: 14px }
+  button:hover, button[aria-pressed=true] { border-color: currentColor; color: var(--gold-hi) }
+  .details { min-height: 7em; font-size: .94rem }
+  .choices:not([hidden]) + .details strong { display: none }
+  svg { width: 100%; display: block; background: radial-gradient(ellipse, #305447, transparent 70%) }
+  .model, .part { transform: translate(calc(var(--dx, 0px) * var(--spread, 1)), calc(var(--dy, 0px) * var(--spread, 1))) }
+  .part { opacity: .8 }
+  @media (prefers-reduced-motion: no-preference) {
+    .assembling :is(.model, .part) { transition: transform 450ms ease, opacity 240ms ease }
+  }
+  .selected { opacity: 1; filter: drop-shadow(0 3px 6px #091910) drop-shadow(0 0 2px #e6c77e) }
+  .control { max-width: 440px; margin: auto }
+  input { width: 100%; accent-color: var(--gold-hi); height: 44px; margin: 0; cursor: ew-resize }
+  .control div { display: flex; justify-content: space-between; font-size: .85rem }
+  @media(max-width: 760px) {
+    .wrap { grid-template-columns: 100%; gap: 12px }
+    .copy { display: contents }
+    .drawing { grid-row: 4 }
+    h2, .choices { margin: 0 }
+    .choices:not([hidden]) { display: flex }
+    button { font-size: .8rem; text-align: center }
+    button span { display: none }
+    .details { min-height: 6.5em }
+  }
+</style>

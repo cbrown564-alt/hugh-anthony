@@ -3,6 +3,7 @@ import { getEmDashCollection, getEmDashEntry, getSeoMeta } from "emdash";
 import { PortableText } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
 import CmsImage from "../../components/CmsImage.astro";
+import SashStudy from "../../components/SashStudy.astro";
 import fallbackServices from "../../data/fallbacks/services.json";
 
 const { slug } = Astro.params;
@@ -32,6 +33,8 @@ const hasCmsBody =
   (Array.isArray(service.data.content) && service.data.content.length > 0) ||
   (Array.isArray(service.data.scope_items) && service.data.scope_items.length > 0);
 const staticHtml = (fallbackServices as Record<string, string>)[slug];
+// Keep the window study between the scope and the project photographs.
+const proofStart = staticHtml?.indexOf('<section class="block" aria-labelledby="proof-h">');
 const allServices = [...allServicesRes.entries].sort(
   (a: any, b: any) => (a.data?.sort_order ?? 50) - (b.data?.sort_order ?? 50)
 );
@@ -43,7 +46,13 @@ const allServices = [...allServicesRes.entries].sort(
   content={{ collection: "services", id: service.data.id, slug: service.id }}
 >
   {!hasCmsBody && staticHtml ? (
-    <Fragment set:html={staticHtml} />
+    slug === "windows" && proofStart >= 0 ? (
+      <>
+        <Fragment set:html={staticHtml.slice(0, proofStart)} />
+        <SashStudy />
+        <Fragment set:html={staticHtml.slice(proofStart)} />
+      </>
+    ) : <Fragment set:html={staticHtml} />
   ) : (
     <>
       <div class="wrap">
@@ -91,6 +100,7 @@ const allServices = [...allServicesRes.entries].sort(
         </div>
       </section>
 
+      {slug === "windows" && <SashStudy />}
       <section class="other-services">
         <div class="wrap">
           <h2>All services</h2>

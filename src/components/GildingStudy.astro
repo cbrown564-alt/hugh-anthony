@@ -1,0 +1,235 @@
+---
+import CmsImage, { type EmDashImageObject } from "./CmsImage.astro";
+
+interface Props {
+  photos: {
+    image?: EmDashImageObject | null;
+    path?: string | null;
+    alt?: string | null;
+    caption?: string | null;
+  }[];
+}
+const notes = [
+  "Look at the unicorn’s mane and the crown. The old finish has dulled, especially in the folds of the carving.",
+  "The pale ground reveals the carving beneath. An even surface helps the thin gold leaf follow every curve.",
+  "The gilder lays gold leaf onto an adhesive called oil size. The raised details catch the light first.",
+  "With the 23.5ct leaf in place, light picks out individual curls in the mane and the lettering beneath the shield.",
+];
+const stages = Astro.props.photos.map((photo, i) => ({
+  ...photo,
+  label: photo.caption?.replace(/^\d+\s*·\s*/, "") || `Stage ${i + 1}`,
+}));
+---
+
+<div class="photo-group" id="gilding">
+  <div class="panel">
+    <div class="index">
+      <small hidden>Exterior oil gilding</small>
+      <h3>Royal Coat of Arms</h3>
+      <div role="group" aria-label="Restoration stages" hidden>
+        {stages.map(({ label }, i) => (
+          <button type="button" aria-pressed={i === 0}>
+            <span>0{i + 1}</span> <b>{label}</b>
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="notes" hidden>
+      {notes.map(note => <p>{note}</p>)}
+    </div>
+    <div class="photo-grid">
+      {stages.map(({ image, path, alt, label, caption }) => (
+        <figure>
+          <CmsImage image={image} fallbackSrc={path} alt={image?.alt || alt || label}
+            sizes="(max-width: 720px) 100vw, 800px" />
+          <figcaption>{caption || label}</figcaption>
+        </figure>
+      ))}
+      <button class="zoom" type="button" aria-haspopup="dialog" aria-label="Magnify photograph 2×" hidden>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="8" cy="8" r="6"/><path d="M8 5v6M5 8h6m2 2 6 6"/>
+        </svg> 2×
+      </button>
+    </div>
+  </div>
+  <dialog aria-label="Magnified photograph">
+    <button type="button" class="close" autofocus>Close ×</button>
+    <div class="pan" tabindex="0" role="region" aria-label="Scroll to inspect the photograph"></div>
+  </dialog>
+</div>
+
+<script>
+  const study = document.querySelector<HTMLElement>("#gilding");
+  if (study) {
+    const panel = study.querySelector<HTMLElement>(".panel")!;
+    const figures = [...study.querySelectorAll("figure")];
+    const captions = [...study.querySelectorAll(".notes p")];
+    const buttons = [...study.querySelectorAll("div[role=group] button")];
+    const zoom = study.querySelector<HTMLButtonElement>(".zoom")!;
+    const dialog = study.querySelector("dialog")!;
+    const pan = study.querySelector<HTMLElement>(".pan")!;
+    const motion = matchMedia("(prefers-reduced-motion: no-preference) and (min-height: 640px)");
+    let current = 0;
+
+    function select(index: number) {
+      current = index;
+      figures.forEach((figure, i) => {
+        figure.setAttribute("aria-hidden", String(i !== index));
+        captions[i].setAttribute("aria-hidden", String(i !== index));
+        buttons[i].setAttribute("aria-pressed", String(i === index));
+      });
+    }
+
+    // Allow normal page scrolling, including on short screens and at high text zoom.
+    function layout() {
+      study!.classList.toggle("pinned", motion.matches && panel.offsetHeight + 112 <= innerHeight);
+      followScroll();
+    }
+
+    function travel() {
+      return study!.offsetHeight - panel.offsetHeight;
+    }
+
+    function followScroll() {
+      if (!study!.classList.contains("pinned") || dialog.open) return;
+      const progress = (parseFloat(getComputedStyle(panel).top) - study!.getBoundingClientRect().top) / travel();
+      const index = Math.max(0, Math.min(3, Math.round(progress * 3)));
+      if (current !== index) select(index);
+    }
+
+    buttons.forEach((button, i) => button.addEventListener("click", () => {
+      select(i);
+      if (study.classList.contains("pinned")) {
+        const top = study.getBoundingClientRect().top - parseFloat(getComputedStyle(panel).top);
+        window.scrollBy({ top: top + travel() * i / 3, behavior: "instant" });
+      }
+    }));
+
+    zoom.addEventListener("click", () => {
+      const photo = figures[current].querySelector("img")!;
+      const enlarged = new Image();
+      enlarged.alt = photo.alt;
+      enlarged.src = photo.src;
+      enlarged.style.width = photo.clientWidth * 2 + "px";
+      enlarged.style.height = photo.clientHeight * 2 + "px";
+      pan.replaceChildren(enlarged);
+      dialog.showModal();
+      pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) / 2;
+      pan.scrollTop = (pan.scrollHeight - pan.clientHeight) / 2;
+      pan.focus();
+    });
+    dialog.querySelector("button")!.onclick = () => dialog.close();
+    dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
+
+    study.classList.add("ready");
+    study.querySelectorAll<HTMLElement>("[hidden]").forEach(el => el.hidden = false);
+    select(0);
+    layout();
+    const observer = new ResizeObserver(layout);
+    observer.observe(panel);
+    motion.addEventListener("change", layout);
+    window.addEventListener("resize", layout);
+    window.addEventListener("scroll", followScroll, { passive: true });
+
+    // A missing image should leave the remaining photos and captions accessible.
+    function fallback() {
+      observer.disconnect();
+      preload.disconnect();
+      study!.classList.remove("ready", "pinned");
+      figures.forEach(figure => figure.removeAttribute("aria-hidden"));
+      study!.querySelectorAll<HTMLElement>("small, [role=group], .zoom, .notes").forEach(el => el.hidden = true);
+      window.removeEventListener("scroll", followScroll);
+      window.removeEventListener("resize", layout);
+      motion.removeEventListener("change", layout);
+    }
+    const images = study.querySelectorAll<HTMLImageElement>("figure img");
+    // Hidden stages would otherwise only start downloading when selected.
+    const preload = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      images.forEach(img => img.loading = "eager");
+      preload.disconnect();
+    }, { rootMargin: "600px" });
+    preload.observe(study);
+    for (const img of images) {
+      img.addEventListener("error", fallback);
+      if (img.complete && !img.naturalWidth) fallback();
+    }
+  }
+</script>
+
+<style>
+  #gilding { scroll-margin-top: 100px }
+  .ready.pinned::after { content: ""; display: block; height: 105svh }
+  .pinned .panel { position: sticky; top: 100px }
+  .ready .panel {
+    display: grid;
+    grid-template-columns: 34% minmax(0, 1fr);
+
+    grid-template-rows: auto auto;
+    align-items: center;
+    background: var(--band);
+    box-shadow: 0 0 0 100vmax var(--band);
+    clip-path: inset(0 -100vmax);
+    color: var(--band-fg);
+  }
+  .ready .index { padding: 28px 3vw 0 0; align-self: end }
+  .notes { display: grid; padding: 18px 3vw 28px 0; align-self: start; color: var(--band-mute); font-size: .94rem; line-height: 1.55 }
+  .notes p, .ready figure { grid-area: 1 / 1; transition: opacity 380ms ease }
+  [aria-hidden=true]:is(figure, p) { opacity: 0; pointer-events: none }
+  @media (prefers-reduced-motion: reduce) {
+    .notes p, .ready figure { transition: none }
+  }
+  small { color: var(--gold-hi); text-transform: uppercase; letter-spacing: .16em; font: 600 .72rem var(--body) }
+  .ready h3 { font-size: clamp(1.6rem, 3vw, 2.7rem); margin: 12px 0 32px; line-height: 1.12 }
+  button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    font: 500 .9rem/1.5 var(--body);
+    cursor: pointer;
+    min-height: 44px;
+  }
+  button:focus-visible { outline-color: var(--gold-hi) }
+  .index button {
+    width: 100%;
+    padding: 16px 0;
+    border-top: 1px solid var(--green-rule);
+    text-align: left;
+    color: var(--band-mute);
+  }
+  b { font-weight: inherit }
+  span { font: 500 1.1rem var(--display) }
+  .index button:hover, .index button[aria-pressed=true] { color: var(--gold-hi); border-color: currentColor }
+  .ready .photo-grid {
+    position: relative;
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    grid-area: 1 / 2 / 3 / 3;
+    height: clamp(420px, 76svh, 800px);
+    background: #101e19;
+  }
+  .ready figure { display: grid; place-items: center; min-height: 0; grid-template-rows: minmax(0,1fr) }
+  .ready figure :global(img) { width: auto; height: auto; max-height: 100%; aspect-ratio: auto }
+  .ready figcaption { display: none }
+  .zoom, .close { position: absolute; right: 12px; top: 12px; background: var(--band); color: var(--band-fg); padding: 0 16px; border: 1px solid var(--gold-hi) }
+  dialog { background: #101e19; color: var(--band-fg); border: none; padding: 0; max-width: 100%; max-height: 100% }
+  dialog::backdrop { background: #09140ff5 }
+  :global(html:has(#gilding dialog[open])) { overflow: hidden }
+  .pan { width: 100vw; height: 100dvh; overflow: auto; display: grid; outline-offset: -3px }
+  .pan :global(img) { margin: auto; max-width: none }
+  @media (max-width: 720px) {
+    .ready .panel { grid-template-columns: 100% }
+    .ready .index { padding: 16px 0 0 }
+    .notes { grid-row: 3; padding: 12px 0 16px; font-size: .87rem }
+    .ready h3 { margin: 6px 0 16px; font-size: 1.4rem }
+    [role=group] { display: flex }
+    .index button { justify-content: center; padding: 8px; border-top-width: 2px }
+    b { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+    .ready .photo-grid { grid-area: 2 / 1; height: min(48svh, 108vw); padding-bottom: 44px }
+    .ready figcaption { display: block; position: absolute; bottom: 13px; color: var(--band-fg); margin: 0 }
+    .zoom { top: 6px; right: 6px; padding: 0 10px; gap: 6px }
+  }
+</style>
