@@ -74,7 +74,7 @@ const ctaBody =
   title="Hugh Anthony · Decoration, Restoration & Craftsmanship"
   description={heroSub}
   overHero={false}
-  content={home ? { collection: "pages", id: home.data.id, slug: home.id } : undefined}
+  entry={home ?? undefined}
 >
   <section class="hero-stage" aria-labelledby="hero-h">
     <CmsImage
@@ -348,7 +348,7 @@ const ctaBody =
                 </figure>
               ) : (
                 <figure class="news-media is-brand-plate" {...post.edit.photo} aria-label={post.data.photo_alt || post.data.title}>
-                  <img src="/img/brand/wordmark-white.svg" width="210" height="53" alt="Hugh Anthony Interiors" loading="lazy" />
+                  <img src="/img/brand/primary-logo.svg" width="1240" height="510" alt="Hugh Anthony Interiors" loading="lazy" />
                   <span class="news-brand-eyebrow">{post.data.category} · {post.data.date_label}</span>
                 </figure>
               )}
@@ -412,5 +412,5 @@ const ctaBody =
     </div>
   </section>
 
-  <script slot="scripts" src="/atlas.js" defer></script>
+  <script slot="scripts" src="/atlas.js?v=projects" defer></script>
 </Base>

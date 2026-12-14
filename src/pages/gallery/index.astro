@@ -1,6 +1,7 @@
 ---
 import { getEmDashEntry } from "emdash";
 import Base from "../../layouts/Base.astro";
+import { STATIC_SIZES, staticSrc, staticSrcset } from "../../lib/static-images";
 import photos from "../../data/fallbacks/gallery.json";
 
 const { entry: page, cacheHint } = await getEmDashEntry("pages", "gallery");
@@ -20,7 +21,7 @@ const title = !heading || heading === "Craft, finishes & transformations" ? "Our
 <Base
   title="Gallery · Hugh Anthony"
   description="Visual gallery of Hugh Anthony Interiors workmanship: before and after restorations, 23.5ct gold leaf gilding, signwriting, glazed tile repairs, timber windows and London façades."
-  content={page ? { collection: "pages", id: page.data.id, slug: page.id } : undefined}
+  entry={page ?? undefined}
 >
   <section class="wrap gallery" id="craft-proof" aria-labelledby="gal-h">
     <div class="gal-head">
@@ -44,7 +45,9 @@ const title = !heading || heading === "Craft, finishes & transformations" ? "Our
             photo.href.startsWith("/services/") ? "View service →" : "Read case study →"}
         >
           <span class="gal-frame">
-            <img src={photo.src} width={photo.width} height={photo.height} alt=""
+            <img src={staticSrc(photo.src)} srcset={staticSrcset(photo.src)}
+              sizes={index < 3 ? STATIC_SIZES.galTile : "auto, " + STATIC_SIZES.galTile}
+              width={photo.width} height={photo.height} alt=""
               loading={index < 3 ? "eager" : "lazy"} decoding="async" />
           </span>
           <b>{photo.title}</b>

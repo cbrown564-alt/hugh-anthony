@@ -1,0 +1,78 @@
+{
+  "/": {
+    "url": "/og-image.jpg?v=d52b0c5cfa",
+    "alt": "Hugh Anthony Interiors — Commercial & heritage decoration · London & the South East"
+  },
+  "/about-us": {
+    "url": "/share/about-us.jpg?v=577b684b93",
+    "alt": "Hugh Anthony Interiors — Family run since 2000 · About us"
+  },
+  "/services": {
+    "url": "/share/services.jpg?v=02d3fe1adc",
+    "alt": "Hugh Anthony Interiors — Decoration & restoration · Our services"
+  },
+  "/portfolio": {
+    "url": "/share/portfolio.jpg?v=ecf91e1bea",
+    "alt": "Hugh Anthony Interiors — Selected projects · Our portfolio"
+  },
+  "/gallery": {
+    "url": "/share/gallery.jpg?v=12b406fd3d",
+    "alt": "Hugh Anthony Interiors — Details of our work · Project gallery"
+  },
+  "/news": {
+    "url": "/share/news.jpg?v=859d7ae8c8",
+    "alt": "Hugh Anthony Interiors — Our team & community · Company news"
+  },
+  "/contact-us": {
+    "url": "/share/contact-us.jpg?v=ec568a450f",
+    "alt": "Hugh Anthony Interiors — Discuss your project · Contact us"
+  },
+  "/services/painting-decorating": {
+    "url": "/share/services-painting-decorating.jpg?v=de4e0f7a95",
+    "alt": "Hugh Anthony Interiors — Painting & decorating · Specialist services"
+  },
+  "/services/windows": {
+    "url": "/share/services-windows.jpg?v=a42b9bed38",
+    "alt": "Hugh Anthony Interiors — Restoration & replacement · Timber windows"
+  },
+  "/services/timber-repairs": {
+    "url": "/share/services-timber-repairs.jpg?v=21ed44aeaa",
+    "alt": "Hugh Anthony Interiors — Timber repairs · Specialist services"
+  },
+  "/services/carpentry-joinery": {
+    "url": "/share/services-carpentry-joinery.jpg?v=525c3ad80e",
+    "alt": "Hugh Anthony Interiors — Carpentry & joinery · Specialist services"
+  },
+  "/services/heritage-conservation": {
+    "url": "/share/services-heritage-conservation.jpg?v=4832ff22bc",
+    "alt": "Hugh Anthony Interiors — Heritage & conservation · Specialist services"
+  },
+  "/services/specialist-finishes": {
+    "url": "/share/services-specialist-finishes.jpg?v=b187c564c1",
+    "alt": "Hugh Anthony Interiors — Specialist finishes · Our services"
+  },
+  "/portfolio/theatre-royal-haymarket": {
+    "url": "/share/portfolio-theatre-royal-haymarket.jpg?v=19bee025b7",
+    "alt": "Hugh Anthony Interiors — Theatre Royal Haymarket · West End · London"
+  },
+  "/portfolio/cocoa-rooms": {
+    "url": "/share/portfolio-cocoa-rooms.jpg?v=36d8e8ad6c",
+    "alt": "Hugh Anthony Interiors — The Cocoa Rooms · London Museum"
+  },
+  "/portfolio/stornoway-house": {
+    "url": "/share/portfolio-stornoway-house.jpg?v=47ae377a13",
+    "alt": "Hugh Anthony Interiors — Stornoway House · St James’s · London"
+  },
+  "/portfolio/st-bartholomews-hospital": {
+    "url": "/share/portfolio-st-bartholomews-hospital.jpg?v=819204cb4a",
+    "alt": "Hugh Anthony Interiors — St Bartholomew’s Hospital · North Wing · London"
+  },
+  "/portfolio/no-1-palace-street": {
+    "url": "/share/portfolio-no-1-palace-street.jpg?v=d5bd269fca",
+    "alt": "Hugh Anthony Interiors — No. 1 Palace Street · Westminster · London"
+  },
+  "/portfolio/royal-opera-arcade": {
+    "url": "/share/portfolio-royal-opera-arcade.jpg?v=685f5ca042",
+    "alt": "Hugh Anthony Interiors — Royal Opera Arcade · New Zealand House · London"
+  }
+}

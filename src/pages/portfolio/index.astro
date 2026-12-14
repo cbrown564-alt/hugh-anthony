@@ -20,8 +20,10 @@ const allProjects = [...projectsRes.entries].sort(
 );
 
 const caseStudies = allProjects.filter((p) => p.data.has_case_study);
-const leadCase = caseStudies[0];
-const otherCases = caseStudies.slice(1);
+const hasCover = (project: (typeof caseStudies)[number]) =>
+  Boolean(project.data.featured_image?.id || project.data.fallback_image_path);
+const [leadCase, ...otherCases] = caseStudies.filter(hasCover);
+const textCases = caseStudies.filter((project) => !hasCover(project));
 const cmsSlugSet = new Set(allProjects.map((p) => p.id));
 const cmsRegister = allProjects
   .filter((p) => !p.data.has_case_study)
@@ -59,7 +61,7 @@ const registerProjects = [...cmsRegister, ...extraRegister];
 <Base
   title="Portfolio & Case Studies · Hugh Anthony"
   description="Case studies and completed project track record for Hugh Anthony Interiors across commercial decorating, timber window refurbishment, heritage conservation and specialist finishes in London and the South East."
-  content={page ? { collection: "pages", id: page.data.id, slug: page.id } : undefined}
+  entry={page ?? undefined}
 >
   <section class="page-head portfolio-head">
     <div class="wrap">
@@ -155,6 +157,20 @@ const registerProjects = [...cmsRegister, ...extraRegister];
                       </div>
                     </div>
                   </div>
+                </a>
+              ))}
+            </div>
+          )}
+          {textCases.length > 0 && (
+            <div class="case-list">
+              {textCases.map(({ id, data, edit }) => (
+                <a class="case-row" href={`/portfolio/${id}/`}>
+                  <div>
+                    {data.location && <span class="label">{data.location}</span>}
+                    <h3 {...edit.title}>{data.title}</h3>
+                  </div>
+                  <p {...edit.summary}>{data.summary}</p>
+                  <span class="more">Read case study <span aria-hidden="true">→</span></span>
                 </a>
               ))}
             </div>

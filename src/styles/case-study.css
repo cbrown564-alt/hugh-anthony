@@ -94,3 +94,28 @@
   .photo-grid figure { flex-basis: 100% }
   .photo-grid img { aspect-ratio: auto }
 }
+
+.study-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  padding-top: 24px;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--gold-ink);
+  text-underline-offset: 4px;
+}
+.study-links a:hover { color: var(--railing) }
+.study-overview .prose-col h3 { margin-top: 12px; text-wrap: balance }
+.study-overview .prose-col p { line-height: 1.72 }
+.study-photos { scroll-margin-top: 140px }
+.photo-originals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.photo-originals figure { display: grid; align-content: start }
+.photo-originals img { height: auto; max-height: 520px; aspect-ratio: auto; object-fit: contain; object-position: left }
+@media (min-width: 821px) {
+  .photo-originals:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+  .photo-originals:has(> :nth-child(3)) img { aspect-ratio: auto }
+}
+@media (max-width: 520px) {
+  .photo-originals { grid-template-columns: 1fr }
+}

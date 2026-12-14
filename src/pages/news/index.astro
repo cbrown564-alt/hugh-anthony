@@ -54,7 +54,7 @@ const ctaBody =
 <Base
   title="Company News & Community · Hugh Anthony"
   description="Company news, team culture, charity fundraising, sponsorships, accreditations and behind-the-scenes restoration updates from Hugh Anthony Interiors Ltd."
-  content={page ? { collection: "pages", id: page.data.id, slug: page.id } : undefined}
+  entry={page ?? undefined}
 >
   <section class="page-head">
     <div class="wrap">
@@ -132,7 +132,7 @@ const ctaBody =
                   </figure>
                 ) : (
                   <figure class="news-media is-brand-plate" {...post.edit.photo} aria-label={post.data.photo_alt || post.data.title}>
-                    <img src="/img/brand/wordmark-white.svg" width="210" height="53" alt="Hugh Anthony Interiors" loading="lazy" />
+                    <img src="/img/brand/primary-logo.svg" width="1240" height="510" alt="Hugh Anthony Interiors" loading="lazy" />
                     <span class="news-brand-eyebrow">{catLabel} · {post.data.date_label}</span>
                   </figure>
                 )}

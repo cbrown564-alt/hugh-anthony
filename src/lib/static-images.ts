@@ -39,7 +39,7 @@ export const STATIC_SIZES = {
   ledger: "(min-width: 1280px) 580px, (min-width: 821px) 48vw, 93vw",
   leadCase: "(min-width: 1280px) 680px, (min-width: 861px) 52vw, 93vw",
   miniCase: "(min-width: 1280px) 570px, (min-width: 721px) 46vw, 93vw",
-  galTile: "(min-width: 1280px) 380px, (min-width: 821px) 31vw, (min-width: 521px) 46vw, 93vw",
+  galTile: "(min-width: 1280px) 380px, (min-width: 851px) 31vw, (min-width: 601px) 46vw, 93vw",
   default: "(min-width: 1280px) 1200px, 100vw",
 } as const;
 

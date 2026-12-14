@@ -861,7 +861,7 @@
         "data": {
           "author_name": "Dominic Peachey",
           "role_company": "Managing Director · PAYE",
-          "quote": "Hugh Anthony have been our decorating partner for over 20 years. Their work is consistently high quality, and they have been a reliable partner on every project we have shared. We have no hesitation in recommending them.",
+          "quote": "Hugh Anthony have been our decorating partner for over 20 years. Their work is consistently high quality, and they have been a reliable partner on every project we have shared.",
           "sort_order": 1
         }
       },
@@ -1144,8 +1144,8 @@
         "data": {
           "title": "Window Restoration & Replacement",
           "hero_title": "Specialist Window Refurbishment, Restoration & Replacement",
-          "short_summary": "Sash & casement restoration, refurbishment, draught-proofing, and supply & installation of replacement windows.",
-          "lede": "Restoration and refurbishment of existing windows, repairs, and supply and installation of new and replacement windows across London and the South East.",
+          "short_summary": "We restore and draught-proof timber sash and casement windows and fit timber replacements.",
+          "lede": "We repair, restore and replace timber windows across London and the South East, including sash and casement windows.",
           "icon_path": "/img/brand/icons/window-restoration.webp",
           "fallback_image_path": "/img/sash-window.jpg",
           "image_alt": "Restored timber sash window with crisp painted glazing bars and sill",

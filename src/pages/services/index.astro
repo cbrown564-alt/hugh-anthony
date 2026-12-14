@@ -22,7 +22,7 @@ const services = [...servicesRes.entries].sort(
 <Base
   title="Services · Hugh Anthony"
   description="Specialist painting and decorating, carpentry and joinery, window restoration and replacement, timber repairs, heritage conservation and specialist finishes across London and the South East."
-  content={page ? { collection: "pages", id: page.data.id, slug: page.id } : undefined}
+  entry={page ?? undefined}
 >
   <section class="page-head services-head">
     <div class="wrap">
@@ -52,7 +52,7 @@ const services = [...servicesRes.entries].sort(
       </a>
       <a class="trade-icon-card" href="/services/windows/">
         <img src="/img/brand/icons/window-restoration.webp" width="72" height="72" alt="Window Restoration & Replacement" />
-        <span>Window Restoration &amp; Replacement</span>
+        <span>Timber Window Restoration &amp; Replacement</span>
       </a>
       <a class="trade-icon-card" href="/services/painting-decorating/">
         <img src="/img/brand/icons/interior-decoration.webp" width="72" height="72" alt="Interior Decoration" />

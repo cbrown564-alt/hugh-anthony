@@ -12,7 +12,7 @@ const hasCmsStory = Array.isArray(page?.data.content) && page.data.content.lengt
 <Base
   title="About Us & Credentials · Hugh Anthony"
   description="About Hugh Anthony Interiors Limited: family-owned specialist painting, decorating, timber window refurbishment and restoration contractors since 2000."
-  content={page ? { collection: "pages", id: page.data.id, slug: page.id } : undefined}
+  entry={page ?? undefined}
 >
   <section class="page-head about-head">
     <div class="wrap">

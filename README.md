@@ -48,6 +48,12 @@ Use **Full Case Study Story** for the overview, **Additional finishes** for extr
 
 New installations get these fields and the three initial stories from `seed/seed.json`. Existing databases need the project field changes and a one-time import of the stories, schedules and photo rows. Preserve any editorial changes before importing. A code deployment alone does not update stored content.
 
+## Social sharing images
+
+The **SEO → OG Image** field in EmDash overrides a page’s default sharing image. Pages without a dedicated card use the homepage image.
+
+To change the default cards, edit the routes, titles and photo paths in `scripts/social-images.mjs`, then run `pnpm images:social` with Google Chrome installed and Google Fonts accessible. Check the rendered JPEGs and include `public/og-image.jpg`, `public/share/` and `src/lib/social-images.json` in the same deployment. Each card’s URL changes when its image changes.
+
 ## Local Development
 
 ```bash

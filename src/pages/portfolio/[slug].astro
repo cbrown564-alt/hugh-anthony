@@ -17,7 +17,7 @@ const seo = getSeoMeta(project, {
   siteTitle: "Hugh Anthony",
   siteUrl: Astro.url.origin,
   path: Astro.url.pathname,
-  defaultTitle: data.title + " · Hugh Anthony",
+  defaultTitle: data.title,
   defaultDescription: data.summary,
 });
 
@@ -30,6 +30,10 @@ const related = projects.entries
   .filter((entry) => entry.id !== project.id && entry.data.has_case_study)
   .sort((a, b) => (a.data.sort_order ?? 50) - (b.data.sort_order ?? 50))
   .slice(0, 2);
+
+const serviceUrl = data.primary_service_url;
+const showService = serviceUrl?.startsWith("/services/") && data.primary_service_label;
+const keimStudy = "https://www.keim.com/fileadmin/content/Documents/Additional_brochures/EN-EN/Case_studies/No._1_Palace_Street__London__KEIM_Soldalit-ME_onto_lime_render_.pdf";
 
 const facts = ([
   ["Location", data.location, edit.location],
@@ -60,7 +64,7 @@ for (const photo of photos) {
   title={seo.title}
   description={seo.description}
   type="article"
-  content={{ collection: "projects", id: data.id, slug: project.id }}
+  collection="projects" entry={project}
 >
   <article class="wrap study">
     <nav class="crumbs" aria-label="Breadcrumb">
@@ -90,6 +94,14 @@ for (const photo of photos) {
         </dl>
       )}
     </header>
+
+    {(showService || slug === "no-1-palace-street" || groups.length > 0) && (
+      <nav class="study-links" aria-label="Project links">
+        {showService && <a href={serviceUrl}>{data.primary_service_label} services</a>}
+        {groups.length > 0 && <a href="#photographs">Project photographs ↓</a>}
+        {slug === "no-1-palace-street" && <a href={keimStudy}>Read KEIM’s case study (PDF)</a>}
+      </nav>
+    )}
 
     {(!!data.content?.length || !!finishes.length || data.coating_system) && (
       <section class="study-overview" id="overview">
@@ -138,7 +150,7 @@ for (const photo of photos) {
         ) : (
           <div class="photo-group">
             {group.title && <h3>{group.title}</h3>}
-            <div class="photo-grid">
+            <div class:list={["photo-grid", { "photo-originals": slug === "st-bartholomews-hospital" }]}>
               {group.photos.map((photo) => (
                 <figure>
                   <CmsImage image={photo.image} fallbackSrc={photo.path}

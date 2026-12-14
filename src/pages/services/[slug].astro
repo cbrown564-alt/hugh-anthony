@@ -25,7 +25,7 @@ const seo = getSeoMeta(service, {
   siteTitle: "Hugh Anthony",
   siteUrl: Astro.url.origin,
   path: `/services/${slug}/`,
-  defaultTitle: `${service.data.title} · Hugh Anthony`,
+  defaultTitle: service.data.title,
   defaultDescription: service.data.lede || service.data.short_summary,
 });
 
@@ -43,7 +43,7 @@ const allServices = [...allServicesRes.entries].sort(
 <Base
   title={seo.title}
   description={seo.description}
-  content={{ collection: "services", id: service.data.id, slug: service.id }}
+  collection="services" entry={service}
 >
   {!hasCmsBody && staticHtml ? (
     slug === "windows" && proofStart >= 0 ? (

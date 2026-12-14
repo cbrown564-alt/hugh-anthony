@@ -10,7 +10,7 @@ if (Astro.cache?.enabled && cacheHint) Astro.cache.set(cacheHint);
 <Base
   title="Contact Us · Hugh Anthony"
   description="Discuss a tender package, arrange a site survey or request pre-qualification documents from Hugh Anthony Interiors in Petts Wood, Orpington."
-  content={page ? { collection: "pages", id: page.data.id, slug: page.id } : undefined}
+  entry={page ?? undefined}
 >
   <section class="page-head contact-head">
     <div class="wrap">
