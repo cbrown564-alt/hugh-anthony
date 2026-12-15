@@ -1,0 +1,229 @@
+---
+import CentralMap from "./CentralMap.astro";
+import central from "../data/central.json";
+import history from "../data/fallbacks/track-record.json";
+
+const { projects, start } = Astro.props;
+const records = new Map(history.map(p => [p.slug, { ...p, caseStudy: false }]));
+for (const { id, data } of projects) records.set(id, { ...data, caseStudy: data.has_case_study });
+const link = (id: string) => records.get(id)?.caseStudy ? `/portfolio/${id}/` : `/portfolio/#proj-${id}`;
+const pins = central.map(p => records.has(p.id)
+  ? { ...p, href: link(p.id), cta: records.get(p.id)?.caseStudy ? "Read the case study" : "See the project" }
+  : p);
+const linen = records.get("linen-hall");
+if (linen) pins.push({
+  id: "linen-hall", n: 14, name: linen.title, place: linen.location, kind: linen.sector,
+  scope: linen.summary, img: null, href: link("linen-hall"), cta: "See the project",
+  x: 986, y: 635, side: "l"
+});
+
+// Anchor points represent districts. Offset the overview labels away from inner London.
+const areas = [
+  { name: "Central London", x: 724, y: 270, label: [840, 143], ids: pins.map(p => p.id) },
+  { name: "Regent’s Park", x: 695, y: 241, label: [516, 130], ids: ["regents-park-mewp"] },
+  { name: "Richmond & Putney", x: 594, y: 348, label: [420, 426], ids: ["courtlands-estate-richmond","putney-residential-blocks"] },
+  { name: "Camberwell & Nunhead", x: 777, y: 338, label: [821, 446], ids: ["denmark-place-baptist-church","nunhead-cemetery"] },
+  { name: "Maidenhead", x: 130, y: 252, label: [151, 164], ids: ["berkshire-college-of-agriculture"] }
+];
+const places: Record<string, [string,number,number]> = {
+  "regents-park-mewp": ["Regent’s Park",695,241],
+  "courtlands-estate-richmond": ["Richmond",550,348],
+  "putney-residential-blocks": ["Putney",634,346],
+  "denmark-place-baptist-church": ["Camberwell",757,329],
+  "nunhead-cemetery": ["Nunhead",800,346],
+  "berkshire-college-of-agriculture": ["Maidenhead",130,252]
+};
+const known = new Set(areas.flatMap(a => a.ids));
+const other = [...records.keys()].filter(id => !known.has(id));
+if (other.length) areas.push({name:"Location unconfirmed", x:0, y:0, label:[], ids:other});
+const total = known.size + other.length;
+---
+<section class="atlas regional" id="map" aria-labelledby="worked-h" data-start={start}>
+  <div class="wrap">
+    <div class="atlas-head">
+      <h2 id="worked-h">From Maidenhead to the City of London</h2>
+      <p>Explore {total} projects by area, from hand-painted signs in Richmond to gilding at Theatre Royal Haymarket.</p>
+    </div>
+    <div class="atlas-tools">
+      <button data-view="wide" aria-pressed="true">All areas</button>
+      <button data-view="0" aria-pressed="false">Central London</button>
+      <button data-view="index" aria-pressed="false">Project index</button>
+    </div>
+    <div class="atlas-map" id="atlas">
+      <div class="region-view">
+        <div class="drawing">
+          <svg viewBox="0 0 1000 540" aria-hidden="true">
+            <defs>
+              <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+                <path d="M80 0H0V80" fill="none" stroke="var(--rule)" />
+              </pattern>
+            </defs>
+            <rect width="1000" height="540" fill="url(#grid)" />
+            <use href="/img/boroughs.svg#districts" fill="var(--park)" stroke="var(--slate)" stroke-opacity=".35" stroke-width=".8"/>
+            <g class="lettering" text-anchor="middle" fill="var(--slate)">
+              <text x="155" y="350">Berkshire</text>
+              <text x="425" y="242">Greater London</text>
+              <text x="400" y="505">Surrey</text>
+              <text x="955" y="57">N</text>
+              <path d="M955 66l-8 32 8-7 8 7Z" fill="currentColor"/>
+            </g>
+            {areas.map((a,i) => a.label.length > 0 && <g class="leader" data-area={i}>
+              <path d={`M${a.x} ${a.y}L${a.label.join(" ")}`} stroke="var(--gold-ink)" stroke-width="1.5"/>
+              <circle cx={a.x} cy={a.y} r="5" fill="var(--gold-ink)" stroke="var(--stucco)" stroke-width="2"/>
+            </g>)}
+          </svg>
+          {areas.map((a,i) => a.label.length > 0 && <button class="area" data-view={i}
+            style={`left:${a.label[0]/10}%;top:${a.label[1]/5.4}%`}>
+            <strong>{a.ids.length}</strong>{a.name}
+          </button>)}
+          {Object.entries(places).map(([id,[name,x,y]]) => <a class="locality" hidden
+            data-local={areas.findIndex(a => a.ids.includes(id))} href={link(id)}
+            style={`left:${x/10}%;top:${y/5.4}%`}>{name}</a>)}
+        </div>
+      </div>
+      <div class="street" hidden>
+        <CentralMap projects={pins} />
+      </div>
+      <div class="directory">
+        {areas.map((a,i) => <section data-group={i} hidden={!!a.label.length}>
+          <h3>{a.label.length ? a.name : "Also in London"}</h3>
+          {a.ids.map((id,j) => {
+            const p = records.get(id);
+            const pin = pins.find(p => p.id === id);
+            return <div class="entry">
+              {pin && <button data-pin={j} aria-label={`Show ${pin.name} on map`}>{pin.n}</button>}
+              <a href={p ? link(id) : pin?.href}>
+                <b>{p?.title || pin?.name} ↗</b>
+                <span>{p?.location || pin?.place}</span>
+                {!pin && <p>{p?.summary}</p>}
+              </a>
+            </div>
+          })}
+        </section>)}
+      </div>
+      <a class="atlas-card" id="atlas-card" aria-live="polite" hidden></a>
+    </div>
+    <p class="atlas-foot">
+      <a class="more" href="/portfolio/">View portfolio →</a>
+      <span>Approximate locations · Contains OS data © Crown copyright and database right 2026 · <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">OGL v3.0</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</span>
+    </p>
+  </div>
+</section>
+<script>
+  const root = document.querySelector<HTMLElement>(".regional")!;
+  const find = (s:string) => root.querySelector<HTMLElement>(s)!;
+  const drawing = find(".drawing");
+  const controls = find(".atlas-tools");
+  let current = "wide";
+  function show(view:string, pin=6, navigate=true) {
+    const wide = view==="wide", street = view==="0", index = view==="index";
+    const previous = current;
+    current = view;
+    root.dataset.view = view;
+    find(".region-view").hidden = street || index;
+    find(".street").hidden = find("#atlas-card").hidden = !street;
+    root.querySelectorAll<HTMLElement>("[data-group]").forEach(group => {
+      group.hidden = !(index || (wide ? !root.querySelector(`[data-area="${group.dataset.group}"]`) : !street && group.dataset.group===view));
+    });
+    controls.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.view===view)));
+    controls.querySelector("button")!.textContent = wide ? "All areas" : "− All areas";
+    root.querySelectorAll<HTMLElement>("[data-local]").forEach(el => el.hidden = el.dataset.local!==view);
+    const anchor = root.querySelector<SVGCircleElement>(`[data-area="${view}"] circle`);
+    if (anchor && !street && view !== "4") {
+      const x = anchor.cx.baseVal.value / 10, y = anchor.cy.baseVal.value / 5.4;
+      drawing.style.transform = `translate(${50-x}%,${50-y}%) scale(3)`;
+      drawing.style.transformOrigin = `${x}% ${y}%`;
+    } else drawing.style.transform = "";
+    const motion = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (wide && previous === "0" && motion) {
+      drawing.animate([{transform:"translate(-22%,0) scale(3)",transformOrigin:"72% 50%",opacity:0},
+        {transform:"none",transformOrigin:"72% 50%",opacity:1}],{duration:480,easing:"ease-out"});
+    }
+    if (street) {
+      find("#atlas-frame").dispatchEvent(new CustomEvent("atlas-select", {detail:pin}));
+      if (motion)
+        find(".street").animate([{opacity:0,transform:"translateX(22%) scale(.36)"},{opacity:1,transform:"none"}],
+          {duration:420,easing:"cubic-bezier(.2,.7,.2,1)"});
+    }
+    if (!navigate) return;
+    if (street) root.querySelectorAll<HTMLButtonElement>(".pin")[pin].focus({preventScroll:true});
+    else if (wide) (root.querySelector<HTMLButtonElement>(`.area[data-view="${previous}"]`) || controls.querySelector("button")!).focus({preventScroll:true});
+    else find(index ? ".entry button" : ".locality:not([hidden])").focus({preventScroll:true});
+    if (controls.getBoundingClientRect().top < 80) controls.scrollIntoView({block:"start"});
+  }
+  root.querySelectorAll<HTMLButtonElement>("button[data-view]").forEach(button =>
+    button.addEventListener("click", () => show(button.dataset.view!)));
+  root.querySelectorAll<HTMLButtonElement>("[data-pin]").forEach(button =>
+    button.addEventListener("click", () => show("0", Number(button.dataset.pin))));
+  root.addEventListener("keydown", event => {
+    if (event.key==="Escape" && current!=="wide") show("wide");
+  });
+  show(root.dataset.start!, 6, false);
+</script>
+
+<style is:global>
+  .regional [hidden] {display:none!important}
+  .regional .atlas-head h2 {max-width:24ch}
+  .atlas-tools {display:flex;gap:4px;scroll-margin-top:96px;margin-bottom:12px}
+  .atlas-tools button,.regional .entry button {
+    background:transparent;color:var(--railing);border:1px solid var(--gold);
+    font:500 .875rem var(--body);min-height:44px;padding:0 18px;cursor:pointer
+  }
+  .atlas-tools button:is([aria-pressed=true],:hover),.regional .entry button:hover {
+    background:var(--green);color:var(--green-fg);border-color:var(--green)
+  }
+  .region-view {overflow:hidden;position:relative;background:var(--stucco);border:1px solid var(--slate)}
+  .region-view:after {content:"";position:absolute;inset:6px;border:1px solid var(--gold);pointer-events:none}
+  .drawing {position:relative;transition:transform 520ms cubic-bezier(.22,.7,.22,1);container-type:inline-size}
+  .drawing svg {width:100%;display:block}
+  .drawing .lettering {font:16px var(--display);letter-spacing:4px}
+  .area,.locality {
+    display:flex;align-items:center;gap:.55em;position:absolute;translate:-50% -50%;
+    white-space:nowrap;font:500 clamp(14px,1.65cqw,22px) var(--display);color:var(--railing);
+    background:var(--stucco);border:1px solid var(--gold);padding:.45em .8em;cursor:pointer;
+    box-shadow:0 4px 12px #281b0614;transition:background .18s,color .18s
+  }
+  .area strong {display:grid;place-items:center;width:2em;height:2em;border-radius:50%;background:var(--green);color:var(--green-fg)}
+  .area:is(:hover,:focus-visible),.area[data-view="0"],.locality {background:var(--green);color:var(--green-fg)}
+  .area[data-view="0"] strong,.area:hover strong {background:var(--stucco);color:var(--gold-ink)}
+  .area[data-view="0"]:hover,.locality:hover {background:var(--gold-ink)}
+  .regional:not([data-view="wide"]) :is(.area,.leader,.lettering) {display:none}
+  .locality {scale:.33333;min-height:44px}
+  .regional[data-view="4"] .locality {scale:1;left:18%!important}
+  .regional[data-view="4"] .lettering {display:block}
+  .regional .directory section {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:12px 30px;margin-top:24px}
+  .regional[data-view="wide"] .entry p {display:none}
+  @media(min-width:960px) {
+    .regional:is([data-view="1"],[data-view="2"],[data-view="3"],[data-view="4"]) .atlas-map {
+      display:grid;grid-template-columns: 55% 1fr;gap:32px;align-items:start;
+    }
+  }
+  .directory h3 {grid-column:1/-1;font-size:1.15rem}
+  .regional .entry {display:flex;align-items:start;gap:14px;padding-top:12px;border-top:1px solid var(--rule)}
+  .regional .entry button {width:44px;flex:none;border-radius:50%;padding:0}
+  .regional .entry a {text-decoration:none;color:var(--railing)}
+  .regional .entry a:hover b {text-decoration:underline}
+  .regional .entry b {font:500 1.05rem var(--display)}
+  .regional .entry :is(span,p) {display:block;color:var(--slate);font-size:.875rem;margin-top:4px}
+  .regional .pin {animation:none;opacity:1}
+  .regional .atlas-foot {flex-wrap:wrap}
+  @container (width < 760px) {
+    .area {flex-direction:column;gap:3px;font-size:clamp(11px,2.4cqw,15px);white-space:normal;width:27%;padding:.3em;line-height:1.15}
+    .area strong {width:1.7em;height:1.7em}
+    .lettering {display:none}
+    .locality {font-size:13px}
+    .locality[data-local="3"] {margin-top:-4%}
+    .locality[data-local="3"] + .locality[data-local="3"] {margin-top:4%}
+    .regional[data-view="4"] .locality {left:24%!important}
+  }
+  @media(max-width:600px){
+    .atlas-tools button {flex:1;padding:4px;font-size:12px}
+    .regional[data-view="wide"] .drawing {padding-block:12%}
+    .area[data-view="1"] {left:47%!important}
+    .area[data-view="2"] {left:34%!important}
+    .area[data-view="3"] {left:79%!important;width:35%}
+    .locality[data-local="2"] {margin-top:-4%}
+    .locality[data-local="2"] + .locality[data-local="2"] {margin-top:4%}
+  }
+  @media(prefers-reduced-motion:reduce){.drawing {transition:none}}
+</style>

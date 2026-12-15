@@ -2,7 +2,9 @@
 import { getEmDashCollection, getEmDashEntry } from "emdash";
 import Base from "../layouts/Base.astro";
 import CmsImage from "../components/CmsImage.astro";
-import atlasData from "../data/fallbacks/atlas.json";
+import OriginalAtlas from "../components/OriginalAtlas.astro";
+import RegionalAtlas from "../components/RegionalAtlas.astro";
+const preview = Astro.url.searchParams.get("atlas");
 
 const [
   homeRes,
@@ -16,7 +18,7 @@ const [
   getEmDashCollection("testimonials", { limit: 20 }),
   getEmDashCollection("clients", { limit: 20 }),
   getEmDashCollection("services", { limit: 12 }),
-  getEmDashCollection("projects", { limit: 30 }),
+  getEmDashCollection("projects", { limit: 60 }),
   getEmDashCollection("news", { limit: 12 }),
 ]);
 
@@ -174,7 +176,9 @@ const ctaBody =
     </section>
   )}
 
-  <Fragment set:html={atlasData.html} />
+  {preview === "wide" || preview === "index"
+    ? <RegionalAtlas projects={allProjects} start={preview} />
+    : <OriginalAtlas />}
 
   {services.length > 0 && (
     <section class="block" id="services-overview" aria-labelledby="services-h" data-ledger>
@@ -412,5 +416,5 @@ const ctaBody =
     </div>
   </section>
 
-  <script slot="scripts" src="/atlas.js?v=projects" defer></script>
+  <script slot="scripts" src="/atlas.js?v=areas" defer></script>
 </Base>
