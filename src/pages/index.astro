@@ -4,7 +4,7 @@ import Base from "../layouts/Base.astro";
 import CmsImage from "../components/CmsImage.astro";
 import OriginalAtlas from "../components/OriginalAtlas.astro";
 import RegionalAtlas from "../components/RegionalAtlas.astro";
-const preview = Astro.url.searchParams.get("atlas");
+const atlasView = Astro.url.searchParams.get("atlas");
 
 const [
   homeRes,
@@ -176,9 +176,9 @@ const ctaBody =
     </section>
   )}
 
-  {preview === "wide" || preview === "index"
-    ? <RegionalAtlas projects={allProjects} start={preview} />
-    : <OriginalAtlas />}
+  {atlasView === "original"
+    ? <OriginalAtlas />
+    : <RegionalAtlas projects={allProjects} start={atlasView === "index" ? "index" : "wide"} />}
 
   {services.length > 0 && (
     <section class="block" id="services-overview" aria-labelledby="services-h" data-ledger>
