@@ -111,6 +111,20 @@ const hasCmsStory = Array.isArray(page?.data.content) && page.data.content.lengt
     </div>
   </section>
 
+  <section class="block" id="community" aria-labelledby="community-h">
+    <div class="wrap about-story-grid">
+      <div class="prose-col">
+        <h2 id="community-h">Supporting Gillingham Town FC U11s</h2>
+        <p>We sponsor Gillingham Town FC’s under-11s, helping to pay for new kits for the players and training equipment for their volunteer coaches.</p>
+        <p>Most of the boys have played together for nearly three years. The club told us what it means to them to pull on the same shirt on match day.</p>
+      </div>
+      <figure class="club-quote">
+        <blockquote>“Having matching, good-quality football kits gives the boys a real sense of pride, identity and belonging, allowing them to feel confident when representing their team.”</blockquote>
+        <figcaption>Gillingham Town FC U11s</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <div class="wrap railings-wrap" aria-hidden="true"><div class="railings on-green"></div></div>
   <section class="band" aria-labelledby="cta-h">
     <div class="wrap short">
@@ -130,3 +144,24 @@ const hasCmsStory = Array.isArray(page?.data.content) && page.data.content.lengt
     </div>
   </section>
 </Base>
+
+<style>
+  .club-quote {
+    margin: 0;
+    align-self: center;
+    border-inline-start: 2px solid var(--gold);
+    padding-inline-start: clamp(20px, 3vw, 40px);
+  }
+  .club-quote blockquote {
+    margin: 0;
+    font-size: clamp(19px, 1.8vw, 26px);
+    line-height: 1.48;
+    text-wrap: pretty;
+  }
+  .club-quote figcaption {
+    margin-top: 16px;
+    color: var(--gold-ink);
+    font-size: var(--t-sm);
+    font-weight: 600;
+  }
+</style>
