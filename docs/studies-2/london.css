@@ -1,0 +1,656 @@
+:root {
+  --ink: #102b24;
+  --gold: #ebc676;
+  --paper: #f6f0e4;
+  --rule: #ffffff33;
+  --bar: 80px;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font:
+    500 15px/1.55 Montserrat,
+    Arial,
+    sans-serif;
+}
+button,
+a {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+button {
+  background: none;
+  padding: 10px 14px;
+  border: 0;
+}
+button:hover,
+button[aria-pressed="true"] {
+  color: var(--gold);
+}
+button:focus-visible {
+  outline: 3px solid var(--gold);
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+header,
+footer,
+nav,
+.step,
+#trail,
+#routes,
+#layouts {
+  display: flex;
+  align-items: center;
+}
+header,
+footer {
+  justify-content: space-between;
+  height: var(--bar);
+  padding: 0 3vw;
+  gap: 12px;
+  background: #0b221d;
+  font-size: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+header img {
+  width: 170px;
+}
+header span,
+small {
+  color: var(--gold);
+  font:
+    600 11px/1.6 Montserrat,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+header span {
+  width: 170px;
+  text-align: right;
+}
+nav,
+nav button {
+  height: 100%;
+}
+nav {
+  gap: 2vw;
+}
+nav button[aria-pressed="true"] {
+  border-bottom: 2px solid;
+}
+footer {
+  border-top: 1px solid var(--rule);
+  grid-column: 1/-1;
+}
+.step {
+  gap: 14px;
+  white-space: nowrap;
+}
+.step button,
+#close {
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  font: 24px/1 Arial;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+.step span {
+  font-variant-numeric: tabular-nums;
+}
+#atlas {
+  display: grid;
+  grid-template-columns: 67% 33%;
+  grid-template-rows: max(540px, calc(100svh - 2 * var(--bar))) auto;
+}
+.viewport,
+.wall,
+.scene {
+  position: relative;
+  overflow: hidden;
+}
+.viewport {
+  background: #183d33;
+}
+#map {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3112px;
+  height: 2000px;
+  transform-origin: 0 0;
+  transition: transform 1.25s cubic-bezier(0.55, 0, 0.16, 1);
+}
+#map svg {
+  overflow: visible;
+  width: 100%;
+  height: 100%;
+  fill: none;
+}
+#water {
+  fill: #547f74;
+}
+#parks {
+  fill: #265343;
+}
+#minor,
+#foot {
+  stroke: #426357;
+  stroke-width: 2;
+}
+#foot {
+  opacity: 0.45;
+}
+#major {
+  stroke: #628175;
+  stroke-width: 4;
+}
+#names {
+  font: 500 41px Georgia;
+  fill: #d9dfc7;
+  letter-spacing: 9px;
+}
+#route {
+  stroke: var(--gold);
+  stroke-width: 6;
+  stroke-dasharray: 16 12;
+}
+.pin {
+  position: absolute;
+  transform: translate(-50%, -50%) scale(var(--inv));
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  padding: 0;
+  width: 34px;
+  height: 34px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 3px 12px #0005;
+}
+.pin:hover,
+.pin[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: var(--gold);
+  z-index: 1;
+}
+.pin[aria-pressed="true"]:after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+}
+.pin img {
+  position: absolute;
+  bottom: calc(100% + 17px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 106px;
+  height: 85px;
+  object-fit: cover;
+  border: 3px solid var(--paper);
+  box-shadow: 0 8px 32px #021b;
+}
+#zoom,
+.source {
+  position: absolute;
+  z-index: 2;
+  background: var(--ink);
+  font-size: 13px;
+  left: 20px;
+  bottom: 20px;
+}
+.source {
+  left: auto;
+  right: 0;
+  bottom: 0;
+  font-size: 10px;
+  padding: 5px;
+}
+aside {
+  background: var(--paper);
+  color: var(--ink);
+  display: grid;
+  grid-template-rows: 52% 48%;
+  overflow: auto;
+}
+.cover {
+  position: relative;
+  overflow: hidden;
+}
+.cover img,
+.hero {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+#enter,
+#follow {
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 14px 20px;
+}
+#enter {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+}
+article {
+  padding: 2.3vw;
+  align-self: center;
+}
+aside small {
+  color: #795715;
+}
+h1,
+h2 {
+  font:
+    500 clamp(25px, 2.4vw, 50px)/1.15 Cinzel,
+    Georgia,
+    serif;
+  margin: 12px 0;
+  text-wrap: balance;
+}
+p {
+  margin: 0;
+  max-width: 46ch;
+}
+#play {
+  border: 1px solid var(--rule);
+  min-width: 140px;
+}
+#routes button[aria-pressed="true"],
+#layouts button[aria-pressed="true"] {
+  box-shadow: inset 0 -1px;
+}
+.wall,
+.scene {
+  height: max(520px, calc(100svh - 2 * var(--bar)));
+}
+.wall {
+  perspective: 1400px;
+  touch-action: pan-y;
+  background: radial-gradient(ellipse, #34564a, #061712 80%);
+  cursor: grab;
+}
+.wall:active {
+  cursor: grabbing;
+}
+.drum {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-style: preserve-3d;
+}
+.tile {
+  position: absolute;
+  padding: 0;
+  backface-visibility: hidden;
+  box-shadow: 0 3px 25px #0005;
+  overflow: hidden;
+}
+.tile img,
+#trail img,
+.paths img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.tile:hover img {
+  transform: scale(1.08);
+}
+.tile img {
+  transition: transform 0.4s;
+}
+.wall.flat {
+  overflow: auto;
+  perspective: none;
+  touch-action: auto;
+  cursor: auto;
+}
+.flat .drum {
+  position: static;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 8px;
+  padding: 16px;
+  transform: none !important;
+}
+.flat .tile {
+  position: static;
+  width: auto !important;
+  height: auto !important;
+  transform: none !important;
+  aspect-ratio: 1;
+}
+dialog {
+  background: #102b24;
+  color: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 0;
+  width: min(1200px, 95vw);
+}
+dialog[open] {
+  display: grid;
+  grid-template-columns: 65% 35%;
+  grid-template-rows: auto auto;
+}
+dialog::backdrop {
+  background: #03110ef0;
+}
+dialog > img {
+  grid-row: span 2;
+  width: 100%;
+  height: 80svh;
+  object-fit: contain;
+  background: #071a15;
+}
+dialog .step {
+  padding: 2vw;
+  justify-content: center;
+}
+#close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: var(--ink);
+}
+#follow {
+  margin-top: 18px;
+}
+.hero,
+.scene:after {
+  position: absolute;
+  inset: 0;
+}
+.scene:after {
+  content: "";
+  background:
+    linear-gradient(0deg, #03120ff5, transparent 70%),
+    linear-gradient(90deg, #03120f70, transparent);
+}
+.scene {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  padding: 5vw;
+  gap: 4vw;
+}
+.story,
+.paths {
+  position: relative;
+  z-index: 1;
+}
+.story {
+  width: 56%;
+}
+.story h1 {
+  font-size: clamp(40px, 5vw, 85px);
+}
+.paths {
+  width: min(34%, 390px);
+}
+.paths button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 16px;
+  width: 100%;
+  padding: 10px 12px;
+  background: #0c211ddd;
+  border-top: 1px solid var(--rule);
+}
+.paths img {
+  width: 76px;
+  height: 68px;
+}
+.paths small {
+  display: block;
+  margin-bottom: 8px;
+}
+.paths b {
+  display: block;
+  color: var(--gold);
+  font-size: 12px;
+}
+#trail {
+  gap: 8px;
+}
+#trail button {
+  width: 50px;
+  height: 46px;
+  padding: 0;
+}
+#trail button:last-child {
+  border: 2px solid var(--gold);
+}
+#trail button:hover {
+  outline: 1px solid;
+}
+@media (max-width: 920px) {
+  header span,
+  #hint {
+    display: none;
+  }
+  #atlas {
+    grid-template-columns: 58% 42%;
+  }
+  footer {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  footer button {
+    padding: 10px 8px;
+  }
+  .paths {
+    width: 42%;
+  }
+}
+@media (max-width: 720px) {
+  :root {
+    --bar: 100px;
+  }
+  header {
+    flex-direction: column;
+    padding: 12px 0 0;
+    gap: 4px;
+  }
+  header img {
+    width: 132px;
+  }
+  nav {
+    gap: 0;
+    font-size: 13px;
+  }
+  nav button {
+    padding: 0 10px;
+  }
+  #atlas {
+    grid-template-columns: 100%;
+    grid-template-rows: 44svh auto auto;
+  }
+  aside {
+    display: grid;
+    grid-template-columns: 36% 64%;
+    grid-template-rows: auto;
+  }
+  article {
+    padding: 19px;
+    font-size: 13px;
+  }
+  h1,
+  h2 {
+    font-size: 22px;
+    margin: 6px 0;
+  }
+  small {
+    font-size: 9px;
+  }
+  #enter {
+    font-size: 12px;
+    padding: 12px 4px;
+    width: 100%;
+  }
+  #routes {
+    width: 100%;
+    justify-content: center;
+  }
+  footer {
+    flex-wrap: wrap;
+    gap: 6px;
+    height: auto;
+    min-height: 78px;
+    padding: 8px 12px;
+  }
+  .step {
+    gap: 8px;
+  }
+  .step button {
+    width: 36px;
+    height: 36px;
+  }
+  #zoom {
+    bottom: 10px;
+    left: 10px;
+  }
+  #play {
+    min-width: 120px;
+  }
+  .flat .drum {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    padding: 4px;
+  }
+  dialog[open] {
+    display: block;
+  }
+  dialog > img {
+    height: 44svh;
+  }
+  .scene {
+    height: auto;
+    min-height: calc(100svh - 190px);
+    flex-direction: column;
+    align-items: start;
+    justify-content: end;
+    padding: 35svh 5vw 5vw;
+  }
+  .story,
+  .paths {
+    width: 100%;
+    font-size: 13px;
+  }
+  .story h1 {
+    font-size: 30px;
+  }
+  .paths > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .paths button {
+    display: block;
+    font-size: 11px;
+    padding: 7px;
+  }
+  .paths img {
+    width: 100%;
+    height: 62px;
+    margin-bottom: 5px;
+  }
+  .scene:after {
+    background: linear-gradient(transparent 15%, #051813ee 62%);
+  }
+  #trail {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+  #trail button {
+    width: 36px;
+    height: 32px;
+  }
+  .pin img {
+    width: 66px;
+    height: 54px;
+  }
+  .pin {
+    height: 27px;
+    width: 27px;
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+.pair {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  background: var(--ink);
+  cursor: pointer;
+}
+.pair img {
+  width: 50%;
+  height: 100%;
+  object-fit: cover;
+}
+.pair strong {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 14px 24px;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    500 clamp(18px, 2.2vw, 42px) Cinzel,
+    Georgia;
+  text-align: center;
+}
+@media (max-width: 720px) {
+  .pair {
+    flex-direction: column;
+  }
+  .pair img {
+    width: 100%;
+    height: 50%;
+  }
+}
+.pin img {
+  pointer-events: none;
+}
+@media (max-width: 360px) {
+  .pin {
+    width: 24px;
+    height: 24px;
+  }
+  .pin[aria-pressed="true"]:after {
+    inset: -4px;
+  }
+}
+.pin[aria-pressed="true"]:after {
+  pointer-events: none;
+}

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-GB">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hugh Anthony · London in detail</title>
+  <meta name="robots" content="noindex" />
+  <link
+    rel="stylesheet"
+    media="print"
+    onload="this.media = 'all'"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap"
+  />
+  <style>
+    /* styles */
+  </style>
+  <header>
+    <!-- logo -->
+    <nav aria-label="Studies">
+      <button data-page="atlas">London atlas</button>
+      <button data-page="gallery">Gallery</button>
+      <button data-page="projects">Connections</button>
+    </nav>
+    <span>Study &nbsp; / &nbsp; II</span>
+  </header>
+  <main>
+    <section id="atlas">
+      <div class="viewport">
+        <div id="map">
+          <svg viewBox="0 0 3112 2000" aria-hidden="true">
+            <!-- streets -->
+            <g id="names"></g>
+            <path id="route" />
+          </svg>
+        </div>
+        <button id="zoom">+ &nbsp; Closer</button>
+        <a
+          class="source"
+          href="https://www.openstreetmap.org/copyright"
+          target="_blank"
+          rel="noopener"
+          >© OpenStreetMap contributors</a
+        >
+      </div>
+      <aside>
+        <div class="cover">
+          <img alt="" /><button id="enter">Enter project &nbsp; ↗</button>
+        </div>
+        <article aria-live="polite">
+          <small></small>
+          <h1></h1>
+          <p></p>
+        </article>
+      </aside>
+      <footer>
+        <div id="routes">
+          <button>West to east</button><button>Timber</button
+          ><button>Façades</button>
+        </div>
+        <button id="play">▶ &nbsp; Play tour</button>
+        <div class="step">
+          <button aria-label="Previous building">←</button><span></span
+          ><button aria-label="Next building">→</button>
+        </div>
+      </footer>
+    </section>
+    <section id="gallery" hidden>
+      <div class="wall"><div class="drum"></div></div>
+      <footer>
+        <div id="layouts">
+          <button>Carousel</button><button>Contact sheet</button>
+        </div>
+        <span id="hint">Drag to turn · Choose a photograph</span>
+        <div class="step">
+          <button aria-label="Turn left">←</button
+          ><button aria-label="Turn right">→</button>
+        </div>
+      </footer>
+    </section>
+    <section id="projects" hidden>
+      <div class="scene">
+        <img class="hero" alt="" />
+        <div class="story" aria-live="polite">
+          <small></small>
+          <h1></h1>
+          <p></p>
+        </div>
+        <div class="paths">
+          <small>Follow a detail</small>
+          <div></div>
+        </div>
+      </div>
+      <footer>
+        <button id="undo">↶ &nbsp; Retrace</button>
+        <div id="trail"></div>
+        <button id="locate">Locate on atlas ↗</button>
+      </footer>
+    </section>
+  </main>
+  <dialog aria-label="Photograph">
+    <button id="close" aria-label="Close photograph">×</button>
+    <img alt="" />
+    <article>
+      <small></small>
+      <h2></h2>
+      <p></p>
+      <button id="follow">Enter project ↗</button>
+    </article>
+    <div class="step">
+      <button aria-label="Previous photograph">←</button><span></span
+      ><button aria-label="Next photograph">→</button>
+    </div>
+  </dialog>
+  <script>
+    /* data */
+    /* script */
+  </script>
+</html>
