@@ -3,6 +3,7 @@ import { getEmDashCollection, getEmDashEntry, getSeoMeta } from "emdash";
 import { PortableText } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
 import CmsImage from "../../components/CmsImage.astro";
+import GoldLeaf, { capitalPath } from "../../components/GoldLeaf.astro";
 import GildingStudy from "../../components/GildingStudy.astro";
 import "../../styles/case-study.css";
 
@@ -153,8 +154,14 @@ for (const photo of photos) {
             <div class:list={["photo-grid", { "photo-originals": slug === "st-bartholomews-hospital" }]}>
               {group.photos.map((photo) => (
                 <figure>
-                  <CmsImage image={photo.image} fallbackSrc={photo.path}
-                    alt={photo.image?.alt || photo.alt || photo.caption || data.title} />
+                  {photo.path === capitalPath && !photo.image?.id ? (
+                    <GoldLeaf>
+                      <CmsImage fallbackSrc={photo.path} alt={photo.alt || photo.caption || data.title} />
+                    </GoldLeaf>
+                  ) : (
+                    <CmsImage image={photo.image} fallbackSrc={photo.path}
+                      alt={photo.image?.alt || photo.alt || photo.caption || data.title} />
+                  )}
                   {photo.caption && <figcaption>{photo.caption}</figcaption>}
                 </figure>
               ))}

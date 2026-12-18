@@ -1,0 +1,48 @@
+---
+export const capitalPath = "/img/haymarket/capital-gilded-detail.webp";
+---
+<div class="gold-leaf" data-capital={capitalPath}><slot /></div>
+
+<script>
+  import { gild } from "../scripts/gold-leaf";
+
+  for (const frame of document.querySelectorAll<HTMLElement>(".gold-leaf")) {
+    const img = frame.querySelector("img")!;
+    const viewer = frame.closest("dialog");
+    let visible = false;
+    const reveal = () => {
+      if (!visible || !img.complete || !img.naturalWidth || frame.querySelector("canvas")) return;
+      if (viewer && (!viewer.open || img.getAttribute("src") !== frame.dataset.capital)) return;
+      if (!viewer) {
+        observer.disconnect();
+        img.removeEventListener("load", reveal);
+      }
+      gild(img);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) reveal();
+    }, { threshold: 0.25 });
+    observer.observe(img);
+    img.addEventListener("load", reveal);
+    if (viewer) {
+      // The viewer reuses one image node for every slide.
+      const clear = () => frame.querySelector("canvas")?.remove();
+      new MutationObserver(clear).observe(img, { attributes: true, attributeFilter: ["src"] });
+      viewer.addEventListener("close", clear);
+    }
+  }
+</script>
+
+<style>
+  .gold-leaf { position: relative; max-width: 100% }
+  .gold-leaf :global(img) { display: block }
+  .gold-leaf :global(canvas) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+</style>

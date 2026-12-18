@@ -1,0 +1,69 @@
+<div class="wall">
+  <div class="toolbar" hidden>
+    <div role="group" aria-label="Gallery layout">
+      <button type="button" data-layout="carousel">Carousel</button>
+      <button type="button" data-layout="grid">Grid</button>
+    </div>
+    <span>Drag to turn · Choose a photograph</span>
+    <div class="arrows">
+      <button type="button" aria-label="Turn carousel left">←</button>
+      <button type="button" aria-label="Turn carousel right">→</button>
+    </div>
+  </div>
+  <div class="viewport">
+    <div class="gal-wall"><slot /></div>
+  </div>
+</div>
+
+<script>
+  import { galleryWall } from "../scripts/gallery-wall";
+  const wall = document.querySelector<HTMLElement>(".gallery .wall");
+  if (wall) galleryWall(wall);
+</script>
+
+<style>
+  .wall { margin-bottom: 30px }
+  .toolbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 0; border-bottom: 1px solid var(--rule);
+    font-size: var(--t-sm);
+  }
+  .toolbar button {
+    background: none; border: 0; color: var(--railing); cursor: pointer;
+    padding: 10px 14px; min-height: 44px; font: 600 var(--t-sm) var(--body);
+  }
+  .toolbar button[aria-pressed=true] { color: var(--green-fg); background: var(--green) }
+  .toolbar button:hover { text-decoration: underline; text-underline-offset: 4px }
+  .arrows { display: flex; gap: 10px }
+  .arrows button {
+    border-radius: 50%; width: 44px; border: 1px solid var(--rule);
+    padding: 0; font: 24px/1 Arial, sans-serif;
+  }
+  .wall:not(.round) .toolbar { justify-content: center; border: 0; margin-bottom: 12px }
+  .wall:not(.round) .arrows, .wall:not(.round) .toolbar span { display: none }
+  .round .toolbar { padding-top: 0; border: 0 }
+  .round .viewport {
+    height: clamp(380px, 60svh, 720px); position: relative; overflow: hidden;
+    background: radial-gradient(ellipse, #34564a, #061712 85%);
+    perspective: 1400px; cursor: grab; touch-action: pan-y pinch-zoom; user-select: none;
+  }
+  .round .viewport:active { cursor: grabbing }
+  .round .gal-wall {
+    position: absolute; left: 50%; top: 50%; display: block;
+    transform-style: preserve-3d; margin: 0;
+  }
+  .round :global(.gal-trigger) {
+    position: absolute; backface-visibility: hidden; box-shadow: 0 3px 24px #0005;
+  }
+  .round :global(.gal-trigger:focus-visible) { outline: 3px solid #ebc676; outline-offset: 2px }
+  .round :global(.gal-frame) { height: 100%; width: 100%; aspect-ratio: auto; margin: 0 }
+  .round :global(.gal-trigger b) {
+    position: absolute; bottom: 0; left: 0; width: 100%; padding: 8px;
+    background: #071c17dc; color: #f6f0e4; font-size: 12px; opacity: 0;
+  }
+  .round :global(.gal-trigger:is(:hover,:focus-visible) b) { opacity: 1; color: #f6f0e4 }
+  @media(max-width: 760px) {
+    .toolbar span { display: none }
+    .round .viewport { height: clamp(365px, 53svh, 510px) }
+  }
+</style>

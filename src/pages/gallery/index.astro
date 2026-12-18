@@ -1,5 +1,7 @@
 ---
 import { getEmDashEntry } from "emdash";
+import GoldLeaf from "../../components/GoldLeaf.astro";
+import GalleryWall from "../../components/GalleryWall.astro";
 import Base from "../../layouts/Base.astro";
 import { STATIC_SIZES, staticSrc, staticSrcset } from "../../lib/static-images";
 import photos from "../../data/fallbacks/gallery.json";
@@ -35,7 +37,7 @@ const title = !heading || heading === "Craft, finishes & transformations" ? "Our
         <button type="button" data-filter={key} aria-pressed={key === "all"}>{label}</button>
       ))}
     </div>
-    <div class="gal-wall">
+    <GalleryWall>
       {photos.map((photo, index) => (
         <button
           type="button" class="gal-trigger" data-filter-item="gallery" data-cats={photo.trade}
@@ -53,7 +55,7 @@ const title = !heading || heading === "Craft, finishes & transformations" ? "Our
           <b>{photo.title}</b>
         </button>
       ))}
-    </div>
+    </GalleryWall>
     <p {...(page?.edit?.hero_sub ?? {})}>{page?.data.hero_sub}</p>
     <a class="more" href="/portfolio/">Read full case studies &amp; track record →</a>
   </section>
@@ -73,7 +75,7 @@ const title = !heading || heading === "Craft, finishes & transformations" ? "Our
       </div>
     </div>
     <div class="lb-body">
-      <div class="lb-stage"><img alt=""></div>
+      <div class="lb-stage"><GoldLeaf><img alt="" /></GoldLeaf></div>
       <div class="lb-foot">
         <p data-lb-cap></p>
         <a class="more" data-lb-link href="#">View project details →</a>
