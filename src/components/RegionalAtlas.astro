@@ -1,0 +1,401 @@
+---
+import ValleyMap from "./ValleyMap.astro";
+import CentralMap from "./CentralMap.astro";
+import central from "../data/central.json";
+import history from "../data/fallbacks/track-record.json";
+
+const { projects, start } = Astro.props;
+const records = new Map(history.map(p => [p.slug, { ...p, caseStudy: false }]));
+for (const { id, data } of projects) records.set(id, { ...data, caseStudy: data.has_case_study });
+const link = (id: string) => records.get(id)?.caseStudy ? `/portfolio/${id}/` : `/portfolio/#proj-${id}`;
+const pins = central.map(p => records.has(p.id)
+  ? { ...p, href: link(p.id), cta: records.get(p.id)?.caseStudy ? "Read the case study" : "See the project" }
+  : p);
+const linen = records.get("linen-hall");
+if (linen) pins.push({
+  id: "linen-hall", n: 14, name: linen.title, place: linen.location, kind: linen.sector,
+  scope: linen.summary, img: null, href: link("linen-hall"), cta: "See the project",
+  x: 986, y: 635, side: "l"
+});
+
+// Anchor points represent districts. Offset the overview labels away from inner London.
+const areas = [
+  { name: "Central London", x: 724, y: 270, label: [840, 143], ids: pins.map(p => p.id) },
+  { name: "Regent’s Park", x: 695, y: 241, label: [516, 130], ids: ["regents-park-mewp"] },
+  { name: "Richmond & Putney", x: 594, y: 348, label: [395, 444], ids: ["courtlands-estate-richmond","putney-residential-blocks"] },
+  { name: "Camberwell & Nunhead", x: 777, y: 338, label: [821, 446], ids: ["denmark-place-baptist-church","nunhead-cemetery"] },
+  { name: "Maidenhead", x: 130, y: 252, label: [151, 164], ids: ["berkshire-college-of-agriculture"] }
+];
+const places: Record<string, [string,number,number]> = {
+  "regents-park-mewp": ["Regent’s Park",695,241],
+  "courtlands-estate-richmond": ["Richmond",550,348],
+  "putney-residential-blocks": ["Putney",634,346],
+  "denmark-place-baptist-church": ["Camberwell",757,329],
+  "nunhead-cemetery": ["Nunhead",800,346],
+  "berkshire-college-of-agriculture": ["Maidenhead",130,252]
+};
+const known = new Set(areas.flatMap(a => a.ids));
+const other = [...records.keys()].filter(id => !known.has(id));
+if (other.length) areas.push({name:"Location unconfirmed", x:0, y:0, label:[], ids:other});
+const total = known.size + other.length;
+---
+<section class="atlas regional" id="map" aria-labelledby="worked-h" data-start={start}>
+  <div class="wrap">
+    <div class="atlas-head">
+      <h2 id="worked-h">From Maidenhead to the City of London</h2>
+      <p>Explore {total} projects by area, from hand-painted signs in Camberwell to gilding at Theatre Royal Haymarket.</p>
+    </div>
+    <div class="atlas-tools">
+      <button data-view="wide" aria-pressed="true">All areas</button>
+      <button data-view="0" aria-pressed="false">Central London</button>
+      <button data-view="index" aria-pressed="false">Project index</button>
+    </div>
+    <div class="atlas-map" id="atlas">
+      <div class="journey">
+        <div class="region-view">
+          <div class="drawing">
+            <ValleyMap />
+            <svg class="guides" viewBox="0 0 1000 540" aria-hidden="true">
+              {areas.map((a,i) => a.label.length > 0 && <g data-area={i}>
+                <line x1={a.x} y1={a.y} x2={a.label[0]} y2={a.label[1]} stroke="var(--gold-ink)" stroke-width="1.25"/>
+                <circle cx={a.x} cy={a.y} r="5" fill="var(--gold-ink)" stroke="var(--stucco)" stroke-width="2"/>
+              </g>)}
+            </svg>
+            {areas.map((a,i) => a.label.length > 0 && <button class="area" data-view={i}
+              style={`left:${a.label[0]/10}%;top:${a.label[1]/5.4}%`}>
+              <strong>{a.ids.length}</strong>{a.name}
+            </button>)}
+            {Object.entries(places).map(([id,[name,x,y]]) => <a class="locality" hidden
+              data-local={areas.findIndex(a => a.ids.includes(id))} href={link(id)}
+              style={`left:${x/10}%;top:${y/5.4}%`}>{name}</a>)}
+          </div>
+          <div class="furniture" aria-hidden="true">
+            <svg class="rim" viewBox="0 0 1000 540" preserveAspectRatio="none">
+              <g fill="none" stroke="var(--ink)">
+                <rect x="6" y="6" width="988" height="528"/>
+                <rect x="10" y="10" width="980" height="520" stroke-width=".5"/>
+                <path d="M8 8H992V532H8Z" stroke-width="4" stroke-dasharray="30 28"/>
+              </g>
+            </svg>
+            <svg class="needle" viewBox="-28 -46 56 92">
+              <text y="-34" text-anchor="middle" fill="currentColor" font-size="12">N</text>
+              <g stroke="currentColor" fill="none">
+                <circle r="18"/><circle r="21" stroke-dasharray="1 3.12"/>
+                <path d="M-25 0H25M0-29V29M-14-14L14 14M-14 14L14-14" stroke-width=".6"/>
+                <path d="M0-28L6 0 0 28-6 0Z" fill="var(--stucco)"/>
+                <path d="M0-28L6 0H0V28L-6 0H0Z" fill="currentColor"/>
+              </g>
+            </svg>
+            <div class="imprint">
+              <img src="/img/brand/primary-logo.svg" alt="" />
+              <div class="measure"><span>0</span><span class="distance">10 km</span></div>
+            </div>
+            <span class="longitude">0° 30′ W</span><span class="latitude">51° 30′ N</span>
+          </div>
+        </div>
+        <div class="street" hidden>
+          <CentralMap projects={pins} />
+        </div>
+      </div>
+      <div class="directory">
+        {areas.map((a,i) => <section data-group={i} hidden={!!a.label.length}>
+          <h3>{a.label.length ? a.name : "Also in London"}</h3>
+          {a.ids.map((id,j) => {
+            const p = records.get(id);
+            const pin = pins.find(p => p.id === id);
+            return <div class="entry">
+              {pin && <button data-pin={j} aria-label={`Show ${pin.name} on map`}>{pin.n}</button>}
+              <a href={p ? link(id) : pin?.href}>
+                <b>{p?.title || pin?.name} ↗</b>
+                <span>{p?.location || pin?.place}</span>
+                {!pin && <p>{p?.summary}</p>}
+              </a>
+            </div>
+          })}
+        </section>)}
+      </div>
+      <a class="atlas-card" id="atlas-card" aria-live="polite" hidden></a>
+    </div>
+    <p class="atlas-foot">
+      <a class="more" href="/portfolio/">View portfolio →</a>
+      <span>Approximate locations · Contains OS data © Crown copyright and database right 2026 · <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">OGL v3.0</a> · <a href="https://openfreemap.org/">OpenFreeMap</a> © <a href="https://openmaptiles.org/">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</span>
+    </p>
+  </div>
+</section>
+<script>
+  const root = document.querySelector<HTMLElement>(".regional");
+  if (root) setupAtlas(root);
+
+  function setupAtlas(root:HTMLElement) {
+    const find = (s:string) => root.querySelector<HTMLElement>(s)!;
+    const drawing = find(".drawing");
+    const controls = find(".atlas-tools");
+    let current = "wide";
+    const stage = find(".journey");
+    const region = find(".region-view");
+    const streetMap = find(".street");
+    const scroll = find("#atlas-scroll");
+    const frame = find("#atlas-frame");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    type Camera = { x:number, y:number, zoom:number };
+    const overview = { x:500, y:270, zoom:1 };
+    let camera = overview;
+    let animation = 0;
+
+    // Measure only at rest. Reserve space for the engraving and project controls
+    // before laying out the secondary place names, including after fonts load.
+    function fitLabels() {
+      if (region.hidden || stage.hidden || animation) return;
+      const box = stage.getBoundingClientRect();
+      const controls = region.querySelectorAll<HTMLElement>(".area,.locality,.imprint,.needle");
+      const occupied = Array.from(controls,el=>el.getBoundingClientRect()).filter(b=>b.width);
+      for (const button of region.querySelectorAll<HTMLElement>(".area")) {
+        if (!button.offsetWidth) continue;
+        const line = region.querySelector(`[data-area="${button.dataset.view}"] line`)!;
+        line.setAttribute("x2", String(button.offsetLeft / drawing.offsetWidth * 1000));
+        line.setAttribute("y2", String(button.offsetTop / drawing.offsetHeight * 540));
+      }
+      const labels = Array.from(region.querySelectorAll<SVGElement>(".lettering > *"),
+        el=>({el, rect:el.getBoundingClientRect()}));
+      for (const {el,rect} of labels) {
+        if (!rect.width) continue;
+        const fits = rect.left > box.left+14 && rect.right < box.right-14 &&
+          rect.top > box.top+13 && rect.bottom < box.bottom-13 &&
+          !occupied.some(b=>rect.right+5>b.left && rect.left-5<b.right &&
+            rect.bottom+4>b.top && rect.top-4<b.bottom);
+        el.style.visibility = fits ? "visible" : "hidden";
+        if (fits) occupied.push(rect);
+      }
+    }
+
+    // Map the visible portion of the street engraving to its actual regional bounds.
+    // london.svg starts at 0.170°W, 51.526°N. The frame crops 200 units from the top.
+    function streetCamera(): Camera {
+      const span = 3112 / 34.586;
+      return {
+        x:680 + span * (scroll.scrollLeft + stage.clientWidth / 2) / frame.offsetWidth,
+        y:(51.68 - 51.526 + 1025 / 55555.6) * 1600,
+        zoom:frame.offsetWidth / stage.clientWidth * 1000 / span,
+      };
+    }
+    function destination(view:string): Camera {
+      if (view === "0") return streetCamera();
+      const point = root.querySelector<SVGCircleElement>(`[data-area="${view}"] circle`);
+      if (!point) return overview;
+      return { x:point.cx.baseVal.value, y:point.cy.baseVal.value, zoom:view==="2" ? 3.3 : 4.5 };
+    }
+    function travel(view:string, previous:string, animate:boolean) {
+      cancelAnimationFrame(animation);
+      const index = view==="index", central = view==="0";
+      stage.hidden = index;
+      if (index) {
+        animation = 0;
+        stage.classList.remove("travelling");
+        camera = overview;
+        streetMap.hidden = true;
+        return;
+      }
+      const moving = animate && previous!==view && previous!=="index" && !reduced.matches;
+      const crossing = central || !streetMap.hidden;
+      region.hidden = false;
+      streetMap.hidden = !crossing;
+      region.inert = central;
+      streetMap.inert = !central;
+      const start = camera;
+      const end = destination(view);
+      const city = crossing ? streetCamera() : null;
+      const width = stage.clientWidth;
+      const unit = width / 1000;
+      const offset = (v:number) => v * unit * camera.zoom;
+      drawing.style.setProperty("--counter", String(1/end.zoom));
+      const distance = end.zoom===1 ? 10 : 2;
+      find(".distance").textContent = distance + " km";
+      find(".measure").style.width = distance * unit * end.zoom / .0693 + "px";
+      let begin = 0;
+      const duration = crossing ? 1100 : 780;
+      function draw(now:number) {
+        if (!begin) begin = now;
+        const t = moving ? Math.min(1,Math.max(0,(now-begin)/duration)) : 1;
+        const ease = t*t*(3-2*t);
+        // Logarithmic zoom keeps the perceived speed steady. Interpolate the
+        // translation in screen space so the target never swings past centre.
+        const zoom = start.zoom * Math.pow(end.zoom/start.zoom,ease);
+        const blend = start.zoom===end.zoom ? ease : (zoom-start.zoom)/(end.zoom-start.zoom);
+        const centre = (a:number,b:number) => a+(b-a)*blend*end.zoom/zoom;
+        camera = t===1 ? end : {x:centre(start.x,end.x),y:centre(start.y,end.y),zoom};
+        drawing.style.transform = `translate(${offset(500-camera.x)}px,${offset(270-camera.y)}px) scale(${zoom})`;
+        if (city) {
+          const ratio = zoom / city.zoom;
+          streetMap.style.transform = `translate(${offset(city.x-camera.x)}px,${offset(city.y-camera.y)}px) scale(${ratio})`;
+          streetMap.style.opacity = String(Math.max(0,Math.min(1,(ratio-.32)/.64)));
+        }
+        if (t<1) animation = requestAnimationFrame(draw);
+        else {
+          animation = 0;
+          region.hidden = central;
+          if (central) drawing.style.transform = "";
+          streetMap.hidden = !central;
+          streetMap.style.transform = "";
+          stage.classList.remove("travelling");
+          fitLabels();
+        }
+      }
+      stage.classList.add("travelling");
+      if (moving && previous==="0" && !animation) {
+        // Prepare the regional layer at its native resolution before scaling.
+        // The opaque street map covers it during these two frames.
+        stage.classList.add("preparing");
+        animation = requestAnimationFrame(() => {
+          animation = requestAnimationFrame(now => {
+            stage.classList.remove("preparing");
+            draw(now);
+          });
+        });
+      } else {
+        stage.classList.remove("preparing");
+        draw(performance.now());
+      }
+    }
+    new ResizeObserver(() => {
+      if (current!=="index" && stage.clientWidth) travel(current,current,false);
+    }).observe(stage);
+    function show(view:string, pin=6, navigate=true) {
+      const wide = view==="wide", street = view==="0", index = view==="index";
+      const previous = current;
+      current = view;
+      root.dataset.view = view;
+      if (previous==="0" && !animation) camera=streetCamera();
+      find("#atlas-card").hidden = !street;
+      if (street) {
+        stage.hidden = streetMap.hidden = false;
+        frame.dispatchEvent(new CustomEvent("atlas-select", {detail:pin}));
+      }
+      root.querySelectorAll<HTMLElement>("[data-group]").forEach(group => {
+        group.hidden = !(index || (wide ? !root.querySelector(`[data-area="${group.dataset.group}"]`) : !street && group.dataset.group===view));
+      });
+      controls.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.view===view)));
+      controls.querySelector("button")!.textContent = wide ? "All areas" : "− All areas";
+      root.querySelectorAll<HTMLElement>("[data-local]").forEach(el => el.hidden = el.dataset.local!==view);
+      travel(view,previous,navigate);
+      if (!navigate) return;
+      if (street) root.querySelectorAll<HTMLButtonElement>(".pin")[pin].focus({preventScroll:true});
+      else if (wide) (root.querySelector<HTMLButtonElement>(`.area[data-view="${previous}"]`) || controls.querySelector("button")!).focus({preventScroll:true});
+      else find(index ? ".entry button" : ".locality:not([hidden])").focus({preventScroll:true});
+      if (controls.getBoundingClientRect().top < 80) controls.scrollIntoView({block:"start"});
+    }
+    root.querySelectorAll<HTMLButtonElement>("button[data-view]").forEach(button =>
+      button.addEventListener("click", () => show(button.dataset.view!)));
+    root.querySelectorAll<HTMLButtonElement>("[data-pin]").forEach(button =>
+      button.addEventListener("click", () => show("0", Number(button.dataset.pin))));
+    root.addEventListener("keydown", event => {
+      if (event.key==="Escape" && current!=="wide") show("wide");
+    });
+    show(root.dataset.start!, 6, false);
+    document.fonts.ready.then(fitLabels);
+  }
+</script>
+
+<style is:global>
+  .regional [hidden] {display:none!important}
+  .regional .atlas-head h2 {max-width:24ch}
+  .atlas-tools {display:flex;gap:4px;scroll-margin-top:96px;margin-bottom:12px}
+  .atlas-tools button,.regional .entry button {
+    background:transparent;color:var(--railing);border:1px solid var(--gold);
+    font:500 .875rem var(--body);min-height:44px;padding:0 18px;cursor:pointer
+  }
+  .atlas-tools button:is([aria-pressed=true],:hover),.regional .entry button:hover {
+    background:var(--green);color:var(--green-fg);border-color:var(--green)
+  }
+  .journey {position:relative;overflow:hidden;aspect-ratio:3112/1650;background:var(--stucco);container-type:inline-size}
+  .region-view,.street,.guides,.furniture,.rim {position:absolute;inset:0;width:100%;height:100%}
+  .drawing {position:absolute;width:100%;top:50%;translate:0 -50%}
+  .street {background:var(--stucco)}
+  .travelling:not(.preparing) .street {mask-image:radial-gradient(ellipse 70% 70%,black 58%,transparent 100%)}
+  .travelling :is(#atlas-grat,.needle) {visibility:hidden}
+  .travelling .rim {z-index:3}
+  .regional .street .scroller {height:100%}
+  .travelling :is(.street,.drawing) {will-change:transform;pointer-events:none}
+  .furniture,.guides {pointer-events:none}
+  .furniture {color:var(--ink);font:400 1cqw var(--display)}
+  .needle {position:absolute;right:2.5%;top:4%;width:5%;background:radial-gradient(var(--stucco),transparent 72%)}
+  .imprint {position:absolute;bottom:5%;left:2.5%;background:var(--stucco);padding:1cqw 1.4cqw 1.9cqw;border:1px solid;outline:1px solid;outline-offset:-5px}
+  .imprint img {display:block;width:11cqw;margin:0 auto .8cqw}
+  @media(prefers-color-scheme:dark) {
+    :root:not([data-theme="light"]) .regional :is(.imprint,.cartouche) {
+      background:#f6f0e4;color:#1b2d26;--ink:#1b2d26;--slate:#435851;
+    }
+  }
+  .measure {position:relative;height:.53cqw;border:1px solid;background:repeating-linear-gradient(90deg,currentColor 0 25%,transparent 25% 50%);width:14.43cqw}
+  .measure span {position:absolute;top:.47cqw;white-space:nowrap}
+  .distance {right:0}
+  .longitude,.latitude {position:absolute;background:var(--stucco);padding:0 3px}
+  .longitude {left:35%;top:2.5%}
+  .latitude {left:1.4%;bottom:46.5%}
+  .regional:not([data-view="wide"]) :is(.area,.guides,.regional-type,.pocket-type,.longitude,.latitude),
+  .regional[data-view="wide"] .district-type {display:none}
+  .travelling :is(.area,.guides,.locality,.lettering,.imprint,.longitude,.latitude,.pin,.cartouche,.hint) {opacity:0}
+  .regional .pin,.regional :is(.guides,.lettering,.imprint,.longitude,.latitude,.cartouche) {transition:opacity 220ms ease}
+  .regional .travelling .pin {opacity:0}
+  .area,.locality {
+    display:flex;align-items:center;gap:.45em;position:absolute;translate:-50% -50%;
+    white-space:nowrap;font:500 clamp(14px,1.52cqw,22px) var(--display);color:var(--railing);
+    background:var(--stucco);border:1px solid var(--gold);padding:.38em .7em;cursor:pointer;
+    box-shadow:0 3px 9px #281b0614;transition:opacity .2s,background .18s,color .18s
+  }
+  .area strong {display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:var(--green);color:var(--green-fg)}
+  .area:is(:hover,:focus-visible),.area[data-view="0"],.locality {background:var(--green);color:var(--green-fg)}
+  .area[data-view="0"] strong,.area:hover strong {background:var(--stucco);color:var(--gold-ink)}
+  .area[data-view="0"]:hover,.locality:hover {background:var(--gold-ink)}
+  .locality {scale:var(--counter);min-height:44px}
+  .regional .directory section {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:12px 30px;margin-top:24px}
+  .regional[data-view="wide"] .entry p {display:none}
+  .directory h3 {grid-column:1/-1;font-size:1.15rem}
+  .regional .entry {display:flex;align-items:start;gap:14px;padding-top:12px;border-top:1px solid var(--rule)}
+  .regional .entry button {width:44px;flex:none;border-radius:50%;padding:0}
+  .regional .entry a {text-decoration:none;color:var(--railing)}
+  .regional .entry a:hover b {text-decoration:underline}
+  .regional .entry b {font:500 1.05rem var(--display)}
+  .regional .entry :is(span,p) {display:block;color:var(--slate);font-size:.875rem;margin-top:4px}
+  .regional .pin {animation:none;opacity:1}
+  .regional .atlas-foot {flex-wrap:wrap}
+  @media(min-width:701px) and (max-width:980px) {
+    .needle {top:2%;width:4.5%}
+    .area {font-size:clamp(12px,1.8cqw,14px)}
+    .area[data-view="0"] {top:30%!important}
+    .area[data-view="3"] {left:80%!important}
+    .imprint {bottom:4%;left:2%}
+  }
+  @media(max-width:700px) {
+    .area {flex-direction:column;gap:3px;font-size:clamp(11px,2.4cqw,15px);white-space:normal;width:27%;padding:.3em;line-height:1.15}
+    .area strong {width:1.7em;height:1.7em}
+    .locality {font-size:13px}
+    .locality[data-local="3"] {margin-top:-2%}
+    .locality[data-local="3"] + .locality[data-local="3"] {margin-top:2%}
+    .imprint {padding:2cqw 2cqw 3.5cqw;left:4%}
+    .imprint img {width:19cqw}
+    .measure {margin:auto;height:1cqw;font-size:2cqw}
+    .measure span {top:.65cqw}
+    .needle {width:9%;right:5%}
+    .latitude,.longitude {display:none}
+  }
+  @media(max-width:700px){
+    .journey {aspect-ratio:auto;height:clamp(320px,110vw,467px)}
+    .regional .street .frame {width:auto;height:100%}
+    .atlas-tools button {flex:1;padding:4px;font-size:12px}
+    .area[data-view="1"] {left:47%!important;top:3%!important}
+    .area[data-view="0"] {left:81%!important;top:12%!important}
+    .area[data-view="2"] {left:34%!important;top:84%!important}
+    .area[data-view="3"] {left:78%!important;width:35%;top:92%!important}
+    .area[data-view="4"] {left:18%!important;top:17%!important}
+    .locality[data-local="2"] {margin-top:-3%}
+    .locality[data-local="2"] + .locality[data-local="2"] {margin-top:3%}
+  }
+  @media(min-width:535px) and (max-width:700px){
+    .needle {width:5%;top:2%}
+    .imprint {left:3%;bottom:4%;padding:1.5cqw 1.5cqw 3cqw}
+    .imprint img {width:13cqw}
+    .area[data-view="2"] {left:37%!important;top:80%!important}
+    .area[data-view="0"] {top:18%!important}
+  }
+  @media(prefers-reduced-motion:reduce){.regional * {transition:none!important;animation:none!important}}
+</style>

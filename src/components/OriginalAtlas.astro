@@ -1,0 +1,19 @@
+---
+import CentralMap from "./CentralMap.astro";
+import projects from "../data/central.json";
+---
+<section class="atlas" id="map" aria-labelledby="worked-h">
+    <div class="wrap">
+      <div class="atlas-head">
+        <div>
+          <h2 id="worked-h">All within a mile and a half of Charing Cross.</h2>
+        </div>
+        <p>Embassies, a theatre, a museum, a historic hospital, a livery hall, a church and listed terraces across Westminster and the City. Choose a building to see what we did there.</p>
+      </div>
+      <div class="atlas-map" id="atlas">
+        <CentralMap projects={projects} />
+        <a class="atlas-card" id="atlas-card" aria-live="polite"></a>
+      </div>
+      <p class="atlas-foot"><span>Further afield across London &amp; the South East: Richmond, Putney, Camberwell, Maidenhead and Kent · <a class="more" href="portfolio/">View all projects →</a></span><span>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</span></p>
+    </div>
+  </section>

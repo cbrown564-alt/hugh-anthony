@@ -1,0 +1,100 @@
+---
+// Same projection as boroughs.svg. Each label is placed beside its feature.
+const towns = [
+  ["Slough",256,270], ["Windsor",237,320], ["Uxbridge",368,216],
+  ["Ealing",545,268], ["Wembley",554,203], ["Kingston",544,433],
+  ["Wimbledon",644,414], ["Greenwich",845,317], ["Croydon",750,490],
+  ["High Wycombe",102,81], ["Watford",454,40], ["Hounslow",489,338]
+];
+const detail = [
+  ["Windsor",237,320], ["Slough",256,270], ["Eton",241,308], ["Bray",149,274],
+  ["Marlow",74,174], ["Cookham",142,192], ["Taplow",169,235],
+  ["Kew",567,323], ["Twickenham",519,374], ["Barnes",607,332],
+  ["Chelsea",685,309], ["Wimbledon",644,414], ["Kingston",544,433],
+  ["Brixton",736,349], ["Dulwich",769,391], ["Greenwich",845,317],
+  ["Peckham",781,330], ["Deptford",824,326], ["Bermondsey",786,292],
+  ["Hampstead",673,198], ["Camden Town",707,226], ["Islington",747,227],
+  ["Paddington",675,263], ["Westminster",722,293], ["Holborn",732,259]
+];
+const parks = [
+  ["Windsor Great Park",241,398], ["Richmond Park",577,379],
+  ["Hyde Park",686,277], ["Hampstead Heath",684,190],
+  ["Wimbledon Common",622,392], ["Battersea Park",694,325],
+  ["Greenwich Park",852,327], ["Bushy Park",505,425],
+  ["Victoria Park",812,230], ["Holland Park",647,285]
+];
+const src = "/img/thames-valley.svg#";
+---
+<svg class="valley" viewBox="0 0 1000 540" aria-hidden="true">
+  <defs>
+    <pattern id="coppice" width="3.5" height="3.5" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".55" fill="var(--slate)" opacity=".55"/>
+      <circle cx="2.75" cy="2.75" r=".34" fill="var(--slate)" opacity=".55"/>
+    </pattern>
+    <pattern id="meridians" width="125" height="100" x="100" y="88" patternUnits="userSpaceOnUse">
+      <path d="M125 0H0V100" fill="none" stroke="var(--slate)" opacity=".2" stroke-width=".7"/>
+    </pattern>
+    <g id="grounds">
+      <use href={src+"estates"}/><use href={src+"parks"}/>
+    </g>
+  </defs>
+  <rect x="-100" y="-400" width="1200" height="1400" fill="url(#meridians)"/>
+  <use href="/img/boroughs.svg#districts" fill="var(--stone)" fill-opacity=".4" stroke="var(--slate)" stroke-width=".6" stroke-dasharray="3 2 1 2" stroke-opacity=".46"/>
+  <use href={src+"groves"} fill="var(--park)"/>
+  <use href="#grounds" fill="var(--park)" stroke="var(--slate)" stroke-opacity=".42" stroke-width=".45"/>
+  <use href="#grounds" fill="url(#coppice)"/>
+  <g fill="none" stroke="var(--slate)" stroke-linejoin="round" stroke-linecap="round">
+    <use href={src+"lanes"} opacity=".32" stroke-width=".5"/>
+    <use href={src+"roads"} opacity=".43" stroke-width="1.25"/>
+    <use href={src+"roads"} stroke="var(--stucco)" stroke-width=".74"/>
+    <use href={src+"tributaries"} stroke="var(--water)" stroke-width="1.2"/>
+    <use href={src+"lakes"} fill="var(--water)" stroke-width=".38" stroke-opacity=".6"/>
+    <use href={src+"thames"} stroke-width="4.8" opacity=".14"/>
+    <use href={src+"thames"} stroke-width="3.25" opacity=".8"/>
+    <use href={src+"thames"} stroke="var(--water)" stroke-width="2.45"/>
+  </g>
+  <g class="lettering regional-type">
+    <text x="281" y="121">Buckinghamshire</text>
+    <text x="123" y="349">Berkshire</text>
+    <text x="717" y="93">Greater London</text>
+    <text x="388" y="494">Surrey</text>
+    {towns.map(([name,x,y])=><g transform={`translate(${x} ${y})`}>
+      <circle r="1.9"/><text class="town" y="-6">{name}</text>
+    </g>)}
+    <text class="park-label" x="245" y="390">Windsor Great Park</text>
+    <text class="park-label" x="562" y="390">Richmond Park</text>
+    <text class="park-label" x="687" y="188">Hampstead Heath</text>
+    <text class="stream" x="367" y="395" transform="rotate(15 367 395)">River Thames</text>
+    <text class="stream" x="922" y="266" transform="rotate(-15 922 266)">Thames</text>
+  </g>
+  <g class="lettering pocket-type">
+    <text x="503" y="-127">Buckinghamshire</text>
+    <text x="732" y="208">London</text>
+    <text x="222" y="325">Windsor</text>
+    <text class="stream" x="475" y="280">River Thames</text>
+    <text x="571" y="601">Surrey</text>
+  </g>
+  <g class="lettering district-type">
+    {detail.map(([name,x,y])=><g transform={`translate(${x} ${y})`}>
+      <circle r=".6"/><text class="town" y="-1.7">{name}</text>
+    </g>)}
+    {parks.map(([name,x,y])=><text class="park-label" x={x} y={y}>{name}</text>)}
+    <text class="stream" x="135" y="235" transform="rotate(74 135 235)">Thames</text>
+    <text class="stream" x="732" y="282">Thames</text>
+  </g>
+</svg>
+<style>
+  .valley {display:block;width:100%;overflow:visible}
+  .lettering {text-anchor:middle;fill:var(--slate);paint-order:stroke;stroke:var(--stucco);stroke-width:.26em;stroke-linejoin:round}
+  .regional-type {font:13px var(--display);letter-spacing:.23em}
+  .district-type {font:4px var(--display);letter-spacing:.07em}
+  .town {font-size:.92em;letter-spacing:.06em;fill:var(--ink)}
+  .park-label {font:italic .88em Georgia,serif;letter-spacing:.02em}
+  .stream {font:italic 1em Georgia,serif;letter-spacing:.16em}
+  .pocket-type {display:none;font:29px var(--display);letter-spacing:.08em}
+  @media(max-width:700px){
+    .regional-type {display:none}
+    .district-type {font-size:7px}
+    .pocket-type {display:block}
+  }
+</style>

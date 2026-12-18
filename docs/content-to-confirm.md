@@ -3,13 +3,23 @@
 What the new site still needs from the client before launch. Nothing on this list is shown on the
 site as a placeholder: where a fact is missing, the page leaves it out.
 
-Last updated 9 December 2026.
+Last updated 16 December 2026.
+
+## January review
+
+Tony and James approved the three case studies below on 16 December. Sarah is collecting feedback
+on the rest of the website. Confirm the domain transfer arrangements with James before launch.
+
+- [No. 1 Palace Street](https://hugh-anthony.empty-union-f39d.workers.dev/portfolio/no-1-palace-street/) is on the review site with eight photos from [Sarah’s Drive folder](https://drive.google.com/drive/folders/1H-vbm5kAKd--SO4hSP9ubsWPBnnv7e2O). Check any required photo credits before launch. Once the new site is live, verify `https://www.hughanthony.co.uk/portfolio/no-1-palace-street/` and ask Sarah to give Sophie at KEIM the go-ahead for the backlink.
+- [St Bartholomew’s Hospital](https://hugh-anthony.empty-union-f39d.workers.dev/portfolio/st-bartholomews-hospital/) includes all eight photos. Check their order and captions in the final review.
+- [Royal Opera Arcade](https://hugh-anthony.empty-union-f39d.workers.dev/portfolio/royal-opera-arcade/) is waiting for progress photos. Sarah has asked James about completion shots from Brown & Carroll.
+- PAYE approved use of its logo. Compare the current logo with Sarah’s artwork when she shares it.
+- Sarah is preparing Brooks’s Club and completing the project map spreadsheet. Check the first tab before moving pins, describing the Putney window work or counting Smithfield Market separately from the Cocoa Rooms.
 
 ## 1. Testimonials
 
-The site has none. The four quotes on the earlier draft homepage, and the one on the About page,
-were invented stand-ins and have been removed. The homepage ribbon and the About page quote appear
-on their own as soon as a testimonial is published in the CMS (Testimonials in the admin).
+The PAYE testimonial was shortened on 14 December at Sarah’s request. Check the approved
+wording and attribution of any additional testimonials before publication.
 
 For each one we need:
 
@@ -58,11 +68,9 @@ photograph" until the real reference is known:
 
 ## 5. Enquiry form
 
-Enquiries are saved in the CMS (Enquiries in the admin). An email notice to the office is built
-but switched off until these are decided:
-
-- which address receives the notices
-- which address they are sent from (it must be on a domain the firm controls, verified for sending)
+Cloudflare is configured to send enquiries from `website@hughanthony.co.uk` to
+`info@hughanthony.co.uk`. Verify the domain and destination, then arrange a test with the
+office and confirm receipt, including attachments.
 
 ## 6. Approvals
 
@@ -75,8 +83,8 @@ but switched off until these are decided:
 - **Service pages.** The site has a services page and six trade pages. The SEO report recommends
   launching with two (commercial decorating and timber window refurbishment) and adding the other
   four later. The six are kept as built for now.
-- **Logo.** Round-one studies are in `docs/brand/`. The site keeps its current "HA" mark until one
-  is chosen.
+- **Branding.** The header and footer use the approved primary logo. Ask the directors for
+  feedback on the cream header and overall colour scheme.
 
 ## 8. Access we need
 
