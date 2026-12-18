@@ -1879,20 +1879,514 @@
         "status": "published",
         "data": {
           "title": "No. 1 Palace Street",
-          "summary": "Grade II exterior redecoration applying KEIM Soldalit-ME mineral silicate system onto lime render, including joint moisture checks prior to coating.",
-          "location": "Victoria, SW1",
+          "summary": "Specialist mineral paintwork on the Buckingham Gate and Townhouse façades at No. 1 Palace Street, Westminster.",
+          "location": "Westminster, London",
           "client": "PAYE",
-          "sector": "Grade II residences",
-          "scope": "Grade II exterior KEIM Soldalit-ME mineral silicate redecoration onto lime render",
-          "coating_system": "KEIM Soldalit-ME mineral silicate",
-          "completed_label": "KEIM credited scheme",
+          "sector": "Heritage residential",
+          "scope": "Façade restoration and external decoration",
+          "coating_system": "KEIM Mineral Paints specified a breathable mineral coating for both the existing surfaces and the new lime render.",
           "featured": false,
           "lead_featured": false,
-          "has_case_study": false,
+          "has_case_study": true,
           "filter_cats": "decorating heritage",
           "primary_service_url": "/services/heritage-conservation/",
           "primary_service_label": "Heritage conservation",
-          "sort_order": 6
+          "sort_order": 6,
+          "finishes": [
+            {
+              "name": "KEIM Soldalit-Grob",
+              "note": "First coat"
+            },
+            {
+              "name": "KEIM Soldalit-ME",
+              "note": "Two finishing coats"
+            }
+          ],
+          "schedule": [
+            {
+              "element": "Surface preparation",
+              "work": "Prepare the existing surfaces and newly applied lime render.",
+              "system": "Buckingham Gate and Townhouse façades"
+            },
+            {
+              "element": "Moisture checks",
+              "work": "Monitor moisture levels before coating.",
+              "system": "KEIM specification"
+            },
+            {
+              "element": "Mineral decoration",
+              "work": "Apply the first coat and two finishing coats in the historic colour scheme.",
+              "system": "Soldalit-Grob and Soldalit-ME"
+            }
+          ],
+          "content": [
+            {
+              "_type": "block",
+              "_key": "para0",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span0",
+                  "text": "Working for PAYE, we redecorated two historic façades at No. 1 Palace Street. The Buckingham Gate and Townhouse elevations combined existing surfaces with newly applied lime render. Both needed a breathable finish that would preserve the architectural detail of the listed buildings.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "para1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span1",
+                  "text": "KEIM Mineral Paints developed the specification. We prepared the surfaces and monitored moisture levels before applying the three-coat system. The first coat of KEIM Soldalit-Grob was followed by two coats of KEIM Soldalit-ME.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "para2",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span2",
+                  "text": "The historic colour palette guided the choice of finish across the two façades, so that the newly rendered areas would sit comfortably alongside the original detailing.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "gallery": [
+            {
+              "path": "/img/palace-street/before.webp",
+              "alt": "The façade behind blue site hoardings with darker patches beneath the windows.",
+              "caption": "Buckingham Gate before redecoration.",
+              "group": "Before painting"
+            },
+            {
+              "path": "/img/palace-street/scaffold.webp",
+              "alt": "A PAYE worker examining the surface beneath an ornamental bracket on the scaffold.",
+              "caption": "A closer look at the existing surface from the scaffold.",
+              "group": "Before painting"
+            },
+            {
+              "path": "/img/palace-street/moisture-check.webp",
+              "alt": "A hand holding a moisture meter against a weathered moulding.",
+              "caption": "Checking moisture levels before applying the KEIM system.",
+              "group": "Preparing and painting the cornice"
+            },
+            {
+              "path": "/img/palace-street/brushwork.webp",
+              "alt": "A decorator working a brush into the narrow recesses beneath the cornice.",
+              "caption": "Brushing the mineral paint into each recess.",
+              "group": "Preparing and painting the cornice"
+            },
+            {
+              "path": "/img/palace-street/cornice-before.webp",
+              "alt": "Weathered cornice with exposed patches of different colours along two rows of projecting blocks.",
+              "caption": "The cornice before painting.",
+              "group": "The cornice before and after"
+            },
+            {
+              "path": "/img/palace-street/cornice-finish.webp",
+              "alt": "The same pattern of projecting blocks with an even pale finish and sharply defined shadows.",
+              "caption": "The mineral finish follows each edge of the moulding.",
+              "group": "The cornice before and after"
+            },
+            {
+              "path": "/img/palace-street/balconies.webp",
+              "alt": "Rows of tall windows with balustrades, ornate surrounds and a continuous cornice above.",
+              "caption": "The finished window surrounds and balustrades below the cornice.",
+              "group": "The finished façade"
+            }
+          ],
+          "fallback_image_path": "/img/palace-street/buckingham-gate.webp",
+          "image_alt": "The pale façade of No. 1 Palace Street with its central entrance, balconies and slate roof seen from across Buckingham Gate.",
+          "cover_caption": "The completed Buckingham Gate elevation."
+        }
+      },
+      {
+        "id": "proj-st-bartholomews-hospital",
+        "slug": "st-bartholomews-hospital",
+        "status": "published",
+        "data": {
+          "title": "St Bartholomew’s Hospital, North Wing",
+          "summary": "Restoring the North Wing’s sash and casement windows, French polishing the Great Hall windows and redecorating the historic rooms at St Bartholomew’s Hospital.",
+          "location": "West Smithfield, London",
+          "client": "Coniston",
+          "sector": "Grade I listed hospital",
+          "scope": "Timber windows, glazing, French polishing and decoration",
+          "featured": false,
+          "lead_featured": false,
+          "has_case_study": true,
+          "filter_cats": "windows decorating heritage finishes",
+          "primary_service_url": "/services/windows/",
+          "primary_service_label": "Timber window restoration",
+          "sort_order": 7,
+          "finishes": [
+            {
+              "name": "Mylands",
+              "note": "Hand-applied French polish in the Great Hall"
+            },
+            {
+              "name": "Tikkurila",
+              "note": "External timber protection"
+            },
+            {
+              "name": "Little Greene and Farrow & Ball",
+              "note": "Interior decorative finishes"
+            }
+          ],
+          "schedule": [
+            {
+              "element": "Sashes and casements",
+              "work": "Repair existing timber, replace deteriorated cills and fit bespoke replacement windows where needed.",
+              "system": "Oak splices and Repair Care resin"
+            },
+            {
+              "element": "Glazing",
+              "work": "Renew the putty and replace damaged panes.",
+              "system": "Allbäck putty and Lamberts Heritage glass"
+            },
+            {
+              "element": "Window operation",
+              "work": "Draught-proof, re-cord and rebalance the sashes. Restore or replace fittings.",
+              "system": "Oak beads and architectural ironmongery"
+            },
+            {
+              "element": "Great Hall",
+              "work": "Colour-match and retouch repairs before French polishing by hand.",
+              "system": "Mylands"
+            },
+            {
+              "element": "Decoration",
+              "work": "Protect the external timber and redecorate the internal window joinery and historic rooms.",
+              "system": "Tikkurila, Little Greene and Farrow & Ball"
+            }
+          ],
+          "content": [
+            {
+              "_type": "block",
+              "_key": "para0",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span0",
+                  "text": "Working for Coniston, we helped restore the Grade I listed North Wing of St Bartholomew’s Hospital in West Smithfield. Our work ranged from repairing individual sections of oak to decorating the eighteenth-century interiors.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "para1",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span1",
+                  "text": "Restoring the windows",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "para2",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span2",
+                  "text": "We removed the existing sashes and stripped away earlier coats of paint. Where timber had deteriorated, we used oak splices and Repair Care resin repairs, replacing damaged cills while keeping sound timber in place.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "para3",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span3",
+                  "text": "We renewed the glazing putty with Allbäck Swedish linseed oil putty. Where glass was damaged, we fitted Lamberts Heritage mouth-blown glass supplied by Lee Green Glass to retain the appearance of the original panes.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "para4",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span4",
+                  "text": "Oak staff and parting beads helped draught-proof the windows. We fitted new cords, rebalanced the sash weights and refurbished the existing ironmongery. Turentek supplied new fittings where needed. We also modified existing windows and installed bespoke timber replacements supplied by the Joinery Workshop.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "para5",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span5",
+                  "text": "French polishing in the Great Hall",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "para6",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span6",
+                  "text": "The repaired timber had to blend with the original window joinery. We prepared the surfaces, matched the colour and retouched individual repairs before applying the French polish by hand using Mylands products.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "para7",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span7",
+                  "text": "Interior and exterior decoration",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "para8",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span8",
+                  "text": "We decorated the windows inside and out, using Tikkurila coatings to protect the external timber. In the Henry VIII Room, the Treasurer’s Room and the upper-floor offices, we decorated the wall panelling, mouldings, ceilings, cornices, doors and associated joinery.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "gallery": [
+            {
+              "path": "/img/st-bartholomews/north-wing.jpg",
+              "group": "The North Wing",
+              "alt": "Stone façade of the North Wing seen from the courtyard",
+              "caption": "The North Wing at West Smithfield."
+            },
+            {
+              "path": "/img/st-bartholomews/sash.jpg",
+              "group": "The North Wing",
+              "alt": "Painted sash window with glazing bars and a deep timber reveal",
+              "caption": "A refurbished sash window."
+            },
+            {
+              "path": "/img/st-bartholomews/timber-decay.jpg",
+              "group": "Window repairs",
+              "alt": "Decayed timber exposed at the base of the glazing",
+              "caption": "Stripping back the old paint revealed the extent of the decay."
+            },
+            {
+              "path": "/img/st-bartholomews/timber-splice.jpg",
+              "group": "Window repairs",
+              "alt": "New timber spliced into the lower corner of a window frame",
+              "caption": "A timber splice retains the sound part of the frame."
+            },
+            {
+              "path": "/img/st-bartholomews/workshop-sash.jpg",
+              "group": "Window repairs",
+              "alt": "Stripped multi-pane sash laid flat on a workshop bench",
+              "caption": "Sash preparation in the workshop."
+            },
+            {
+              "path": "/img/st-bartholomews/ironmongery.jpg",
+              "group": "Window repairs",
+              "alt": "Window catches, handles and other fittings laid out for inspection",
+              "caption": "A selection of the window fittings."
+            },
+            {
+              "path": "/img/st-bartholomews/great-hall-windows.jpg",
+              "group": "The Great Hall",
+              "alt": "Tall windows beneath the Great Hall’s decorated ceiling",
+              "caption": "The Great Hall windows restored and French polished by hand."
+            },
+            {
+              "path": "/img/st-bartholomews/great-hall.jpg",
+              "group": "The Great Hall",
+              "alt": "View along the timber floor of the Great Hall towards the windows and ornate ceiling",
+              "caption": "The windows seen in the context of the restored interior."
+            }
+          ]
+        }
+      },
+      {
+        "id": "proj-royal-opera-arcade",
+        "slug": "royal-opera-arcade",
+        "status": "published",
+        "data": {
+          "title": "Royal Opera Arcade, New Zealand House",
+          "summary": "Restoration of timber shopfronts, entrance doors and half-moon windows at the Royal Opera Arcade as part of the New Zealand House redevelopment.",
+          "location": "St James’s, London",
+          "client": "Brown & Carroll (London) Ltd",
+          "sector": "Heritage and commercial retail",
+          "scope": "Shopfront restoration, timber repairs and decoration",
+          "coating_system": "Papers & Paints finishes for the internal and external joinery.",
+          "featured": false,
+          "lead_featured": false,
+          "has_case_study": true,
+          "filter_cats": "heritage decorating windows",
+          "primary_service_url": "/services/timber-repairs/",
+          "primary_service_label": "Timber repairs",
+          "sort_order": 8,
+          "schedule": [
+            {
+              "element": "Shopfronts and entrance doors",
+              "work": "Strip existing coatings, assess the timber and repair damaged sections.",
+              "system": "Timber splices and Repair Care resin"
+            },
+            {
+              "element": "Glazing and fittings",
+              "work": "Replace glazing, fit timber beading and renew the fittings.",
+              "system": "Period-style ironmongery"
+            },
+            {
+              "element": "Decorative details",
+              "work": "Finish existing and new joinery, including half-moon windows and painted shop numbers.",
+              "system": "Papers & Paints"
+            }
+          ],
+          "content": [
+            {
+              "_type": "block",
+              "_key": "para0",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span0",
+                  "text": "Working for Brown & Carroll (London) Ltd, we restored traditional shopfronts in the Royal Opera Arcade in St James’s. We also decorated newly made shopfronts to complement the existing joinery.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "para1",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span1",
+                  "text": "Retaining the original timber",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "para2",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span2",
+                  "text": "Removing the old coatings exposed the timber beneath. We assessed each section and used traditional timber splices and Repair Care resin repairs to retain as much of the original joinery as possible.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "para3",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span3",
+                  "text": "Glazing and ironmongery",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "para4",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span4",
+                  "text": "We replaced glazing, fitted new timber beading and installed period-style ironmongery to match the character of the shopfronts.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "para5",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span5",
+                  "text": "Decorating the shopfronts",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "para6",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "span6",
+                  "text": "We used Papers & Paints finishes inside and out. Particular care went into the fine mouldings, decorative profiles and painted shop numbers.",
+                  "marks": []
+                }
+              ]
+            }
+          ]
         }
       }
     ]

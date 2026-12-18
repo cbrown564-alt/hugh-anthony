@@ -46,7 +46,7 @@ Open **Projects** in EmDash. All detail pages use `src/pages/portfolio/[slug].as
 
 Use **Full Case Study Story** for the overview, **Additional finishes** for extra swatches and **Schedule of works** for one row per element. In **Project Photos**, keep photos with the same group heading together. Drag rows to set their order. A Media Library photo takes precedence over the bundled path in that row. Leave optional sections empty to omit them.
 
-New installations get these fields and the three initial stories from `seed/seed.json`. Existing databases need the project field changes and a one-time import of the stories, schedules and photo rows. Preserve any editorial changes before importing. A code deployment alone does not update stored content.
+New installations get six full case studies from `seed/seed.json`. The review CMS already contains the three stories approved on 16 December. It uses Media Library photos for St Bartholomew’s Hospital, while new installations use bundled copies. Check existing content before importing any missing records. A code deployment alone does not update stored content.
 
 ## Social sharing images
 

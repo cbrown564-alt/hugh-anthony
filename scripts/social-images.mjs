@@ -23,7 +23,7 @@ const cards = [
   ["/portfolio/cocoa-rooms", "London Museum", "The Cocoa|Rooms", "cocoa-rooms/furnished-interior.webp"],
   ["/portfolio/stornoway-house", "St James’s · London", "Stornoway|House", "stornoway-house.jpg"],
   ["/portfolio/st-bartholomews-hospital", "North Wing · London", "St Bartholomew’s|Hospital", "st-bartholomews/north-wing.jpg"],
-  ["/portfolio/no-1-palace-street", "Westminster · London", "No. 1 Palace Street"],
+  ["/portfolio/no-1-palace-street", "Westminster · London", "No. 1 Palace Street", "palace-street/buckingham-gate.webp"],
   ["/portfolio/royal-opera-arcade", "New Zealand House · London", "Royal Opera Arcade"],
 ];
 

@@ -334,5 +334,71 @@
 		"height": 638,
 		"src": "/img/vestry-hall.jpg",
 		"srcset": "/img/_opt/vestry-hall-400w.webp 400w, /img/_opt/vestry-hall-640w.webp 640w, /img/_opt/vestry-hall-960w.webp 960w, /img/vestry-hall.jpg 1200w"
+	},
+	"/img/st-bartholomews/great-hall-windows.jpg": {
+		"width": 480,
+		"height": 395,
+		"src": "/img/st-bartholomews/great-hall-windows.jpg",
+		"srcset": "/img/_opt/st-bartholomews/great-hall-windows-400w.webp 400w, /img/st-bartholomews/great-hall-windows.jpg 480w"
+	},
+	"/img/st-bartholomews/timber-splice.jpg": {
+		"width": 800,
+		"height": 1067,
+		"src": "/img/st-bartholomews/timber-splice.jpg",
+		"srcset": "/img/_opt/st-bartholomews/timber-splice-400w.webp 400w, /img/_opt/st-bartholomews/timber-splice-640w.webp 640w, /img/st-bartholomews/timber-splice.jpg 800w"
+	},
+	"/img/st-bartholomews/workshop-sash.jpg": {
+		"width": 800,
+		"height": 1067,
+		"src": "/img/st-bartholomews/workshop-sash.jpg",
+		"srcset": "/img/_opt/st-bartholomews/workshop-sash-400w.webp 400w, /img/_opt/st-bartholomews/workshop-sash-640w.webp 640w, /img/st-bartholomews/workshop-sash.jpg 800w"
+	},
+	"/img/palace-street/buckingham-gate.webp": {
+		"width": 1600,
+		"height": 950,
+		"src": "/img/palace-street/buckingham-gate.webp",
+		"srcset": "/img/_opt/palace-street/buckingham-gate-400w.webp 400w, /img/_opt/palace-street/buckingham-gate-640w.webp 640w, /img/_opt/palace-street/buckingham-gate-960w.webp 960w, /img/_opt/palace-street/buckingham-gate-1280w.webp 1280w, /img/palace-street/buckingham-gate.webp 1600w"
+	},
+	"/img/palace-street/before.webp": {
+		"width": 1600,
+		"height": 1200,
+		"src": "/img/palace-street/before.webp",
+		"srcset": "/img/_opt/palace-street/before-400w.webp 400w, /img/_opt/palace-street/before-640w.webp 640w, /img/_opt/palace-street/before-960w.webp 960w, /img/_opt/palace-street/before-1280w.webp 1280w, /img/palace-street/before.webp 1600w"
+	},
+	"/img/palace-street/scaffold.webp": {
+		"width": 1600,
+		"height": 721,
+		"src": "/img/palace-street/scaffold.webp",
+		"srcset": "/img/_opt/palace-street/scaffold-400w.webp 400w, /img/_opt/palace-street/scaffold-640w.webp 640w, /img/_opt/palace-street/scaffold-960w.webp 960w, /img/_opt/palace-street/scaffold-1280w.webp 1280w, /img/palace-street/scaffold.webp 1600w"
+	},
+	"/img/palace-street/moisture-check.webp": {
+		"width": 1600,
+		"height": 720,
+		"src": "/img/palace-street/moisture-check.webp",
+		"srcset": "/img/_opt/palace-street/moisture-check-400w.webp 400w, /img/_opt/palace-street/moisture-check-640w.webp 640w, /img/_opt/palace-street/moisture-check-960w.webp 960w, /img/_opt/palace-street/moisture-check-1280w.webp 1280w, /img/palace-street/moisture-check.webp 1600w"
+	},
+	"/img/palace-street/brushwork.webp": {
+		"width": 1600,
+		"height": 721,
+		"src": "/img/palace-street/brushwork.webp",
+		"srcset": "/img/_opt/palace-street/brushwork-400w.webp 400w, /img/_opt/palace-street/brushwork-640w.webp 640w, /img/_opt/palace-street/brushwork-960w.webp 960w, /img/_opt/palace-street/brushwork-1280w.webp 1280w, /img/palace-street/brushwork.webp 1600w"
+	},
+	"/img/palace-street/cornice-before.webp": {
+		"width": 1600,
+		"height": 721,
+		"src": "/img/palace-street/cornice-before.webp",
+		"srcset": "/img/_opt/palace-street/cornice-before-400w.webp 400w, /img/_opt/palace-street/cornice-before-640w.webp 640w, /img/_opt/palace-street/cornice-before-960w.webp 960w, /img/_opt/palace-street/cornice-before-1280w.webp 1280w, /img/palace-street/cornice-before.webp 1600w"
+	},
+	"/img/palace-street/cornice-finish.webp": {
+		"width": 1600,
+		"height": 901,
+		"src": "/img/palace-street/cornice-finish.webp",
+		"srcset": "/img/_opt/palace-street/cornice-finish-400w.webp 400w, /img/_opt/palace-street/cornice-finish-640w.webp 640w, /img/_opt/palace-street/cornice-finish-960w.webp 960w, /img/_opt/palace-street/cornice-finish-1280w.webp 1280w, /img/palace-street/cornice-finish.webp 1600w"
+	},
+	"/img/palace-street/balconies.webp": {
+		"width": 1600,
+		"height": 901,
+		"src": "/img/palace-street/balconies.webp",
+		"srcset": "/img/_opt/palace-street/balconies-400w.webp 400w, /img/_opt/palace-street/balconies-640w.webp 640w, /img/_opt/palace-street/balconies-960w.webp 960w, /img/_opt/palace-street/balconies-1280w.webp 1280w, /img/palace-street/balconies.webp 1600w"
 	}
 }

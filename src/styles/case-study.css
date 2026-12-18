@@ -58,6 +58,8 @@
 .photo-grid { display: flex; flex-wrap: wrap; gap: 24px clamp(12px, 2vw, 24px) }
 .photo-grid figure { flex: 1 1 30%; min-width: 0 }
 .photo-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover }
+/* The decorator's brush is at the far right of this wide scaffold photograph. */
+.photo-grid img[src$="/palace-street/brushwork.webp"] { object-position: right center }
 .photo-grid > :only-child img { aspect-ratio: 16 / 9 }
 .study-related { padding-bottom: clamp(48px, 6vw, 80px) }
 .study-related .next {
