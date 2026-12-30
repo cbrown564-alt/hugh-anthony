@@ -3,7 +3,7 @@
 What the new site still needs from the client before launch. Nothing on this list is shown on the
 site as a placeholder: where a fact is missing, the page leaves it out.
 
-Last updated 16 December 2026.
+Last updated 23 December 2026.
 
 ## January review
 
@@ -11,8 +11,11 @@ Tony and James approved the three case studies below on 16 December. Sarah is co
 on the rest of the website. Confirm the domain transfer arrangements with James before launch.
 
 - [No. 1 Palace Street](https://hugh-anthony.empty-union-f39d.workers.dev/portfolio/no-1-palace-street/) is on the review site with eight photos from [Sarah’s Drive folder](https://drive.google.com/drive/folders/1H-vbm5kAKd--SO4hSP9ubsWPBnnv7e2O). Check any required photo credits before launch. Once the new site is live, verify `https://www.hughanthony.co.uk/portfolio/no-1-palace-street/` and ask Sarah to give Sophie at KEIM the go-ahead for the backlink.
-- [St Bartholomew’s Hospital](https://hugh-anthony.empty-union-f39d.workers.dev/portfolio/st-bartholomews-hospital/) includes all eight photos. Check their order and captions in the final review.
-- [Royal Opera Arcade](https://hugh-anthony.empty-union-f39d.workers.dev/portfolio/royal-opera-arcade/) is waiting for progress photos. Sarah has asked James about completion shots from Brown & Carroll.
+- [St Bartholomew’s Hospital](https://hugh-anthony.empty-union-f39d.workers.dev/portfolio/st-bartholomews-hospital/) has nine project photos and a cover showing the oak repair. Check their order and captions in the final review. Larger originals of the Great Hall and North Wing photos would help: the copies in Drive are 480 pixels wide.
+- [Royal Opera Arcade](https://hugh-anthony.empty-union-f39d.workers.dev/portfolio/royal-opera-arcade/) now has a cover and two photos from Sarah’s Drive folder. Confirm that the blue shopfronts show the scheme before our work and that the dark finish is ours. Sarah has asked James about completion shots from Brown & Carroll.
+- The gallery now shows Palace Street, Royal Opera Arcade and 39 photographs in total. Confirm that the before, prepared and gilded photographs at Theatre Royal Haymarket show the same column capital, and whether the finished Palace Street photographs, which came from a Drive folder marked “enhanced”, have been retouched.
+- Confirm how gilding is delivered. The site credits specialist gilder Janet Carey at Theatre Royal Haymarket, so the Specialist finishes page no longer says the work is done in house.
+- Carpentry & Joinery and Heritage & Conservation have no icon in the brand guidelines. They are shown without one unless the directors commission a matching pair.
 - PAYE approved use of its logo. Compare the current logo with Sarah’s artwork when she shares it.
 - Sarah is preparing Brooks’s Club and completing the project map spreadsheet. Check the first tab before moving pins, describing the Putney window work or counting Smithfield Market separately from the Cocoa Rooms.
 
@@ -50,12 +53,13 @@ to the standard of the Haymarket and Cocoa Rooms pages we need:
 
 ## 3. Paint references for colour swatches
 
-Five swatches were sampled from photographs and are labelled "Approximate swatch, from a site
+Six swatches were sampled from photographs and are labelled "Approximate swatch, from a site
 photograph" until the real reference is known:
 
 - Entrance door black (Carpentry & joinery page)
 - Wallcovering grey and Tally Office cream (Painting & decorating page)
 - Sash white (Window refurbishment page)
+- New timber splice (Timber repairs page)
 - Tally Office cream (The Cocoa Rooms case study)
 
 ## 4. Privacy and cookies page

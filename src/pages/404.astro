@@ -1,22 +1,60 @@
 ---
 import Base from "../layouts/Base.astro";
+
+// Every pane lights up but one. The numbers set the order they come on.
+const order = [4, 9, 1, 7, 2, 10, 5, 0, null, 3, 8, 6];
+const panes = order.map((turn, i) => ({
+  turn,
+  x: 62 + (i % 3) * 114,
+  y: 74 + Math.floor(i / 3) * 142 + (i > 5 ? 16 : 0),
+}));
 ---
 
 <Base title="Page Not Found · Hugh Anthony">
-  <section class="page-head">
+  <section class="dusk">
     <div class="wrap">
-      <div class="page-head-grid">
-        <div>
-          <h1>Page not found</h1>
-        </div>
-        <div>
-          <p class="lede">The page you are looking for may have moved or been updated. Explore our services, portfolio or contact our Petts Wood office directly.</p>
-          <div class="ctas">
-            <a class="btn solid" href="/">Return home</a>
-            <a class="more" href="/portfolio/">View portfolio →</a>
-          </div>
+      <div>
+        <h1>Page not found</h1>
+        <p>It may have moved, or the address may be mistyped.</p>
+        <div class="ctas">
+          <a class="btn solid" href="/">Return home</a>
+          <a class="more" href="/portfolio/">View portfolio →</a>
         </div>
       </div>
+      <svg viewBox="0 0 464 742" aria-hidden="true">
+        <path class="case" d="M0 0H464V12H452L444 26H20L12 12H0ZM26 32H438V46H26ZM32 52H46V692H32ZM418 52H432V692H418ZM8 696H456V714H8ZM24 720H440V742H24Z" />
+        <path class="sash" d="M52 64H412V686H52Z" />
+        <path class="rail" d="M52 351H412V373H52Z" />
+        {panes.map(({ turn, x, y }) => (
+          <rect class={turn === null ? "out" : "lit"} style={turn === null ? undefined : `--turn:${turn}`} x={x} y={y} width="106" height="134" />
+        ))}
+        <path class="catch" d="M214 359H250V365H214Z" />
+      </svg>
     </div>
   </section>
 </Base>
+
+<style>
+  .dusk { background: #24463a; color: #f6f0e4 }
+  .dusk .wrap {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 34%);
+    align-items: center; gap: 48px 6%; padding-block: 56px;
+  }
+  h1 { font-size: clamp(2.2rem, 5vw, 4.4rem); line-height: 1.12 }
+  p { margin-top: 18px; color: #c2d1c9 }
+  .btn.solid { background: #f6f0e4; border-color: #f6f0e4; color: #1e3b31 }
+  .btn.solid:hover { background: #d8b35a; border-color: #d8b35a; color: #1b2220 }
+  .more, .more:hover { color: #f6f0e4; text-decoration-color: #d8b35a }
+  svg { display: block; width: 100%; height: auto; max-height: calc(100svh - 210px); min-height: 420px }
+  .case { fill: #f6f0e4 }
+  .sash { fill: #2f5648 }
+  .rail { fill: #3c6656 }
+  .out { fill: #1a352b }
+  .catch { fill: #d8b35a }
+  .lit { fill: #f3dfae; animation: light 500ms ease-out both; animation-delay: calc(var(--turn) * 170ms + 400ms) }
+  @keyframes light { from { fill: #1a352b } }
+  @media (max-width: 760px) {
+    .dusk .wrap { grid-template-columns: minmax(0, 1fr) }
+    svg { width: 66%; margin-inline: auto; max-height: none; min-height: 0 }
+  }
+</style>

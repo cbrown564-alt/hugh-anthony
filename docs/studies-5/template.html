@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hugh Anthony · Gallery, footer and 404 ideas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap">
+<style>/* site */</style>
+<style>/* style */</style>
+</head>
+<body>
+<nav class="picker" aria-label="Ideas">
+  <div class="set"><b>Gallery</b><a href="#stories">Stories</a><a href="#best">Best twelve</a><a href="#projects">By project</a></div>
+  <div class="set"><b>404</b><a href="#pane">Missing pane</a><a href="#dusk">Dusk window</a></div>
+  <div class="set"><b>Footer</b><a href="#return">Paper return</a></div>
+  <p id="note" aria-live="polite"></p>
+</nav>
+<main>
+  <section id="v-stories" class="wrap g" hidden>
+    <div class="g-head"><h1>Our work</h1><span id="shown">{{nStories}} photographs</span></div>
+    <div class="gal-filters" role="group" aria-label="Filter by trade">
+      <button type="button" data-show="all" aria-pressed="true">All work</button><button type="button" data-show="facades" aria-pressed="false">Façades</button><button type="button" data-show="finishes" aria-pressed="false">Specialist finishes</button><button type="button" data-show="interiors" aria-pressed="false">Interiors</button><button type="button" data-show="joinery" aria-pressed="false">Windows &amp; joinery</button>
+    </div>
+    {{stories}}
+  </section>
+  <section id="v-best" class="wrap g" hidden>
+    <div class="g-head"><h1>Our work</h1><a class="more" href="#">View all projects →</a></div>
+    {{best}}
+  </section>
+  <section id="v-projects" class="wrap g" hidden>
+    <div class="g-head"><h1>Our work</h1><span>{{nProjects}} photographs</span></div>
+    {{projects}}
+  </section>
+
+  <section id="v-pane" class="pane-page" hidden>
+    <h1>Page not found</h1>
+    <p>It may have moved, or the address may be mistyped.</p>
+    <nav class="window" aria-label="Find your way back">
+      <div class="sash upper"><a href="#">Home</a><a href="#">Services</a><a href="#">Portfolio</a></div>
+      <div class="sash lower"><a href="#">Gallery</a><i aria-hidden="true"></i><a href="#">Contact</a></div>
+      <div class="sill" aria-hidden="true"></div>
+    </nav>
+  </section>
+
+  <section id="v-dusk" class="dusk" hidden>
+    <div class="wrap">
+      <div class="copy">
+        <h1>Page not found</h1>
+        <p>It may have moved, or the address may be mistyped.</p>
+        <div class="ctas"><a class="btn solid" href="#">Return home</a><a class="more" href="#">View portfolio →</a></div>
+      </div>
+      <svg viewBox="0 0 464 742" aria-hidden="true">
+        <g class="case"><path d="M0 0H464V12H452L444 26H20L12 12H0Z"/><path d="M26 32H438V46H26Z"/><path d="M32 52H46V692H32ZM418 52H432V692H418Z"/><path d="M8 696H456V714H8Z"/><path d="M24 720H440V742H24Z"/></g>
+        <path class="bars" d="M52 64H412V686H52Z"/>
+        <path class="rail" d="M52 351H412V373H52Z"/>
+        {{panes}}
+        <path class="catch" d="M214 359H250V365H214Z"/>
+      </svg>
+    </div>
+  </section>
+
+  <div id="v-return" class="is-return" hidden>
+    <div class="paper">
+      <section class="band green-band"><div class="wrap short">
+        <div><h2>Discuss your next project</h2><p>Send us your drawings, window schedule or outline scope and we will come back with a price and programme.</p></div>
+        <div class="direct"><div><small>Office · Mon–Fri 8.30–5.30</small><b><a href="tel:02088554555">020 8855 4555</a></b></div><a class="btn" href="#">Discuss your project</a></div>
+      </div></section>
+    </div>
+    <footer><div class="wrap">
+      <div><a class="foot-logo-wrap" href="#"><img class="foot-logo" src="{{logo}}" alt="Hugh Anthony Interiors" width="1240" height="510"></a><b>Hugh Anthony Interiors Ltd</b>Family owned and run since 2000. Specialist painting, decorating, timber window refurbishment and restoration across London and the South East.</div>
+      <div><b>Office</b><address>Suite 32, Press House<br>Crest View Drive<br>Petts Wood, Orpington<br>Kent BR5 1FE</address></div>
+      <div><b>Contact</b><a href="tel:02088554555">020 8855 4555</a><br><a href="mailto:info@hughanthony.co.uk">info@hughanthony.co.uk</a><br>Mon–Fri 8.30–5.30 · Visits by appointment</div>
+      <div class="foot-links"><b>Site</b><a href="#">Home</a><a href="#">Services</a><a href="#">Portfolio</a><a href="#">Gallery</a><a href="#">About</a><a href="#">News</a><a href="#">Contact</a><a href="#">LinkedIn ↗</a></div>
+      <div class="legal"><span>© 2026 Hugh Anthony Interiors Limited</span><span>Registered in England no. 03979960</span><span><a href="#">Capability Statement (PDF)</a></span></div>
+    </div></footer>
+  </div>
+</main>
+<script type="application/json" id="photos">{{photos}}</script>
+<script>/* script */</script>
+</body>
+</html>

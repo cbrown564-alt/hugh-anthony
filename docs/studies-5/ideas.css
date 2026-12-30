@@ -1,0 +1,104 @@
+.picker { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; padding: 12px clamp(16px, 3vw, 32px); background: #fff; color: #1b2d26; border-bottom: 1px solid #ddd; font-size: 14px }
+.picker .set { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px }
+.picker b { margin-right: 6px; font-weight: 600 }
+.picker a { padding: 8px 10px; color: inherit; text-decoration: none; border-bottom: 2px solid transparent }
+.picker a[aria-current] { border-color: #a8812e; font-weight: 600 }
+.picker p { flex: 1 1 260px; margin: 0; color: #435851 }
+@media (max-width: 700px) { .picker { position: static } }
+
+/* Galleries: a line of photographs shares one height, in true proportion */
+.g { padding-block: var(--page-space) 80px }
+.g-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px }
+.g-head h1 { font-size: clamp(2.5rem, 5vw, 5rem); line-height: 1.12; letter-spacing: -.03em }
+.g-head span { color: var(--slate) }
+.line { display: flex; gap: 16px; max-width: var(--max) }
+.g figure { flex: var(--a) 1 0; min-width: 0; margin: 0 }
+.g img { width: 100%; height: auto; background: var(--stone) }
+.g figcaption { margin-top: 8px; font-size: var(--t-sm); line-height: 1.4; color: var(--slate) }
+
+.story { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 32px 40px; padding-block: 32px; border-top: 1px solid var(--rule) }
+.story h2 { font-size: 1.375rem; line-height: 1.25 }
+.story b { display: block; margin-top: 10px; font-weight: 600 }
+.story p { margin: 6px 0 14px; color: var(--slate) }
+.shots { display: grid; gap: 20px }
+#v-stories .gal-filters { margin-bottom: 28px }
+
+#v-best { display: grid; gap: 28px }
+#v-best .g-head { margin-bottom: 8px }
+
+.project { padding-block: 40px; border-top: 1px solid var(--rule) }
+.project header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 20px }
+.project h2 { font-size: var(--t-h) }
+#v-projects .g-head { margin-bottom: 32px }
+.spread { display: grid; gap: 20px }
+
+@media (max-width: 760px) {
+  .story { grid-template-columns: minmax(0, 1fr); gap: 18px }
+  /* Sequences scroll sideways and always leave the next photograph in view */
+  .story .line { --h: min(230px, 74vw / var(--widest)); max-width: none; gap: 12px; margin-inline: -18px; padding-inline: 18px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 18px }
+  .story figure { flex: none; width: calc(var(--h) * var(--a)); scroll-snap-align: start }
+  /* Long, low photographs compare better stacked */
+  .story.wide .line { display: grid; gap: 14px; margin-inline: 0; padding-inline: 0; overflow: visible }
+  .story.wide figure { width: 100% }
+  #v-best .line { flex-wrap: wrap; max-width: none; gap: 20px }
+  #v-best .line figure { flex: 1 1 100% }
+  #v-projects .line { max-width: none; gap: 10px }
+}
+
+/* 404: the window is the way back */
+.pane-page { display: grid; justify-items: center; align-content: center; min-height: calc(100vh - 64px); padding: 36px clamp(18px, 4vw, 64px) 56px; text-align: center }
+.pane-page h1 { font-size: clamp(1.75rem, 3.4vw, 2.9rem) }
+.pane-page p { margin-top: 10px; color: var(--slate) }
+.window { --bar: clamp(6px, .75vw, 10px); --joinery: #fffdf8; position: relative; width: min(100%, 780px); margin-top: 32px; padding: 14px 14px 0; background: var(--joinery); border: 3px solid #24463a; border-bottom: 0 }
+.sash { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--bar); padding: 12px; background: var(--joinery); box-shadow: inset 0 0 0 1px rgba(36, 70, 58, .5) }
+.sash a, .sash i { display: grid; place-items: center; height: clamp(120px, 24vh, 214px) }
+.sash a { background: #24463a; color: #f6f0e4; font-size: 1.125rem; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px }
+.sash a:hover { color: #f6f0e4; text-decoration-thickness: 3px }
+.sash a:focus-visible { outline: 3px solid #f6f0e4; outline-offset: -11px }
+.sash i { background: var(--stucco) }
+.upper { padding-bottom: 20px }
+.lower { position: relative; margin-top: -8px; padding-bottom: 34px; animation: raise 700ms var(--ease) 350ms both }
+.lower::before { content: ""; position: absolute; top: -4px; left: calc(50% - 21px); width: 42px; height: 8px; background: #a8812e; border-radius: 4px 4px 0 0 }
+.window::after { content: ""; display: block; height: 10px; margin-inline: -14px; background: #1b2d26 }
+.sill { position: absolute; z-index: 1; inset: 100% -26px auto; height: 18px; background: var(--joinery); border: 3px solid #24463a }
+@keyframes raise { from { transform: translateY(10px) } to { transform: none } }
+@media (max-width: 600px) {
+  .window { padding: 9px 9px 0 }
+  .sash { grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 8px }
+  .sash > * { grid-column: span 2 }
+  .sash a { font-size: .9375rem }
+  .window::after { margin-inline: -9px }
+  .sill { inset-inline: -12px }
+}
+
+/* 404: every pane is lit but one */
+.dusk { background: #24463a; color: #f6f0e4; overflow: hidden }
+.dusk .wrap { height: calc(100vh - 64px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 39%); gap: 48px 6%; min-height: 560px; align-items: center }
+.dusk h1 { font-size: clamp(2.2rem, 5vw, 4.4rem); line-height: 1.12 }
+.dusk p { margin-top: 18px; color: #c2d1c9 }
+.dusk .btn.solid { background: #f6f0e4; border-color: #f6f0e4; color: #1e3b31 }
+.dusk .btn.solid:hover { background: #d8b35a; border-color: #d8b35a; color: #1b2220 }
+.dusk .more { color: #f6f0e4; text-decoration-color: #d8b35a }
+.dusk svg { display: block; width: 100%; height: auto; align-self: start; margin-block: 64px 0; max-height: none }
+.case path { fill: #f6f0e4 }
+.bars { fill: #2f5648 }
+.rail { fill: #3c6656 }
+.lit { fill: #f3dfae; animation: light 500ms ease-out both; animation-delay: calc(var(--i) * 170ms + 400ms) }
+.out { fill: #1a352b }
+.catch { fill: #d8b35a }
+@keyframes light { from { fill: #1a352b } }
+@media (max-width: 760px) {
+  .dusk .wrap { height: auto; grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 56px; min-height: 0 }
+  .dusk svg { width: 66%; justify-self: center; margin-block: 48px 40px }
+}
+
+/* Footer: the cream turns the corner, like lining paper */
+.is-return { padding-top: 12vh }
+/* The green ends exactly where the footer text does */
+.paper { --in: max(18px, (100vw - var(--wrap)) / 2 + 18px); padding-right: var(--in) }
+.paper .wrap { max-width: none; padding-left: var(--in); padding-right: clamp(18px, 4vw, 56px) }
+@media (min-width: 700px) { .paper { --in: max(32px, (100vw - var(--wrap)) / 2 + 32px) } }
+.is-return .band { margin: 0 }
+.is-return footer { border-top: 0 }
+
+@media (prefers-reduced-motion: reduce) { .lower, .lit { animation: none } }

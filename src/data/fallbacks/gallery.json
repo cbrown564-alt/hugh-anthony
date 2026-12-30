@@ -1,442 +1,396 @@
 [
   {
-    "src": "/img/haymarket/haymarket-illuminated.jpg",
-    "width": 1440,
-    "height": 1170,
-    "title": "Theatre Royal Haymarket",
-    "caption": "Regents Park Cream external masonry & 23.5ct gold leaf capitals (Coniston · SW1Y)",
-    "alt": "Theatre Royal Haymarket illuminated at dusk",
-    "trade": "facades",
-    "href": "/portfolio/theatre-royal-haymarket/"
+    "id": "theatre-royal-haymarket",
+    "name": "Theatre Royal Haymarket",
+    "href": "/portfolio/theatre-royal-haymarket/",
+    "photos": [
+      {
+        "src": "/img/haymarket/haymarket-illuminated.jpg",
+        "width": 1440,
+        "height": 1170,
+        "title": "Theatre Royal Haymarket",
+        "caption": "Regents Park Cream external masonry & 23.5ct gold leaf capitals (Coniston · SW1Y)",
+        "alt": "Theatre Royal Haymarket illuminated at dusk",
+        "href": "/portfolio/theatre-royal-haymarket/"
+      },
+      {
+        "src": "/img/haymarket/capital-gilding-team.jpg",
+        "width": 800,
+        "height": 1066,
+        "title": "Gilding from the Scaffold",
+        "caption": "Hugh Anthony specialists applying 23.5ct gold leaf to a Corinthian column capital at Theatre Royal Haymarket",
+        "alt": "Specialists gilding a column capital on the scaffold",
+        "href": "/portfolio/theatre-royal-haymarket/"
+      },
+      {
+        "src": "/img/haymarket/haymarket-elevation.jpg",
+        "width": 1448,
+        "height": 1086,
+        "title": "Haymarket",
+        "caption": "The theatre from Haymarket",
+        "alt": "The theatre from Haymarket",
+        "href": "/portfolio/theatre-royal-haymarket/"
+      },
+      {
+        "src": "/img/haymarket/capital-before.jpg",
+        "width": 1125,
+        "height": 1500,
+        "title": "Column capital · before",
+        "caption": "Weathered surface before preparation",
+        "alt": "Weathered surface before preparation",
+        "href": "/portfolio/theatre-royal-haymarket/"
+      },
+      {
+        "src": "/img/haymarket/capital-prepared.jpg",
+        "width": 1125,
+        "height": 1500,
+        "title": "Column capital · preparation",
+        "caption": "Carved detail before gilding",
+        "alt": "Carved detail before gilding",
+        "href": "/portfolio/theatre-royal-haymarket/"
+      },
+      {
+        "src": "/img/haymarket/capital-gilded-detail.webp",
+        "width": 1200,
+        "height": 1600,
+        "title": "Corinthian Column Capital",
+        "caption": "Finished 23.5ct gold leaf detail on carved foliage and scrolls",
+        "alt": "Finished gilded column capital detail",
+        "href": "/portfolio/theatre-royal-haymarket/"
+      },
+      {
+        "src": "/img/haymarket/coat-of-arms-before.webp",
+        "width": 1600,
+        "height": 1200,
+        "title": "Royal Coat of Arms · before",
+        "caption": "Weathered, darkened exterior carving prior to preparation",
+        "alt": "Weathered, darkened exterior carving prior to preparation",
+        "href": "/portfolio/theatre-royal-haymarket/"
+      },
+      {
+        "src": "/img/haymarket/coat-of-arms-gilding.webp",
+        "width": 1200,
+        "height": 1600,
+        "title": "Applying 23.5ct Gold Leaf",
+        "caption": "In-progress exterior oil gilding to the Royal Coat of Arms at Theatre Royal Haymarket",
+        "alt": "In-progress gold leaf gilding on Royal Coat of Arms",
+        "href": "/portfolio/theatre-royal-haymarket/"
+      },
+      {
+        "src": "/img/haymarket/coat-of-arms-finished.webp",
+        "width": 1600,
+        "height": 1200,
+        "title": "Royal Coat of Arms · after",
+        "caption": "Prepared, oil-sized and gilded in 23.5ct exterior gold leaf",
+        "alt": "Prepared, oil-sized and gilded in 23.5ct exterior gold leaf",
+        "href": "/portfolio/theatre-royal-haymarket/"
+      }
+    ]
   },
   {
-    "src": "/img/cocoa-rooms/furnished-interior.webp",
-    "width": 1920,
-    "height": 1440,
-    "title": "The Cocoa Rooms, London Museum",
-    "caption": "Restored Victorian interior, Osmo R11 oak flooring and glazed wall tiles (PAYE · Smithfield)",
-    "alt": "Restored Cocoa Rooms interior at London Museum",
-    "trade": "interiors",
-    "href": "/portfolio/cocoa-rooms/"
+    "id": "no-1-palace-street",
+    "name": "No. 1 Palace Street",
+    "href": "/portfolio/no-1-palace-street/",
+    "photos": [
+      {
+        "src": "/img/palace-street/before.webp",
+        "width": 1600,
+        "height": 1200,
+        "title": "Buckingham Gate · before",
+        "caption": "Buckingham Gate before redecoration",
+        "alt": "The façade behind blue site hoardings with darker patches beneath the windows",
+        "href": "/portfolio/no-1-palace-street/"
+      },
+      {
+        "src": "/img/palace-street/buckingham-gate.webp",
+        "width": 1600,
+        "height": 950,
+        "title": "Buckingham Gate · after",
+        "caption": "The completed Buckingham Gate elevation",
+        "alt": "The pale façade of No. 1 Palace Street with its central entrance, balconies and slate roof",
+        "href": "/portfolio/no-1-palace-street/"
+      },
+      {
+        "src": "/img/palace-street/balconies.webp",
+        "width": 1600,
+        "height": 901,
+        "title": "Window surrounds",
+        "caption": "The finished window surrounds and balustrades below the cornice",
+        "alt": "Rows of tall windows with balustrades, ornate surrounds and a continuous cornice above",
+        "href": "/portfolio/no-1-palace-street/"
+      },
+      {
+        "src": "/img/palace-street/cornice-before.webp",
+        "width": 1600,
+        "height": 721,
+        "title": "Cornice · before",
+        "caption": "The cornice before painting",
+        "alt": "Weathered cornice with exposed patches of different colours along two rows of projecting blocks",
+        "href": "/portfolio/no-1-palace-street/"
+      },
+      {
+        "src": "/img/palace-street/brushwork.webp",
+        "width": 1600,
+        "height": 721,
+        "title": "Cornice · painting",
+        "caption": "Brushing the mineral paint into each recess",
+        "alt": "A decorator working a brush into the narrow recesses beneath the cornice",
+        "href": "/portfolio/no-1-palace-street/"
+      },
+      {
+        "src": "/img/palace-street/cornice-finish.webp",
+        "width": 1600,
+        "height": 901,
+        "title": "Cornice · after",
+        "caption": "The mineral finish follows each edge of the moulding",
+        "alt": "The same pattern of projecting blocks with an even pale finish and sharply defined shadows",
+        "href": "/portfolio/no-1-palace-street/"
+      }
+    ]
   },
   {
-    "src": "/img/st-bartholomews/north-wing.jpg",
-    "width": 480,
-    "height": 334,
-    "title": "St Bartholomew’s Hospital, North Wing",
-    "caption": "St Bartholomew’s Hospital, West Smithfield",
-    "alt": "St Bartholomew’s Hospital, West Smithfield",
-    "trade": "facades",
-    "href": "/portfolio/st-bartholomews-hospital/"
+    "id": "cocoa-rooms",
+    "name": "The Cocoa Rooms",
+    "href": "/portfolio/cocoa-rooms/",
+    "photos": [
+      {
+        "src": "/img/cocoa-rooms/furnished-interior.webp",
+        "width": 1920,
+        "height": 1440,
+        "title": "The Cocoa Rooms, London Museum",
+        "caption": "Restored Victorian interior, Osmo R11 oak flooring and glazed wall tiles (PAYE · Smithfield)",
+        "alt": "Restored Cocoa Rooms interior at London Museum",
+        "href": "/portfolio/cocoa-rooms/"
+      },
+      {
+        "src": "/img/cocoa-rooms/tally-office-decorated.webp",
+        "width": 1200,
+        "height": 1600,
+        "title": "Tally Office Joinery & Panelling",
+        "caption": "Historic Tally Office wall panelling, windows and timber staircase decorated during restoration at Smithfield",
+        "alt": "Restored Tally Office structure and painted timber panelling at London Museum",
+        "href": "/portfolio/cocoa-rooms/"
+      },
+      {
+        "src": "/img/cocoa-rooms/flooring-detail.webp",
+        "width": 1600,
+        "height": 1200,
+        "title": "Oak floor detail",
+        "caption": "Detail of the boards",
+        "alt": "Detail of the boards",
+        "href": "/portfolio/cocoa-rooms/"
+      },
+      {
+        "src": "/img/cocoa-rooms/flooring-existing.webp",
+        "width": 1600,
+        "height": 1200,
+        "title": "Oak floor · before",
+        "caption": "Condition before sanding",
+        "alt": "Condition before sanding",
+        "href": "/portfolio/cocoa-rooms/"
+      },
+      {
+        "src": "/img/cocoa-rooms/flooring-prep.webp",
+        "width": 1200,
+        "height": 1600,
+        "title": "Historic Timber Floor Preparation",
+        "caption": "Sanding and preparing historic oak boards at London Museum ahead of Osmo Polyx R11 satin coating",
+        "alt": "Timber floor preparation at The Cocoa Rooms",
+        "href": "/portfolio/cocoa-rooms/"
+      },
+      {
+        "src": "/img/cocoa-rooms/flooring-oiled.webp",
+        "width": 1600,
+        "height": 1200,
+        "title": "Osmo Polyx R11 Satin Oak Flooring",
+        "caption": "Completed slip-resistant satin oiled finish on historic timber floors at Smithfield",
+        "alt": "Oiled oak floor finish at The Cocoa Rooms",
+        "href": "/portfolio/cocoa-rooms/"
+      },
+      {
+        "src": "/img/cocoa-rooms/tile-damage.png",
+        "width": 366,
+        "height": 487,
+        "title": "Victorian glazed tiles · before",
+        "caption": "Historic impact damage and missing raised Victorian tile relief",
+        "alt": "Historic impact damage and missing raised Victorian tile relief",
+        "href": "/portfolio/cocoa-rooms/"
+      },
+      {
+        "src": "/img/cocoa-rooms/tile-reinstatement.png",
+        "width": 366,
+        "height": 487,
+        "title": "Victorian Tile Relief Reinstatement",
+        "caption": "Sculpting missing raised ribbon detail onto a damaged glazed wall tile prior to glaze colour matching",
+        "alt": "Reinstatement of raised pattern on Victorian glazed tile",
+        "href": "/portfolio/cocoa-rooms/"
+      },
+      {
+        "src": "/img/cocoa-rooms/tile-repaired.webp",
+        "width": 1200,
+        "height": 1600,
+        "title": "Victorian glazed tiles · after",
+        "caption": "Reinstated raised pattern and colour-matched sage-green glaze",
+        "alt": "Reinstated raised pattern and colour-matched sage-green glaze",
+        "href": "/portfolio/cocoa-rooms/"
+      }
+    ]
   },
   {
-    "src": "/img/haymarket/capital-gilded-detail.webp",
-    "width": 1200,
-    "height": 1600,
-    "title": "Corinthian Column Capital",
-    "caption": "Finished 23.5ct gold leaf detail on carved foliage and scrolls",
-    "alt": "Finished gilded column capital detail",
-    "trade": "finishes",
-    "href": "/portfolio/theatre-royal-haymarket/"
+    "id": "st-bartholomews-hospital",
+    "name": "St Bartholomew’s Hospital",
+    "href": "/portfolio/st-bartholomews-hospital/",
+    "photos": [
+      {
+        "src": "/img/st-bartholomews/north-wing.jpg",
+        "width": 480,
+        "height": 334,
+        "title": "St Bartholomew’s Hospital, North Wing",
+        "caption": "St Bartholomew’s Hospital, West Smithfield",
+        "alt": "St Bartholomew’s Hospital, West Smithfield",
+        "href": "/portfolio/st-bartholomews-hospital/"
+      },
+      {
+        "src": "/img/st-bartholomews/great-hall.jpg",
+        "width": 480,
+        "height": 663,
+        "title": "The Great Hall, St Bartholomew’s",
+        "caption": "The Great Hall, West Smithfield",
+        "alt": "The Great Hall, West Smithfield",
+        "href": "/portfolio/st-bartholomews-hospital/"
+      },
+      {
+        "src": "/img/st-bartholomews/great-hall-windows.jpg",
+        "width": 480,
+        "height": 395,
+        "title": "Great Hall windows",
+        "caption": "The Great Hall windows restored and French polished by hand",
+        "alt": "Tall windows beneath the Great Hall’s decorated ceiling",
+        "href": "/portfolio/st-bartholomews-hospital/"
+      },
+      {
+        "src": "/img/st-bartholomews/timber-decay.jpg",
+        "width": 800,
+        "height": 1066,
+        "title": "Timber decay",
+        "caption": "A closer look at the damaged timber",
+        "alt": "A closer look at the damaged timber",
+        "href": "/portfolio/st-bartholomews-hospital/"
+      },
+      {
+        "src": "/img/st-bartholomews/timber-splice.jpg",
+        "width": 800,
+        "height": 1067,
+        "title": "Timber splice",
+        "caption": "A timber splice retains the sound part of the frame",
+        "alt": "New timber spliced into the lower corner of a window frame",
+        "href": "/portfolio/st-bartholomews-hospital/"
+      },
+      {
+        "src": "/img/st-bartholomews/sash.jpg",
+        "width": 480,
+        "height": 651,
+        "title": "North Wing sash",
+        "caption": "Painted timber and glazing bars",
+        "alt": "Painted timber and glazing bars",
+        "href": "/portfolio/st-bartholomews-hospital/"
+      }
+    ]
   },
   {
-    "src": "/img/cocoa-rooms/tile-reinstatement.png",
-    "width": 366,
-    "height": 487,
-    "title": "Victorian Tile Relief Reinstatement",
-    "caption": "Sculpting missing raised ribbon detail onto a damaged glazed wall tile prior to glaze colour matching",
-    "alt": "Reinstatement of raised pattern on Victorian glazed tile",
-    "trade": "finishes",
-    "href": "/portfolio/cocoa-rooms/"
+    "id": "stornoway-house",
+    "name": "Stornoway House",
+    "href": "/portfolio/stornoway-house/",
+    "photos": [
+      {
+        "src": "/img/stornoway-pediment.jpg",
+        "width": 1200,
+        "height": 900,
+        "title": "Stornoway House pediment",
+        "caption": "Pediment and cornices redecorated",
+        "alt": "The pediment and cornice of Stornoway House against a blue sky",
+        "href": "/portfolio/stornoway-house/"
+      },
+      {
+        "src": "/img/stornoway-door.jpg",
+        "width": 1200,
+        "height": 900,
+        "title": "Stornoway House Entrance & Railings",
+        "caption": "Refurbished cast-iron railings and high-gloss black arched entrance door",
+        "alt": "Arched black entrance door and railings at Stornoway House",
+        "href": "/portfolio/stornoway-house/"
+      },
+      {
+        "src": "/img/stornoway-terrace.jpg",
+        "width": 900,
+        "height": 1200,
+        "title": "Stornoway House Terrace",
+        "caption": "New external hardwood terrace decking and redecorated French door joinery at St James's",
+        "alt": "Hardwood terrace decking and French doors at Stornoway House",
+        "href": "/portfolio/stornoway-house/"
+      }
+    ]
   },
   {
-    "src": "/img/st-bartholomews/great-hall.jpg",
-    "width": 480,
-    "height": 663,
-    "title": "The Great Hall, St Bartholomew’s",
-    "caption": "The Great Hall, West Smithfield",
-    "alt": "The Great Hall, West Smithfield",
-    "trade": "joinery",
-    "href": "/portfolio/st-bartholomews-hospital/"
-  },
-  {
-    "src": "/img/stornoway-house.jpg",
-    "width": 1191,
-    "height": 1200,
-    "title": "Stornoway House",
-    "caption": "Regency stucco façade redecoration, sash repairs and refurbished railings in St James's",
-    "alt": "Stornoway House exterior façade",
-    "trade": "facades",
-    "href": "/portfolio/stornoway-house/"
-  },
-  {
-    "src": "/img/haymarket/capital-gilding-team.jpg",
-    "width": 800,
-    "height": 1066,
-    "title": "Gilding from the Scaffold",
-    "caption": "Hugh Anthony specialists applying 23.5ct gold leaf to a Corinthian column capital at Theatre Royal Haymarket",
-    "alt": "Specialists gilding a column capital on the scaffold",
-    "trade": "finishes",
-    "href": "/portfolio/theatre-royal-haymarket/"
-  },
-  {
-    "src": "/img/haymarket/coat-of-arms-gilding.webp",
-    "width": 1200,
-    "height": 1600,
-    "title": "Applying 23.5ct Gold Leaf",
-    "caption": "In-progress exterior oil gilding to the Royal Coat of Arms at Theatre Royal Haymarket",
-    "alt": "In-progress gold leaf gilding on Royal Coat of Arms",
-    "trade": "finishes",
-    "href": "/portfolio/theatre-royal-haymarket/"
-  },
-  {
-    "src": "/img/signwriting-albany.jpg",
-    "width": 900,
-    "height": 1200,
-    "title": "Traditional Signwriting on Black",
-    "caption": "Hand-painted gold serif fascia lettering",
-    "alt": "Gold serif signwriting reading Albany on black fascia",
-    "trade": "finishes",
-    "href": "/services/specialist-finishes/"
-  },
-  {
-    "src": "/img/sash-window.jpg",
-    "width": 1200,
-    "height": 762,
-    "title": "Restored Georgian Sash Window",
-    "caption": "Repaired, draught-proofed and redecorated box sash window",
-    "alt": "Restored white timber sash window",
-    "trade": "joinery",
-    "href": "/services/windows/"
-  },
-  {
-    "src": "/img/cocoa-rooms/tally-office-decorated.webp",
-    "width": 1200,
-    "height": 1600,
-    "title": "Tally Office Joinery & Panelling",
-    "caption": "Historic Tally Office wall panelling, windows and timber staircase decorated during restoration at Smithfield",
-    "alt": "Restored Tally Office structure and painted timber panelling at London Museum",
-    "trade": "interiors",
-    "href": "/portfolio/cocoa-rooms/"
-  },
-  {
-    "src": "/img/vestry-hall.jpg",
-    "width": 1200,
-    "height": 638,
-    "title": "Vestry Hall, St Martin-in-the-Fields",
-    "caption": "Breathable KEIM mineral silicate exterior redecoration beside Trafalgar Square",
-    "alt": "Vestry Hall pale stone façade",
-    "trade": "facades",
-    "href": "/portfolio/#proj-vestry-hall-st-martin"
-  },
-  {
-    "src": "/img/gilded-lion.jpg",
-    "width": 688,
-    "height": 1200,
-    "title": "Gilded Architectural Sculpture",
-    "caption": "Exterior gold leaf gilding to carved architectural sculpture",
-    "alt": "Gilded lion statue on stone plinth",
-    "trade": "finishes",
-    "href": "/services/specialist-finishes/"
-  },
-  {
-    "src": "/img/cocoa-rooms/flooring-oiled.webp",
-    "width": 1600,
-    "height": 1200,
-    "title": "Osmo Polyx R11 Satin Oak Flooring",
-    "caption": "Completed slip-resistant satin oiled finish on historic timber floors at Smithfield",
-    "alt": "Oiled oak floor finish at The Cocoa Rooms",
-    "trade": "interiors",
-    "href": "/portfolio/cocoa-rooms/"
-  },
-  {
-    "src": "/img/the-albany.jpg",
-    "width": 1200,
-    "height": 758,
-    "title": "The Albany, Piccadilly",
-    "caption": "External façade redecoration, sash window carpentry repairs and glazing across listed Georgian residences",
-    "alt": "The Albany listed Georgian façade in Piccadilly",
-    "trade": "facades",
-    "href": "/portfolio/#proj-the-albany"
-  },
-  {
-    "src": "/img/stornoway-terrace.jpg",
-    "width": 900,
-    "height": 1200,
-    "title": "Stornoway House Terrace",
-    "caption": "New external hardwood terrace decking and redecorated French door joinery at St James's",
-    "alt": "Hardwood terrace decking and French doors at Stornoway House",
-    "trade": "joinery",
-    "href": "/portfolio/stornoway-house/"
-  },
-  {
-    "src": "/img/holborn-bars.jpg",
-    "width": 1200,
-    "height": 907,
-    "title": "Holborn Bars",
-    "caption": "Specialist external decorating works at Alfred Waterhouse's Grade II* terracotta landmark above Holborn",
-    "alt": "Holborn Bars Grade II* terracotta façade",
-    "trade": "facades",
-    "href": "/portfolio/#proj-holborn-bars"
-  },
-  {
-    "src": "/img/cocoa-rooms/flooring-prep.webp",
-    "width": 1200,
-    "height": 1600,
-    "title": "Historic Timber Floor Preparation",
-    "caption": "Sanding and preparing historic oak boards at London Museum ahead of Osmo Polyx R11 satin coating",
-    "alt": "Timber floor preparation at The Cocoa Rooms",
-    "trade": "interiors",
-    "href": "/portfolio/cocoa-rooms/"
-  },
-  {
-    "src": "/img/stornoway-door.jpg",
-    "width": 1200,
-    "height": 900,
-    "title": "Stornoway House Entrance & Railings",
-    "caption": "Refurbished cast-iron railings and high-gloss black arched entrance door",
-    "alt": "Arched black entrance door and railings at Stornoway House",
-    "trade": "joinery",
-    "href": "/portfolio/stornoway-house/"
-  },
-  {
-    "src": "/img/berkshire-college.jpg",
-    "width": 900,
-    "height": 1200,
-    "title": "Berkshire College of Agriculture",
-    "caption": "Internal redecoration of panelled walls and ceiling in the Jacob Bancks Room",
-    "alt": "Blue-green panelled Jacob Bancks Room",
-    "trade": "interiors",
-    "href": "/portfolio/#proj-berkshire-college-of-agriculture"
-  },
-  {
-    "src": "/img/cocoa-rooms/doors-panelling-prep.webp",
-    "width": 1200,
-    "height": 1600,
-    "title": "Joinery & Panelling Preparation",
-    "caption": "Preparing historic timber doors and wall panelling at Smithfield ahead of undercoat and finish coats",
-    "alt": "Prepared historic doors and timber panelling",
-    "trade": "joinery",
-    "href": "/portfolio/cocoa-rooms/"
-  },
-  {
-    "src": "/img/trinity-wharf.jpg",
-    "width": 1200,
-    "height": 900,
-    "title": "Trinity Wharf",
-    "caption": "Commercial decoration and wide-width vinyl wallcoverings across five residential buildings",
-    "alt": "Commercial corridor with patterned vinyl wallcovering",
-    "trade": "interiors",
-    "href": "/portfolio/#proj-trinity-wharf"
-  },
-  {
-    "src": "/img/haymarket/coat-of-arms-before.webp",
-    "width": 1600,
-    "height": 1200,
-    "title": "Royal Coat of Arms · before",
-    "caption": "Weathered, darkened exterior carving prior to preparation",
-    "alt": "Weathered, darkened exterior carving prior to preparation",
-    "trade": "finishes",
-    "href": "/portfolio/theatre-royal-haymarket/"
-  },
-  {
-    "src": "/img/haymarket/coat-of-arms-finished.webp",
-    "width": 1600,
-    "height": 1200,
-    "title": "Royal Coat of Arms · after",
-    "caption": "Prepared, oil-sized and gilded in 23.5ct exterior gold leaf",
-    "alt": "Prepared, oil-sized and gilded in 23.5ct exterior gold leaf",
-    "trade": "finishes",
-    "href": "/portfolio/theatre-royal-haymarket/"
-  },
-  {
-    "src": "/img/haymarket/window-before.jpg",
-    "width": 627,
-    "height": 830,
-    "title": "Timber Window · before",
-    "caption": "Weathered glazing bars, failed putty and exposed sill timber",
-    "alt": "Weathered glazing bars, failed putty and exposed sill timber",
-    "trade": "joinery",
-    "href": "/portfolio/theatre-royal-haymarket/"
-  },
-  {
-    "src": "/img/haymarket/window-after.jpg",
-    "width": 602,
-    "height": 655,
-    "title": "Timber Window · after",
-    "caption": "Repair Care resin consolidation, renewed putty and multi-coat finish",
-    "alt": "Repair Care resin consolidation, renewed putty and multi-coat finish",
-    "trade": "joinery",
-    "href": "/portfolio/theatre-royal-haymarket/"
-  },
-  {
-    "src": "/img/haymarket/front-before.jpg",
-    "width": 610,
-    "height": 641,
-    "title": "External Façade · before",
-    "caption": "Discoloured masonry, weathered capitals and dulled façade lettering",
-    "alt": "Discoloured masonry, weathered capitals and dulled façade lettering",
-    "trade": "facades",
-    "href": "/portfolio/theatre-royal-haymarket/"
-  },
-  {
-    "src": "/img/haymarket/front-after.jpg",
-    "width": 631,
-    "height": 721,
-    "title": "External Façade · after",
-    "caption": "Dulux Trade Weathershield in Regents Park Cream with gilded detail",
-    "alt": "Dulux Trade Weathershield in Regents Park Cream with gilded detail",
-    "trade": "facades",
-    "href": "/portfolio/theatre-royal-haymarket/"
-  },
-  {
-    "src": "/img/cocoa-rooms/tile-damage.png",
-    "width": 366,
-    "height": 487,
-    "title": "Victorian glazed tiles · before",
-    "caption": "Historic impact damage and missing raised Victorian tile relief",
-    "alt": "Historic impact damage and missing raised Victorian tile relief",
-    "trade": "finishes",
-    "href": "/portfolio/cocoa-rooms/"
-  },
-  {
-    "src": "/img/cocoa-rooms/tile-repaired.webp",
-    "width": 1200,
-    "height": 1600,
-    "title": "Victorian glazed tiles · after",
-    "caption": "Reinstated raised pattern and colour-matched sage-green glaze",
-    "alt": "Reinstated raised pattern and colour-matched sage-green glaze",
-    "trade": "finishes",
-    "href": "/portfolio/cocoa-rooms/"
-  },
-  {
-    "src": "/img/haymarket/coat-of-arms-prepared.webp",
-    "width": 1200,
-    "height": 1600,
-    "title": "Royal Coat of Arms · preparation",
-    "caption": "Prepared for gilding",
-    "alt": "Prepared for gilding",
-    "trade": "finishes",
-    "href": "/portfolio/theatre-royal-haymarket/"
-  },
-  {
-    "src": "/img/haymarket/haymarket-elevation.jpg",
-    "width": 1448,
-    "height": 1086,
-    "title": "Haymarket",
-    "caption": "The theatre from Haymarket",
-    "alt": "The theatre from Haymarket",
-    "trade": "facades",
-    "href": "/portfolio/theatre-royal-haymarket/"
-  },
-  {
-    "src": "/img/haymarket/suffolk-street-elevation.jpg",
-    "width": 724,
-    "height": 856,
-    "title": "Suffolk Street",
-    "caption": "Theatre Royal, side elevation",
-    "alt": "Theatre Royal, side elevation",
-    "trade": "facades",
-    "href": "/portfolio/theatre-royal-haymarket/"
-  },
-  {
-    "src": "/img/cocoa-rooms/flooring-existing.webp",
-    "width": 1600,
-    "height": 1200,
-    "title": "Oak floor · before",
-    "caption": "Condition before sanding",
-    "alt": "Condition before sanding",
-    "trade": "interiors",
-    "href": "/portfolio/cocoa-rooms/"
-  },
-  {
-    "src": "/img/cocoa-rooms/flooring-detail.webp",
-    "width": 1600,
-    "height": 1200,
-    "title": "Oak floor detail",
-    "caption": "Detail of the boards",
-    "alt": "Detail of the boards",
-    "trade": "interiors",
-    "href": "/portfolio/cocoa-rooms/"
-  },
-  {
-    "src": "/img/cocoa-rooms/first-floor-progress.webp",
-    "width": 1600,
-    "height": 1200,
-    "title": "First floor",
-    "caption": "Work in progress at the London Museum",
-    "alt": "Work in progress at the London Museum",
-    "trade": "interiors",
-    "href": "/portfolio/cocoa-rooms/"
-  },
-  {
-    "src": "/img/cocoa-rooms/tally-office-progress.webp",
-    "width": 1200,
-    "height": 1600,
-    "title": "Tally Office",
-    "caption": "Panelling during preparation",
-    "alt": "Panelling during preparation",
-    "trade": "joinery",
-    "href": "/portfolio/cocoa-rooms/"
-  },
-  {
-    "src": "/img/st-bartholomews/workshop.jpg",
-    "width": 480,
-    "height": 363,
-    "title": "Window workshop",
-    "caption": "Sashes removed for repair",
-    "alt": "Sashes removed for repair",
-    "trade": "joinery",
-    "href": "/portfolio/st-bartholomews-hospital/"
-  },
-  {
-    "src": "/img/st-bartholomews/ironmongery.jpg",
-    "width": 480,
-    "height": 355,
-    "title": "Window ironmongery",
-    "caption": "Fittings laid out for inspection",
-    "alt": "Fittings laid out for inspection",
-    "trade": "joinery",
-    "href": "/portfolio/st-bartholomews-hospital/"
-  },
-  {
-    "src": "/img/st-bartholomews/sash.jpg",
-    "width": 480,
-    "height": 651,
-    "title": "North Wing sash",
-    "caption": "Painted timber and glazing bars",
-    "alt": "Painted timber and glazing bars",
-    "trade": "joinery",
-    "href": "/portfolio/st-bartholomews-hospital/"
-  },
-  {
-    "src": "/img/st-bartholomews/timber-decay.jpg",
-    "width": 800,
-    "height": 1066,
-    "title": "Timber decay",
-    "caption": "A closer look at the damaged timber",
-    "alt": "A closer look at the damaged timber",
-    "trade": "joinery",
-    "href": "/portfolio/st-bartholomews-hospital/"
-  },
-  {
-    "src": "/img/haymarket/capital-before.jpg",
-    "width": 1125,
-    "height": 1500,
-    "title": "Column capital · before",
-    "caption": "Weathered surface before preparation",
-    "alt": "Weathered surface before preparation",
-    "trade": "finishes",
-    "href": "/portfolio/theatre-royal-haymarket/"
-  },
-  {
-    "src": "/img/haymarket/capital-prepared.jpg",
-    "width": 1125,
-    "height": 1500,
-    "title": "Column capital · preparation",
-    "caption": "Carved detail before gilding",
-    "alt": "Carved detail before gilding",
-    "trade": "finishes",
-    "href": "/portfolio/theatre-royal-haymarket/"
+    "id": "more-work",
+    "name": "More work",
+    "href": "/portfolio/",
+    "photos": [
+      {
+        "src": "/img/holborn-bars.jpg",
+        "width": 1200,
+        "height": 907,
+        "title": "Holborn Bars",
+        "caption": "Specialist external decorating works at Alfred Waterhouse's Grade II* terracotta landmark above Holborn",
+        "alt": "Holborn Bars Grade II* terracotta façade",
+        "href": "/portfolio/#proj-holborn-bars"
+      },
+      {
+        "src": "/img/the-albany.jpg",
+        "width": 1200,
+        "height": 758,
+        "title": "The Albany, Piccadilly",
+        "caption": "External façade redecoration, sash window carpentry repairs and glazing across listed Georgian residences",
+        "alt": "The Albany listed Georgian façade in Piccadilly",
+        "href": "/portfolio/#proj-the-albany"
+      },
+      {
+        "src": "/img/vestry-hall.jpg",
+        "width": 1200,
+        "height": 638,
+        "title": "Vestry Hall, St Martin-in-the-Fields",
+        "caption": "Breathable KEIM mineral silicate exterior redecoration beside Trafalgar Square",
+        "alt": "Vestry Hall pale stone façade",
+        "href": "/portfolio/#proj-vestry-hall-st-martin"
+      },
+      {
+        "src": "/img/royal-opera-arcade/arcade.jpg",
+        "width": 1200,
+        "height": 700,
+        "title": "Royal Opera Arcade",
+        "caption": "The shopfronts in their dark finish",
+        "alt": "Dark-painted bow-fronted shopfronts beneath the lit vaults of the Royal Opera Arcade",
+        "href": "/portfolio/royal-opera-arcade/"
+      },
+      {
+        "src": "/img/berkshire-college.jpg",
+        "width": 900,
+        "height": 1200,
+        "title": "Berkshire College of Agriculture",
+        "caption": "Internal redecoration of panelled walls and ceiling in the Jacob Bancks Room",
+        "alt": "Blue-green panelled Jacob Bancks Room",
+        "href": "/portfolio/#proj-berkshire-college-of-agriculture"
+      },
+      {
+        "src": "/img/gilded-lion.jpg",
+        "width": 688,
+        "height": 1200,
+        "title": "Gilded Architectural Sculpture",
+        "caption": "Exterior gold leaf gilding to carved architectural sculpture",
+        "alt": "Gilded lion statue on stone plinth",
+        "href": "/services/specialist-finishes/",
+        "focus": "50% 14%"
+      }
+    ]
   }
 ]

@@ -276,7 +276,7 @@ p { margin: 0 }
   justify-content: space-between;
   align-items: center;
 }
-.mnav a:last-child { border-bottom: 0 }
+.mnav a:nth-last-child(2) { border-bottom: 0 }
 .mnav a:hover,
 .mnav a[aria-current="page"] { color: #faf6ee }
 .mnav a[aria-current="page"]::after {
@@ -1399,17 +1399,7 @@ a.proj:hover h3 { color: var(--gold) }
 }
 @media (max-width: 480px) { .atlas-index { grid-template-columns: minmax(0, 1fr) } }
 
-/* ===== Railings Divider & Heritage Green Band ===== */
-.railings {
-  height: 46px;
-  background: var(--railing);
-  -webkit-mask: var(--rail) repeat-x left bottom / 20px 46px;
-  mask: var(--rail) repeat-x left bottom / 20px 46px;
-  --rail: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 46'%3E%3Cpath d='M10 0l3.6 8.5L10 11.5 6.4 8.5z'/%3E%3Crect x='7.6' y='11.5' width='4.8' height='2.2'/%3E%3Crect x='9' y='13' width='2' height='33'/%3E%3Crect x='0' y='18' width='20' height='1.8'/%3E%3Crect x='0' y='41' width='20' height='1.8'/%3E%3C/svg%3E");
-}
-.railings.on-green { margin-bottom: -1px }
-.railings-wrap { padding-top: clamp(28px, 3.5vw, 44px) }
-
+/* ===== Heritage Green Band ===== */
 .green { background: var(--green); color: var(--green-fg) }
 .green p, .green .prose-col p, .green .checks span, .green .scope-list span, .green-accred .checks span { color: var(--green-mute) }
 .green .checks, .green .scope-list, .green-accred .checks { border-top-color: var(--green-fg) }
@@ -1846,16 +1836,22 @@ a.proj:hover h3 { color: var(--gold) }
 .gal-head span {
   color: var(--gold-ink); font-size: var(--t-sm); font-weight: 600; text-align: right;
 }
-.gal-filters {
+.gal-projects {
   display: flex; flex-wrap: wrap; gap: 0 28px;
   margin-block: 24px; border-block: 1px solid var(--rule);
 }
-.gal-filters button, .gal-trigger {
+.gal-projects a, .gal-trigger {
   padding: 0; border: 0; background: none; color: var(--railing);
   font: 600 var(--t-sm)/1.5 var(--body); text-align: left;
 }
-.gal-filters button { padding-block: 13px; border-bottom: 3px solid transparent; cursor: pointer }
-.gal-filters button:is(:hover, [aria-pressed="true"]) { border-color: var(--gold) }
+.gal-projects a { padding-block: 13px; border-bottom: 3px solid transparent; text-decoration: none }
+.gal-projects a:is(:hover, [aria-current]) { border-color: var(--gold) }
+.gal-project {
+  grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline;
+  justify-content: space-between; gap: 4px 24px; padding-top: 22px; scroll-margin-top: 110px;
+}
+.gal-project:not(:first-child) { margin-top: 14px; border-top: 1px solid var(--rule) }
+.gal-project h2 { font-size: var(--t-h) }
 .gal-wall {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start; gap: 26px 18px; margin-bottom: 36px;
@@ -1872,19 +1868,19 @@ a.proj:hover h3 { color: var(--gold) }
 @media (max-width: 850px) {
   .gal-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 10px }
   .gal-head { align-items: center }
-  .gal-filters { column-gap: 16px }
-  .gal-filters button, .gal-trigger { font-size: .8125rem }
-  .gal-filters button { padding-block: 10px }
+  .gal-projects { column-gap: 16px }
+  .gal-projects a, .gal-trigger { font-size: .8125rem }
+  .gal-projects a { padding-block: 10px }
+  /* Photographs come in threes: one wide, then a pair */
+  .gal-trigger.lead { grid-column: span 2 }
 }
 @media (max-width: 600px) {
   .gal-head h1 { font-size: clamp(1.65rem, 8.6vw, 2.5rem) }
   .gal-head span { font-size: .8125rem }
-  .gal-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; margin-block: 18px }
-  .gal-filters button:first-child { grid-column: 1 / -1 }
-  .gal-filters button { min-height: 44px }
+  .gal-projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; margin-block: 18px }
+  .gal-projects a { min-height: 44px }
   .gal-frame { aspect-ratio: 1 }
-  .gal-trigger:nth-child(1 of :not([hidden])) { grid-column: span 2 }
-  .gal-trigger:nth-child(1 of :not([hidden])) .gal-frame { aspect-ratio: 1.45 }
+  .gal-trigger.lead .gal-frame { aspect-ratio: 1.45 }
 }
 
 dialog.lightbox {
@@ -2657,7 +2653,7 @@ form [aria-invalid="true"] {
   object-fit: contain;
 }
 
-.foot-logo-wrap { display: block; width: min(226px, 100%); margin-bottom: 16px }
+.foot-logo-wrap { display: block; width: min(240px, 100%); margin-bottom: 16px }
 .foot-logo { display: block; width: 100%; height: auto }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .foot-logo-wrap { background: #f6f0e4; padding: 12px }
@@ -2860,7 +2856,28 @@ form [aria-invalid="true"] {
 }
 
 /* ===== Footer ===== */
-footer { border-top: 1px solid var(--rule) }
+/* A small run moulding, lit from above, where the page meets the footer */
+footer {
+  --lo: color-mix(in srgb, var(--stucco), #4a3a1c 26%);
+  --mid: color-mix(in srgb, var(--stucco), #4a3a1c 12%);
+  --hi: color-mix(in srgb, var(--stucco), #fff 60%);
+}
+footer::before {
+  content: ""; display: block; height: 30px;
+  background: linear-gradient(to bottom,
+    var(--hi) 0 4px, var(--lo) 4px 5px,
+    var(--mid) 5px, var(--stucco) 14px, var(--hi) 17px,
+    var(--lo) 17px 18px,
+    var(--hi) 18px, var(--stucco) 21px, var(--mid) 24px,
+    var(--lo) 24px 25px, var(--mid) 25px, var(--stucco) 30px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) footer {
+    --lo: color-mix(in srgb, var(--stucco), #000 55%);
+    --mid: color-mix(in srgb, var(--stucco), #000 28%);
+    --hi: color-mix(in srgb, var(--stucco), #fff 14%);
+  }
+}
 footer .wrap {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2880,8 +2897,8 @@ footer .legal {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 24px;
-  padding-top: 20px;
-  border-top: 1px solid var(--rule);
+  padding-top: 24px;
+  background: linear-gradient(to bottom, var(--lo) 0 1px, var(--hi) 1px 3px, var(--mid) 3px 4px, transparent 4px);
   font-size: var(--t-sm);
 }
 footer a[href^="mailto:"] { overflow-wrap: anywhere }

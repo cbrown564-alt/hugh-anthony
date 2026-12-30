@@ -301,7 +301,7 @@
     }, { once: true });
   });
 
-  // Category filter bars (Portfolio, Services & Gallery)
+  // Category filter bars (Portfolio, Services & News)
   document.querySelectorAll('[data-filter-group]').forEach(bar => {
     const group = bar.dataset.filterGroup;
     const buttons = [...bar.querySelectorAll('button[data-filter]')];
@@ -317,9 +317,7 @@
       });
       if (counter) {
         const noun = counter.dataset.countNoun || 'items';
-        counter.textContent = group === 'gallery'
-          ? `${visible} ${noun}`
-          : `Showing ${visible} of ${items.length} ${noun}`;
+        counter.textContent = `Showing ${visible} of ${items.length} ${noun}`;
       }
     };
     buttons.forEach(b => {

@@ -1060,8 +1060,8 @@
           "date_label": "December 2025",
           "date_iso": "2025-12-17",
           "summary": "After 18 months on site at historic St Bartholomew’s Hospital, our specialist team completed sash-window repairs, replacement glazing, draught-proofing and full internal and external decoration.",
-          "fallback_image_path": "/img/sash-window.jpg",
-          "photo_alt": "Restored heritage timber sash window following repair, draught-proofing and redecoration",
+          "fallback_image_path": "/img/st-bartholomews/north-wing.jpg",
+          "photo_alt": "Stone façade of the North Wing at St Bartholomew’s Hospital",
           "photo_focus_upper": false,
           "badge_plate": false,
           "linkedin_url": "https://www.linkedin.com/posts/job-complete-after-18-months-on-site-we-ugcPost-7407117969136254976-IdoY/",
@@ -1122,7 +1122,6 @@
           "hero_title": "Architectural Carpentry & Joinery",
           "short_summary": "Architectural carpentry, door & frame overhaul, panelling, decking and joinery fitting.",
           "lede": "Architectural carpentry, historic door and frame repairs, panelling, terrace decking, ironmongery and coordinated joinery installation.",
-          "icon_path": "/img/brand/icons/interior-decoration.webp",
           "fallback_image_path": "/img/stornoway-door.jpg",
           "image_alt": "Restored arched entrance door and refurbished iron railings at Stornoway House, St James's",
           "systems_label": "Scope",
@@ -1194,7 +1193,6 @@
           "hero_title": "Heritage & Listed Building Conservation",
           "short_summary": "Grade I, II* & II listed building restoration using breathable limewash and mineral systems.",
           "lede": "Sensitive restoration and redecoration for Grade I, II* and II listed buildings using breathable limewash, mineral silicate and period timber systems.",
-          "icon_path": "/img/brand/icons/signwriting.webp",
           "fallback_image_path": "/img/cocoa-rooms/furnished-interior.webp",
           "image_alt": "Restored Victorian interior at The Cocoa Rooms, London Museum, Smithfield",
           "systems_label": "Systems",
@@ -2030,6 +2028,9 @@
           "primary_service_url": "/services/windows/",
           "primary_service_label": "Timber window restoration",
           "sort_order": 7,
+          "fallback_image_path": "/img/st-bartholomews/timber-splice-wide.jpg",
+          "image_alt": "New timber spliced into the lower corner of a North Wing window frame",
+          "cover_caption": "New timber spliced into an original window frame.",
           "finishes": [
             {
               "name": "Mylands",
@@ -2237,6 +2238,12 @@
               "caption": "A selection of the window fittings."
             },
             {
+              "path": "/img/st-bartholomews/sash-pulleys.jpg",
+              "group": "Window repairs",
+              "alt": "Bright brass sash pulley standing beside a darkened one on a workbench",
+              "caption": "Two sash pulleys compared on the workbench."
+            },
+            {
               "path": "/img/st-bartholomews/great-hall-windows.jpg",
               "group": "The Great Hall",
               "alt": "Tall windows beneath the Great Hall’s decorated ceiling",
@@ -2270,6 +2277,23 @@
           "primary_service_url": "/services/timber-repairs/",
           "primary_service_label": "Timber repairs",
           "sort_order": 8,
+          "fallback_image_path": "/img/royal-opera-arcade/arcade.jpg",
+          "image_alt": "Dark-painted bow-fronted shopfronts beneath the lit vaults of the Royal Opera Arcade",
+          "cover_caption": "The shopfronts in their dark finish.",
+          "gallery": [
+            {
+              "path": "/img/royal-opera-arcade/number-15-blue.jpg",
+              "group": "The earlier blue shopfronts",
+              "alt": "Bow-fronted blue shopfront at number 15, with a half-moon window above, behind site fencing",
+              "caption": "Number 15 and its half-moon window."
+            },
+            {
+              "path": "/img/royal-opera-arcade/number-16-blue.jpg",
+              "group": "The earlier blue shopfronts",
+              "alt": "Gold number 16 on a blue fascia beside a curved shop window",
+              "caption": "Painted shop number and curved glazing at number 16."
+            }
+          ],
           "schedule": [
             {
               "element": "Shopfronts and entrance doors",

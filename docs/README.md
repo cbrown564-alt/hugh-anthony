@@ -10,12 +10,13 @@ Non-deployed deliverables, presentation decks, and client source material (kept 
 
 ## Interactive studies
 
-These three presentations live outside the deployed site. To recreate all three from a checkout, run the following commands in the repository root with Node.js. No package installation or CMS is needed.
+These four presentations live outside the deployed site. To recreate them from a checkout, run the following commands in the repository root with Node.js. No package installation or CMS is needed.
 
 ```sh
 node docs/studies/export.mjs
 node docs/studies-2/export.mjs
 node docs/studies-3/export.mjs
+node docs/studies-4/export.mjs
 ```
 
 Open the resulting HTML files in a browser. They embed the project photographs and use fallback fonts offline. Git tracks the editable sources and ignores the generated copies.
@@ -39,3 +40,12 @@ The presentation uses the current local gallery order for the detail pairs. Chec
 Open `docs/studies-3/Finishes.html`. Compare the four openings against the same Haymarket photograph. Cutting in follows that particular pediment and would need adjusting for a different building. Gold leaf plays once on entry using colour and light effects on the finished capital photograph. Reduced motion shows the finished images immediately, with explicit replay available.
 
 The sample boards group details by project. The colours are illustrative, not specifications. The swatch book groups photographs by stage of work. Select a strip to open it, then select it again to enlarge it. The arrow keys also move through the boards, stages and enlarged photographs.
+
+### Round four · Footers and the 404 page
+
+Open `docs/studies-4/Footers-and-404.html`. It shows four footers to replace the railings and three 404 pages, using the site’s own stylesheet, logo and footer text. Pick an idea from the bar at the top. **Replay** repeats the ones that move.
+
+- **Footers:** Moulding, Brushed edge, Gold leaf, Colour card.
+- **404 pages:** Signwriter, Unfinished wall, Arcade.
+
+The links are inactive. Reduced motion shows each finished state straight away. Rebuild the page after changing `public/site.css`.

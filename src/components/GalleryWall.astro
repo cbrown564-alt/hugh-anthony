@@ -13,6 +13,7 @@
   <div class="viewport">
     <div class="gal-wall"><slot /></div>
   </div>
+  <div class="caption"></div>
 </div>
 
 <script>
@@ -62,6 +63,13 @@
     background: #071c17dc; color: #f6f0e4; font-size: 12px; opacity: 0;
   }
   .round :global(.gal-trigger:is(:hover,:focus-visible) b) { opacity: 1; color: #f6f0e4 }
+  .round :global(.gal-project) { display: none }
+  .caption { display: none }
+  .round .caption {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    gap: 4px 24px; min-height: 2.6em; padding-top: 16px;
+  }
+  .caption :global(h2) { font-size: var(--t-h); line-height: 1.25 }
   @media(max-width: 760px) {
     .toolbar span { display: none }
     .round .viewport { height: clamp(365px, 53svh, 510px) }

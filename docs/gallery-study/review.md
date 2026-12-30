@@ -1,3 +1,17 @@
+# How gallery photographs are chosen
+
+Agreed 23 December 2026. The cylinder stays, organised by project. The [gallery data](../../src/data/fallbacks/gallery.json) holds 39 photographs in six groups.
+
+- Each project has three, six or nine photographs. The cylinder stacks them in columns of three, so a column can show one job from before to after.
+- Every photograph shows work the firm did, and we can say exactly what it shows.
+- It adds something no other photograph does.
+- The workmanship is visible at the size shown.
+- It is sharp enough and cleared for use.
+
+The Drive held 154 photographs on 23 December: Palace Street 102 (13 exact duplicates), St Bartholomew’s 18, Theatre Royal Haymarket 13, Cocoa Rooms 9, New Zealand House and Royal Opera Arcade 7, Gillingham FC 5. Logos and pictures inside documents are not counted.
+
+The audit below came before this and describes earlier versions of the gallery.
+
 # Gallery coverage · 12 December 2026
 
 Pre-redesign audit. [Drive handover](https://drive.google.com/drive/folders/1T1zuxctSwIRXQy1D5OuTgheLZgq204BU) · [LinkedIn library](../linkedin-post-library.md)

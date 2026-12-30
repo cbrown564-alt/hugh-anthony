@@ -4,17 +4,11 @@ import GoldLeaf from "../../components/GoldLeaf.astro";
 import GalleryWall from "../../components/GalleryWall.astro";
 import Base from "../../layouts/Base.astro";
 import { STATIC_SIZES, staticSrc, staticSrcset } from "../../lib/static-images";
-import photos from "../../data/fallbacks/gallery.json";
+import projects from "../../data/fallbacks/gallery.json";
 
 const { entry: page, cacheHint } = await getEmDashEntry("pages", "gallery");
 if (Astro.cache?.enabled && cacheHint) Astro.cache.set(cacheHint);
-const filters = [
-  ["all", "All work"],
-  ["facades", "Façades"],
-  ["finishes", "Specialist finishes"],
-  ["interiors", "Interiors"],
-  ["joinery", "Windows & joinery"],
-];
+const count = projects.reduce((total, project) => total + project.photos.length, 0);
 // Existing EmDash installations retain the original seeded heading.
 const heading = page?.data.hero_heading;
 const title = !heading || heading === "Craft, finishes & transformations" ? "Our work" : heading;
@@ -28,32 +22,39 @@ const title = !heading || heading === "Craft, finishes & transformations" ? "Our
   <section class="wrap gallery" id="craft-proof" aria-labelledby="gal-h">
     <div class="gal-head">
       <h1 id="gal-h" {...(page?.edit?.hero_heading ?? {})}>{title}</h1>
-      <span data-filter-count="gallery" data-count-noun="photographs" aria-live="polite">
-        {photos.length} photographs
-      </span>
+      <span>{count} photographs</span>
     </div>
-    <div class="gal-filters" role="group" aria-label="Filter photographs by trade" data-filter-group="gallery">
-      {filters.map(([key, label]) => (
-        <button type="button" data-filter={key} aria-pressed={key === "all"}>{label}</button>
-      ))}
-    </div>
+    <nav class="gal-projects" aria-label="Projects in the gallery">
+      {projects.map((project) => <a href={"#" + project.id}>{project.name}</a>)}
+    </nav>
     <GalleryWall>
-      {photos.map((photo, index) => (
-        <button
-          type="button" class="gal-trigger" data-filter-item="gallery" data-cats={photo.trade}
-          data-lightbox data-src={photo.src} data-title={photo.title} data-alt={photo.alt}
-          data-cap={photo.caption} data-href={photo.href} aria-haspopup="dialog"
-          data-link-label={photo.href.includes("#proj-") ? "See track record →" :
-            photo.href.startsWith("/services/") ? "View service →" : "Read case study →"}
-        >
-          <span class="gal-frame">
-            <img src={staticSrc(photo.src)} srcset={staticSrcset(photo.src)}
-              sizes={index < 3 ? STATIC_SIZES.galTile : "auto, " + STATIC_SIZES.galTile}
-              width={photo.width} height={photo.height} alt=""
-              loading={index < 3 ? "eager" : "lazy"} decoding="async" />
-          </span>
-          <b>{photo.title}</b>
-        </button>
+      {projects.map((project, group) => (
+        <>
+          <div class="gal-project" id={project.id}>
+            <h2>{project.name}</h2>
+            <a class="more" href={project.href}>
+              {project.href === "/portfolio/" ? "View portfolio →" : "Read case study →"}
+            </a>
+          </div>
+          {project.photos.map((photo, index) => (
+            <button
+              type="button" class:list={["gal-trigger", { lead: index % 3 === 0 }]} data-project={project.id}
+              data-lightbox data-src={photo.src} data-title={photo.title} data-alt={photo.alt}
+              data-cap={photo.caption} data-href={photo.href} aria-haspopup="dialog"
+              data-link-label={photo.href.includes("#proj-") ? "See track record →" :
+                photo.href.startsWith("/services/") ? "View service →" : "Read case study →"}
+            >
+              <span class="gal-frame">
+                <img src={staticSrc(photo.src)} srcset={staticSrcset(photo.src)}
+                  sizes={group === 0 && index < 3 ? STATIC_SIZES.galTile : "auto, " + STATIC_SIZES.galTile}
+                  width={photo.width} height={photo.height} alt=""
+                  style={"focus" in photo ? `object-position:${photo.focus}` : undefined}
+                  loading={group === 0 && index < 3 ? "eager" : "lazy"} decoding="async" />
+              </span>
+              <b>{photo.title}</b>
+            </button>
+          ))}
+        </>
       ))}
     </GalleryWall>
     <p {...(page?.edit?.hero_sub ?? {})}>{page?.data.hero_sub}</p>
@@ -83,7 +84,6 @@ const title = !heading || heading === "Craft, finishes & transformations" ? "Our
     </div>
   </dialog>
 
-  <div class="wrap railings-wrap" aria-hidden="true"><div class="railings on-green"></div></div>
   <section class="band green-band">
     <div class="wrap short">
       <div>

@@ -5,12 +5,18 @@ export function galleryWall(root: HTMLElement) {
   const layouts = [
     ...root.querySelectorAll<HTMLButtonElement>("[data-layout]"),
   ];
+  const caption = root.querySelector<HTMLElement>(".caption")!;
+  const links = [
+    ...document.querySelectorAll<HTMLAnchorElement>(".gal-projects a"),
+  ];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let round = !reduced.matches;
   let tileWidth = 1;
-  let angle = 0,
-    step = 0,
+  let angle: number | undefined;
+  const centres = new Map<string, number>();
+  let step = 0,
     frame = 0;
+  let current = "";
   let drag: {
     id: number;
     start: number;
@@ -27,73 +33,110 @@ export function galleryWall(root: HTMLElement) {
     radius: number;
   }[] = [];
 
+  // Name whichever project is facing the front, and link to it.
+  function face(project: string) {
+    if (project === current) return;
+    current = project;
+    for (const link of links) {
+      if (link.hash === "#" + project) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+    const heading = project && document.getElementById(project);
+    caption.replaceChildren(
+      ...(heading ? heading.cloneNode(true).childNodes : []),
+    );
+  }
+
   function rotate() {
+    let nearest = -1,
+      project = "";
     for (const { tile, offset, x, y, radius } of positions) {
-      const a = (angle + offset) % 360;
-      const front = Math.cos((a * Math.PI) / 180) > 0.44;
-      tile.style.visibility = front ? "visible" : "hidden";
+      const a = (angle! + offset) % 360;
+      const facing = Math.cos((a * Math.PI) / 180);
+      if (facing > nearest + 1e-6) {
+        nearest = facing;
+        project = tile.dataset.project!;
+      }
+      tile.style.visibility = facing > 0.44 ? "visible" : "hidden";
       tile.style.transform = `translate3d(${x}px,${y}px,${-radius}px) rotateY(${a}deg) translateZ(${radius}px)`;
     }
+    face(project);
   }
 
   function layout() {
     cancelAnimationFrame(frame);
     drag = null;
-    const visible = tiles.filter((t) => !t.hidden);
-    const carousel = round && visible.length >= 6;
-    root.classList.toggle("round", carousel);
-    toolbar.hidden = visible.length < 6;
+    root.classList.toggle("round", round);
+    toolbar.hidden = false;
     layouts.forEach((b) =>
       b.setAttribute(
         "aria-pressed",
-        String((b.dataset.layout === "carousel") === carousel),
+        String((b.dataset.layout === "carousel") === round),
       ),
     );
     tiles.forEach((tile) => tile.removeAttribute("style"));
     positions = [];
-    if (!carousel) return;
-    // Short filtered sets fit on one belt. The full wall has three.
-    const rows = Math.min(3, Math.max(1, Math.floor(visible.length / 9)));
+    if (!round) return face("");
+    // Each project fills whole columns, read top to bottom, with a gap before the next.
+    const rows = 3,
+      gap = 0.22;
     const height = (viewport.clientHeight * 0.89 - (rows - 1) * 10) / rows;
-    const width = Math.min(
-      viewport.clientWidth * (rows === 1 ? 0.67 : 0.53),
-      height * (rows === 1 ? 1.26 : 1.5),
-    );
+    const width = Math.min(viewport.clientWidth * 0.53, height * 1.5);
+    const projects = new Map<string, HTMLButtonElement[]>();
+    for (const tile of tiles) {
+      const key = tile.dataset.project!;
+      projects.set(key, [...(projects.get(key) ?? []), tile]);
+    }
+    let columns = 0;
+    for (const group of projects.values())
+      columns += Math.ceil(group.length / rows) + gap;
+    step = 360 / columns;
     tileWidth = width;
-    step = 360 / Math.ceil(visible.length / rows);
-    for (let r = 0; r < rows; r++) {
-      const row = visible.slice(
-        Math.round((r * visible.length) / rows),
-        Math.round(((r + 1) * visible.length) / rows),
-      );
-      const radius = (width + 10) / 2 / Math.tan(Math.PI / row.length);
-      row.forEach((tile, i) => {
+    const radius = (width + 10) / 2 / Math.tan(Math.PI / columns);
+    let column = 0;
+    for (const [project, group] of projects) {
+      const span = Math.ceil(group.length / rows);
+      centres.set(project, (column + (span - 1) / 2) * step);
+      group.forEach((tile, i) => {
         tile.style.width = width + "px";
         tile.style.height = height + "px";
         positions.push({
           tile,
-          offset: (360 * i) / row.length,
+          offset: (column + Math.floor(i / rows)) * step,
           x: -width / 2,
-          y: (r - (rows - 1) / 2) * (height + 10) - height / 2,
+          y: ((i % rows) - (rows - 1) / 2) * (height + 10) - height / 2,
           radius,
         });
       });
+      column += span + gap;
     }
+    // Open on the middle of the first project.
+    angle ??= -[...centres.values()][0];
     rotate();
   }
 
-  function spin(delta: number) {
+  function spin(delta: number, time = 600) {
     cancelAnimationFrame(frame);
-    const from = angle,
+    const from = angle!,
       start = performance.now();
     function tick(now: number) {
-      const t = reduced.matches ? 1 : Math.min(1, (now - start) / 600);
+      const t = reduced.matches ? 1 : Math.min(1, (now - start) / time);
       angle = from + delta * (1 - (1 - t) ** 3);
       rotate();
       if (t < 1) frame = requestAnimationFrame(tick);
     }
     frame = requestAnimationFrame(tick);
   }
+  links.forEach((link) =>
+    link.addEventListener("click", (e) => {
+      const centre = centres.get(link.hash.slice(1));
+      // In the grid, the link simply jumps to the project's heading.
+      if (!round || centre === undefined) return;
+      e.preventDefault();
+      const turn = (((-centre - angle!) % 360) + 540) % 360;
+      spin(turn - 180, 900);
+    }),
+  );
   layouts.forEach(
     (b) =>
       (b.onclick = () => {
@@ -142,7 +185,7 @@ export function galleryWall(root: HTMLElement) {
     drag.velocity = delta / Math.max(10, e.timeStamp - drag.time);
     drag.x = e.clientX;
     drag.time = e.timeStamp;
-    angle += delta;
+    angle! += delta;
     rotate();
   };
   window.addEventListener("pointerup", (e) => {
@@ -152,14 +195,6 @@ export function galleryWall(root: HTMLElement) {
     drag = null;
   });
   viewport.onpointercancel = () => (drag = null);
-  // Keep the existing filter and lightbox as the owners of photo visibility and order.
-  const filters = new MutationObserver(() => {
-    angle = 0;
-    layout();
-  });
-  tiles.forEach((t) =>
-    filters.observe(t, { attributes: true, attributeFilter: ["hidden"] }),
-  );
   reduced.onchange = () => {
     round = !reduced.matches;
     layout();

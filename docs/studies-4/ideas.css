@@ -1,0 +1,104 @@
+/* Study controls */
+[hidden] { display: none !important }
+.picker { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; padding: 12px clamp(16px, 3vw, 32px); background: #fff; color: #1b2d26; border-bottom: 1px solid #ddd; font-size: 14px }
+.picker .set { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px }
+.picker b { margin-right: 6px; font-weight: 600 }
+.picker a { padding: 8px 10px; color: inherit; text-decoration: none; border-bottom: 2px solid transparent }
+.picker a[aria-current] { border-color: #a8812e; font-weight: 600 }
+.picker p { flex: 1 1 260px; margin: 0; color: #435851 }
+.picker button { padding: 8px 14px; font: 600 14px/1.2 var(--body); color: #1b2d26; background: none; border: 1px solid #1b2d26; cursor: pointer }
+#tail { padding-top: 14vh }
+#tail footer { border-top: 0 }
+.colour-card { display: none }
+
+/* 1. Moulding: a small run cornice, lit from above */
+.edge-moulding {
+  --lo: color-mix(in srgb, var(--stucco), #4a3a1c 26%);
+  --mid: color-mix(in srgb, var(--stucco), #4a3a1c 12%);
+  --hi: color-mix(in srgb, var(--stucco), #fff 60%);
+  height: 30px;
+  background: linear-gradient(to bottom,
+    var(--hi) 0 4px, var(--lo) 4px 5px,
+    var(--mid) 5px, var(--stucco) 14px, var(--hi) 17px,
+    var(--lo) 17px 18px,
+    var(--hi) 18px, var(--stucco) 21px, var(--mid) 24px,
+    var(--lo) 24px 25px, var(--mid) 25px, var(--stucco) 30px);
+}
+.is-moulding footer .legal { border-top: 0; padding-top: 24px; background: linear-gradient(to bottom, color-mix(in srgb, var(--stucco), #4a3a1c 20%) 0 1px, color-mix(in srgb, var(--stucco), #fff 60%) 1px 3px, color-mix(in srgb, var(--stucco), #4a3a1c 12%) 3px 4px, transparent 4px) }
+
+/* 2. Brushed edge: the green is laid off by hand instead of cut straight */
+.edge-brushed { height: 44px; margin-top: -1px; background: var(--green); -webkit-mask: var(--stroke) right top / max(100%, 1000px) 100% no-repeat; mask: var(--stroke) right top / max(100%, 1000px) 100% no-repeat }
+
+/* 3. Gold leaf: one line, laid a leaf at a time */
+.edge-leaf { display: flex; overflow-x: clip; height: 4px; background: color-mix(in srgb, var(--gold), var(--stucco) 72%) }
+.edge-leaf i { flex: 1; margin-right: -5px; background: linear-gradient(90deg, #b8903a, #c9a24a 6px, #cda650 60%, #c49b42); filter: brightness(var(--b)); transform-origin: left; animation: lay .7s var(--ease) both; animation-delay: calc(var(--i) * 170ms + 400ms) }
+@keyframes lay { from { opacity: 0; transform: translateY(-7px) rotate(-1.5deg) } 60% { opacity: 1 } to { opacity: 1; transform: none } }
+
+/* 4. Colour card: real project colours, each linked to its project */
+.is-card .colour-card { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: min(100% - 36px, 1176px); margin: 44px auto 0 }
+.colour-card a, .colour-card a:hover { color: var(--slate); text-decoration: none; font-size: var(--t-sm); line-height: 1.4 }
+.colour-card i { display: block; height: 20px; background: var(--c); box-shadow: inset 0 0 0 1px rgba(27, 45, 38, .14); transition: height 320ms var(--ease) }
+.colour-card a:is(:hover, :focus-visible) i { height: 32px }
+.colour-card a { height: 96px }
+.colour-card span { display: block; padding: 12px 12px 0 0; color: var(--railing); font-weight: 600 }
+.colour-card em { display: block; font-style: normal; font-weight: 400; color: var(--slate) }
+@media (max-width: 860px) {
+  .is-card .colour-card { grid-template-columns: minmax(0, 1fr) }
+  .colour-card a { height: auto; display: grid; grid-template-columns: 56px 1fr; border-bottom: 1px solid var(--rule) }
+  .colour-card i, .colour-card a:is(:hover, :focus-visible) i { height: 100% }
+  .colour-card span { padding: 10px 16px }
+}
+
+/* 404 pages */
+.lost { position: relative; overflow: hidden; min-height: calc(100vh - 70px); display: grid; align-items: center }
+.lost .wrap { width: 100%; padding-block: 48px }
+.lost h1 { font-size: var(--t-page) }
+.lost p { max-width: 46ch; margin: 14px 0 0 }
+.lost .ctas { margin-top: 26px }
+
+.signwriter { background: #24463a; color: #f6f0e4 }
+.signwriter svg { display: block; width: 100%; height: auto; max-height: 52vh }
+.signwriter text { font: 500 398px var(--display); text-anchor: middle }
+.chalk path { stroke: rgba(246, 240, 228, .42); stroke-width: 1.5; stroke-dasharray: 5 3 1 4; fill: none }
+.chalk .fine { stroke: rgba(246, 240, 228, .2) }
+.outline text { fill: #24463a; paint-order: stroke; stroke: rgba(246, 240, 228, .62); stroke-width: 3; stroke-dasharray: 9 2 3 2 }
+.paint text { fill: #d8b35a; stroke: #d8b35a; stroke-width: 3 }
+.lay { transform-box: fill-box; transform-origin: left; animation: wipe 2.6s cubic-bezier(.45, .05, .35, 1) both .5s }
+.lay.two { animation-duration: 2s; animation-delay: 3.2s }
+@keyframes wipe { from { transform: scaleX(0) } to { transform: none } }
+.signwriter .copy { margin-top: 32px; padding-left: 7.5% }
+.signwriter p { color: #c2d1c9 }
+.signwriter .btn.solid { background: #f6f0e4; border-color: #f6f0e4; color: #1e3b31 }
+.signwriter .more { color: #f6f0e4 }
+
+.wall { background: #ddd2bf; cursor: crosshair; touch-action: pan-y }
+.wall canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+.wall .wrap { position: relative; pointer-events: none }
+.masked { pointer-events: auto; cursor: auto; width: min(540px, 100%); padding: clamp(28px, 4vw, 48px); background: #f6f0e4; color: #1b2d26; outline: 14px solid #e6d5a0; box-shadow: 0 0 0 15px rgba(90, 70, 20, .18) }
+.masked p { color: #435851 }
+.masked .btn.solid { background: #24463a; border-color: #24463a; color: #f6f0e4 }
+.masked .more { color: #1b2d26 }
+
+.arcade { background: var(--stone); align-items: end }
+.arcade .wrap { padding-bottom: 0 }
+.arcade p { color: var(--slate) }
+.arcade p a { color: var(--railing); text-underline-offset: 3px }
+.shops { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 1.4vw, 20px); margin-top: 44px; border-bottom: 12px solid #b7aa93 }
+.shop { --wood: #33261f; --glass: #7f8a84; display: grid; color: #ecd08a; text-decoration: none; text-align: center }
+.shop .moon { width: 74%; aspect-ratio: 2; justify-self: center; border: 7px solid var(--wood); border-bottom: 0; border-radius: 999px 999px 0 0; background: radial-gradient(circle at 50% 100%, var(--wood) 0 17%, transparent 17.5%), conic-gradient(from -90deg at 50% 100%, transparent 35deg, var(--wood) 35deg 37deg, transparent 37deg 71deg, var(--wood) 71deg 73deg, transparent 73deg 107deg, var(--wood) 107deg 109deg, transparent 109deg 143deg, var(--wood) 143deg 145deg, transparent 145deg), var(--glass) }
+.shop b { padding: 13px 4px; background: var(--wood); font: 500 clamp(1rem, 1.5vw, 1.3rem)/1.1 var(--display); border-block: 1px solid #5b463a }
+.shop .bow { height: clamp(170px, 30vh, 270px); margin-inline: 7%; border: 7px solid var(--wood); border-block: 0; border-radius: 0 0 44% 44% / 0 0 18px 18px; background: linear-gradient(90deg, rgba(0, 0, 0, .3), transparent 24% 76%, rgba(0, 0, 0, .3)), repeating-linear-gradient(90deg, var(--wood) 0 3px, transparent 3px 25%), repeating-linear-gradient(0deg, var(--wood) 0 3px, transparent 3px 25%), var(--glass) }
+.shop .bow { position: relative; z-index: 1 }
+.shop .riser { height: 84px; margin-top: -22px; margin-inline: 7%; background: linear-gradient(var(--wood), var(--wood)) padding-box; border-top: 0 }
+@property --glass { syntax: "<color>"; inherits: true; initial-value: #7f8a84 }
+.shop { transition: --glass 500ms var(--ease) }
+a.shop:is(:hover, :focus-visible) { --glass: #f1d79b }
+.shut { --glass: #4b4038 }
+.shut .bow { background: linear-gradient(90deg, rgba(0, 0, 0, .3), transparent 24% 76%, rgba(0, 0, 0, .3)), repeating-linear-gradient(90deg, #2a1f19 0 2px, #4b4038 2px 20px) }
+@media (max-width: 720px) {
+  .shops { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px }
+  .shut { grid-column: 1 / -1; order: -1; width: calc(50% - 4px); justify-self: center }
+  .shop .bow { height: 120px }
+  .shop .riser { height: 36px }
+  .signwriter .copy { padding-left: 0 }
+}
