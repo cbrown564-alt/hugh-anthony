@@ -2913,3 +2913,10 @@ footer a[href^="mailto:"] { overflow-wrap: anywhere }
   *, *::before, *::after { animation: none !important; transition: none !important }
   .atlas-map .pin { opacity: 1 }
 }
+
+.stats-settings { color: inherit; text-decoration: underline; background:none; border:none; padding:0; font:inherit; cursor:pointer; text-align:left }
+.stats-ask:not([hidden]) { position:fixed; bottom:1rem; inset-inline:1rem; z-index:1100; margin:auto; max-width:48rem; display:flex; flex-wrap:wrap; gap:1rem; align-items:center; padding:1rem 1.4rem; background:#f6f0e4; color:#153e33; border:1px solid #896022; box-shadow:0 5px 28px #0003 }
+.stats-ask p { flex:1 1 17rem; font-size:0.92rem; margin:0 }
+.stats-ask a,.form-note a { text-decoration:underline; text-underline-offset:0.15em }
+.stats-ask button { font:inherit; font-weight:600; padding:.75rem; border:1px solid; color:inherit; background:transparent; cursor:pointer; margin-right:.4rem }
+.stats-ask button:hover,.stats-ask button:focus-visible { color:white; background:#153e33 }

@@ -257,6 +257,21 @@
               }
             ]
           }
+        },
+        {
+          "slug": "show_gallery",
+          "label": "Include this case study’s photos in Gallery",
+          "type": "boolean"
+        },
+        {
+          "slug": "map_x",
+          "label": "Central London map position, horizontal (0–3112)",
+          "type": "integer"
+        },
+        {
+          "slug": "map_y",
+          "label": "Central London map position, vertical (200–1850)",
+          "type": "integer"
         }
       ]
     },
@@ -603,6 +618,11 @@
               }
             ]
           }
+        },
+        {
+          "slug": "scope_heading",
+          "label": "Heading above the service overview",
+          "type": "string"
         }
       ]
     },
@@ -659,6 +679,86 @@
           "label": "Body Content",
           "type": "portableText",
           "searchable": true
+        },
+        {
+          "slug": "footer_intro",
+          "label": "Home • Company description in footer",
+          "type": "text"
+        },
+        {
+          "slug": "footer_office",
+          "label": "Home • Office address, one line per row",
+          "type": "text"
+        },
+        {
+          "slug": "footer_hours",
+          "label": "Home • Hours in footer",
+          "type": "string"
+        },
+        {
+          "slug": "community_title",
+          "label": "About • Sponsorship heading",
+          "type": "string"
+        },
+        {
+          "slug": "community_copy",
+          "label": "About • Sponsorship story",
+          "type": "text"
+        },
+        {
+          "slug": "community_quote",
+          "label": "About • Quote",
+          "type": "text"
+        },
+        {
+          "slug": "community_credit",
+          "label": "About • Quote attribution",
+          "type": "string"
+        },
+        {
+          "slug": "gallery_items",
+          "label": "Gallery • Photographs in display order",
+          "type": "repeater",
+          "validation": {
+            "maxItems": 100,
+            "subFields": [
+              {
+                "slug": "group",
+                "label": "Project name",
+                "type": "string"
+              },
+              {
+                "slug": "image",
+                "label": "Choose a photograph",
+                "type": "image"
+              },
+              {
+                "slug": "path",
+                "label": "Existing photo path (leave blank for uploads)",
+                "type": "string"
+              },
+              {
+                "slug": "title",
+                "label": "Short title",
+                "type": "string"
+              },
+              {
+                "slug": "alt",
+                "label": "Image description",
+                "type": "string"
+              },
+              {
+                "slug": "caption",
+                "label": "Caption",
+                "type": "text"
+              },
+              {
+                "slug": "href",
+                "label": "Project link starting with /portfolio/ or /services/",
+                "type": "string"
+              }
+            ]
+          }
         }
       ]
     }
@@ -753,7 +853,10 @@
           "hero_heading": "Commercial & heritage decoration for London’s finest buildings.",
           "hero_sub": "Specialist painting, timber window refurbishment and restoration contractors for main contractors, estates and building owners since 2000.",
           "cta_heading": "Pricing a decoration or restoration package?",
-          "cta_body": "Send us your specification, window schedule or outline brief and we will come back with a price and programme across London and the South East."
+          "cta_body": "Send us your specification, window schedule or outline brief and we will come back with a price and programme across London and the South East.",
+          "footer_intro": "Family owned and run since 2000. Specialist painting, decorating, timber window refurbishment and restoration across London and the South East.",
+          "footer_office": "Suite 32, Press House\nCrest View Drive\nPetts Wood, Orpington\nKent BR5 1FE",
+          "footer_hours": "Mon–Fri 8.30–5.30 · Visits by appointment"
         }
       },
       {
@@ -797,7 +900,11 @@
                 }
               ]
             }
-          ]
+          ],
+          "community_title": "Supporting Gillingham Town FC U11s",
+          "community_copy": "We sponsor Gillingham Town FC’s under-11s, helping to pay for new kits for the players and training equipment for their volunteer coaches.\nMost of the boys have played together for nearly three years. The club told us what it means to them to pull on the same shirt on match day.",
+          "community_quote": "Having matching, good-quality football kits gives the boys a real sense of pride, identity and belonging, allowing them to feel confident when representing their team.",
+          "community_credit": "Gillingham Town FC U11s"
         }
       },
       {
@@ -829,7 +936,321 @@
         "data": {
           "title": "Gallery",
           "hero_heading": "Our work",
-          "hero_sub": "Finished surfaces, on-site process and before-and-after restorations across London and the South East. Select any photograph to inspect full size."
+          "hero_sub": "Finished surfaces, on-site process and before-and-after restorations across London and the South East. Select any photograph to inspect full size.",
+          "gallery_items": [
+            {
+              "group": "Theatre Royal Haymarket",
+              "path": "/img/haymarket/haymarket-illuminated.jpg",
+              "title": "Theatre Royal Haymarket",
+              "alt": "Theatre Royal Haymarket illuminated at dusk",
+              "caption": "Regents Park Cream external masonry & 23.5ct gold leaf capitals (Coniston · SW1Y)",
+              "href": "/portfolio/theatre-royal-haymarket/"
+            },
+            {
+              "group": "Theatre Royal Haymarket",
+              "path": "/img/haymarket/capital-gilding-team.jpg",
+              "title": "Gilding from the Scaffold",
+              "alt": "Specialists gilding a column capital on the scaffold",
+              "caption": "Hugh Anthony specialists applying 23.5ct gold leaf to a Corinthian column capital at Theatre Royal Haymarket",
+              "href": "/portfolio/theatre-royal-haymarket/"
+            },
+            {
+              "group": "Theatre Royal Haymarket",
+              "path": "/img/haymarket/haymarket-elevation.jpg",
+              "title": "Haymarket",
+              "alt": "The theatre from Haymarket",
+              "caption": "The theatre from Haymarket",
+              "href": "/portfolio/theatre-royal-haymarket/"
+            },
+            {
+              "group": "Theatre Royal Haymarket",
+              "path": "/img/haymarket/capital-before.jpg",
+              "title": "Column capital · before",
+              "alt": "Weathered surface before preparation",
+              "caption": "Weathered surface before preparation",
+              "href": "/portfolio/theatre-royal-haymarket/"
+            },
+            {
+              "group": "Theatre Royal Haymarket",
+              "path": "/img/haymarket/capital-prepared.jpg",
+              "title": "Column capital · preparation",
+              "alt": "Carved detail before gilding",
+              "caption": "Carved detail before gilding",
+              "href": "/portfolio/theatre-royal-haymarket/"
+            },
+            {
+              "group": "Theatre Royal Haymarket",
+              "path": "/img/haymarket/capital-gilded-detail.webp",
+              "title": "Corinthian Column Capital",
+              "alt": "Finished gilded column capital detail",
+              "caption": "Finished 23.5ct gold leaf detail on carved foliage and scrolls",
+              "href": "/portfolio/theatre-royal-haymarket/"
+            },
+            {
+              "group": "Theatre Royal Haymarket",
+              "path": "/img/haymarket/coat-of-arms-before.webp",
+              "title": "Royal Coat of Arms · before",
+              "alt": "Weathered, darkened exterior carving prior to preparation",
+              "caption": "Weathered, darkened exterior carving prior to preparation",
+              "href": "/portfolio/theatre-royal-haymarket/"
+            },
+            {
+              "group": "Theatre Royal Haymarket",
+              "path": "/img/haymarket/coat-of-arms-gilding.webp",
+              "title": "Applying 23.5ct Gold Leaf",
+              "alt": "In-progress gold leaf gilding on Royal Coat of Arms",
+              "caption": "In-progress exterior oil gilding to the Royal Coat of Arms at Theatre Royal Haymarket",
+              "href": "/portfolio/theatre-royal-haymarket/"
+            },
+            {
+              "group": "Theatre Royal Haymarket",
+              "path": "/img/haymarket/coat-of-arms-finished.webp",
+              "title": "Royal Coat of Arms · after",
+              "alt": "Prepared, oil-sized and gilded in 23.5ct exterior gold leaf",
+              "caption": "Prepared, oil-sized and gilded in 23.5ct exterior gold leaf",
+              "href": "/portfolio/theatre-royal-haymarket/"
+            },
+            {
+              "group": "No. 1 Palace Street",
+              "path": "/img/palace-street/before.webp",
+              "title": "Buckingham Gate · before",
+              "alt": "The façade behind blue site hoardings with darker patches beneath the windows",
+              "caption": "Buckingham Gate before redecoration",
+              "href": "/portfolio/no-1-palace-street/"
+            },
+            {
+              "group": "No. 1 Palace Street",
+              "path": "/img/palace-street/buckingham-gate.webp",
+              "title": "Buckingham Gate · after",
+              "alt": "The pale façade of No. 1 Palace Street with its central entrance, balconies and slate roof",
+              "caption": "The completed Buckingham Gate elevation",
+              "href": "/portfolio/no-1-palace-street/"
+            },
+            {
+              "group": "No. 1 Palace Street",
+              "path": "/img/palace-street/balconies.webp",
+              "title": "Window surrounds",
+              "alt": "Rows of tall windows with balustrades, ornate surrounds and a continuous cornice above",
+              "caption": "The finished window surrounds and balustrades below the cornice",
+              "href": "/portfolio/no-1-palace-street/"
+            },
+            {
+              "group": "No. 1 Palace Street",
+              "path": "/img/palace-street/cornice-before.webp",
+              "title": "Cornice · before",
+              "alt": "Weathered cornice with exposed patches of different colours along two rows of projecting blocks",
+              "caption": "The cornice before painting",
+              "href": "/portfolio/no-1-palace-street/"
+            },
+            {
+              "group": "No. 1 Palace Street",
+              "path": "/img/palace-street/brushwork.webp",
+              "title": "Cornice · painting",
+              "alt": "A decorator working a brush into the narrow recesses beneath the cornice",
+              "caption": "Brushing the mineral paint into each recess",
+              "href": "/portfolio/no-1-palace-street/"
+            },
+            {
+              "group": "No. 1 Palace Street",
+              "path": "/img/palace-street/cornice-finish.webp",
+              "title": "Cornice · after",
+              "alt": "The same pattern of projecting blocks with an even pale finish and sharply defined shadows",
+              "caption": "The mineral finish follows each edge of the moulding",
+              "href": "/portfolio/no-1-palace-street/"
+            },
+            {
+              "group": "The Cocoa Rooms",
+              "path": "/img/cocoa-rooms/furnished-interior.webp",
+              "title": "The Cocoa Rooms, London Museum",
+              "alt": "Restored Cocoa Rooms interior at London Museum",
+              "caption": "Restored Victorian interior, Osmo R11 oak flooring and glazed wall tiles (PAYE · Smithfield)",
+              "href": "/portfolio/cocoa-rooms/"
+            },
+            {
+              "group": "The Cocoa Rooms",
+              "path": "/img/cocoa-rooms/tally-office-decorated.webp",
+              "title": "Tally Office Joinery & Panelling",
+              "alt": "Restored Tally Office structure and painted timber panelling at London Museum",
+              "caption": "Historic Tally Office wall panelling, windows and timber staircase decorated during restoration at Smithfield",
+              "href": "/portfolio/cocoa-rooms/"
+            },
+            {
+              "group": "The Cocoa Rooms",
+              "path": "/img/cocoa-rooms/flooring-detail.webp",
+              "title": "Oak floor detail",
+              "alt": "Detail of the boards",
+              "caption": "Detail of the boards",
+              "href": "/portfolio/cocoa-rooms/"
+            },
+            {
+              "group": "The Cocoa Rooms",
+              "path": "/img/cocoa-rooms/flooring-existing.webp",
+              "title": "Oak floor · before",
+              "alt": "Condition before sanding",
+              "caption": "Condition before sanding",
+              "href": "/portfolio/cocoa-rooms/"
+            },
+            {
+              "group": "The Cocoa Rooms",
+              "path": "/img/cocoa-rooms/flooring-prep.webp",
+              "title": "Historic Timber Floor Preparation",
+              "alt": "Timber floor preparation at The Cocoa Rooms",
+              "caption": "Sanding and preparing historic oak boards at London Museum ahead of Osmo Polyx R11 satin coating",
+              "href": "/portfolio/cocoa-rooms/"
+            },
+            {
+              "group": "The Cocoa Rooms",
+              "path": "/img/cocoa-rooms/flooring-oiled.webp",
+              "title": "Osmo Polyx R11 Satin Oak Flooring",
+              "alt": "Oiled oak floor finish at The Cocoa Rooms",
+              "caption": "Completed slip-resistant satin oiled finish on historic timber floors at Smithfield",
+              "href": "/portfolio/cocoa-rooms/"
+            },
+            {
+              "group": "The Cocoa Rooms",
+              "path": "/img/cocoa-rooms/tile-damage.png",
+              "title": "Victorian glazed tiles · before",
+              "alt": "Historic impact damage and missing raised Victorian tile relief",
+              "caption": "Historic impact damage and missing raised Victorian tile relief",
+              "href": "/portfolio/cocoa-rooms/"
+            },
+            {
+              "group": "The Cocoa Rooms",
+              "path": "/img/cocoa-rooms/tile-reinstatement.png",
+              "title": "Victorian Tile Relief Reinstatement",
+              "alt": "Reinstatement of raised pattern on Victorian glazed tile",
+              "caption": "Sculpting missing raised ribbon detail onto a damaged glazed wall tile prior to glaze colour matching",
+              "href": "/portfolio/cocoa-rooms/"
+            },
+            {
+              "group": "The Cocoa Rooms",
+              "path": "/img/cocoa-rooms/tile-repaired.webp",
+              "title": "Victorian glazed tiles · after",
+              "alt": "Reinstated raised pattern and colour-matched sage-green glaze",
+              "caption": "Reinstated raised pattern and colour-matched sage-green glaze",
+              "href": "/portfolio/cocoa-rooms/"
+            },
+            {
+              "group": "St Bartholomew’s Hospital",
+              "path": "/img/st-bartholomews/north-wing.jpg",
+              "title": "St Bartholomew’s Hospital, North Wing",
+              "alt": "St Bartholomew’s Hospital, West Smithfield",
+              "caption": "St Bartholomew’s Hospital, West Smithfield",
+              "href": "/portfolio/st-bartholomews-hospital/"
+            },
+            {
+              "group": "St Bartholomew’s Hospital",
+              "path": "/img/st-bartholomews/great-hall.jpg",
+              "title": "The Great Hall, St Bartholomew’s",
+              "alt": "The Great Hall, West Smithfield",
+              "caption": "The Great Hall, West Smithfield",
+              "href": "/portfolio/st-bartholomews-hospital/"
+            },
+            {
+              "group": "St Bartholomew’s Hospital",
+              "path": "/img/st-bartholomews/great-hall-windows.jpg",
+              "title": "Great Hall windows",
+              "alt": "Tall windows beneath the Great Hall’s decorated ceiling",
+              "caption": "The Great Hall windows restored and French polished by hand",
+              "href": "/portfolio/st-bartholomews-hospital/"
+            },
+            {
+              "group": "St Bartholomew’s Hospital",
+              "path": "/img/st-bartholomews/timber-decay.jpg",
+              "title": "Timber decay",
+              "alt": "A closer look at the damaged timber",
+              "caption": "A closer look at the damaged timber",
+              "href": "/portfolio/st-bartholomews-hospital/"
+            },
+            {
+              "group": "St Bartholomew’s Hospital",
+              "path": "/img/st-bartholomews/timber-splice.jpg",
+              "title": "Timber splice",
+              "alt": "New timber spliced into the lower corner of a window frame",
+              "caption": "A timber splice retains the sound part of the frame",
+              "href": "/portfolio/st-bartholomews-hospital/"
+            },
+            {
+              "group": "St Bartholomew’s Hospital",
+              "path": "/img/st-bartholomews/sash.jpg",
+              "title": "North Wing sash",
+              "alt": "Painted timber and glazing bars",
+              "caption": "Painted timber and glazing bars",
+              "href": "/portfolio/st-bartholomews-hospital/"
+            },
+            {
+              "group": "Stornoway House",
+              "path": "/img/stornoway-pediment.jpg",
+              "title": "Stornoway House pediment",
+              "alt": "The pediment and cornice of Stornoway House against a blue sky",
+              "caption": "Pediment and cornices redecorated",
+              "href": "/portfolio/stornoway-house/"
+            },
+            {
+              "group": "Stornoway House",
+              "path": "/img/stornoway-door.jpg",
+              "title": "Stornoway House Entrance & Railings",
+              "alt": "Arched black entrance door and railings at Stornoway House",
+              "caption": "Refurbished cast-iron railings and high-gloss black arched entrance door",
+              "href": "/portfolio/stornoway-house/"
+            },
+            {
+              "group": "Stornoway House",
+              "path": "/img/stornoway-terrace.jpg",
+              "title": "Stornoway House Terrace",
+              "alt": "Hardwood terrace decking and French doors at Stornoway House",
+              "caption": "New external hardwood terrace decking and redecorated French door joinery at St James's",
+              "href": "/portfolio/stornoway-house/"
+            },
+            {
+              "group": "More work",
+              "path": "/img/holborn-bars.jpg",
+              "title": "Holborn Bars",
+              "alt": "Holborn Bars Grade II* terracotta façade",
+              "caption": "Specialist external decorating works at Alfred Waterhouse's Grade II* terracotta landmark above Holborn",
+              "href": "/portfolio/#proj-holborn-bars"
+            },
+            {
+              "group": "More work",
+              "path": "/img/the-albany.jpg",
+              "title": "The Albany, Piccadilly",
+              "alt": "The Albany listed Georgian façade in Piccadilly",
+              "caption": "External façade redecoration, sash window carpentry repairs and glazing across listed Georgian residences",
+              "href": "/portfolio/#proj-the-albany"
+            },
+            {
+              "group": "More work",
+              "path": "/img/vestry-hall.jpg",
+              "title": "Vestry Hall, St Martin-in-the-Fields",
+              "alt": "Vestry Hall pale stone façade",
+              "caption": "Breathable KEIM mineral silicate exterior redecoration beside Trafalgar Square",
+              "href": "/portfolio/#proj-vestry-hall-st-martin"
+            },
+            {
+              "group": "More work",
+              "path": "/img/royal-opera-arcade/arcade.jpg",
+              "title": "Royal Opera Arcade",
+              "alt": "Dark-painted bow-fronted shopfronts beneath the lit vaults of the Royal Opera Arcade",
+              "caption": "The shopfronts in their dark finish",
+              "href": "/portfolio/royal-opera-arcade/"
+            },
+            {
+              "group": "More work",
+              "path": "/img/berkshire-college.jpg",
+              "title": "Berkshire College of Agriculture",
+              "alt": "Blue-green panelled Jacob Bancks Room",
+              "caption": "Internal redecoration of panelled walls and ceiling in the Jacob Bancks Room",
+              "href": "/portfolio/#proj-berkshire-college-of-agriculture"
+            },
+            {
+              "group": "More work",
+              "path": "/img/gilded-lion.jpg",
+              "title": "Gilded Architectural Sculpture",
+              "alt": "Gilded lion statue on stone plinth",
+              "caption": "Exterior gold leaf gilding to carved architectural sculpture",
+              "href": "/services/specialist-finishes/"
+            }
+          ]
         }
       },
       {
@@ -1110,7 +1531,58 @@
           "ledger_title": "Theatre Royal Haymarket",
           "ledger_sub": "Dulux Trade Weathershield external masonry · Coniston",
           "filter_cats": "exteriors interiors",
-          "sort_order": 1
+          "sort_order": 1,
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "From cyclical exterior redecoration of five-storey stucco terraces and residential blocks to phased interior programmes in occupied offices, schools, hotels and museums, we deliver commercial decorating packages with direct supervision and clean programming."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "We specify and apply breathable masonry systems (KEIM mineral silicate, limewash), high-durability exterior systems (Dulux Trade Weathershield), fine interior woodwork finishes, Osmo oiled timber floors and wide-width commercial wallcoverings."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Where access requires scaffolding, cradles or truck-mounted MEWPs, we coordinate directly with the principal contractor and estate team so work stays safe, quiet and on programme."
+                }
+              ]
+            }
+          ],
+          "scope_items": [
+            {
+              "heading": "External façade & masonry decoration",
+              "detail": "Render, stucco, brickwork, railings, balconies and rainwater goods across commercial buildings, estates and listed elevations."
+            },
+            {
+              "heading": "Commercial & communal interiors",
+              "detail": "Multi-building residential blocks, offices, education and hospitality interiors, including wide-width fabric-backed vinyl wallcoverings."
+            },
+            {
+              "heading": "Breathable & specialist coating systems",
+              "detail": "KEIM mineral silicate paints, limewash, moisture-checked masonry prep, low-VOC occupied-space systems and fire-rated coatings."
+            },
+            {
+              "heading": "Timber, panelling & floor finishes",
+              "detail": "Historic and contemporary woodwork, panelled rooms, staircases and Osmo Polyx R11 oiled timber floors."
+            }
+          ],
+          "scope_heading": "Commercial reliability, heritage-grade finish"
         }
       },
       {
@@ -1133,7 +1605,48 @@
           "ledger_title": "Stornoway House, St James’s",
           "ledger_sub": "External joinery, sash carpentry & new terrace decking",
           "filter_cats": "exteriors timber",
-          "sort_order": 2
+          "sort_order": 2,
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "On commercial and heritage refurbishment projects, carpentry defects are often uncovered once scaffolding is up and old paint is stripped back. Having our own carpenters on site means sills, beads, doors, panelling and trims are repaired cleanly before the decorators move in."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Where bespoke joinery sections, such as matching profiles, sashes or heritage doors, need workshop fabrication, we measure, coordinate supply with specialist joinery partners, and handle installation, ironmongery and final decoration under one package."
+                }
+              ]
+            }
+          ],
+          "scope_items": [
+            {
+              "heading": "Architectural & heritage carpentry",
+              "detail": "Repair and renewal of external fascias, mouldings, architraves, skirtings, box frames and timber wall panelling."
+            },
+            {
+              "heading": "Doors, frames & ironmongery",
+              "detail": "Overhaul, easing, splicing and replacement of external entrance doors, internal doors and period architectural ironmongery."
+            },
+            {
+              "heading": "Sash & casement joinery installation",
+              "detail": "Fitting new replacement sashes, parting beads, staff beads and bespoke timber sections matched to existing profiles."
+            },
+            {
+              "heading": "Terraces, balconies & timber flooring",
+              "detail": "External timber terrace decking, balcony repairs and preparatory carpentry ahead of specialist oiled or painted finishes."
+            }
+          ],
+          "scope_heading": "Carpentry integrated into the wider works package"
         }
       },
       {
@@ -1157,7 +1670,48 @@
           "ledger_title": "Window Restoration & Replacement",
           "ledger_sub": "Linen Hall (400 windows) & Theatre Royal Haymarket",
           "filter_cats": "exteriors timber",
-          "sort_order": 3
+          "sort_order": 3,
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Estate managers and restoration contractors rarely need wholesale window replacement. We survey each opening against your window schedule to specify the right intervention, from simple easing, re-cording and draught-proofing through to Repair Care resin work, spliced rails, new sills or like-for-like replacement sashes."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Every window we restore or install is primed, undercoated and finished by our specialist decorating team, so window works and external redecoration run seamlessly off the same access equipment."
+                }
+              ]
+            }
+          ],
+          "scope_items": [
+            {
+              "heading": "Sash & casement overhaul",
+              "detail": "Freeing painted-shut sashes, balancing weights, renewing sash cords and pulleys, easing casements and fitting period ironmongery."
+            },
+            {
+              "heading": "Repair Care & splice conservation",
+              "detail": "Cutting back decayed timber to sound wood, resin consolidation, scarfed splices and hardwood sill replacement."
+            },
+            {
+              "heading": "Draught-proofing & glazing repairs",
+              "detail": "Perimeter brush-pile draught-proofing, putty renewal, cracked pane replacement and heritage or acoustic glazing upgrades."
+            },
+            {
+              "heading": "New & replacement windows",
+              "detail": "Supply and installation of new and replacement windows where beyond repair—with bespoke windows manufactured through specialist joinery suppliers—plus secure temporary boarding and phased room access."
+            }
+          ],
+          "scope_heading": "Repair where sound, replace only where necessary"
         }
       },
       {
@@ -1181,7 +1735,48 @@
           "ledger_title": "Repair Care Timber Conservation",
           "ledger_sub": "544 resin repairs, 82 splices & 100 new sills at Linen Hall",
           "filter_cats": "timber heritage",
-          "sort_order": 4
+          "sort_order": 4,
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Standard fillers fail on external joinery because wood expands and contracts with moisture and temperature. Our operatives are trained in the Repair Care system, cutting back decay to sound wood, checking moisture content, stabilising the substrate and rebuilding profiles with elastic epoxy resin or scarfed timber splices."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "That approach preserves original slow-grown historic joinery, avoids listed-building replacement consent delays, and gives the decorating team a clean, stable substrate built to last through full maintenance cycles."
+                }
+              ]
+            }
+          ],
+          "scope_items": [
+            {
+              "heading": "Repair Care resin timber repairs",
+              "detail": "Excavation of decayed zones, moisture testing, Dry Fix priming and elastic Dry Flex resin reconstruction to exact profiles."
+            },
+            {
+              "heading": "Spliced timber & sill replacement",
+              "detail": "Scarf-jointed timber splices and replacement hardwood sills where decay extends past resin repair thresholds."
+            },
+            {
+              "heading": "Window frames, doors & architectural joinery",
+              "detail": "Box frames, meeting rails, mullions, cills, entrance doors, fascia boards and moulded cornices on commercial and heritage façades."
+            },
+            {
+              "heading": "Pre-coating moisture verification",
+              "detail": "Systematic moisture-meter checks before priming and multi-coat exterior protection so coatings bond permanently."
+            }
+          ],
+          "scope_heading": "Permanent repairs that move with the timber"
         }
       },
       {
@@ -1204,7 +1799,48 @@
           "ledger_title": "The Cocoa Rooms, London Museum",
           "ledger_sub": "Historic interiors, Osmo R11 oak floors & glazed tiles · PAYE",
           "filter_cats": "exteriors heritage",
-          "sort_order": 5
+          "sort_order": 5,
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Historic stone, lime render, terracotta and old-growth timber fail quickly when sealed behind modern plastic coatings. Working alongside conservation architects, surveyors and specialist main contractors such as PAYE and Coniston, we apply vapour-permeable systems that protect the building fabric long term."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "From churches, embassies and livery halls to Grade I and II* theatres and museums, our teams understand lead-paint precautions, conservation-officer sample approvals, non-destructive preparation and working around active cultural and civic venues."
+                }
+              ]
+            }
+          ],
+          "scope_items": [
+            {
+              "heading": "KEIM mineral silicate & limewash systems",
+              "detail": "Breathable mineral coatings chemically bonded to stone, brick and lime render, including joint moisture testing before application."
+            },
+            {
+              "heading": "Listed interior restoration",
+              "detail": "Sensitive decoration of historic plasterwork, panelling, ceilings, staircases, oiled oak floors and period joinery."
+            },
+            {
+              "heading": "Conservation sample panels & lead-safe prep",
+              "detail": "Approved colour and finish sample boards, wet abrading and controlled preparation where historic lead coatings are present."
+            },
+            {
+              "heading": "Specialist subcontract coordination",
+              "detail": "Seamless delivery alongside stone conservators, scaffold designers and principal contractors on landmark sites."
+            }
+          ],
+          "scope_heading": "Breathable systems, minimal intervention, verified methods"
         }
       },
       {
@@ -1228,7 +1864,48 @@
           "ledger_title": "23.5ct Exterior Oil Gilding",
           "ledger_sub": "Royal Coat of Arms & Corinthian capitals · Haymarket",
           "filter_cats": "heritage",
-          "sort_order": 6
+          "sort_order": 6,
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "We coordinate façade redecoration, window restoration, 23.5ct gold leaf gilding, hand-painted signwriting and glazed-tile reinstatement under one supervisor."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Working from the main scaffold or access towers alongside our decorating team, we prepare sample approvals for architects and conservation officers, match historic lettering and colour profiles, and hand over finished detail ready for immediate scaffold strike."
+                }
+              ]
+            }
+          ],
+          "scope_items": [
+            {
+              "heading": "Architectural 23.5ct gold leaf gilding",
+              "detail": "Exterior oil gilding to Corinthian capitals, royal coats of arms, façade lettering, finials, railings and architectural sculpture."
+            },
+            {
+              "heading": "Traditional hand-painted signwriting",
+              "detail": "Column numbering, shaded serif fascia lettering, gilded signage and church or estate noticeboards matched to historic styles."
+            },
+            {
+              "heading": "Historic glazed brick & tile restoration",
+              "detail": "Structural infill, pattern reinstatement and colour-matched glaze finishes to damaged Victorian and Edwardian tilework."
+            },
+            {
+              "heading": "Bespoke decorative paint finishes",
+              "detail": "Specialist colour matching, heritage coatings and custom decorative detailing agreed against approved site sample boards."
+            }
+          ],
+          "scope_heading": "Fine finishes within one decorating package"
         }
       }
     ],
@@ -1484,7 +2161,9 @@
               "caption": "Redecorated rear Suffolk Street elevation",
               "group": "Completed elevations"
             }
-          ]
+          ],
+          "map_x": 1318,
+          "map_y": 978
         },
         "taxonomies": {
           "trade": [
@@ -1725,7 +2404,9 @@
               "caption": "3 · After repair",
               "group": "Preserving the original detail"
             }
-          ]
+          ],
+          "map_x": 2315,
+          "map_y": 450
         },
         "taxonomies": {
           "trade": [
@@ -1742,7 +2423,7 @@
         "data": {
           "title": "Stornoway House",
           "fallback_image_path": "/img/stornoway-house.jpg",
-          "image_alt": "Stornoway House Regency stucco façade and balconies in St James's",
+          "image_alt": "Stornoway House stucco façade and balconies in St James's",
           "summary": "External redecoration of a stucco façade, carpentry repairs to the sash windows, new terrace decking and refurbished railings.",
           "location": "St James’s, SW1",
           "sector": "Listed buildings",
@@ -1809,7 +2490,9 @@
               "alt": "The pediment and cornice of Stornoway House against a blue sky, freshly painted",
               "caption": "Pediment and cornices redecorated"
             }
-          ]
+          ],
+          "map_x": 1065,
+          "map_y": 1194
         },
         "taxonomies": {
           "trade": [
@@ -2007,7 +2690,9 @@
           ],
           "fallback_image_path": "/img/palace-street/buckingham-gate.webp",
           "image_alt": "The pale façade of No. 1 Palace Street with its central entrance, balconies and slate roof seen from across Buckingham Gate.",
-          "cover_caption": "The completed Buckingham Gate elevation."
+          "cover_caption": "The completed Buckingham Gate elevation.",
+          "map_x": 975,
+          "map_y": 1528
         }
       },
       {
@@ -2255,7 +2940,9 @@
               "alt": "View along the timber floor of the Great Hall towards the windows and ornate ceiling",
               "caption": "The windows seen in the context of the restored interior."
             }
-          ]
+          ],
+          "map_x": 2415,
+          "map_y": 555
         }
       },
       {
@@ -2283,13 +2970,13 @@
           "gallery": [
             {
               "path": "/img/royal-opera-arcade/number-15-blue.jpg",
-              "group": "The earlier blue shopfronts",
+              "group": "Shopfront details",
               "alt": "Bow-fronted blue shopfront at number 15, with a half-moon window above, behind site fencing",
               "caption": "Number 15 and its half-moon window."
             },
             {
               "path": "/img/royal-opera-arcade/number-16-blue.jpg",
-              "group": "The earlier blue shopfronts",
+              "group": "Shopfront details",
               "alt": "Gold number 16 on a blue fascia beside a curved shop window",
               "caption": "Painted shop number and curved glazing at number 16."
             }
@@ -2411,6 +3098,214 @@
               ]
             }
           ]
+        }
+      },
+      {
+        "id": "record-putney-residential-blocks",
+        "slug": "putney-residential-blocks",
+        "status": "published",
+        "data": {
+          "title": "Putney residential blocks",
+          "location": "Putney, SW15",
+          "summary": "External redecoration across two residential blocks, including timber frames and masonry elevations.",
+          "client": "PJ Harte",
+          "sector": "Residential blocks",
+          "completed_label": "Completed Nov 2026",
+          "filter_cats": "decorating windows",
+          "primary_service_url": "/services/painting-decorating/",
+          "primary_service_label": "Painting & decorating",
+          "has_case_study": false,
+          "sort_order": 18
+        }
+      },
+      {
+        "id": "record-courtlands-estate-richmond",
+        "slug": "courtlands-estate-richmond",
+        "status": "published",
+        "data": {
+          "title": "Courtlands Estate, Richmond",
+          "location": "Sheen Road, TW10",
+          "summary": "Estate-wide external refurbishment covering masonry, render, balconies, rainwater goods, windows and doors.",
+          "client": "Residential estate",
+          "sector": "Residential estate",
+          "completed_label": "Completed Oct 2026",
+          "filter_cats": "decorating windows",
+          "primary_service_url": "/services/painting-decorating/",
+          "primary_service_label": "Painting & decorating",
+          "has_case_study": false,
+          "sort_order": 19
+        }
+      },
+      {
+        "id": "record-denmark-place-baptist-church",
+        "slug": "denmark-place-baptist-church",
+        "status": "published",
+        "data": {
+          "title": "Denmark Place Baptist Church",
+          "location": "Camberwell, SE5",
+          "summary": "Masonry repairs and KEIM mineral silicate redecoration, plus doors, handrails and traditional hand-painted signwriting.",
+          "client": "PAYE",
+          "sector": "Churches & civic",
+          "completed_label": "Completed Aug 2026",
+          "filter_cats": "decorating heritage finishes",
+          "primary_service_url": "/services/specialist-finishes/",
+          "primary_service_label": "Specialist finishes",
+          "has_case_study": false,
+          "sort_order": 20
+        }
+      },
+      {
+        "id": "record-nunhead-cemetery",
+        "slug": "nunhead-cemetery",
+        "status": "published",
+        "data": {
+          "title": "Nunhead Cemetery",
+          "location": "Linden Grove, SE15",
+          "summary": "External heritage decoration including timber details, rainwater goods and KEIM mineral masonry coatings.",
+          "client": "PAYE",
+          "sector": "Heritage estate",
+          "completed_label": "Completed Jun 2026",
+          "filter_cats": "decorating heritage",
+          "primary_service_url": "/services/heritage-conservation/",
+          "primary_service_label": "Heritage conservation",
+          "has_case_study": false,
+          "sort_order": 21
+        }
+      },
+      {
+        "id": "record-portuguese-embassy",
+        "slug": "portuguese-embassy",
+        "status": "published",
+        "data": {
+          "title": "Portuguese Embassy",
+          "location": "Belgrave Square, SW1",
+          "summary": "External redecoration of the white stucco corner façade and windows, with targeted carpentry repairs to sash windows.",
+          "client": "Embassy & chancery",
+          "sector": "Embassy & chancery",
+          "completed_label": "External stucco & sash package",
+          "filter_cats": "decorating windows heritage",
+          "primary_service_url": "/services/painting-decorating/",
+          "primary_service_label": "Painting & decorating",
+          "has_case_study": false,
+          "sort_order": 22,
+          "map_x": 581,
+          "map_y": 1483
+        }
+      },
+      {
+        "id": "record-vestry-hall-st-martin",
+        "slug": "vestry-hall-st-martin",
+        "status": "published",
+        "data": {
+          "title": "Vestry Hall, St Martin-in-the-Fields",
+          "location": "Trafalgar Square, WC2",
+          "summary": "External redecoration of the historic pale stone façade in vapour-permeable KEIM mineral silicate paint.",
+          "client": "Churches & civic",
+          "sector": "Churches & civic",
+          "completed_label": "KEIM Mineral Paints",
+          "filter_cats": "decorating heritage",
+          "primary_service_url": "/services/heritage-conservation/",
+          "primary_service_label": "Heritage conservation",
+          "has_case_study": false,
+          "sort_order": 23,
+          "map_x": 1494,
+          "map_y": 944
+        }
+      },
+      {
+        "id": "record-grosvenor-place",
+        "slug": "grosvenor-place",
+        "status": "published",
+        "data": {
+          "title": "Grosvenor Place",
+          "location": "Belgravia, SW1",
+          "summary": "External redecoration of the listed stucco terrace façade with traditional hand-painted signwriting to the entrance columns.",
+          "client": "Listed terrace",
+          "sector": "Listed terrace",
+          "completed_label": "Façade & signwriting",
+          "filter_cats": "decorating heritage finishes",
+          "primary_service_url": "/services/specialist-finishes/",
+          "primary_service_label": "Specialist finishes",
+          "has_case_study": false,
+          "sort_order": 24,
+          "map_x": 768,
+          "map_y": 1428
+        }
+      },
+      {
+        "id": "record-the-albany",
+        "slug": "the-albany",
+        "status": "published",
+        "data": {
+          "title": "The Albany",
+          "location": "Piccadilly, W1",
+          "summary": "External façade redecoration, sash window carpentry repairs and glass replacement across listed Georgian residences.",
+          "client": "Listed residences",
+          "sector": "Listed residences",
+          "completed_label": "Georgian façade & glazing",
+          "filter_cats": "decorating windows heritage",
+          "primary_service_url": "/services/windows/",
+          "primary_service_label": "Window restoration",
+          "has_case_study": false,
+          "sort_order": 25,
+          "map_x": 1103,
+          "map_y": 933
+        }
+      },
+      {
+        "id": "record-holborn-bars",
+        "slug": "holborn-bars",
+        "status": "published",
+        "data": {
+          "title": "Holborn Bars",
+          "location": "Holborn, EC1",
+          "summary": "Specialist decorating works at Alfred Waterhouse’s Grade II* listed terracotta landmark above Holborn.",
+          "client": "Listed commercial offices",
+          "sector": "Listed commercial offices",
+          "completed_label": "Grade II* terracotta landmark",
+          "filter_cats": "decorating heritage",
+          "primary_service_url": "/services/heritage-conservation/",
+          "primary_service_label": "Heritage conservation",
+          "has_case_study": false,
+          "sort_order": 26,
+          "map_x": 2082,
+          "map_y": 433
+        }
+      },
+      {
+        "id": "record-berkshire-college-of-agriculture",
+        "slug": "berkshire-college-of-agriculture",
+        "status": "published",
+        "data": {
+          "title": "Berkshire College of Agriculture",
+          "location": "Maidenhead, Berkshire",
+          "summary": "Internal redecoration of historic panelled walls, moulded joinery and ceiling to the Jacob Bancks Room.",
+          "client": "Schools & colleges",
+          "sector": "Schools & colleges",
+          "completed_label": "Historic interior panelling",
+          "filter_cats": "decorating heritage",
+          "primary_service_url": "/services/painting-decorating/",
+          "primary_service_label": "Painting & decorating",
+          "has_case_study": false,
+          "sort_order": 27
+        }
+      },
+      {
+        "id": "record-regents-park-mewp",
+        "slug": "regents-park-mewp",
+        "status": "published",
+        "data": {
+          "title": "High-level external decoration",
+          "location": "Regent’s Park, NW1",
+          "summary": "Scaffold-free high-level external decoration delivered using a truck-mounted MEWP access platform.",
+          "client": "MEWP access package",
+          "sector": "Commercial & residential",
+          "completed_label": "Completed Jul 2026",
+          "filter_cats": "decorating",
+          "primary_service_url": "/services/painting-decorating/",
+          "primary_service_label": "Painting & decorating",
+          "has_case_study": false,
+          "sort_order": 28
         }
       }
     ]

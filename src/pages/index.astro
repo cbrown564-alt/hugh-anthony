@@ -107,6 +107,7 @@ const ctaBody =
             <span>Discuss a package</span>
             <span class="hero-cta-arrow" aria-hidden="true">→</span>
           </a>
+          <a class="text-link" href="/contact-us/?intent=visit">Arrange a site visit</a>
           <a class="text-link" href="/Hugh-Anthony-Capability-Statement.pdf" download>Capability statement (PDF)</a>
         </div>
       </div>
@@ -204,7 +205,7 @@ const ctaBody =
                 data-chip={srv.data.color_name || ""}
               >
                 <a href={`/services/${srv.id}/`}>
-                  {srv.data.icon_path && (
+                  {srv.data.icon_path && !["carpentry-joinery", "heritage-conservation"].includes(srv.id) && (
                     <img class="ledger-icon" src={srv.data.icon_path} width="44" height="44" alt="" aria-hidden="true" loading="lazy" />
                   )}
                   <h3 {...srv.edit.title}>{srv.data.title}</h3>

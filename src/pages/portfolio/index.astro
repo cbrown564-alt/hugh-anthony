@@ -1,4 +1,5 @@
 ---
+import { withProjectPhotos } from "../../lib/project-photos";
 import { getEmDashCollection, getEmDashEntry } from "emdash";
 import Base from "../../layouts/Base.astro";
 import CmsImage from "../../components/CmsImage.astro";
@@ -15,7 +16,7 @@ if (Astro.cache?.enabled) {
 }
 
 const page = pageRes.entry;
-const allProjects = [...projectsRes.entries].sort(
+const allProjects = projectsRes.entries.map(withProjectPhotos).sort(
   (a: any, b: any) => (a.data?.sort_order ?? 50) - (b.data?.sort_order ?? 50)
 );
 

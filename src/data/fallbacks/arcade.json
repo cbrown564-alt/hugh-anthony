@@ -1,0 +1,19 @@
+{
+  "fallback_image_path": "/img/royal-opera-arcade/arcade.jpg",
+  "image_alt": "Dark-painted bow-fronted shopfronts beneath the lit vaults of the Royal Opera Arcade",
+  "cover_caption": "The shopfronts in their dark finish.",
+  "gallery": [
+    {
+      "path": "/img/royal-opera-arcade/number-15-blue.jpg",
+      "group": "Shopfront details",
+      "alt": "Bow-fronted blue shopfront at number 15, with a half-moon window above, behind site fencing",
+      "caption": "Number 15 and its half-moon window."
+    },
+    {
+      "path": "/img/royal-opera-arcade/number-16-blue.jpg",
+      "group": "Shopfront details",
+      "alt": "Gold number 16 on a blue fascia beside a curved shop window",
+      "caption": "Painted shop number and curved glazing at number 16."
+    }
+  ]
+}

@@ -206,6 +206,7 @@ export const POST: APIRoute = async ({ request }) => {
     ok: true,
     reference,
     intent: payload.intent,
+    accepted: true,
     intentLabel: payload.intentLabel,
     submittedAt,
     attachmentNames: attachments.map((a) => a.filename),

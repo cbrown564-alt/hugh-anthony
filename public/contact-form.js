@@ -28,7 +28,7 @@
     },
     pqq: {
       title: 'Pre-qualification & compliance pack',
-      sub: 'Download our Capability Statement immediately or request up-to-date certificates, insurance schedules and RAMS—usually issued the same day.',
+      sub: 'Download our Capability Statement immediately or request up-to-date certificates, insurance schedules and RAMS.',
       submitLabel: 'Request PQQ pack',
       msgLabel: 'Additional notes',
       msgPlaceholder: 'e.g. Any specific insurer limits, portal ID or return deadline we should know about',
@@ -46,32 +46,6 @@
     'heritage-conservation': 'Heritage & conservation',
     'specialist-finishes': 'Specialist finishes',
   };
-
-  // Live UK office availability indicator
-  const statusEl = document.getElementById('office-status');
-  const statusText = document.getElementById('office-status-text');
-  if (statusEl && statusText) {
-    try {
-      const parts = new Intl.DateTimeFormat('en-GB', {
-        timeZone: 'Europe/London',
-        weekday: 'short',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false,
-      }).formatToParts(new Date());
-      const get = type => parts.find(p => p.type === type)?.value || '';
-      const day = get('weekday');
-      const mins = Number(get('hour')) * 60 + Number(get('minute'));
-      const isWeekday = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(day);
-      const isOpen = isWeekday && mins >= 8 * 60 + 30 && mins < 17 * 60 + 30;
-      statusEl.classList.toggle('is-open', isOpen);
-      statusText.textContent = isOpen
-        ? 'Office open now · Mon–Fri 8.30–5.30'
-        : 'Telephone · Mon–Fri 8.30–5.30 (UK)';
-    } catch {
-      // Keep default text
-    }
-  }
 
   // Copy email helper
   const copyEmailBtn = document.getElementById('copy-email');
@@ -499,7 +473,7 @@
     head.append(h3, refBadge);
 
     const lead = document.createElement('p');
-    lead.textContent = `Thank you, ${d.name}. Your enquiry has been sent directly to our Petts Wood estimating team at info@hughanthony.co.uk. We respond within one working day—same day for urgent tender deadlines.`;
+    lead.textContent = `Thank you, ${d.name}. Your enquiry has been sent directly to our Petts Wood estimating team at info@hughanthony.co.uk.`;
 
     const pre = document.createElement('pre');
     pre.className = 'sent-summary';
@@ -659,6 +633,7 @@
       const result = await res.json().catch(() => null);
 
       if (res.ok && result?.ok) {
+        if (result.accepted === true) document.dispatchEvent(new Event('ha:enquiry-sent'));
         submitBtn.textContent = 'Enquiry sent';
         renderConfirmation(d, result.reference || 'HA-SUBMITTED');
       } else if (res.status === 400 && result?.errors) {

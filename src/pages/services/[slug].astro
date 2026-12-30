@@ -21,20 +21,22 @@ if (Astro.cache?.enabled) {
   if (allServicesRes.cacheHint) Astro.cache.set(allServicesRes.cacheHint);
 }
 
+const serviceTitles: Record<string,string> = {
+  "painting-decorating": "Commercial Decorators in London & the South East",
+  windows: "Commercial Timber Window Refurbishment in London",
+};
 const seo = getSeoMeta(service, {
   siteTitle: "Hugh Anthony",
   siteUrl: Astro.url.origin,
   path: `/services/${slug}/`,
-  defaultTitle: service.data.title,
+  defaultTitle: serviceTitles[slug] || service.data.title,
   defaultDescription: service.data.lede || service.data.short_summary,
 });
 
-const hasCmsBody =
-  (Array.isArray(service.data.content) && service.data.content.length > 0) ||
-  (Array.isArray(service.data.scope_items) && service.data.scope_items.length > 0);
-const staticHtml = (fallbackServices as Record<string, string>)[slug];
-// Keep the window study between the scope and the project photographs.
-const proofStart = staticHtml?.indexOf('<section class="block" aria-labelledby="proof-h">');
+// Only these bundled fragments are trusted HTML. EmDash text and images stay in Astro components.
+const design = fallbackServices[slug as keyof typeof fallbackServices];
+const { data, edit } = service;
+const scope = data.scope_items?.length ? data.scope_items : design?.scope ?? [];
 const allServices = [...allServicesRes.entries].sort(
   (a: any, b: any) => (a.data?.sort_order ?? 50) - (b.data?.sort_order ?? 50)
 );
@@ -45,74 +47,53 @@ const allServices = [...allServicesRes.entries].sort(
   description={seo.description}
   collection="services" entry={service}
 >
-  {!hasCmsBody && staticHtml ? (
-    slug === "windows" && proofStart >= 0 ? (
-      <>
-        <Fragment set:html={staticHtml.slice(0, proofStart)} />
-        <SashStudy />
-        <Fragment set:html={staticHtml.slice(proofStart)} />
-      </>
-    ) : <Fragment set:html={staticHtml} />
-  ) : (
-    <>
-      <div class="wrap">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span aria-hidden="true">/</span>
-          <a href="/services/">Services</a><span aria-hidden="true">/</span>
-          <span aria-current="page">{service.data.title}</span>
-        </nav>
-
-        <section class="srv-hero">
-          <div>
-            <h1 {...service.edit.hero_title}>{service.data.hero_title || service.data.title}</h1>
-            <p class="lede" {...service.edit.lede}>{service.data.lede || service.data.short_summary}</p>
-            <div class="ctas">
-              <a class="btn solid" href={`/contact-us/?intent=tender&trade=${slug}`}>Discuss a package</a>
-            </div>
-          </div>
-          <figure>
-            <CmsImage
-              image={service.data.hero_image}
-              fallbackSrc={service.data.fallback_image_path}
-              alt={service.data.image_alt || service.data.title}
-            />
-          </figure>
-        </section>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span><a href="/services/">Services</a>
+      <span aria-hidden="true">/</span><span aria-current="page">{data.title}</span>
+    </nav>
+    <section class="srv-hero">
+      <div>
+        <h1 {...edit.hero_title}>{data.hero_title || data.title}</h1>
+        <p class="lede" {...edit.lede}>{data.lede || data.short_summary}</p>
+        <div class="ctas">
+          {design ? <Fragment set:html={design.actions}/> :
+            <a class="btn solid" href={"/contact-us/?intent=tender&trade=" + slug}>Discuss a package</a>}
+        </div>
       </div>
-
-      <section class="block methods">
-        <div class="wrap split-2">
-          <div class="prose-col" {...service.edit.content}>
-            {service.data.content && <PortableText value={service.data.content} />}
-          </div>
-          {Array.isArray(service.data.scope_items) && service.data.scope_items.length > 0 && (
-            <ul class="scope-list unnumbered">
-              {service.data.scope_items.map((item: any) => (
-                <li>
-                  <div>
-                    <b>{item.heading}</b>
-                    <span>{item.detail}</span>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
+      <figure {...edit.hero_image}>
+        {design && !data.hero_image?.id ? <Fragment set:html={design.hero}/> :
+          <CmsImage image={data.hero_image} fallbackSrc={data.fallback_image_path}
+            alt={data.hero_image?.alt || data.image_alt || data.title} loading="eager" fetchpriority="high" />}
+      </figure>
+    </section>
+    {design?.stats && <Fragment set:html={design.stats}/>}
+  </div>
+  <section class="block methods" aria-labelledby="scope-h">
+    <div class="wrap split-2">
+      <div class="prose-col">
+        <h2 id="scope-h">{(data as { scope_heading?: string }).scope_heading || design?.title || "Our approach"}</h2>
+        <div {...edit.content}>
+          {data.content?.length ? <PortableText value={data.content}/> :
+            design?.overview.map(paragraph => <p>{paragraph}</p>)}
         </div>
-      </section>
-
-      {slug === "windows" && <SashStudy />}
-      <section class="other-services">
-        <div class="wrap">
-          <h2>All services</h2>
-          <div class="srv-pills">
-            {allServices.map((s) => (
-              <a href={`/services/${s.id}/`} aria-current={s.id === slug ? "page" : undefined}>
-                {s.data.title}
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
-  )}
+      </div>
+      <ul class="scope-list unnumbered" {...edit.scope_items}>
+        {scope.map(item => <li><div><b>{item.heading}</b><span>{item.detail}</span></div></li>)}
+      </ul>
+    </div>
+  </section>
+  {slug === "windows" && <SashStudy />}
+  {design && <Fragment set:html={design.proof}/>}
+  <section class="other-services">
+    <div class="wrap">
+      <h2>All services</h2>
+      <div class="srv-pills">
+        {allServices.map(s => (
+          <a href={"/services/" + s.id + "/"} aria-current={s.id === slug ? "page" : undefined}>{s.data.title}</a>
+        ))}
+      </div>
+    </div>
+  </section>
+  {design && <Fragment set:html={design.footer}/>}
 </Base>

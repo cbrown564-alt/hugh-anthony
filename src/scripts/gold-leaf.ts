@@ -47,7 +47,7 @@ export function gild(img: HTMLImageElement) {
       );
       light.push(clamp((r - b) / 65) * clamp((r - 85) / 145));
     }
-  animateOnce(canvas, 4100, (t) => {
+  animateOnce(canvas, 6400, (t) => {
     const front = 1.55 * t - 0.12;
     const shine = 2.8 * t - 1.54;
     for (let n = 0; n < ids.length; n++) {

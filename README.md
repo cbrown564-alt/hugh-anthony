@@ -31,10 +31,10 @@ hugh-anthony/
 
 ## EmDash CMS Collections (`/_emdash/admin`)
 
-Sarah and Tony manage all site content at **`/_emdash/admin`** (built-in EmDash authentication, visual click-to-edit, drafts, revisions, Media Library on R2, and SEO panel):
+Sarah and Tony can manage the collections below after editor access and field setup at **`/_emdash/admin`** (built-in EmDash authentication, visual click-to-edit, drafts, revisions, Media Library on R2, and SEO panel):
 
 - **Projects** (`/portfolio/{slug}/`) — Case studies, photos, paint swatches, and homepage featured flags (includes `no-1-palace-street` ready for KEIM).
-- **News & Community** (`/#news`) — Team outings, charity events, sponsorships, milestones, photo upload, and direct LinkedIn links.
+- **News & Community** (`/news/`) — Team outings, charity events, sponsorships, milestones, photo upload, and direct LinkedIn links.
 - **Testimonials** — Approved client quotes displayed in the homepage banner.
 - **Clients & Partners** — Client logos and partner marks displayed alongside the testimonials banner.
 - **Specialist Trades** (`/services/{slug}/`) — Editable trade copy, scope capabilities, and hero photos.
@@ -66,21 +66,8 @@ pnpm dev
 - **Dev quick-login (localhost only):** `http://localhost:4321/_emdash/api/setup/dev-bypass?redirect=/_emdash/admin`
 - **Production build:** `pnpm build`
 
-## Cloudflare Production Deployment (D1 + R2 + Email Routing)
+## Review, deployment and launch
 
-1. Create the D1 database and R2 media bucket (once):
-   ```bash
-   npx wrangler d1 create hugh-anthony-db
-   npx wrangler r2 bucket create hugh-anthony-media
-   ```
-   Add the returned `database_id` to `d1_databases[0]` in [`wrangler.jsonc`](./wrangler.jsonc).
-2. Build and deploy:
-   ```bash
-   pnpm deploy
-   ```
-3. Visit `https://<your-domain>/_emdash/admin` on first boot to complete the EmDash setup wizard (create Sarah/Tony's admin login and apply the bundled seed content).
-4. **Pre-Launch Cutover Checklist (`hughanthony.co.uk`):**
-   - Remove `noindex, nofollow` from [`public/_headers`](./public/_headers) and [`src/layouts/Base.astro`](./src/layouts/Base.astro).
-   - Add any legacy Wix URLs to [`public/_redirects`](./public/_redirects).
-   - Verify `info@hughanthony.co.uk` as a Cloudflare Email Routing Destination Address and onboard `hughanthony.co.uk` so `website@hughanthony.co.uk` can send enquiries.
-   - *(Optional)* Configure Cloudflare Turnstile on `/contact-us/` (`data-sitekey` + `npx wrangler secret put TURNSTILE_SECRET_KEY`).
+Read [the release checklist](docs/launch.md) and [client content checks](docs/content-to-confirm.md) before deploying. Use the existing Cloudflare resources. Run `pnpm test:release`, `pnpm exec astro check` and `pnpm build`. The review host stays out of search results through hostname checks. Only the two approved public hosts allow indexing.
+
+The CMS migration is separate. Never re-seed a populated database. A fresh install includes six case studies, an editable gallery selection and service content. Existing installations can use bundled defaults until reviewed drafts are published. The website form, illustrations and some bespoke layout sections stay in code.

@@ -1,6 +1,8 @@
 ---
+import { measurementId } from "../lib/measurement";
 import socialImages from "../lib/social-images.json";
-import { getContentSeo, getMenuWithCacheHint, getSiteSettingsWithCacheHint } from "emdash";
+import type { PageCopy } from "../lib/editorial";
+import { getEmDashEntry, getContentSeo, getMenuWithCacheHint, getSiteSettingsWithCacheHint } from "emdash";
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import { CANONICAL_ORIGIN, getPublicOrigin, getRobotsPolicy } from "../lib/seo";
@@ -28,18 +30,22 @@ const {
 } = Astro.props;
 const content = entry ? { collection, id: entry.data.id, slug: entry.id } : undefined;
 
-const [settingsResult, menuResult] = await Promise.all([
+const [settingsResult, menuResult, footerResult] = await Promise.all([
   getSiteSettingsWithCacheHint(),
   getMenuWithCacheHint("primary"),
+  getEmDashEntry("pages", "home"),
 ]);
+const footer = footerResult.entry?.data as PageCopy | undefined;
 const settings = settingsResult.data;
 const menu = menuResult.data;
 
 if (Astro.cache?.enabled) {
+  if (footerResult.cacheHint) Astro.cache.set(footerResult.cacheHint);
   Astro.cache.set(settingsResult.cacheHint);
   Astro.cache.set(menuResult.cacheHint);
 }
 
+const analytics = measurementId(Astro.url.hostname);
 const siteTitle = settings?.title || "Hugh Anthony";
 const separator = settings?.seo?.titleSeparator?.trim() || "·";
 const fullTitle =
@@ -54,7 +60,7 @@ const metaDesc =
   "Specialist painting, decorating, timber window refurbishment and restoration contractors across London and the South East. Family run since 2000.";
 
 const publicOrigin = getPublicOrigin(Astro.url);
-const robotsPolicy = getRobotsPolicy(Astro.url.hostname);
+const robotsPolicy = (entry && getContentSeo(entry)?.noIndex) || Astro.response.status === 404 ? "noindex, nofollow" : getRobotsPolicy(Astro.url.hostname);
 
 const canonicalUrl =
   canonical ?? new URL(Astro.url.pathname, publicOrigin).href;
@@ -140,7 +146,7 @@ const orgSchema =
 ---
 
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-ga={analytics || undefined}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -148,7 +154,7 @@ const orgSchema =
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/site.css?v=heritage2">
+<link rel="stylesheet" href="/site.css?v=review3">
 <EmDashHead page={pageCtx} />
 {!customImage && (
   <>
@@ -212,17 +218,17 @@ const orgSchema =
       <a class="foot-logo-wrap" href="/" aria-label="Hugh Anthony home">
         <img class="foot-logo" src="/img/brand/primary-logo.svg" alt="Hugh Anthony Interiors" width="1240" height="510" loading="lazy">
       </a>
-      <b>Hugh Anthony Interiors Ltd</b>Family owned and run since 2000. Specialist painting, decorating, timber window refurbishment and restoration across London and the South East.
+      <b>Hugh Anthony Interiors Ltd</b>{footer?.footer_intro || "Family owned and run since 2000. Specialist painting, decorating, timber window refurbishment and restoration across London and the South East."}
     </div>
     <div>
       <b>Office</b>
-      <address>Suite 32, Press House<br>Crest View Drive<br>Petts Wood, Orpington<br>Kent BR5 1FE</address>
+      <address style="white-space:pre-line">{footer?.footer_office || "Suite 32, Press House\nCrest View Drive\nPetts Wood, Orpington\nKent BR5 1FE"}</address>
     </div>
     <div>
       <b>Contact</b>
       <a href="tel:02088554555">020 8855 4555</a><br>
       <a href="mailto:info@hughanthony.co.uk">info@hughanthony.co.uk</a><br>
-      Mon–Fri 8.30–5.30 · Visits by appointment
+      {footer?.footer_hours || "Mon–Fri 8.30–5.30 · Visits by appointment"}
     </div>
     <div class="foot-links">
       <b>Site</b>
@@ -233,6 +239,8 @@ const orgSchema =
       <a href="/about-us/">About</a>
       <a href="/news/">News</a>
       <a href="/contact-us/">Contact</a>
+      <a href="/privacy/">Privacy &amp; cookies</a>
+      {analytics && <button class="stats-settings" type="button" data-cookie-settings>Cookie settings</button>}
       <a href={linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
     </div>
     <div class="legal">
@@ -244,6 +252,11 @@ const orgSchema =
 </footer>
 
 <script src="/site.js" defer></script>
+{analytics && <aside id="statistics" class="stats-ask" aria-label="Visitor statistics" hidden>
+  <p>May we use Google Analytics cookies to count visits and enquiries? <a href="/privacy/">Privacy &amp; cookies</a></p>
+  <div><button type="button" data-answer="allowed">Allow</button><button type="button" data-answer="declined">No thanks</button></div>
+</aside>}
+{analytics && <script is:inline src="/analytics.js" defer></script>}
 <slot name="scripts" />
 <EmDashBodyEnd page={pageCtx} />
 </body>

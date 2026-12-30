@@ -16,7 +16,8 @@
     "images:social": "node scripts/social-images.mjs",
     "images:optimize": "node scripts/optimize_static_images.mjs",
     "typecheck": "astro check",
-    "types": "emdash types"
+    "types": "emdash types",
+    "test:release": "node --test scripts/release.test.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.3.1",

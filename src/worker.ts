@@ -4,6 +4,9 @@ export { PluginBridge };
 
 const LEGACY_REDIRECTS: Record<string, string> = {
   // Legacy Wix URLs from Entry Page Traffic exports (Dec 2025 – Dec 2026)
+  "/fullscreen-page": "/gallery/",
+  "/fullscreen-page/": "/gallery/",
+  "/privacy": "/privacy/",
   "/homepage": "/",
   "/homepage/": "/",
   "/about-us/careers": "/about-us/",

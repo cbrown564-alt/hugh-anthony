@@ -1,11 +1,13 @@
 ---
 import { getEmDashEntry } from "emdash";
 import { PortableText } from "emdash/ui";
+import type { PageCopy } from "../../lib/editorial";
 import Base from "../../layouts/Base.astro";
 
 const { entry: page, cacheHint } = await getEmDashEntry("pages", "about-us");
 if (Astro.cache?.enabled && cacheHint) Astro.cache.set(cacheHint);
 
+const about = page?.data as PageCopy | undefined;
 const hasCmsStory = Array.isArray(page?.data.content) && page.data.content.length > 0;
 ---
 
@@ -69,7 +71,7 @@ const hasCmsStory = Array.isArray(page?.data.content) && page.data.content.lengt
       <div class="contract">
         <div class="intro">
           <h2 id="cred-h">Accreditations &amp; supply-chain credentials</h2>
-          <p>We work routinely inside formal main-contractor supply chains and estate frameworks. Up-to-date certificates, insurance schedules, RAMS and policy statements are issued on request, usually the same day.</p>
+          <p>We work routinely inside formal main-contractor supply chains and estate frameworks. Up-to-date certificates, insurance schedules, RAMS and policy statements are issued on request.</p>
           <table class="cred-table" aria-label="Company details">
             <tbody>
               <tr><th>Registered name</th><td>Hugh Anthony Interiors Limited</td></tr>
@@ -113,13 +115,15 @@ const hasCmsStory = Array.isArray(page?.data.content) && page.data.content.lengt
   <section class="block" id="community" aria-labelledby="community-h">
     <div class="wrap about-story-grid">
       <div class="prose-col">
-        <h2 id="community-h">Supporting Gillingham Town FC U11s</h2>
+        <h2 id="community-h">{about?.community_title || "Supporting Gillingham Town FC U11s"}</h2>
+        {about?.community_copy ? about.community_copy.split("\n").map(p => <p>{p}</p>) : <>
         <p>We sponsor Gillingham Town FC’s under-11s, helping to pay for new kits for the players and training equipment for their volunteer coaches.</p>
         <p>Most of the boys have played together for nearly three years. The club told us what it means to them to pull on the same shirt on match day.</p>
+        </>}
       </div>
       <figure class="club-quote">
-        <blockquote>“Having matching, good-quality football kits gives the boys a real sense of pride, identity and belonging, allowing them to feel confident when representing their team.”</blockquote>
-        <figcaption>Gillingham Town FC U11s</figcaption>
+        <blockquote>“{about?.community_quote || "Having matching, good-quality football kits gives the boys a real sense of pride, identity and belonging, allowing them to feel confident when representing their team."}”</blockquote>
+        <figcaption>{about?.community_credit || "Gillingham Town FC U11s"}</figcaption>
       </figure>
     </div>
   </section>

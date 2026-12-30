@@ -1,10 +1,3 @@
-# Archived Prototypes
+# Archived prototypes
 
-**Do not build on or deploy anything in this directory.**
-
-## Active Site (Single Source of Truth)
-- **`../site/`** — Active static production website deployed to Cloudflare Workers via `../wrangler.jsonc` (`https://hugh-anthony.empty-union-f39d.workers.dev/`).
-
-## Archived Items
-- **`emdash-site/`** *(local only, gitignored)* — Earlier Astro + EmDash CMS prototype (November–December 2026), superseded by the static Cloudflare site in `../site/`. Its local `node_modules/` has been removed to save disk space; run `pnpm install` inside `emdash-site/` only if you ever need to boot it locally.
-- **Earlier case-study preview drafts** — Standalone preview drafts of Theatre Royal Haymarket and The Cocoa Rooms are preserved in Git history (see commits `8036605` and `beb6252`) and now live permanently under `../site/portfolio/<slug>/`.
+Do not deploy these files. The active Astro and EmDash application lives in the repository root. Use [the current project instructions](../README.md) and [release checklist](../docs/launch.md). Earlier static pages and standalone case-study drafts are historical reference material only.

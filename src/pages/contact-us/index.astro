@@ -3,6 +3,7 @@ import { getEmDashEntry } from "emdash";
 import Base from "../../layouts/Base.astro";
 import contactFallback from "../../data/fallbacks/contact.json";
 
+const key = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "";
 const { entry: page, cacheHint } = await getEmDashEntry("pages", "contact-us");
 if (Astro.cache?.enabled && cacheHint) Astro.cache.set(cacheHint);
 ---
@@ -22,7 +23,7 @@ if (Astro.cache?.enabled && cacheHint) Astro.cache.set(cacheHint);
         </div>
         <div>
           <p class="lede" {...(page?.edit?.hero_sub ?? {})}>
-            {page?.data.hero_sub || "Send a tender pack, arrange a site survey or request pre-qualification documents. Every enquiry goes straight to our Petts Wood estimating team, with a response within one working day—same day for live tender deadlines."}
+            {page?.data.hero_sub || "Send a tender pack, arrange a site survey or request pre-qualification documents. Every enquiry goes straight to our Petts Wood estimating team."}
           </p>
         </div>
       </div>
@@ -30,7 +31,7 @@ if (Astro.cache?.enabled && cacheHint) Astro.cache.set(cacheHint);
   </section>
 
   <!-- Contact form stays safely in code per client agreement -->
-  <Fragment set:html={contactFallback.body} />
+  <Fragment set:html={/^[a-zA-Z0-9_-]+$/.test(key) ? contactFallback.body.replace('data-sitekey=""', 'data-sitekey="' + key + '"') : contactFallback.body} />
 
   <script slot="scripts" src="/contact-form.js" defer></script>
 </Base>

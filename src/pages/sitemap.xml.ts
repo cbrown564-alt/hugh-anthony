@@ -53,6 +53,7 @@ export const GET: APIRoute = async () => {
       lastmod: latestNewsDate,
     },
     { path: "/about-us/", priority: "0.8", changefreq: "monthly" },
+    { path: "/privacy/", priority: "0.3", changefreq: "monthly" },
     { path: "/contact-us/", priority: "0.9", changefreq: "monthly" },
   ];
 

@@ -3,7 +3,7 @@
 What the new site still needs from the client before launch. Nothing on this list is shown on the
 site as a placeholder: where a fact is missing, the page leaves it out.
 
-Last updated 23 December 2026.
+Updated 30 December 2026. This checklist describes the release source. Verify the deployed Worker and stored CMS content separately using [the release checklist](launch.md).
 
 ## January review
 
@@ -11,9 +11,9 @@ Tony and James approved the three case studies below on 16 December. Sarah is co
 on the rest of the website. Confirm the domain transfer arrangements with James before launch.
 
 - [No. 1 Palace Street](https://hugh-anthony.empty-union-f39d.workers.dev/portfolio/no-1-palace-street/) is on the review site with eight photos from [Sarah’s Drive folder](https://drive.google.com/drive/folders/1H-vbm5kAKd--SO4hSP9ubsWPBnnv7e2O). Check any required photo credits before launch. Once the new site is live, verify `https://www.hughanthony.co.uk/portfolio/no-1-palace-street/` and ask Sarah to give Sophie at KEIM the go-ahead for the backlink.
-- [St Bartholomew’s Hospital](https://hugh-anthony.empty-union-f39d.workers.dev/portfolio/st-bartholomews-hospital/) has nine project photos and a cover showing the oak repair. Check their order and captions in the final review. Larger originals of the Great Hall and North Wing photos would help: the copies in Drive are 480 pixels wide.
-- [Royal Opera Arcade](https://hugh-anthony.empty-union-f39d.workers.dev/portfolio/royal-opera-arcade/) now has a cover and two photos from Sarah’s Drive folder. Confirm that the blue shopfronts show the scheme before our work and that the dark finish is ours. Sarah has asked James about completion shots from Brown & Carroll.
-- The gallery now shows Palace Street, Royal Opera Arcade and 39 photographs in total. Confirm that the before, prepared and gilded photographs at Theatre Royal Haymarket show the same column capital, and whether the finished Palace Street photographs, which came from a Drive folder marked “enhanced”, have been retouched.
+- [St Bartholomew’s Hospital](https://hugh-anthony.empty-union-f39d.workers.dev/portfolio/st-bartholomews-hospital/) has nine project photos in the release files and a cover showing the oak repair. Check their order and captions in the final review. Larger originals of the Great Hall and North Wing photos would help: the copies in Drive are 480 pixels wide.
+- [Royal Opera Arcade](https://hugh-anthony.empty-union-f39d.workers.dev/portfolio/royal-opera-arcade/) has a bundled cover and two photos from Sarah’s Drive folder. Confirm that the blue shopfronts show the scheme before our work and that the dark finish is ours. Sarah has asked James about completion shots from Brown & Carroll.
+- The curated gallery includes Palace Street, Royal Opera Arcade and 39 photographs in total. Confirm that the before, prepared and gilded photographs at Theatre Royal Haymarket show the same column capital, and whether the finished Palace Street photographs, which came from a Drive folder marked “enhanced”, have been retouched.
 - Confirm how gilding is delivered. The site credits specialist gilder Janet Carey at Theatre Royal Haymarket, so the Specialist finishes page no longer says the work is done in house.
 - Carpentry & Joinery and Heritage & Conservation have no icon in the brand guidelines. They are shown without one unless the directors commission a matching pair.
 - PAYE approved use of its logo. Compare the current logo with Sarah’s artwork when she shares it.
@@ -66,13 +66,13 @@ photograph" until the real reference is known:
 
 `/privacy` is new and the wording is ours. The client should read and approve it. Points to settle:
 
-- how long enquiries are kept (the page says "as long as we need it to deal with your request")
+- how long enquiries are kept (confirm the retention period for correspondence, attachments and legal obligations)
 - who in the office reads enquiries
 - whether the firm has a data protection contact other than info@hughanthony.co.uk
 
 ## 5. Enquiry form
 
-Cloudflare is configured to send enquiries from `website@hughanthony.co.uk` to
+The project owner confirmed info@hughanthony.co.uk as the destination. The Worker configuration specifies sending enquiries from `website@hughanthony.co.uk` to
 `info@hughanthony.co.uk`. Verify the domain and destination, then arrange a test with the
 office and confirm receipt, including attachments.
 
@@ -99,4 +99,4 @@ office and confirm receipt, including attachments.
 ## 9. One fix on the current live site
 
 On the Wix contact page, the "E-Mail" link opens a message to `info@mysite.com` (the Wix template
-address), not `info@hughanthony.co.uk`. Worth correcting now, before the rebuild launches.
+address), not `info@hughanthony.co.uk`. Have the Wix owner correct both link targets and verify before cutover.

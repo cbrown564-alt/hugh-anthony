@@ -5,18 +5,36 @@ import central from "../data/central.json";
 import history from "../data/fallbacks/track-record.json";
 
 const { projects, start } = Astro.props;
-const records = new Map(history.map(p => [p.slug, { ...p, caseStudy: false }]));
+const records = new Map<string, typeof history[number] & {caseStudy: boolean; map_x?: number; map_y?: number}>(history.map(p => [p.slug, { ...p, caseStudy: false }]));
 for (const { id, data } of projects) records.set(id, { ...data, caseStudy: data.has_case_study });
 const link = (id: string) => records.get(id)?.caseStudy ? `/portfolio/${id}/` : `/portfolio/#proj-${id}`;
-const pins = central.map(p => records.has(p.id)
-  ? { ...p, href: link(p.id), cta: records.get(p.id)?.caseStudy ? "Read the case study" : "See the project" }
-  : p);
+const pins = central
+  .filter(p => p.id !== "smithfield-market").map(p => {
+  const project = records.get(p.id);
+  return project ? {
+    ...p, href: link(p.id), cta: project.caseStudy ? "Read the case study" : "See the project",
+    name: project.title || p.name, scope: project.summary || p.scope, place: project.location || p.place
+  } : p;
+});
 const linen = records.get("linen-hall");
 if (linen) pins.push({
   id: "linen-hall", n: 14, name: linen.title, place: linen.location, kind: linen.sector,
   scope: linen.summary, img: null, href: link("linen-hall"), cta: "See the project",
   x: 986, y: 635, side: "l"
 });
+
+// The central map is a drawing, so pins use its SVG coordinates, not GPS.
+for (const [id, record] of records) {
+  const { map_x: x, map_y: y } = record;
+  if (typeof x !== "number" || typeof y !== "number" || x < 0 || x > 3112 || y < 200 || y > 1850) continue;
+  const pin = pins.find(p => p.id === id);
+  if (pin) Object.assign(pin, { x, y });
+  else if (!["regents-park-mewp", "courtlands-estate-richmond", "putney-residential-blocks", "denmark-place-baptist-church", "nunhead-cemetery", "berkshire-college-of-agriculture"].includes(id)) {
+    pins.push({id, n: 0, name: record.title, place: record.location || "Central London", kind: record.sector || "Project",
+      scope: record.summary || "", img: null, href: link(id), cta: record.caseStudy ? "Read the case study" : "See the project", x, y, side: x > 1556 ? "l" : "r"});
+  }
+}
+pins.forEach((p, i) => { p.n = i + 1; });
 
 // Anchor points represent districts. Offset the overview labels away from inner London.
 const areas = [
@@ -37,13 +55,13 @@ const places: Record<string, [string,number,number]> = {
 const known = new Set(areas.flatMap(a => a.ids));
 const other = [...records.keys()].filter(id => !known.has(id));
 if (other.length) areas.push({name:"Location unconfirmed", x:0, y:0, label:[], ids:other});
-const total = known.size + other.length;
+
 ---
 <section class="atlas regional" id="map" aria-labelledby="worked-h" data-start={start}>
   <div class="wrap">
     <div class="atlas-head">
       <h2 id="worked-h">From Maidenhead to the City of London</h2>
-      <p>Explore {total} projects by area, from hand-painted signs in Camberwell to gilding at Theatre Royal Haymarket.</p>
+      <p>Explore projects by area, from hand-painted signs in Camberwell to gilding at Theatre Royal Haymarket.</p>
     </div>
     <div class="atlas-tools">
       <button data-view="wide" aria-pressed="true">All areas</button>

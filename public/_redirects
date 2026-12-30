@@ -1,4 +1,7 @@
 # Legacy Wix URLs (from Entry Page Traffic export Dec 2025 – Dec 2026)
+/fullscreen-page /gallery/ 301
+/fullscreen-page/ /gallery/ 301
+/privacy /privacy/ 301
 /homepage / 301
 /homepage/ / 301
 /about-us/careers /about-us/ 301

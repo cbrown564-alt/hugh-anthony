@@ -1,0 +1,31 @@
+---
+import Base from "../layouts/Base.astro";
+import { measurementId } from "../lib/measurement";
+const analytics = measurementId(Astro.url.hostname);
+---
+<Base title="Privacy and cookies" description="How Hugh Anthony Interiors handles your enquiry, drawings and contact details, your privacy rights and your choice about analytics cookies.">
+  <section class="page-head"><div class="wrap"><h1>Privacy &amp; cookies</h1></div></section>
+  <section class="block"><div class="wrap"><div class="prose-col notice">
+    <h2>Who handles your information</h2>
+    <p>Hugh Anthony Interiors Limited is responsible for this website. Our office is at Suite 32, Press House, Crest View Drive, Petts Wood, Orpington, Kent BR5 1FE. Please contact <a href="mailto:info@hughanthony.co.uk">info@hughanthony.co.uk</a> or call <a href="tel:02088554555">020 8855 4555</a> with any questions.</p>
+    <h2>Your enquiry</h2>
+    <p>Our office and estimating team use your name, contact details, organisation, site information and any documents or links you supply to respond, arrange visits, provide quotations and plan work. Please send only what we need and remove personal details from drawings where possible.</p>
+    <p>We process your details to take steps you request before entering a contract, or for our legitimate interest in responding to business enquiries. We keep correspondence for as long as needed to handle your enquiry, related work and any legal obligations.</p>
+    <p>Cloudflare hosts the website and processes form submissions for delivery to our office mailbox on Microsoft 365. The form does not save a copy in the website content system. The same purposes apply if you contact us directly.</p>
+    <h2>Website services</h2>
+    <p>Our hosting provider processes connection details such as your IP address to deliver and protect the site. We use Google Fonts to display our typefaces. Your browser connects to Google for these files. External links, including LinkedIn, open services with their own privacy policies.</p>
+    {import.meta.env.PUBLIC_TURNSTILE_SITE_KEY && <p>Cloudflare Turnstile checks browser and device signals to protect the enquiry form from automated submissions.</p>}
+    {analytics ? <>
+      <h2>Optional statistics</h2>
+      <p>With your consent, Google Analytics uses cookies to count visits, successful form submissions, telephone and email link clicks and capability statement downloads. We do not send the contents of your enquiry to Analytics. We remember your choice in local storage. You can decline or withdraw consent at any time.</p>
+      <p><button class="btn" type="button" data-cookie-settings>Change statistics choice</button></p>
+    </> : <p>Google Analytics is switched off on this site.</p>}
+    <h2>Your rights</h2>
+    <p>You can request access, correction, deletion, restriction or a portable copy of your information where applicable. You can also object to processing based on legitimate interests. Use the contact details above or raise a concern with the <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner’s Office</a>.</p>
+  </div></div></section>
+</Base>
+<style>
+  .notice { max-width: 47rem; margin-bottom: 5rem }
+  .notice h2 { margin-top: 1.7em }
+  .notice a { text-decoration: underline; overflow-wrap: anywhere }
+</style>

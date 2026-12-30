@@ -105,7 +105,7 @@ const services = [...servicesRes.entries].sort(
             <div class="srv-row-body">
               <div>
                 <div class="srv-title-row">
-                  {srv.data.icon_path && (
+                  {srv.data.icon_path && !["carpentry-joinery", "heritage-conservation"].includes(srv.id) && (
                     <img class="srv-icon" src={srv.data.icon_path} width="48" height="48" alt="" aria-hidden="true" loading="lazy" />
                   )}
                   <h3 {...srv.edit.title}>{srv.data.title}</h3>

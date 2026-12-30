@@ -1,4 +1,5 @@
 ---
+import { withProjectPhotos } from "../../lib/project-photos";
 import { getEmDashCollection, getEmDashEntry, getSeoMeta } from "emdash";
 import { PortableText } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
@@ -12,8 +13,9 @@ if (!slug) return Astro.rewrite("/404");
 
 const { entry: project, cacheHint } = await getEmDashEntry("projects", slug);
 if (!project) return Astro.rewrite("/404");
+if (!project.data.has_case_study) return Astro.redirect("/portfolio/#proj-" + project.id, 302);
 
-const { data, edit } = project;
+const { data, edit } = withProjectPhotos(project);
 const seo = getSeoMeta(project, {
   siteTitle: "Hugh Anthony",
   siteUrl: Astro.url.origin,
@@ -27,7 +29,7 @@ if (Astro.cache?.enabled) {
   if (cacheHint) Astro.cache.set(cacheHint);
   if (projects.cacheHint) Astro.cache.set(projects.cacheHint);
 }
-const related = projects.entries
+const related = projects.entries.map(withProjectPhotos)
   .filter((entry) => entry.id !== project.id && entry.data.has_case_study)
   .sort((a, b) => (a.data.sort_order ?? 50) - (b.data.sort_order ?? 50))
   .slice(0, 2);
@@ -196,7 +198,7 @@ for (const photo of photos) {
       </div>
       <div class="direct">
         <div><small>Office · Mon–Fri 8.30–5.30</small><b><a href="tel:02088554555">020 8855 4555</a></b></div>
-        <a class="btn" href={"/contact-us/?intent=tender&project=" + encodeURIComponent(data.title)}>Discuss a package</a>
+        <a class="btn" href={"/contact-us/?intent=tender&ref=" + encodeURIComponent(data.title)}>Discuss a package</a>
       </div>
     </div>
   </section>
