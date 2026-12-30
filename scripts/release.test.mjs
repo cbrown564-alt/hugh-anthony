@@ -114,6 +114,22 @@ test("the Arcade photo fallback preserves editor replacements and cleared lists"
   assert.equal(withProjectPhotos({id:"another",data}).data.gallery,undefined);
 });
 
+test("North Wing detail is inserted only for the known eight-photo legacy record",()=>{
+  const {withProjectPhotos}=load("src/lib/project-photos.ts");
+  const id="st-bartholomews-hospital";
+  const expected=seed.content.projects.find(p=>p.slug===id).data;
+  const gallery=expected.gallery.filter((_,i)=>i!==6).map((p,i)=>({...p,image:{id:String(i),alt:p.alt}}));
+  const data={has_case_study:true,gallery};
+  const result=withProjectPhotos({id,data}).data;
+  assert.deepEqual(result.gallery.map(p=>p.alt),expected.gallery.map(p=>p.alt));
+  assert.equal(result.fallback_image_path,expected.fallback_image_path);
+  assert.equal(result.gallery[7].image,gallery[6].image);
+  assert.equal(gallery.length,8);
+  for(const change of [{gallery:[]},{gallery:[...gallery].reverse()},{featured_image:{id:"edited"}},{fallback_image_path:""}]){
+    const edited={id,data:{...data,...change}};
+    assert.equal(withProjectPhotos(edited),edited);
+  }
+});
 const tender={intent:"tender",company:"Example",message:"Scope"};
 for (const [label,fields,status,files=[]] of [
   ["no binding",tender,503],["tender with attachment",tender,200,["drawing.pdf"]],

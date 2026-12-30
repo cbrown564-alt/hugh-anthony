@@ -1,0 +1,21 @@
+{
+  "fallback_image_path": "/img/st-bartholomews/timber-splice-wide.jpg",
+  "image_alt": "New timber spliced into the lower corner of a North Wing window frame",
+  "cover_caption": "New timber spliced into an original window frame.",
+  "detail": {
+    "path": "/img/st-bartholomews/sash-pulleys.jpg",
+    "group": "Window repairs",
+    "alt": "Bright brass sash pulley standing beside a darkened one on a workbench",
+    "caption": "Two sash pulleys compared on the workbench."
+  },
+  "legacy": [
+    "Stone façade of the North Wing seen from the courtyard",
+    "Painted sash window with glazing bars and a deep timber reveal",
+    "Decayed timber exposed at the base of the glazing",
+    "New timber spliced into the lower corner of a window frame",
+    "Stripped multi-pane sash laid flat on a workshop bench",
+    "Window catches, handles and other fittings laid out for inspection",
+    "Tall windows beneath the Great Hall’s decorated ceiling",
+    "View along the timber floor of the Great Hall towards the windows and ornate ceiling"
+  ]
+}
