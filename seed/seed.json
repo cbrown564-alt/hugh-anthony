@@ -272,6 +272,16 @@
           "slug": "map_y",
           "label": "Central London map position, vertical (200–1850)",
           "type": "integer"
+        },
+        {
+          "slug": "cta_heading",
+          "label": "Cta heading",
+          "type": "string"
+        },
+        {
+          "slug": "cta_body",
+          "label": "Cta body",
+          "type": "text"
         }
       ]
     },
@@ -623,6 +633,136 @@
           "slug": "scope_heading",
           "label": "Heading above the service overview",
           "type": "string"
+        },
+        {
+          "slug": "examples_heading",
+          "label": "Examples heading",
+          "type": "string"
+        },
+        {
+          "slug": "examples_intro",
+          "label": "Examples intro",
+          "type": "text"
+        },
+        {
+          "slug": "results_heading",
+          "label": "Results heading",
+          "type": "string"
+        },
+        {
+          "slug": "results_intro",
+          "label": "Results intro",
+          "type": "text"
+        },
+        {
+          "slug": "cta_heading",
+          "label": "Contact heading",
+          "type": "string"
+        },
+        {
+          "slug": "cta_body",
+          "label": "Contact body",
+          "type": "text"
+        },
+        {
+          "slug": "cta_label",
+          "label": "Contact label",
+          "type": "string"
+        },
+        {
+          "slug": "results",
+          "label": "Results • Key figures",
+          "type": "repeater",
+          "validation": {
+            "maxItems": 20,
+            "subFields": [
+              {
+                "slug": "value",
+                "label": "Figure",
+                "type": "string"
+              },
+              {
+                "slug": "label",
+                "label": "Meaning",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "examples",
+          "label": "Project examples",
+          "type": "repeater",
+          "validation": {
+            "maxItems": 20,
+            "subFields": [
+              {
+                "slug": "title",
+                "label": "Title",
+                "type": "string"
+              },
+              {
+                "slug": "summary",
+                "label": "Description",
+                "type": "text"
+              },
+              {
+                "slug": "image",
+                "label": "Replacement photo",
+                "type": "image"
+              },
+              {
+                "slug": "alt",
+                "label": "Photo description",
+                "type": "string"
+              },
+              {
+                "slug": "href",
+                "label": "Link starting /portfolio/ or /gallery/",
+                "type": "string"
+              },
+              {
+                "slug": "label0",
+                "label": "First fact label",
+                "type": "string"
+              },
+              {
+                "slug": "detail0",
+                "label": "First fact",
+                "type": "string"
+              },
+              {
+                "slug": "label1",
+                "label": "Second fact label",
+                "type": "string"
+              },
+              {
+                "slug": "detail1",
+                "label": "Second fact",
+                "type": "string"
+              },
+              {
+                "slug": "colour",
+                "label": "Colour hex",
+                "type": "string"
+              },
+              {
+                "slug": "finish",
+                "label": "Finish",
+                "type": "string"
+              },
+              {
+                "slug": "note",
+                "label": "Colour source",
+                "type": "string"
+              },
+              {
+                "slug": "path",
+                "label": "Bundled photo path",
+                "type": "string"
+              }
+            ]
+          }
         }
       ]
     },
@@ -759,6 +899,146 @@
               }
             ]
           }
+        },
+        {
+          "slug": "quotes_heading",
+          "label": "Quotes heading",
+          "type": "string"
+        },
+        {
+          "slug": "clients_heading",
+          "label": "Clients heading",
+          "type": "string"
+        },
+        {
+          "slug": "trades_heading",
+          "label": "Trades heading",
+          "type": "string"
+        },
+        {
+          "slug": "trades_intro",
+          "label": "Trades intro",
+          "type": "text"
+        },
+        {
+          "slug": "work_heading",
+          "label": "Work heading",
+          "type": "string"
+        },
+        {
+          "slug": "work_intro",
+          "label": "Work intro",
+          "type": "text"
+        },
+        {
+          "slug": "news_heading",
+          "label": "News heading",
+          "type": "string"
+        },
+        {
+          "slug": "news_intro",
+          "label": "News intro",
+          "type": "text"
+        },
+        {
+          "slug": "credentials_heading",
+          "label": "Credentials heading",
+          "type": "string"
+        },
+        {
+          "slug": "story_heading",
+          "label": "Story heading",
+          "type": "string"
+        },
+        {
+          "slug": "credentials_intro",
+          "label": "Credentials intro",
+          "type": "text"
+        },
+        {
+          "slug": "download_heading",
+          "label": "Download heading",
+          "type": "string"
+        },
+        {
+          "slug": "download_intro",
+          "label": "Download intro",
+          "type": "text"
+        },
+        {
+          "slug": "audience",
+          "label": "About • Who we work with",
+          "type": "text"
+        },
+        {
+          "slug": "picture_caption",
+          "label": "About • Replacement photo caption",
+          "type": "string"
+        },
+        {
+          "slug": "delivery_heading",
+          "label": "Delivery heading",
+          "type": "string"
+        },
+        {
+          "slug": "delivery_intro",
+          "label": "Delivery intro",
+          "type": "text"
+        },
+        {
+          "slug": "delivery_detail",
+          "label": "Delivery detail",
+          "type": "text"
+        },
+        {
+          "slug": "process_steps",
+          "label": "Services • Delivery steps",
+          "type": "repeater",
+          "validation": {
+            "maxItems": 20,
+            "subFields": [
+              {
+                "slug": "heading",
+                "label": "Step",
+                "type": "string"
+              },
+              {
+                "slug": "detail",
+                "label": "Detail",
+                "type": "text"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "responsibility",
+          "label": "Responsibility",
+          "type": "text"
+        },
+        {
+          "slug": "enquiries",
+          "label": "Enquiries",
+          "type": "text"
+        },
+        {
+          "slug": "retention",
+          "label": "Retention",
+          "type": "text"
+        },
+        {
+          "slug": "processors",
+          "label": "Processors",
+          "type": "text"
+        },
+        {
+          "slug": "hosting",
+          "label": "Hosting",
+          "type": "text"
+        },
+        {
+          "slug": "rights",
+          "label": "Rights",
+          "type": "text"
         }
       ]
     }
@@ -856,7 +1136,16 @@
           "cta_body": "Send us your specification, window schedule or outline brief and we will come back with a price and programme across London and the South East.",
           "footer_intro": "Family owned and run since 2000. Specialist painting, decorating, timber window refurbishment and restoration across London and the South East.",
           "footer_office": "Suite 32, Press House\nCrest View Drive\nPetts Wood, Orpington\nKent BR5 1FE",
-          "footer_hours": "Mon–Fri 8.30–5.30 · Visits by appointment"
+          "footer_hours": "Mon–Fri 8.30–5.30 · Visits by appointment",
+          "quotes_heading": "In our clients’ words",
+          "clients_heading": "Clients & partners",
+          "trades_heading": "Six specialist trades under one roof",
+          "trades_intro": "Preparation, timber repair, decoration and fine finishing coordinated by one dedicated supervisor across London and the South East.",
+          "work_heading": "Selected portfolio",
+          "work_intro": "Named schemes across museums, listed estates and commercial blocks, each carrying the palette and specification behind the work.",
+          "news_heading": "Company news & community",
+          "news_intro": "The people, milestones and team culture behind our sites—from engagement days, charity sponsorships and accreditations to behind-the-scenes craft updates.",
+          "credentials_heading": "Accreditations & pre-qualification"
         }
       },
       {
@@ -904,7 +1193,12 @@
           "community_title": "Supporting Gillingham Town FC U11s",
           "community_copy": "We sponsor Gillingham Town FC’s under-11s, helping to pay for new kits for the players and training equipment for their volunteer coaches.\nMost of the boys have played together for nearly three years. The club told us what it means to them to pull on the same shirt on match day.",
           "community_quote": "Having matching, good-quality football kits gives the boys a real sense of pride, identity and belonging, allowing them to feel confident when representing their team.",
-          "community_credit": "Gillingham Town FC U11s"
+          "community_credit": "Gillingham Town FC U11s",
+          "story_heading": "Over twenty-five years of repeat work with leading contractors",
+          "credentials_heading": "Accreditations & supply-chain credentials",
+          "credentials_intro": "We work routinely inside formal main-contractor supply chains and estate frameworks. Up-to-date certificates, insurance schedules, RAMS and policy statements are issued on request.",
+          "download_heading": "Capability statement (PDF)",
+          "download_intro": "A two-page overview covering our six trades, accreditations, compliance details and flagship projects, ready for your supply-chain file."
         }
       },
       {
@@ -916,7 +1210,29 @@
           "hero_heading": "Six specialist trades, one point of accountability.",
           "hero_sub": "Specialist preparation, timber conservation, decoration and fine finishing for main contractors, estates and surveyors under one dedicated supervisor.",
           "cta_heading": "Need a price for a multi-trade package?",
-          "cta_body": "Send us your specification, window schedule or outline scope and we will come back with a price and programme."
+          "cta_body": "Send us your specification, window schedule or outline scope and we will come back with a price and programme.",
+          "trades_heading": "Specialist trades",
+          "delivery_heading": "Built for occupied buildings and live programmes",
+          "delivery_intro": "Most of our packages sit inside wider refurbishment or cyclical maintenance contracts. Running all six trades under one subcontractor removes the hand-off gaps that delay scaffolding strikes and snagging.",
+          "delivery_detail": "From our base in Orpington, Kent, our CSCS-carded teams cover central London and the South East across scaffolded elevations, MEWP access, phased occupied interiors and conservation-officer sample approvals.",
+          "process_steps": [
+            {
+              "heading": "Survey & tender pricing",
+              "detail": "Clear breakdown against your drawings, window schedule or NBS specification, with practical input on sequencing and coatings."
+            },
+            {
+              "heading": "Pre-start compliance & samples",
+              "detail": "Package-specific RAMS, COSHH assessments, lead-paint testing and physical finish or gilding sample boards for sign-off."
+            },
+            {
+              "heading": "Integrated delivery",
+              "detail": "CSCS-carded decorators, Repair Care-trained timber repairers and specialist finishers coordinated by one dedicated supervisor."
+            },
+            {
+              "heading": "Clean handover & maintenance records",
+              "detail": "Documented coating systems, colour references and O&M details so estates and managing agents can maintain the building cleanly."
+            }
+          ]
         }
       },
       {
@@ -926,7 +1242,11 @@
         "data": {
           "title": "Portfolio & Case Studies",
           "hero_heading": "Case studies & completed track record",
-          "hero_sub": "Full project accounts covering brief, coating systems and finishes, followed by our filterable register of completed London and South East packages."
+          "hero_sub": "Full project accounts covering brief, coating systems and finishes, followed by our filterable register of completed London and South East packages.",
+          "work_heading": "Completed packages & track record",
+          "work_intro": "Named commercial, heritage and estate schemes across London and the South East. Filter by trade to inspect comparable package experience.",
+          "cta_heading": "Pricing a similar package?",
+          "cta_body": "Send us your specification, window schedule or tender pack and we will come back promptly with a clear programme and price."
         }
       },
       {
@@ -1250,7 +1570,9 @@
               "caption": "Exterior gold leaf gilding to carved architectural sculpture",
               "href": "/services/specialist-finishes/"
             }
-          ]
+          ],
+          "cta_heading": "Want to discuss a similar finish or package?",
+          "cta_body": "Send us your drawings, photos or outline brief and we will come back with practical advice and pricing."
         }
       },
       {
@@ -1271,6 +1593,19 @@
           "title": "Contact Us",
           "hero_heading": "Discuss a package, site visit or PQQ",
           "hero_sub": "Send us your drawings, window schedule or compliance request and our Orpington team will come back with a clear programme and price."
+        }
+      },
+      {
+        "id": "page-privacy",
+        "slug": "privacy",
+        "status": "published",
+        "data": {
+          "title": "Privacy and cookies",
+          "hero_heading": "Privacy & cookies",
+          "enquiries": "Our office and estimating team use your name, contact details, organisation, site information and any documents or links you supply to respond, arrange visits, provide quotations and plan work. Please send only what we need and remove personal details from drawings where possible.",
+          "retention": "We process your details to take steps you request before entering a contract, or for our legitimate interest in responding to business enquiries. We keep correspondence for as long as needed to handle your enquiry, related work and any legal obligations.",
+          "processors": "Cloudflare hosts the website and processes form submissions for delivery to our office mailbox on Microsoft 365. The form does not save a copy in the website content system. The same purposes apply if you contact us directly.",
+          "hosting": "Our hosting provider processes connection details such as your IP address to deliver and protect the site. We use Google Fonts to display our typefaces. Your browser connects to Google for these files. External links, including LinkedIn, open services with their own privacy policies."
         }
       }
     ],
@@ -1582,7 +1917,70 @@
               "detail": "Historic and contemporary woodwork, panelled rooms, staircases and Osmo Polyx R11 oiled timber floors."
             }
           ],
-          "scope_heading": "Commercial reliability, heritage-grade finish"
+          "scope_heading": "Commercial reliability, heritage-grade finish",
+          "examples_heading": "Recent painting & decorating packages",
+          "examples_intro": "Every scheme below was delivered for a main contractor, estate or institutional client across London and the South East.",
+          "examples": [
+            {
+              "title": "Theatre Royal Haymarket",
+              "href": "/portfolio/theatre-royal-haymarket/",
+              "path": "/img/haymarket/haymarket-illuminated.jpg",
+              "alt": "Theatre Royal Haymarket illuminated at dusk",
+              "summary": "Full exterior masonry redecoration in Regents Park Cream alongside window refurbishment and 23.5ct gilding across Haymarket and Suffolk Street.",
+              "colour": "#e7dec8",
+              "finish": "Regents Park Cream",
+              "note": "Dulux Trade Weathershield",
+              "label0": "System",
+              "detail0": "Dulux Trade Weathershield",
+              "label1": "Contractor",
+              "detail1": "Coniston · SW1Y"
+            },
+            {
+              "title": "Trinity Wharf",
+              "href": "/portfolio/#proj-trinity-wharf",
+              "path": "/img/trinity-wharf.jpg",
+              "alt": "Trinity Wharf communal corridor in patterned vinyl wallcovering",
+              "summary": "Internal redecoration and fabric-backed vinyl wallcovering across communal corridors in five residential buildings.",
+              "colour": "#a39e94",
+              "finish": "Wallcovering grey",
+              "note": "Approximate swatch, from a site photograph",
+              "label0": "Scope",
+              "detail0": "5 buildings · communal areas",
+              "label1": "Sector",
+              "detail1": "Residential blocks"
+            },
+            {
+              "title": "The Cocoa Rooms, London Museum",
+              "href": "/portfolio/cocoa-rooms/",
+              "path": "/img/cocoa-rooms/tally-office-decorated.webp",
+              "alt": "Decorated Tally Office interior at The Cocoa Rooms, London Museum",
+              "summary": "Historic interior decoration to panelling and the Tally Office alongside Osmo R11 oiled oak floors and stairs.",
+              "colour": "#e7dfbf",
+              "finish": "Tally Office cream",
+              "note": "Approximate swatch, from a site photograph",
+              "label0": "System",
+              "detail0": "Osmo Polyx R11 · interior finishes",
+              "label1": "Contractor",
+              "detail1": "PAYE · Smithfield EC1A"
+            },
+            {
+              "title": "Vestry Hall & No. 1 Palace Street",
+              "href": "/portfolio/#proj-vestry-hall-st-martin",
+              "path": "/img/vestry-hall.jpg",
+              "alt": "Vestry Hall, St Martin-in-the-Fields",
+              "summary": "Breathable KEIM mineral silicate exterior redecoration on listed London landmarks, including joint moisture checks prior to coating.",
+              "colour": "#c8bba3",
+              "finish": "Mineral stone",
+              "note": "KEIM mineral silicate",
+              "label0": "System",
+              "detail0": "KEIM Mineral Paints",
+              "label1": "Location",
+              "detail1": "WC2 & Victoria SW1"
+            }
+          ],
+          "cta_heading": "Pricing a decorating package?",
+          "cta_body": "Share your drawings, schedule of works or site postcode and we will return a clear price and programme.",
+          "cta_label": "Send a decorating specification"
         }
       },
       {
@@ -1646,7 +2044,42 @@
               "detail": "External timber terrace decking, balcony repairs and preparatory carpentry ahead of specialist oiled or painted finishes."
             }
           ],
-          "scope_heading": "Carpentry integrated into the wider works package"
+          "scope_heading": "Carpentry integrated into the wider works package",
+          "examples_heading": "Carpentry & joinery in practice",
+          "examples_intro": "From an 18-month restoration package at West Smithfield to terrace decking and sash carpentry in St James’s.",
+          "examples": [
+            {
+              "title": "Stornoway House",
+              "href": "/portfolio/stornoway-house/",
+              "path": "/img/stornoway-door.jpg",
+              "alt": "Restored arched entrance door and refurbished railings at Stornoway House",
+              "summary": "Sash window carpentry repairs, new external terrace decking, entrance door restoration and full façade redecoration in St James’s.",
+              "colour": "#232a2e",
+              "finish": "Entrance door black",
+              "note": "Approximate swatch, from a site photograph",
+              "label0": "Scope",
+              "detail0": "Sash carpentry · decking · façade",
+              "label1": "Location",
+              "detail1": "St James’s, SW1"
+            },
+            {
+              "title": "St Bartholomew’s Hospital & Smithfield",
+              "href": "/portfolio/st-bartholomews-hospital/",
+              "path": "/img/st-bartholomews/workshop-sash.jpg",
+              "alt": "Sash laid flat on a workshop bench during the St Bartholomew’s Hospital project",
+              "summary": "An 18-month restoration package for Coniston covering joinery, sash restoration, glazing, ironmongery and decoration at West Smithfield.",
+              "colour": "#6e4b30",
+              "finish": "Oiled oak & joinery",
+              "note": "West Smithfield · EC1A",
+              "label0": "Contractor",
+              "detail0": "Coniston · West Smithfield EC1A",
+              "label1": "Duration",
+              "detail1": "18-month package"
+            }
+          ],
+          "cta_heading": "Scoping a carpentry & decorating package?",
+          "cta_body": "Send us your schedule of works or drawings to confirm what we handle directly and where we coordinate bespoke joinery supply.",
+          "cta_label": "Discuss your project"
         }
       },
       {
@@ -1711,7 +2144,62 @@
               "detail": "Supply and installation of new and replacement windows where beyond repair—with bespoke windows manufactured through specialist joinery suppliers—plus secure temporary boarding and phased room access."
             }
           ],
-          "scope_heading": "Repair where sound, replace only where necessary"
+          "scope_heading": "Repair where sound, replace only where necessary",
+          "examples_heading": "Window refurbishment projects",
+          "examples_intro": "Multi-window programmes across West End theatres, historic hospitals, embassies and Georgian terraces.",
+          "examples": [
+            {
+              "title": "Stornoway House",
+              "href": "/portfolio/stornoway-house/",
+              "path": "/img/stornoway-house.jpg",
+              "alt": "Sash windows across the redecorated façade of Stornoway House",
+              "summary": "Full sash window carpentry repairs, reglazing and external redecoration alongside façade and railing works in St James’s.",
+              "colour": "#f1efe8",
+              "finish": "Sash white",
+              "note": "St James’s · SW1",
+              "label0": "Scope",
+              "detail0": "Sash carpentry · glazing · redecoration",
+              "label1": "Location",
+              "detail1": "St James’s, SW1"
+            },
+            {
+              "title": "The Albany",
+              "href": "/portfolio/#proj-the-albany",
+              "path": "/img/the-albany.jpg",
+              "alt": "The Albany Georgian façade with white sash windows",
+              "summary": "External façade redecoration, carpentry repairs and glass replacement to Georgian sash windows off Piccadilly.",
+              "colour": "#f1efe8",
+              "finish": "Sash white",
+              "note": "Approximate swatch, from a site photograph",
+              "label0": "Scope",
+              "detail0": "Sash repairs · reglazing · façade",
+              "label1": "Location",
+              "detail1": "Piccadilly, W1"
+            }
+          ],
+          "cta_heading": "Have a window schedule to price?",
+          "cta_body": "Send us your approximate window count, site postcode, access notes and target programme to discuss a package.",
+          "cta_label": "Discuss a window schedule",
+          "results_heading": "400 windows refurbished across seven elevations and six levels",
+          "results_intro": "Working for PAYE Stonework & Restoration on a Crown Estate landmark, our teams delivered scheduled window overhaul, resin conservation, splicing and new sills from scaffold and cradle access without compromising occupied operations.",
+          "results": [
+            {
+              "value": "400",
+              "label": "Windows adjusted & painted"
+            },
+            {
+              "value": "544",
+              "label": "Resin timber repairs"
+            },
+            {
+              "value": "82",
+              "label": "Timber splice repairs"
+            },
+            {
+              "value": "100",
+              "label": "New timber sills"
+            }
+          ]
         }
       },
       {
@@ -1776,7 +2264,42 @@
               "detail": "Systematic moisture-meter checks before priming and multi-coat exterior protection so coatings bond permanently."
             }
           ],
-          "scope_heading": "Permanent repairs that move with the timber"
+          "scope_heading": "Permanent repairs that move with the timber",
+          "examples_heading": "Timber repairs at commercial scale",
+          "examples_intro": "Delivered within multi-elevation refurbishment packages alongside window overhaul and external decoration.",
+          "examples": [
+            {
+              "title": "Theatre Royal Haymarket",
+              "href": "/portfolio/theatre-royal-haymarket/",
+              "path": "/img/haymarket/window-after.jpg",
+              "alt": "Refurbished timber window after Repair Care work at Theatre Royal Haymarket",
+              "summary": "Repair Care timber window refurbishment, putty renewal and external decoration across both the Haymarket and Suffolk Street elevations for Coniston.",
+              "colour": "#e7dec8",
+              "finish": "Regents Park Cream",
+              "note": "Haymarket · SW1Y",
+              "label0": "System",
+              "detail0": "Repair Care · Dulux Weathershield",
+              "label1": "Contractor",
+              "detail1": "Coniston · SW1Y"
+            },
+            {
+              "title": "Linen Hall & St Bartholomew’s Hospital",
+              "href": "/portfolio/#proj-linen-hall",
+              "path": "/img/st-bartholomews/timber-splice.jpg",
+              "alt": "New timber spliced into the lower corner of a window frame at St Bartholomew’s Hospital",
+              "summary": "544 resin repairs, 82 splice repairs and 100 new sills at Linen Hall (PAYE), plus an 18-month timber and sash package at West Smithfield (Coniston).",
+              "colour": "#b89269",
+              "finish": "New timber splice",
+              "note": "Approximate swatch, from a site photograph",
+              "label0": "Scale",
+              "detail0": "544 resin · 82 splices · 100 sills",
+              "label1": "Locations",
+              "detail1": "Regent Street W1 & EC1A"
+            }
+          ],
+          "cta_heading": "Need Repair Care specialists on your scheme?",
+          "cta_body": "Share your survey notes, schedule of defects or site postcode and we will provide a clear scope and estimate.",
+          "cta_label": "Discuss a timber repair scope"
         }
       },
       {
@@ -1840,7 +2363,42 @@
               "detail": "Seamless delivery alongside stone conservators, scaffold designers and principal contractors on landmark sites."
             }
           ],
-          "scope_heading": "Breathable systems, minimal intervention, verified methods"
+          "scope_heading": "Breathable systems, minimal intervention, verified methods",
+          "examples_heading": "Landmarks across Westminster & the City",
+          "examples_intro": "Theatres, museums, churches, embassies, cemeteries and listed residences entrusted to our teams.",
+          "examples": [
+            {
+              "title": "The Cocoa Rooms, London Museum",
+              "href": "/portfolio/cocoa-rooms/",
+              "path": "/img/cocoa-rooms/tile-repaired.webp",
+              "alt": "Restored Victorian green and cream glazed tiles at The Cocoa Rooms",
+              "summary": "Glazed-tile restoration reinstating raised Victorian patterns, historic panelling decoration and Osmo R11 oak finishes at Smithfield.",
+              "colour": "#27573c",
+              "finish": "Glazed tile green",
+              "note": "Sampled from historic tilework",
+              "label0": "Contractor",
+              "detail0": "PAYE · Smithfield EC1A",
+              "label1": "Sector",
+              "detail1": "Museums & heritage"
+            },
+            {
+              "title": "Vestry Hall, St Martin-in-the-Fields",
+              "href": "/portfolio/#proj-vestry-hall-st-martin",
+              "path": "/img/vestry-hall.jpg",
+              "alt": "Vestry Hall at St Martin-in-the-Fields",
+              "summary": "External façade redecoration in KEIM mineral silicate paint beside Trafalgar Square, plus KEIM heritage packages at No. 1 Palace Street, Nunhead Cemetery and Denmark Place Baptist Church.",
+              "colour": "#c8bba3",
+              "finish": "Mineral stone",
+              "note": "KEIM mineral silicate",
+              "label0": "System",
+              "detail0": "KEIM Mineral Paints",
+              "label1": "Sector",
+              "detail1": "Churches & listed landmarks"
+            }
+          ],
+          "cta_heading": "Pricing a listed building package?",
+          "cta_body": "Share your conservation specification, coatings schedule or tender brief and we will respond promptly.",
+          "cta_label": "Discuss a heritage package"
         }
       },
       {
@@ -1905,7 +2463,70 @@
               "detail": "Specialist colour matching, heritage coatings and custom decorative detailing agreed against approved site sample boards."
             }
           ],
-          "scope_heading": "Fine finishes within one decorating package"
+          "scope_heading": "Fine finishes within one decorating package",
+          "examples_heading": "Recent gilding, signwriting & tile restoration",
+          "examples_intro": "Executed on landmark London elevations and museum interiors for restoration main contractors.",
+          "examples": [
+            {
+              "title": "Theatre Royal Haymarket · 23.5ct Gilding",
+              "href": "/portfolio/theatre-royal-haymarket/#photographs",
+              "path": "/img/haymarket/capital-gilded-detail.webp",
+              "alt": "Close-up of freshly gilded 23.5ct gold leaf column capital at Theatre Royal Haymarket",
+              "summary": "Full preparation, sizing and 23.5 carat gold leaf oil gilding across Corinthian capitals, royal crest and façade lettering for Coniston.",
+              "colour": "#c9a240",
+              "finish": "23.5ct Gold Leaf",
+              "note": "Traditional oil gilding",
+              "label0": "Material",
+              "detail0": "23.5ct transfer & loose gold leaf",
+              "label1": "Contractor",
+              "detail1": "Coniston · SW1Y"
+            },
+            {
+              "title": "The Cocoa Rooms · Glazed Tile Repairs",
+              "href": "/portfolio/cocoa-rooms/#photographs",
+              "path": "/img/cocoa-rooms/tile-repaired.webp",
+              "alt": "Restored Victorian glazed tiles at The Cocoa Rooms, London Museum",
+              "summary": "Specialist repair and raised-pattern reinstatement to historic Victorian green and cream glazed wall tiles for PAYE at Smithfield.",
+              "colour": "#27573c",
+              "finish": "Glazed tile green",
+              "note": "Sampled from historic tilework",
+              "label0": "Craft",
+              "detail0": "Glazed tile repair & colour match",
+              "label1": "Contractor",
+              "detail1": "PAYE · London Museum"
+            },
+            {
+              "title": "Traditional Signwriting · Grosvenor Place & The Albany",
+              "href": "/portfolio/#proj-grosvenor-place",
+              "path": "/img/signwriting-albany.jpg",
+              "alt": "Hand-painted gold serif signwriting on a black fascia",
+              "summary": "Hand-painted and gilded lettering on columns, fascias and stonework across Belgravia, Piccadilly and Denmark Place Baptist Church.",
+              "colour": "#a8812e",
+              "finish": "Gilded serif on black",
+              "note": "Architectural signwriting",
+              "label0": "Craft",
+              "detail0": "Hand-painted & gilded lettering",
+              "label1": "Locations",
+              "detail1": "SW1 · W1 · SE5"
+            },
+            {
+              "title": "Architectural Gilding & Feature Finishes",
+              "href": "/gallery/",
+              "path": "/img/gilded-lion.jpg",
+              "alt": "Gilded lion sculpture on stone plinth",
+              "summary": "View more close-up photographs of our gilding, signwriting and decorative restoration work in the photo gallery.",
+              "colour": "#d8b35a",
+              "finish": "Gold leaf detail",
+              "note": "See full gallery →",
+              "label0": "Gallery",
+              "detail0": "Process & finished details",
+              "label1": "Coverage",
+              "detail1": "London & South East"
+            }
+          ],
+          "cta_heading": "Pricing a gilding, signwriting or decorative package?",
+          "cta_body": "Send photographs, elevations or specification notes and we will advise on method, samples and pricing.",
+          "cta_label": "Discuss specialist finishes"
         }
       }
     ],
@@ -2163,7 +2784,9 @@
             }
           ],
           "map_x": 1318,
-          "map_y": 978
+          "map_y": 978,
+          "cta_heading": "Planning a similar restoration or decoration package?",
+          "cta_body": "Share your drawings, window schedule or outline scope with our Petts Wood estimating team."
         },
         "taxonomies": {
           "trade": [
@@ -2406,7 +3029,9 @@
             }
           ],
           "map_x": 2315,
-          "map_y": 450
+          "map_y": 450,
+          "cta_heading": "Planning a similar restoration or decoration package?",
+          "cta_body": "Share your drawings, window schedule or outline scope with our Petts Wood estimating team."
         },
         "taxonomies": {
           "trade": [
@@ -2492,7 +3117,9 @@
             }
           ],
           "map_x": 1065,
-          "map_y": 1194
+          "map_y": 1194,
+          "cta_heading": "Planning a similar restoration or decoration package?",
+          "cta_body": "Share your drawings, window schedule or outline scope with our Petts Wood estimating team."
         },
         "taxonomies": {
           "trade": [
@@ -2692,7 +3319,9 @@
           "image_alt": "The pale façade of No. 1 Palace Street with its central entrance, balconies and slate roof seen from across Buckingham Gate.",
           "cover_caption": "The completed Buckingham Gate elevation.",
           "map_x": 975,
-          "map_y": 1528
+          "map_y": 1528,
+          "cta_heading": "Planning a similar restoration or decoration package?",
+          "cta_body": "Share your drawings, window schedule or outline scope with our Petts Wood estimating team."
         }
       },
       {
@@ -2942,7 +3571,9 @@
             }
           ],
           "map_x": 2415,
-          "map_y": 555
+          "map_y": 555,
+          "cta_heading": "Planning a similar restoration or decoration package?",
+          "cta_body": "Share your drawings, window schedule or outline scope with our Petts Wood estimating team."
         }
       },
       {
@@ -3097,7 +3728,9 @@
                 }
               ]
             }
-          ]
+          ],
+          "cta_heading": "Planning a similar restoration or decoration package?",
+          "cta_body": "Share your drawings, window schedule or outline scope with our Petts Wood estimating team."
         }
       },
       {

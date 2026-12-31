@@ -2,6 +2,7 @@
 import { getEmDashEntry } from "emdash";
 import { PortableText } from "emdash/ui";
 import type { PageCopy } from "../../lib/editorial";
+import CmsImage from "../../components/CmsImage.astro";
 import Base from "../../layouts/Base.astro";
 
 const { entry: page, cacheHint } = await getEmDashEntry("pages", "about-us");
@@ -42,7 +43,7 @@ const hasCmsStory = Array.isArray(page?.data.content) && page.data.content.lengt
         <div class="primary-brand-showcase">
           <img src="/img/brand/primary-logo.svg" width="460" height="189" alt="Hugh Anthony — Decoration, Restoration, Craftsmanship, Est. 2000" />
         </div>
-        <h2 id="story-h">Over twenty-five years of repeat work with leading contractors</h2>
+        <h2 id="story-h" {...(page?.edit?.story_heading ?? {})}>{page?.data.story_heading || <>Over twenty-five years of repeat work with leading contractors</>}</h2>
         {hasCmsStory ? (
           <div class="prose-col" {...(page?.edit?.content ?? {})}>
             <PortableText value={page!.data.content} />
@@ -54,14 +55,14 @@ const hasCmsStory = Array.isArray(page?.data.content) && page.data.content.lengt
             <p>Keeping these trades under one roof means main contractors and estate teams deal with a single supervisor from preparation through to handover, with no gaps between carpenter, window restorer, decorator and gilder.</p>
           </>
         )}
-        <p class="sector-line"><b>Who we work with:</b> Main contractors, estate managers, property management companies, heritage organisations, architects and building surveyors, commercial landlords, hospitality venues and private building owners.</p>
+        <p class="sector-line"><b>Who we work with:</b> {page?.data.audience || "Main contractors, estate managers, property management companies, heritage organisations, architects and building surveyors, commercial landlords, hospitality venues and private building owners."}</p>
       </div>
       <figure class="about-figure">
-        <img src="/img/haymarket/capital-gilding-team.jpg" width="800" height="1066" alt="Hugh Anthony specialists carrying out 23.5ct gold leaf gilding on a Corinthian column capital from the scaffold at Theatre Royal Haymarket" />
-        <figcaption>
+        <CmsImage image={page?.data.hero_image} fallbackSrc="/img/haymarket/capital-gilding-team.jpg" width={800} height={1066} alt={page?.data.hero_image?.alt || "Hugh Anthony specialists carrying out 23.5ct gold leaf gilding on a Corinthian column capital from the scaffold at Theatre Royal Haymarket"} />
+        {page?.data.hero_image?.id ? <figcaption>{page.data.picture_caption || page.data.hero_image.alt}</figcaption> : <figcaption>
           <span class="chip"><i style="--c:#c9a240"></i><span>23.5ct Gold Leaf<em>Scaffold gilding · Haymarket</em></span></span>
           <a class="more" href="/portfolio/theatre-royal-haymarket/">Theatre Royal Haymarket →</a>
-        </figcaption>
+        </figcaption>}
       </figure>
     </div>
   </section>
@@ -70,8 +71,8 @@ const hasCmsStory = Array.isArray(page?.data.content) && page.data.content.lengt
     <div class="wrap cred-wrap">
       <div class="contract">
         <div class="intro">
-          <h2 id="cred-h">Accreditations &amp; supply-chain credentials</h2>
-          <p>We work routinely inside formal main-contractor supply chains and estate frameworks. Up-to-date certificates, insurance schedules, RAMS and policy statements are issued on request.</p>
+          <h2 id="cred-h" {...(page?.edit?.credentials_heading ?? {})}>{page?.data.credentials_heading || <>Accreditations &amp; supply-chain credentials</>}</h2>
+          <p {...(page?.edit?.credentials_intro ?? {})}>{page?.data.credentials_intro || <>We work routinely inside formal main-contractor supply chains and estate frameworks. Up-to-date certificates, insurance schedules, RAMS and policy statements are issued on request.</>}</p>
           <table class="cred-table" aria-label="Company details">
             <tbody>
               <tr><th>Registered name</th><td>Hugh Anthony Interiors Limited</td></tr>
@@ -92,8 +93,8 @@ const hasCmsStory = Array.isArray(page?.data.content) && page.data.content.lengt
           </ul>
           <div class="cred-download">
             <div>
-              <h3>Capability statement (PDF)</h3>
-              <p>A two-page overview covering our six trades, accreditations, compliance details and flagship projects, ready for your supply-chain file.</p>
+              <h3 {...(page?.edit?.download_heading ?? {})}>{page?.data.download_heading || <>Capability statement (PDF)</>}</h3>
+              <p {...(page?.edit?.download_intro ?? {})}>{page?.data.download_intro || <>A two-page overview covering our six trades, accreditations, compliance details and flagship projects, ready for your supply-chain file.</>}</p>
             </div>
             <a class="btn solid" href="/Hugh-Anthony-Capability-Statement.pdf" download>Download capability statement (PDF)</a>
           </div>

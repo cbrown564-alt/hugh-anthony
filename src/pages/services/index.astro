@@ -76,7 +76,7 @@ const services = [...servicesRes.entries].sort(
   <section class="block" aria-labelledby="all-services">
     <div class="wrap">
       <div class="srv-bar">
-        <h2 id="all-services">Specialist trades</h2>
+        <h2 id="all-services" {...(page?.edit?.trades_heading ?? {})}>{page?.data.trades_heading || <>Specialist trades</>}</h2>
         <div class="filter-bar" data-filter-group="services" role="group" aria-label="Filter specialist trades">
           <button type="button" data-filter="all" aria-pressed="true">All trades</button>
           <button type="button" data-filter="exteriors" aria-pressed="false">Exteriors &amp; façades</button>
@@ -141,19 +141,21 @@ const services = [...servicesRes.entries].sort(
   <section class="block green" aria-labelledby="how-h">
     <div class="wrap split-2">
       <div class="prose-col">
-        <h2 id="how-h">Built for occupied buildings and live programmes</h2>
-        <p>Most of our packages sit inside wider refurbishment or cyclical maintenance contracts. Running all six trades under one subcontractor removes the hand-off gaps that delay scaffolding strikes and snagging.</p>
-        <p>From our base in Orpington, Kent, our CSCS-carded teams cover central London and the South East across scaffolded elevations, MEWP access, phased occupied interiors and conservation-officer sample approvals.</p>
+        <h2 id="how-h" {...(page?.edit?.delivery_heading ?? {})}>{page?.data.delivery_heading || <>Built for occupied buildings and live programmes</>}</h2>
+        <p {...(page?.edit?.delivery_intro ?? {})}>{page?.data.delivery_intro || <>Most of our packages sit inside wider refurbishment or cyclical maintenance contracts. Running all six trades under one subcontractor removes the hand-off gaps that delay scaffolding strikes and snagging.</>}</p>
+        <p {...(page?.edit?.delivery_detail ?? {})}>{page?.data.delivery_detail || <>From our base in Orpington, Kent, our CSCS-carded teams cover central London and the South East across scaffolded elevations, MEWP access, phased occupied interiors and conservation-officer sample approvals.</>}</p>
         <div class="ctas">
           <a class="btn solid" href="/Hugh-Anthony-Capability-Statement.pdf" download>Download capability statement (PDF)</a>
         </div>
       </div>
       <ol class="scope-list">
+        {page?.data.process_steps?.length ? page.data.process_steps.map((row,i) =>
+          <li><span class="idx">{String(i+1).padStart(2,"0")}</span><div><b>{row.heading}</b><span>{row.detail}</span></div></li>) : <>
         <li><span class="idx">01</span><div><b>Survey &amp; tender pricing</b><span>Clear breakdown against your drawings, window schedule or NBS specification, with practical input on sequencing and coatings.</span></div></li>
         <li><span class="idx">02</span><div><b>Pre-start compliance &amp; samples</b><span>Package-specific RAMS, COSHH assessments, lead-paint testing and physical finish or gilding sample boards for sign-off.</span></div></li>
         <li><span class="idx">03</span><div><b>Integrated delivery</b><span>CSCS-carded decorators, Repair Care-trained timber repairers and specialist finishers coordinated by one dedicated supervisor.</span></div></li>
         <li><span class="idx">04</span><div><b>Clean handover &amp; maintenance records</b><span>Documented coating systems, colour references and O&amp;M details so estates and managing agents can maintain the building cleanly.</span></div></li>
-      </ol>
+      </>}</ol>
     </div>
   </section>
 

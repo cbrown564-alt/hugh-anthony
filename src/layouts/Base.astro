@@ -48,14 +48,15 @@ if (Astro.cache?.enabled) {
 const analytics = measurementId(Astro.url.hostname);
 const siteTitle = settings?.title || "Hugh Anthony";
 const separator = settings?.seo?.titleSeparator?.trim() || "·";
-const fullTitle =
+const override = entry && getContentSeo(entry);
+const fullTitle = override?.title?.trim() || (
   !title || title === siteTitle
     ? `${siteTitle} ${separator} Decoration, Restoration & Craftsmanship`
     : title.includes(siteTitle)
       ? title
-      : `${title} ${separator} ${siteTitle}`;
+      : `${title} ${separator} ${siteTitle}`);
 
-const metaDesc =
+const metaDesc = override?.description?.trim() ||
   description ||
   "Specialist painting, decorating, timber window refurbishment and restoration contractors across London and the South East. Family run since 2000.";
 
@@ -76,7 +77,7 @@ const pageCtx = createPublicPageContext({
   kind: content ? "content" : "custom",
   pageType: type,
   title: fullTitle,
-  pageTitle: pageTitle ?? title ?? siteTitle,
+  pageTitle: override?.title?.trim() || pageTitle || title || siteTitle,
   description: metaDesc,
   canonical: canonicalUrl,
   image: ogImageUrl,

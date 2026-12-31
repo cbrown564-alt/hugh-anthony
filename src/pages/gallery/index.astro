@@ -94,8 +94,8 @@ const title = !heading || heading === "Craft, finishes & transformations" ? "Our
   <section class="band green-band">
     <div class="wrap short">
       <div>
-        <h2>Want to discuss a similar finish or package?</h2>
-        <p>Send us your drawings, photos or outline brief and we will come back with practical advice and pricing.</p>
+        <h2 {...(page?.edit?.cta_heading ?? {})}>{page?.data.cta_heading || <>Want to discuss a similar finish or package?</>}</h2>
+        <p {...(page?.edit?.cta_body ?? {})}>{page?.data.cta_body || <>Send us your drawings, photos or outline brief and we will come back with practical advice and pricing.</>}</p>
       </div>
       <div class="direct">
         <div><small>Office · Mon–Fri 8.30–5.30</small><b><a href="tel:02088554555">020 8855 4555</a></b></div>

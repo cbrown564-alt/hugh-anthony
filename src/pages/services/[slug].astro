@@ -67,7 +67,14 @@ const allServices = [...allServicesRes.entries].sort(
             alt={data.hero_image?.alt || data.image_alt || data.title} loading="eager" fetchpriority="high" />}
       </figure>
     </section>
-    {design?.stats && <Fragment set:html={design.stats}/>}
+    {data.results ? (data.results.length > 0 &&
+      <section class="stat-strip" aria-labelledby="results-h">
+        <div><h2 id="results-h" {...edit.results_heading}>{data.results_heading || "Results"}</h2>
+          <p {...edit.results_intro}>{data.results_intro}</p></div>
+        <div class="stat-nums" {...edit.results}>
+          {data.results.map(row => <div><b>{row.value}</b><span>{row.label}</span></div>)}
+        </div>
+      </section>) : design?.stats && <Fragment set:html={design.stats}/>}
   </div>
   <section class="block methods" aria-labelledby="scope-h">
     <div class="wrap split-2">
@@ -84,7 +91,35 @@ const allServices = [...allServicesRes.entries].sort(
     </div>
   </section>
   {slug === "windows" && <SashStudy />}
-  {design && <Fragment set:html={design.proof}/>}
+  {data.examples ? (data.examples.length > 0 &&
+    <section class="block" aria-labelledby="proof-h">
+      <div class="wrap">
+        <div class="head">
+          <div><h2 id="proof-h" {...edit.examples_heading}>{data.examples_heading || "Selected work"}</h2></div>
+          <p {...edit.examples_intro}>{data.examples_intro}</p>
+        </div>
+        <div class="projects" {...edit.examples}>
+          {data.examples.map(item => (
+            <a class="proj" href={item.href && /^\/(portfolio|gallery)\/[a-z0-9/#-]*$/.test(item.href) ? item.href : "/portfolio/"}>
+              <CmsImage image={item.image} fallbackSrc={item.path && /^\/img\/[a-zA-Z0-9_./-]+$/.test(item.path) && !item.path.includes("..") ? item.path : null}
+                alt={item.image?.alt || item.alt || item.title || ""}/>
+              <div class="meta">
+                <h3>{item.title}</h3><p>{item.summary}</p>
+                <dl class="spec">
+                  {item.detail0 && <><dt>{item.label0}</dt><dd>{item.detail0}</dd></>}
+                  {item.detail1 && <><dt>{item.label1}</dt><dd>{item.detail1}</dd></>}
+                </dl>
+                {item.finish && <p class="chip">
+                  {item.colour && /^#[a-f0-9]{6}$/i.test(item.colour) && <i style={"--c:"+item.colour}/>}
+                  <span>{item.finish}<em>{item.note}</em></span>
+                </p>}
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>) : design && <Fragment set:html={design.proof}/>}
+
   <section class="other-services">
     <div class="wrap">
       <h2>All services</h2>
@@ -95,5 +130,12 @@ const allServices = [...allServicesRes.entries].sort(
       </div>
     </div>
   </section>
-  {design && <Fragment set:html={design.footer}/>}
+  {data.cta_heading ?
+    <section class="band"><div class="wrap short">
+      <div><h2 {...edit.cta_heading}>{data.cta_heading}</h2><p {...edit.cta_body}>{data.cta_body}</p></div>
+      <div class="direct" style="margin-top:0">
+        <div><small>Office · Mon–Fri 8.30–5.30</small><b><a href="tel:02088554555">020 8855 4555</a></b></div>
+        <a class="btn" href={"/contact-us/?intent=tender&trade="+slug}>{data.cta_label || "Discuss a package"}</a>
+      </div>
+    </div></section> : design && <Fragment set:html={design.footer}/>}
 </Base>

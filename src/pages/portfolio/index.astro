@@ -185,8 +185,8 @@ const registerProjects = [...cmsRegister, ...extraRegister];
     <section class="block methods" id="recent-projects" aria-labelledby="recent-h">
       <div class="wrap">
         <div class="register-head">
-          <h2 id="recent-h">Completed packages &amp; track record</h2>
-          <p>Named commercial, heritage and estate schemes across London and the South East. Filter by trade to inspect comparable package experience.</p>
+          <h2 id="recent-h" {...(page?.edit?.work_heading ?? {})}>{page?.data.work_heading || <>Completed packages &amp; track record</>}</h2>
+          <p {...(page?.edit?.work_intro ?? {})}>{page?.data.work_intro || <>Named commercial, heritage and estate schemes across London and the South East. Filter by trade to inspect comparable package experience.</>}</p>
         </div>
 
         <div class="filter-row">
@@ -240,8 +240,8 @@ const registerProjects = [...cmsRegister, ...extraRegister];
   <section class="band" aria-labelledby="cta-h">
     <div class="wrap short">
       <div>
-        <h2 id="cta-h">Pricing a similar package?</h2>
-        <p>Send us your specification, window schedule or tender pack and we will come back promptly with a clear programme and price.</p>
+        <h2 id="cta-h" {...(page?.edit?.cta_heading ?? {})}>{page?.data.cta_heading || <>Pricing a similar package?</>}</h2>
+        <p {...(page?.edit?.cta_body ?? {})}>{page?.data.cta_body || <>Send us your specification, window schedule or tender pack and we will come back promptly with a clear programme and price.</>}</p>
       </div>
       <div class="direct">
         <div><small>Office · Mon–Fri 8.30–5.30</small><b><a href="tel:02088554555">020 8855 4555</a></b></div>

@@ -82,7 +82,7 @@ const ctaBody =
     <CmsImage
       image={home?.data.hero_image}
       fallbackSrc="/img/haymarket/haymarket-illuminated.jpg"
-      alt="Theatre Royal Haymarket illuminated at dusk following façade redecoration and 23.5ct gold leaf gilding"
+      alt={home?.data.hero_image?.alt || "Theatre Royal Haymarket illuminated at dusk following façade redecoration and 23.5ct gold leaf gilding"}
       class="hero-bg"
       width={1440}
       height={1170}
@@ -119,7 +119,7 @@ const ctaBody =
       {testimonials.length > 0 && (
         <client-banner class="spot">
           <div class="wrap">
-            <h2 class="label">In our clients’ words</h2>
+            <h2 class="label" {...(home?.edit?.quotes_heading ?? {})}>{home?.data.quotes_heading || <>In our clients’ words</>}</h2>
             <div class="voices" aria-live="off">
               {testimonials.map((item, idx) => (
                 <figure aria-hidden={idx === 0 ? "false" : "true"}>
@@ -151,7 +151,7 @@ const ctaBody =
 
       {clients.length > 0 && (
         <div class="wrap partner-strip" aria-label="Clients and partners">
-          <h3 class="label">Clients &amp; partners</h3>
+          <h3 class="label" {...(home?.edit?.clients_heading ?? {})}>{home?.data.clients_heading || <>Clients &amp; partners</>}</h3>
           {clients.map((client, idx) => {
             const hasLogo =
               (client.data.logo && typeof client.data.logo === "object" && client.data.logo.id) ||
@@ -186,9 +186,9 @@ const ctaBody =
     <section class="block" id="services-overview" aria-labelledby="services-h" data-ledger>
       <div class="wrap">
         <div class="head">
-          <div><h2 id="services-h">Six specialist trades under one roof</h2></div>
+          <div><h2 id="services-h" {...(home?.edit?.trades_heading ?? {})}>{home?.data.trades_heading || <>Six specialist trades under one roof</>}</h2></div>
           <div>
-            <p>Preparation, timber repair, decoration and fine finishing coordinated by one dedicated supervisor across London and the South East.</p>
+            <p {...(home?.edit?.trades_intro ?? {})}>{home?.data.trades_intro || <>Preparation, timber repair, decoration and fine finishing coordinated by one dedicated supervisor across London and the South East.</>}</p>
             <p style="margin-top:12px"><a class="more" href="/services/">Explore all services →</a></p>
           </div>
         </div>
@@ -246,9 +246,9 @@ const ctaBody =
     <section class="block methods" id="projects" aria-labelledby="projects-h">
       <div class="wrap">
         <div class="head">
-          <div><h2 id="projects-h">Selected portfolio</h2></div>
+          <div><h2 id="projects-h" {...(home?.edit?.work_heading ?? {})}>{home?.data.work_heading || <>Selected portfolio</>}</h2></div>
           <div>
-            <p>Named schemes across museums, listed estates and commercial blocks, each carrying the palette and specification behind the work.</p>
+            <p {...(home?.edit?.work_intro ?? {})}>{home?.data.work_intro || <>Named schemes across museums, listed estates and commercial blocks, each carrying the palette and specification behind the work.</>}</p>
             <p style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 24px">
               <a class="more" href="/portfolio/">View full portfolio &amp; track record →</a>
               <a class="more" href="/gallery/">Browse gallery &amp; before/afters</a>
@@ -322,9 +322,9 @@ const ctaBody =
     <section class="block news-section" id="news" aria-labelledby="news-h">
       <div class="wrap">
         <div class="head">
-          <div><h2 id="news-h">Company news &amp; community</h2></div>
+          <div><h2 id="news-h" {...(home?.edit?.news_heading ?? {})}>{home?.data.news_heading || <>Company news &amp; community</>}</h2></div>
           <div>
-            <p>The people, milestones and team culture behind our sites—from engagement days, charity sponsorships and accreditations to behind-the-scenes craft updates.</p>
+            <p {...(home?.edit?.news_intro ?? {})}>{home?.data.news_intro || <>The people, milestones and team culture behind our sites—from engagement days, charity sponsorships and accreditations to behind-the-scenes craft updates.</>}</p>
             <p style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 24px">
               <a class="more" href="/news/">View all company news →</a>
               <a class="more" href="https://www.linkedin.com/company/hugh-anthony-interiors-ltd/" target="_blank" rel="noopener noreferrer">Follow on LinkedIn ↗</a>
@@ -385,7 +385,7 @@ const ctaBody =
 
   <section class="accred-bar" id="contractors" aria-labelledby="cred-h">
     <div class="wrap accred-bar-head">
-      <h2 id="cred-h">Accreditations &amp; pre-qualification</h2>
+      <h2 id="cred-h" {...(home?.edit?.credentials_heading ?? {})}>{home?.data.credentials_heading || <>Accreditations &amp; pre-qualification</>}</h2>
       <div class="accred-bar-links">
         <a class="more" href="/about-us/#credentials">Credentials &amp; compliance</a>
         <a class="more" href="/Hugh-Anthony-Capability-Statement.pdf" download>Capability statement (PDF)</a>

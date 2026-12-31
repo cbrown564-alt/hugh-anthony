@@ -3,9 +3,9 @@ import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 const seed = JSON.parse(readFileSync(new URL("../seed/seed.json", import.meta.url)));
 const additions = {
-  projects: ["show_gallery", "map_x", "map_y"],
-  pages: ["footer_intro", "footer_office", "footer_hours", "community_title", "community_copy", "community_quote", "community_credit", "gallery_items"],
-  services: ["scope_heading"],
+  projects: ["cta_heading", "cta_body", "show_gallery", "map_x", "map_y"],
+  pages: ["quotes_heading", "clients_heading", "trades_heading", "trades_intro", "work_heading", "work_intro", "news_heading", "news_intro", "credentials_heading", "story_heading", "credentials_intro", "download_heading", "download_intro", "audience", "picture_caption", "delivery_heading", "delivery_intro", "delivery_detail", "process_steps", "responsibility", "enquiries", "retention", "processors", "hosting", "rights", "footer_intro", "footer_office", "footer_hours", "community_title", "community_copy", "community_quote", "community_credit", "gallery_items"],
+  services: ["examples_heading", "examples_intro", "results_heading", "results_intro", "cta_heading", "cta_body", "cta_label", "results", "examples", "scope_heading"],
 };
 function missingFields(collection, record, data) {
   const allowed = [...additions[collection]];
@@ -44,7 +44,7 @@ export async function prepare(client, apply = false) {
       const id = bySlug.get(record.slug)?.id;
       const label = collection + "/" + record.slug;
       if (!id) {
-        if (collection === "projects" && record.id.startsWith("record-")) {
+        if ((collection === "projects" && record.id.startsWith("record-")) || (collection === "pages" && record.slug === "privacy")) {
           results.push("New draft " + label);
           if (apply) await client.create(collection, {slug: record.slug, data: record.data, status: "draft"});
         } else results.push("Check missing " + label);
