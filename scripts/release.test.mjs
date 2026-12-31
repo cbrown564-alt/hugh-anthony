@@ -194,3 +194,31 @@ test("all supplied service examples, statistics, credentials and legacy destinat
     assert.ok(read("public/_redirects").includes("/"+path+" /"+target+"/ 301"));
   }
 });
+
+test("late migration conflicts stop every pending field and draft write",async()=>{
+  for (const conflict of ["validation","duplicate","missing","identity","visibility","revisions"]) {
+    const writes=[];
+    const client={
+      collection:async slug=>{
+        const schema=structuredClone(seed.collections.find(c=>c.slug===slug));
+        if(slug==="projects") schema.fields=schema.fields.filter(f=>f.slug!=="map_x");
+        if(slug==="services"){
+          if(conflict==="validation") schema.fields.find(f=>f.slug==="examples").validation.subFields.pop();
+          if(conflict==="revisions") schema.supports=["drafts"];
+        }
+        return schema;
+      },
+      async *listAll(c){
+        const records=seed.content[c].filter(x=>x.slug!=="privacy");
+        if(c==="services" && conflict==="duplicate") yield records[0];
+        yield* c==="services" && conflict==="missing"?records.slice(1):records;
+      },
+      get:async(c,id)=>({...seed.content[c].find(r=>r.id===id),_rev:"a",
+        id:c==="services" && conflict==="identity"?"moved":id,
+        draftRevisionId:c==="services" && conflict==="visibility"?undefined:null}),
+      createField:async()=>writes.push("field"),create:async()=>writes.push("draft")
+    };
+    await assert.rejects(prepare(client,true),/validation|Multiple records|missing records|identity|Draft read|revision support/);
+    assert.deepEqual(writes,[],conflict);
+  }
+});

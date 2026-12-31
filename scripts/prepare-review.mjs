@@ -1,4 +1,5 @@
 // Add fields and prepare missing content as drafts. Never publish, delete or re-seed.
+import { isDeepStrictEqual } from "node:util";
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 const seed = JSON.parse(readFileSync(new URL("../seed/seed.json", import.meta.url)));
@@ -20,6 +21,9 @@ function missingFields(collection, record, data) {
 
 export async function prepare(client, apply = false) {
   const results = [];
+  const schema = [];
+  const drafts = [];
+  // Finish all reads before any write, even for conflicts in the last collection.
   for (const [collection, fields] of Object.entries(additions)) {
     const existing = await client.collection(collection);
     if (!existing.supports?.includes("drafts") || !existing.supports.includes("revisions")) throw new Error("Draft and revision support required on " + collection);
@@ -29,10 +33,13 @@ export async function prepare(client, apply = false) {
       const field = desired.fields.find(f => f.slug === slug);
       if (before) {
         if (before.type !== field.type) throw new Error("Check existing field type for " + collection + "." + slug);
+        if (field.validation && !isDeepStrictEqual(before.validation, field.validation)) {
+          throw new Error("Check existing validation for " + collection + "." + slug);
+        }
         continue;
       }
       results.push("Add field " + collection + "." + slug);
-      if (apply) await client.createField(collection, field);
+      schema.push({collection, field});
     }
     const bySlug = new Map();
     for await (const item of client.listAll(collection)) {
@@ -46,11 +53,13 @@ export async function prepare(client, apply = false) {
       if (!id) {
         if ((collection === "projects" && record.id.startsWith("record-")) || (collection === "pages" && record.slug === "privacy")) {
           results.push("New draft " + label);
-          if (apply) await client.create(collection, {slug: record.slug, data: record.data, status: "draft"});
+          drafts.push({collection, record});
         } else results.push("Check missing " + label);
         continue;
       }
       const current = await client.get(collection, id, {raw:true});
+      if (current.slug !== record.slug || current.id !== id) throw new Error("Changed identity for " + label);
+      if (current.draftRevisionId === undefined) throw new Error("Draft read access required for " + label);
       if (current.status !== "published" || current.draftRevisionId !== null || current.scheduledAt || !current._rev) {
         results.push("Skip pending edit or missing revision " + label);
         continue;
@@ -60,6 +69,13 @@ export async function prepare(client, apply = false) {
         // The generic update endpoint may write through to live data. Existing records are manual only.
         results.push("Review in editor " + label + " • " + Object.keys(patch).join(", "));
       }
+    }
+  }
+  if (apply) {
+    if (results.some(line => line.startsWith("Check missing "))) throw new Error("Resolve missing records before applying the plan");
+    for (const {collection, field} of schema) await client.createField(collection, field);
+    for (const {collection, record} of drafts) {
+      await client.create(collection, {slug: record.slug, data: record.data, status: "draft"});
     }
   }
   return results;
