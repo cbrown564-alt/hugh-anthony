@@ -3,6 +3,7 @@ import { isDeepStrictEqual } from "node:util";
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 const seed = JSON.parse(readFileSync(new URL("../seed/seed.json", import.meta.url)));
+const register = JSON.parse(readFileSync(new URL("../src/data/fallbacks/track-record.json", import.meta.url)));
 const additions = {
   projects: ["cta_heading", "cta_body", "show_gallery", "map_x", "map_y"],
   pages: ["map_heading", "map_intro", "enquiry_label", "visit_label", "credential_marks", "capability_pdf", "quotes_heading", "clients_heading", "trades_heading", "trades_intro", "work_heading", "work_intro", "news_heading", "news_intro", "credentials_heading", "story_heading", "credentials_intro", "download_heading", "download_intro", "audience", "picture_caption", "delivery_heading", "delivery_intro", "delivery_detail", "process_steps", "responsibility", "enquiries", "retention", "processors", "hosting", "rights", "footer_intro", "footer_office", "footer_hours", "community_title", "community_copy", "community_quote", "community_credit", "gallery_items"],
@@ -60,6 +61,10 @@ export async function prepare(client, apply = false) {
       const current = await client.get(collection, id, {raw:true});
       if (current.slug !== record.slug || current.id !== id) throw new Error("Changed identity for " + label);
       if (current.draftRevisionId === undefined) throw new Error("Draft read access required for " + label);
+      if (collection === "projects" && current.status !== "published" &&
+          register.some(item => item.slug === current.slug)) {
+        results.push("Bundled register entry remains visible for " + label + " • check portfolio and map before handover");
+      }
       if (current.status !== "published" || current.draftRevisionId !== null || current.scheduledAt || !current._rev) {
         results.push("Skip pending edit or missing revision " + label);
         continue;

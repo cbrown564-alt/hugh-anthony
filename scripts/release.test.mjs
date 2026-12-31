@@ -222,3 +222,20 @@ test("late migration conflicts stop every pending field and draft write",async()
     assert.deepEqual(writes,[],conflict);
   }
 });
+
+test("warns when the portfolio has a bundled copy of an unpublished project",async()=>{
+  const client={
+    collection:async slug=>seed.collections.find(c=>c.slug===slug),
+    async *listAll(c){yield* seed.content[c]},
+    get:async(c,id)=>{
+      const item=seed.content[c].find(r=>r.id===id);
+      return {...item,_rev:"a",draftRevisionId:null,
+        status:item.slug==="putney-residential-blocks"?"draft":"published"};
+    }
+  };
+  const plan=await prepare(client,true);
+  const warnings=plan.filter(line=>line.startsWith("Bundled register"));
+  assert.equal(warnings.length,1);
+  assert.match(warnings[0],/projects\/putney-residential-blocks/);
+  assert.ok(plan.some(line=>line.startsWith("Skip pending") && line.includes("putney-residential-blocks")));
+});
