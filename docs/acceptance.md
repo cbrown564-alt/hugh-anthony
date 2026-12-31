@@ -32,7 +32,21 @@
 
 A new local installation reported a news media-usage indexing error on first dev sign-in, after importing sample records. For this disposable environment the documented local setup option with content=0 finished sign-in without importing the records twice. The site then exposed all six collections. This does not prove that the media-usage index is complete. Check media usage before cleanup. Do not use development setup on the hosted database. Existing records must be reconciled via the [release checklist](launch.md).
 
-## Migration rehearsal and Editor check
+## Hosted review check on 31 December 2026
+
+Cloudflare showed Worker version 34f8a646 alongside the Editor test commit da833fc. The bound D1 database had 89 fields, eight published projects, eleven draft projects, seven published pages and six published services. None of those three collections showed a pending revision or scheduled publication. All three support drafts and revisions. No account had the Editor role. The passkey attempt timed out and EmDash reported no email provider for magic links. The enquiry binding does not establish CMS sign-in delivery.
+
+A private recovery package holds a D1 Time Travel bookmark, a SQLite export of ten editorial tables and all eight JPEG originals. The private R2 bucket also contained two older JSON backups from 30 December. The export covers 47 content records, 68 revisions, six collection definitions, 89 field definitions and eight media rows. It excludes accounts, operational tables, triggers, taxonomy links and settings. Take a full D1 export before changing the hosted installation. Keep the recovery package out of Git.
+
+On a disposable copy, all JPEGs matched the CMS dimensions, byte counts and stored checksums and survived a local R2 round trip. The local media index initially referred to the fixture’s old collection IDs. Remapping those local references to the imported IDs allowed the EmDash client to add 42 fields and one Privacy draft. All original rows and column values survived. Database integrity passed. The second plan required zero additions and preserved the eleven project drafts and Privacy draft.
+
+**Publication caveat.** All eleven unpublished projects have matching titles and summaries in the bundled register. The portfolio and regional map use that independent source when no published entry exists. Unpublishing alone cannot withdraw those listings. The planner now flags this. Agree the register with Sarah before removing the fallback or publishing anything.
+
+The remaining review covers six project calls to action, Home, About, Services, Portfolio and all six service entries. Compare each value with the current version before saving drafts. Check the media index on the actual host, confirm the editor account and repeat the publishing and recovery test there. No hosted CMS data was changed in this check.
+
+The restored review copy passed 40 Chromium checks at desktop and mobile widths, including the automated accessibility checks. The release suite now contains 24 passing tests. On the first Editor sign-in the welcome dialog blocked navigation. The browser test now verifies the Editor role in that dialog and dismisses it. The restored copy passed draft isolation, private preview, publication, revision recovery and republication on Palace Street with a separate anonymous visitor checking the detail and register views. This used a local Editor identity.
+
+## Initial fixture rehearsal and Editor check
 
 The local rehearsal used the 89-field schema from 182480f and a copy of its existing database. The application added 42 fields through the EmDash client and created Privacy as a draft. The second plan proposed zero new fields and zero new records. All original columns matched across 19 projects, seven pages and six services. SQLite integrity passed. Sixteen records still needed editorial review for missing values. These counts describe the fixture only.
 

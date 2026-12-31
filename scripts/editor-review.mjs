@@ -43,6 +43,11 @@ try {
   }
   await checkVisitor(original);
   await editor.goto("/_emdash/admin",{waitUntil:"domcontentloaded"});
+  const welcome = editor.getByRole("dialog").filter({hasText:"Welcome to EmDash"});
+  await editor.addLocatorHandler(welcome,async()=>{
+    assert.match(await welcome.innerText(),/Your Role\s+Editor/);
+    await editor.keyboard.press("Escape");
+  },{times:1});
   await text("Projects").click();
   await editor.getByPlaceholder("Search projects...").fill("Palace");
   await editor.locator("a").filter({hasText:"Palace Street"}).first().click();
