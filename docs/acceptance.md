@@ -23,7 +23,7 @@
 - Checked all page titles, single H1s, descriptions, canonicals, review robots policy, horizontal overflow, image decoding and alt attributes. Exercised mobile navigation, area/index controls, trade and news filters, keyboard gallery opening, advance and Escape, and all three enquiry tabs. The phone-width run requests reduced motion. Remote fonts and third-party requests were excluded from the local suite.
 - axe-core 4.14.1 reported zero violations across 40 local runs for the WCAG 2.0 and 2.1 A and AA tags. Automated checks cannot establish full accessibility. Repeat with client devices, keyboard and screen reader. The suite used Chromium, without a physical iPhone or Safari run.
 - Hosted review Worker, read-only Chromium checks at desktop and phone widths. Home, Gallery, Palace Street and Contact returned 200 with noindex. The revised gallery script and 39 triggers were present. Phone menu, gallery dialog and Tender, Visit and PQQ tabs responded. /about-us/careers and /services reached their intended slash URLs with a test query intact. Hosted smoke checks excluded image downloads. This verifies visible behaviour only, not a specific Worker version or the state of private records.
-- Validated seed and ran 22 release tests including simulated form delivery, missing bindings, failure, uploads and consent behaviour. Type checks and production build passed. No Microsoft 365 receipt, real Turnstile or GA4 DebugView result is inferred.
+- Validated seed and ran 23 release tests including simulated form delivery, missing bindings, failure, uploads and consent behaviour. Type checks and production build passed. No Microsoft 365 receipt, real Turnstile or GA4 DebugView result is inferred.
 - Verified all 20 PDF pages, contents links, outline and rendered crops. Reviewed the 151-second recorded demonstration, speech, chapter structure and caption layout. All 20 brand archive entries passed integrity and format checks. Web and archive logos agree after normalising SVG line endings. Four single-colour marks contain no embedded raster imagery. The photographic primary retains its three pictures.
 
 ## Provenance and exceptions
@@ -31,6 +31,30 @@
 [Shared Drive](https://drive.google.com/drive/folders/1T1zuxctSwIRXQy1D5OuTgheLZgq204BU) contains artwork, community copy, testimonials, search exports and project folders. The review compared supplied draft text, file inventories, key claims and selected originals. It does not certify every image’s rights or every photograph’s subject. The original PAYE email confirms Dominic Peachey despite the shorter spelling in the Word summary. The RGB PNG supplied by Sarah now replaces the smaller site copy. Club permission is recorded in Sarah’s 18 December email. No unverified map locations or invented case studies were added.
 
 A new local installation reported a news media-usage indexing error on first dev sign-in, after importing sample records. For this disposable environment the documented local setup option with content=0 finished sign-in without importing the records twice. The site then exposed all six collections. This does not prove that the media-usage index is complete. Check media usage before cleanup. Do not use development setup on the hosted database. Existing records must be reconciled via the [release checklist](launch.md).
+
+## Migration rehearsal and Editor check
+
+The local rehearsal used the 89-field schema from 182480f and a copy of its existing database. The application added 42 fields through the EmDash client and created Privacy as a draft. The second plan proposed zero new fields and zero new records. All original columns matched across 19 projects, seven pages and six services. SQLite integrity passed. Sixteen records still needed editorial review for missing values. These counts describe the fixture only.
+
+The preparation script now checks all collections before writing. Missing required records, unreadable draft state, changed identities, incompatible validation, duplicate slugs or missing revision support block application. Pending changes are skipped. Writes use separate API calls. If interrupted, inspect the new plan before continuing. Reserve a quiet editing window because a competing edit could arrive after preflight.
+
+### Repeating the Editor check
+
+Use an isolated local checkout and a disposable seeded database with the original Palace Street summary, no open draft and only the local development user. Stop Astro. In that checkout only, set the development account to Editor with the following command and check that exactly one row changed.
+
+```sh
+pnpm exec wrangler d1 execute hugh-anthony-db --local --command="UPDATE users SET role=40 WHERE email='dev@emdash.local' AND role=50 AND (SELECT count(*) FROM users)=1"
+```
+
+Restart the local development server at 127.0.0.1 on port 4321. Run the test in another terminal with CHROME pointing to Chromium.
+
+```sh
+DISPOSABLE_EDITOR=yes node scripts/editor-review.mjs
+```
+
+The test publishes a temporary sentence on the disposable site. Discard the fixture after the run, especially if interrupted. Never use development setup or this role change on the hosted site.
+
+Chromium passed with the local session verified as role 40. The private preview showed the edited paragraph, while an independent visitor saw the original on both the project page and portfolio card. Publishing updated both. Restoring the previous revision showed the original in preview and left the published change visible until republication. Both public views then matched the original. The admin user list returned 403 for the Editor during this flow. No additional privileges were granted. Repeat with the named hosted editor after backup and review.
 
 ## Repeatable checks
 
