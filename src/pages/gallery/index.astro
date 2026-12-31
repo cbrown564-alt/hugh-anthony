@@ -46,7 +46,7 @@ const title = !heading || heading === "Craft, finishes & transformations" ? "Our
           {project.photos.map((photo, index) => (
             <button
               type="button" class:list={["gal-trigger", { lead: index % 3 === 0 }]} data-project={project.id}
-              data-lightbox data-src={photo.src} data-title={photo.title} data-alt={photo.alt}
+              data-lightbox data-src={photo.image?.id ? undefined : photo.src} data-title={photo.title} data-alt={photo.alt}
               data-cap={photo.caption} data-href={photo.href} aria-haspopup="dialog"
               data-link-label={photo.href.includes("#proj-") ? "See track record →" :
                 photo.href.startsWith("/services/") ? "View service →" : "Read case study →"}

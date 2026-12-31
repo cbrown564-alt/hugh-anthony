@@ -166,7 +166,8 @@
           return !item || !item.hidden;
         });
         const list = visibleTriggers.map(el => ({
-          src: el.dataset.src,
+          // EmDash media IDs differ from the stored file names. Use the rendered URL.
+          src: el.dataset.src || el.querySelector('img')?.currentSrc || el.querySelector('img')?.src,
           alt: el.dataset.alt || '',
           title: el.dataset.title || '',
           cap: el.dataset.cap || '',
