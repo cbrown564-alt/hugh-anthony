@@ -23,3 +23,20 @@ The 3 December email promises editable text, photos and SEO metadata. Layout and
 ## Acceptance exercise
 
 Use a disposable database. Save a distinctive draft, check public isolation, preview, publish, reload in another browser context, then restore the previous version. Check an image replacement and alt text, reorder two rows, verify a page-specific description and check a short project does not acquire a broken link. Repeat on review with an editor account after backups. Confirm any exceptions with the directors before handover.
+
+## After implementation, 31 December
+
+The table above records the starting point. The following changes apply to a fresh installation or to reviewed, migrated entries. On existing databases, an empty field can still display bundled material. Check the public output before assuming something was deleted.
+
+| Record | New controls | Verification |
+| --- | --- | --- |
+| Home | Section headings and introductions, enquiry and visit labels, map heading and introduction, accreditation rows and capability PDF | Trades heading preview and PDF publish tested. About shares the office address and accreditation rows |
+| About Us | Story heading, audience, team photograph via Hero Image, replacement caption, credentials and download introduction | Static caption and project credit disappear for a replacement photograph |
+| Services and individual trades | Delivery copy and steps, example cards and their photos, result figures, closing invitation and button wording | Six services, 16 examples and four window figures present. Preserve example links and colour notes when migrating |
+| Portfolio, Gallery and Projects | Register copy, closing headings and invitations, project placement and image alternatives | Short entry redirect, full story preview, image upload, order and enlarged viewer tested |
+| Privacy and cookies | Page title, enquiry, retention, processor, hosting, contact and rights text | New privacy entry required on older installations. Conditional analytics and challenge controls stay tied to configuration |
+| Search | An editor’s SEO title and description take precedence over default page text | Gallery meta description preview tested |
+
+The shared Pages form displays unrelated fields. Edit only fields used by the selected page. Review the wording and links of any replacement privacy paragraphs. SEO for the news archive belongs to Pages, not individual updates.
+
+**Agree exceptions at handover.** Contact form logic and routing, legal identity and telephone links, brand shell, map geography and marker artwork, animation and technical diagrams, some fixed navigation and button labels, page structure, conditional privacy controls, and bundled fallback changes still need developer work. The PDF can be replaced, but its contents must be prepared separately. This is not universal inline editing. Confirm whether any remaining fixed copy needs to change regularly before acceptance.

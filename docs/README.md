@@ -1,6 +1,10 @@
 # Project Collateral & Source Material
 
-Non-deployed deliverables, presentation decks, and client source material (kept outside `../site/` so they are never served publicly by Cloudflare Workers):
+[January acceptance record](acceptance.md) · [Editor coverage](editability.md) · [Search review](seo-review.md) · [Handover materials](handover/)
+
+The proposal is historical. The 7 December final scope email supersedes the original price and standalone audit. The final total is £4,000 including VAT, split equally between deposit and completion. CMS training and technical SEO implementation are included. The project does not include an ongoing retainer.
+
+These materials live outside the deployed public assets.
 
 - **`proposal/`** — Website & Brand Refresh proposal slide deck (`index.html`, screenshot `assets/`, and local exported PDF).
 - **`before-after-deck/`** — Website Rebuild Before/After comparison slide deck (`index.html`, screenshot `assets/`, and local exported PDF).

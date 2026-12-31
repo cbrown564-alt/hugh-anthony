@@ -2,6 +2,12 @@
 
 Astro + **EmDash CMS** website for **Hugh Anthony Interiors Ltd** (specialist commercial & heritage painting, decorating, window restoration & replacement, timber repairs, and specialist finishes across London and the South East), deployed to **Cloudflare Workers** with **D1** (SQLite database), **R2** (media library), and **Cloudflare Email Routing** (`/api/enquiry`).
 
+## January review
+
+Start with [release evidence and open decisions](docs/acceptance.md), [editing coverage](docs/editability.md) and [the search migration](docs/seo-review.md). The [handbook, walkthrough, transcript and logos](docs/handover/) are private handover files.
+
+Home controls the shared credential list, capability statement, map introduction and homepage section copy. Pages shares a field list. Use the fields appropriate to the selected page. A new PDF is served through /capability-statement.pdf after publishing Home. Use the original bundled file as the fallback. On a new project, switch Full Case Study Page off for a register-only listing.
+
 ## Architecture Overview
 
 ```text
@@ -70,4 +76,4 @@ pnpm dev
 
 Read [the release checklist](docs/launch.md) and [client content checks](docs/content-to-confirm.md) before deploying. Use the existing Cloudflare resources. Run `pnpm test:release`, `pnpm exec astro check` and `pnpm build`. The review host stays out of search results through hostname checks. Only the two approved public hosts allow indexing.
 
-The CMS migration is separate. Never re-seed a populated database. A fresh install includes six case studies, an editable gallery selection and service content. Existing installations can use bundled defaults until reviewed drafts are published. The website form, illustrations and some bespoke layout sections stay in code.
+The CMS migration is separate. Never re-seed a populated database. A fresh install includes six case studies, an editable gallery selection and service content. Existing installations can use bundled defaults until reviewed drafts are published. The website form, illustrations and some bespoke layout sections stay in code. See the editing audit for the complete exceptions.
