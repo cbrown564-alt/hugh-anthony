@@ -4,7 +4,7 @@ import CentralMap from "./CentralMap.astro";
 import central from "../data/central.json";
 import history from "../data/fallbacks/track-record.json";
 
-const { projects, start } = Astro.props;
+const { projects, start, heading, intro } = Astro.props;
 const records = new Map<string, typeof history[number] & {caseStudy: boolean; map_x?: number; map_y?: number}>(history.map(p => [p.slug, { ...p, caseStudy: false }]));
 for (const { id, data } of projects) records.set(id, { ...data, caseStudy: data.has_case_study });
 const link = (id: string) => records.get(id)?.caseStudy ? `/portfolio/${id}/` : `/portfolio/#proj-${id}`;
@@ -60,8 +60,8 @@ if (other.length) areas.push({name:"Location unconfirmed", x:0, y:0, label:[], i
 <section class="atlas regional" id="map" aria-labelledby="worked-h" data-start={start}>
   <div class="wrap">
     <div class="atlas-head">
-      <h2 id="worked-h">From Maidenhead to the City of London</h2>
-      <p>Explore projects by area, from hand-painted signs in Camberwell to gilding at Theatre Royal Haymarket.</p>
+      <h2 id="worked-h">{heading || "From Maidenhead to the City of London"}</h2>
+      <p>{intro || "Explore projects by area, from hand-painted signs in Camberwell to gilding at Theatre Royal Haymarket."}</p>
     </div>
     <div class="atlas-tools">
       <button data-view="wide" aria-pressed="true">All areas</button>

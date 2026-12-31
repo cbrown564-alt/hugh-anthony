@@ -509,7 +509,7 @@
 
     const pdfLink = document.createElement('a');
     pdfLink.className = 'more';
-    pdfLink.href = '../Hugh-Anthony-Capability-Statement.pdf';
+    pdfLink.href = '../capability-statement.pdf';
     pdfLink.download = '';
     pdfLink.textContent = 'Capability Statement (PDF)';
 

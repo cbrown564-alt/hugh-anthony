@@ -3,9 +3,13 @@ import { getEmDashEntry } from "emdash";
 import { PortableText } from "emdash/ui";
 import type { PageCopy } from "../../lib/editorial";
 import CmsImage from "../../components/CmsImage.astro";
+import Credentials from "../../components/Credentials.astro";
 import Base from "../../layouts/Base.astro";
 
-const { entry: page, cacheHint } = await getEmDashEntry("pages", "about-us");
+const [{ entry: page, cacheHint }, home] = await Promise.all([
+  getEmDashEntry("pages", "about-us"), getEmDashEntry("pages", "home")
+]);
+if (Astro.cache?.enabled && home.cacheHint) Astro.cache.set(home.cacheHint);
 if (Astro.cache?.enabled && cacheHint) Astro.cache.set(cacheHint);
 
 const about = page?.data as PageCopy | undefined;
@@ -78,7 +82,7 @@ const hasCmsStory = Array.isArray(page?.data.content) && page.data.content.lengt
               <tr><th>Registered name</th><td>Hugh Anthony Interiors Limited</td></tr>
               <tr><th>Company number</th><td>03979960 (England &amp; Wales)</td></tr>
               <tr><th>Established</th><td>2000, family owned and run</td></tr>
-              <tr><th>Office</th><td>Suite 32, Press House, Crest View Drive, Petts Wood, Orpington, Kent BR5 1FE</td></tr>
+              <tr><th>Office</th><td>{home.entry?.data.footer_office?.split("\n").join(", ") || "Suite 32, Press House, Crest View Drive, Petts Wood, Orpington, Kent BR5 1FE"}</td></tr>
               <tr><th>Coverage</th><td>London and the South East</td></tr>
               <tr><th>Direct contact</th><td><a href="tel:02088554555">020 8855 4555</a> · <a href="mailto:info@hughanthony.co.uk">info@hughanthony.co.uk</a></td></tr>
             </tbody>
@@ -96,21 +100,12 @@ const hasCmsStory = Array.isArray(page?.data.content) && page.data.content.lengt
               <h3 {...(page?.edit?.download_heading ?? {})}>{page?.data.download_heading || <>Capability statement (PDF)</>}</h3>
               <p {...(page?.edit?.download_intro ?? {})}>{page?.data.download_intro || <>A two-page overview covering our six trades, accreditations, compliance details and flagship projects, ready for your supply-chain file.</>}</p>
             </div>
-            <a class="btn solid" href="/Hugh-Anthony-Capability-Statement.pdf" download>Download capability statement (PDF)</a>
+            <a class="btn solid" href="/capability-statement.pdf" download>Download capability statement (PDF)</a>
           </div>
         </div>
       </div>
     </div>
-    <div class="logo-gallery" aria-label="Official accreditations and trade memberships">
-      <div class="wrap logo-cells">
-        <div class="logo-cell"><div class="logo-mark"><img class="tall-mark" src="/img/logos/smas.png" width="138" height="173" alt="SMAS Worksafe Registered" loading="lazy"></div><span>SSIP Health &amp; Safety</span></div>
-        <div class="logo-cell"><div class="logo-mark"><img class="tall-mark" src="/img/logos/safecontractor.png" width="161" height="173" alt="Alcumus SafeContractor Approved" loading="lazy"></div><span>SafeContractor Approved</span></div>
-        <div class="logo-cell"><div class="logo-mark"><img src="/img/logos/cscs.svg" width="220" height="90" alt="CSCS Construction Skills Certification Scheme" loading="lazy"></div><span>Carded Workforce</span></div>
-        <div class="logo-cell"><div class="logo-mark"><img src="/img/logos/citb.svg" width="180" height="76" alt="CITB Registered Employer" loading="lazy"></div><span>Registered Employer</span></div>
-        <div class="logo-cell"><div class="logo-mark"><img src="/img/logos/repair-care.png" width="750" height="300" alt="Repair Care Trained Contractor" loading="lazy"></div><span>Timber Conservation</span></div>
-        <div class="logo-cell"><div class="logo-mark"><img src="/img/logos/dulux-360.png" width="435" height="173" alt="Dulux Decorator Centre 360" loading="lazy"></div><span>Trade Partner</span></div>
-      </div>
-    </div>
+    <Credentials rows={home.entry?.data.credential_marks} />
   </section>
 
   <section class="block" id="community" aria-labelledby="community-h">

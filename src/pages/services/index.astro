@@ -97,7 +97,7 @@ const services = [...servicesRes.entries].sort(
               <CmsImage
                 image={srv.data.hero_image}
                 fallbackSrc={srv.data.fallback_image_path}
-                alt={srv.data.image_alt || srv.data.title}
+                alt={srv.data.hero_image?.alt || srv.data.image_alt || srv.data.title}
                 width={1120}
                 height={840}
               />
@@ -145,7 +145,7 @@ const services = [...servicesRes.entries].sort(
         <p {...(page?.edit?.delivery_intro ?? {})}>{page?.data.delivery_intro || <>Most of our packages sit inside wider refurbishment or cyclical maintenance contracts. Running all six trades under one subcontractor removes the hand-off gaps that delay scaffolding strikes and snagging.</>}</p>
         <p {...(page?.edit?.delivery_detail ?? {})}>{page?.data.delivery_detail || <>From our base in Orpington, Kent, our CSCS-carded teams cover central London and the South East across scaffolded elevations, MEWP access, phased occupied interiors and conservation-officer sample approvals.</>}</p>
         <div class="ctas">
-          <a class="btn solid" href="/Hugh-Anthony-Capability-Statement.pdf" download>Download capability statement (PDF)</a>
+          <a class="btn solid" href="/capability-statement.pdf" download>Download capability statement (PDF)</a>
         </div>
       </div>
       <ol class="scope-list">

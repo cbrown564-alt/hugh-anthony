@@ -93,7 +93,7 @@ const registerProjects = [...cmsRegister, ...extraRegister];
                 <CmsImage
                   image={leadCase.data.featured_image}
                   fallbackSrc={leadCase.data.fallback_image_path}
-                  alt={leadCase.data.image_alt || leadCase.data.title}
+                  alt={leadCase.data.featured_image?.alt || leadCase.data.image_alt || leadCase.data.title}
                   width={1440}
                   height={1170}
                   loading="eager"
@@ -133,7 +133,7 @@ const registerProjects = [...cmsRegister, ...extraRegister];
                     <CmsImage
                       image={proj.data.featured_image}
                       fallbackSrc={proj.data.fallback_image_path}
-                      alt={proj.data.image_alt || proj.data.title}
+                      alt={proj.data.featured_image?.alt || proj.data.image_alt || proj.data.title}
                     />
                   </figure>
                   <div class="case-body">

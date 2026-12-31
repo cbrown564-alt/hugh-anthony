@@ -194,6 +194,12 @@ export interface Page {
   processors?: string;
   hosting?: string;
   rights?: string;
+  map_heading?: string;
+  map_intro?: string;
+  enquiry_label?: string;
+  visit_label?: string;
+  credential_marks?: { "name"?: string | null; "label"?: string | null; "image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null; "path"?: string | null; "tall"?: boolean | null }[];
+  capability_pdf?: { id: string; url?: string; src?: string; filename?: string; mimeType?: string; size?: number; provider?: string; meta?: Record<string, unknown> };
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;

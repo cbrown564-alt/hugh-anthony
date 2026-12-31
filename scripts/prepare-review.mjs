@@ -4,7 +4,7 @@ import { pathToFileURL } from "node:url";
 const seed = JSON.parse(readFileSync(new URL("../seed/seed.json", import.meta.url)));
 const additions = {
   projects: ["cta_heading", "cta_body", "show_gallery", "map_x", "map_y"],
-  pages: ["quotes_heading", "clients_heading", "trades_heading", "trades_intro", "work_heading", "work_intro", "news_heading", "news_intro", "credentials_heading", "story_heading", "credentials_intro", "download_heading", "download_intro", "audience", "picture_caption", "delivery_heading", "delivery_intro", "delivery_detail", "process_steps", "responsibility", "enquiries", "retention", "processors", "hosting", "rights", "footer_intro", "footer_office", "footer_hours", "community_title", "community_copy", "community_quote", "community_credit", "gallery_items"],
+  pages: ["map_heading", "map_intro", "enquiry_label", "visit_label", "credential_marks", "capability_pdf", "quotes_heading", "clients_heading", "trades_heading", "trades_intro", "work_heading", "work_intro", "news_heading", "news_intro", "credentials_heading", "story_heading", "credentials_intro", "download_heading", "download_intro", "audience", "picture_caption", "delivery_heading", "delivery_intro", "delivery_detail", "process_steps", "responsibility", "enquiries", "retention", "processors", "hosting", "rights", "footer_intro", "footer_office", "footer_hours", "community_title", "community_copy", "community_quote", "community_credit", "gallery_items"],
   services: ["examples_heading", "examples_intro", "results_heading", "results_intro", "cta_heading", "cta_body", "cta_label", "results", "examples", "scope_heading"],
 };
 function missingFields(collection, record, data) {

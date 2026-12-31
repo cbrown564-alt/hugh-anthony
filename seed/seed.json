@@ -1039,6 +1039,71 @@
           "slug": "rights",
           "label": "Rights",
           "type": "text"
+        },
+        {
+          "slug": "map_heading",
+          "label": "Home • Map heading",
+          "type": "string"
+        },
+        {
+          "slug": "map_intro",
+          "label": "Home • Map introduction",
+          "type": "string"
+        },
+        {
+          "slug": "enquiry_label",
+          "label": "Home • Main enquiry button",
+          "type": "string"
+        },
+        {
+          "slug": "visit_label",
+          "label": "Home • Visit button",
+          "type": "string"
+        },
+        {
+          "slug": "credential_marks",
+          "label": "Home • Accreditation logos on Home and About",
+          "type": "repeater",
+          "validation": {
+            "maxItems": 12,
+            "subFields": [
+              {
+                "slug": "name",
+                "label": "Accreditation",
+                "type": "string"
+              },
+              {
+                "slug": "label",
+                "label": "Caption",
+                "type": "string"
+              },
+              {
+                "slug": "image",
+                "label": "Replacement mark",
+                "type": "image"
+              },
+              {
+                "slug": "path",
+                "label": "Bundled logo path",
+                "type": "string"
+              },
+              {
+                "slug": "tall",
+                "label": "Portrait logo",
+                "type": "boolean"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "capability_pdf",
+          "type": "file",
+          "label": "Home • Capability statement (PDF only)",
+          "validation": {
+            "allowedMimeTypes": [
+              "application/pdf"
+            ]
+          }
         }
       ]
     }
@@ -1145,7 +1210,49 @@
           "work_intro": "Named schemes across museums, listed estates and commercial blocks, each carrying the palette and specification behind the work.",
           "news_heading": "Company news & community",
           "news_intro": "The people, milestones and team culture behind our sites—from engagement days, charity sponsorships and accreditations to behind-the-scenes craft updates.",
-          "credentials_heading": "Accreditations & pre-qualification"
+          "credentials_heading": "Accreditations & pre-qualification",
+          "map_heading": "From Maidenhead to the City of London",
+          "map_intro": "Explore projects by area, from hand-painted signs in Camberwell to gilding at Theatre Royal Haymarket.",
+          "enquiry_label": "Discuss a package",
+          "visit_label": "Arrange a site visit",
+          "credential_marks": [
+            {
+              "path": "/img/logos/smas.png",
+              "name": "SMAS Worksafe Registered",
+              "label": "SSIP Health & Safety",
+              "tall": true
+            },
+            {
+              "path": "/img/logos/safecontractor.png",
+              "name": "Alcumus SafeContractor Approved",
+              "label": "SafeContractor Approved",
+              "tall": true
+            },
+            {
+              "path": "/img/logos/cscs.svg",
+              "name": "CSCS Construction Skills Certification Scheme",
+              "label": "Carded Workforce",
+              "tall": false
+            },
+            {
+              "path": "/img/logos/citb.svg",
+              "name": "CITB Registered Employer",
+              "label": "Registered Employer",
+              "tall": false
+            },
+            {
+              "path": "/img/logos/repair-care.png",
+              "name": "Repair Care Trained Contractor",
+              "label": "Timber Conservation",
+              "tall": false
+            },
+            {
+              "path": "/img/logos/dulux-360.png",
+              "name": "Dulux Decorator Centre 360",
+              "label": "Trade Partner",
+              "tall": false
+            }
+          ]
         }
       },
       {

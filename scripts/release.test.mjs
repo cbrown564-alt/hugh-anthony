@@ -158,3 +158,39 @@ for (const [label,fields,status,files=[]] of [
     if(files.length)assert.match(sent.raw,/drawing.pdf/);
   }else assert.equal(sent,undefined);
 });
+
+test("the public capability link uses only an approved local PDF and falls back safely",async()=>{
+  for(const [file,expected] of [
+    [undefined,false],
+    [{mimeType:"application/pdf",meta:{storageKey:"report.2.pdf"}},true],
+    [{mimeType:"application/pdf",src:"/_emdash/api/media/file/report.2.pdf"},true],
+    [{mimeType:"application/pdf",url:"https://example.org/file.pdf"},false],
+    [{mimeType:"application/pdf",meta:{storageKey:"../file.pdf"}},false],
+    [{mimeType:"text/html",meta:{storageKey:"report.2.pdf"}},false],
+  ]){
+    const {GET}=load("src/pages/capability-statement.pdf.ts",{
+      emdash:{getEmDashEntry:async()=>({entry:{data:{capability_pdf:file}}})}
+    });
+    const response=await GET();
+    assert.equal(response.status,302);
+    assert.equal(response.headers.get("Location"),expected?"/_emdash/api/media/file/report.2.pdf":"/Hugh-Anthony-Capability-Statement.pdf");
+  }
+});
+
+test("all supplied service examples, statistics, credentials and legacy destinations survive",()=>{
+  const examples=seed.content.services.flatMap(r=>r.data.examples);
+  assert.equal(examples.length,16);
+  for(const row of examples){
+    assert.ok(row.alt && row.title && row.summary && existsSync("public"+row.path),row.path);
+    assert.match(row.href,/^\/(portfolio|gallery)\//);
+  }
+  assert.equal(seed.content.services.find(r=>r.slug==="windows").data.results.length,4);
+  const marks=seed.content.pages.find(r=>r.slug==="home").data.credential_marks;
+  assert.deepEqual(marks,JSON.parse(read("src/data/fallbacks/credentials.json")));
+  assert.equal(marks.length,6);
+  for(const mark of marks)assert.ok(existsSync("public"+mark.path));
+  for(const path of ["about-us","contact-us","portfolio","gallery","services","about-us/careers"]){
+    const target=path==="about-us/careers"?"about-us":path;
+    assert.ok(read("public/_redirects").includes("/"+path+" /"+target+"/ 301"));
+  }
+});
