@@ -21,7 +21,7 @@ const PHOTO_QUALITY = 85;
 const PASSTHROUGH_MAX_BYTES = 550 * 1024;
 const LOGO_MAX_WIDTH = 320;
 const LOGO_MAX_HEIGHT = 160;
-const SKIP_DIRS = new Set(["_opt", "brand", "clients"]);
+const SKIP_DIRS = new Set(["_opt", "brand"]);
 
 fs.rmSync(OPT_DIR, { recursive: true, force: true });
 fs.mkdirSync(OPT_DIR, { recursive: true });
@@ -55,6 +55,22 @@ for (const file of files) {
   const rel = path.relative(IMG_DIR, file).split(path.sep).join("/");
   const publicPath = `/img/${rel}`;
   const ext = path.extname(rel).toLowerCase();
+
+  if (rel.startsWith("clients/")) {
+    if (ext === ".svg") {
+      const { width, height } = svgDimensions(file);
+      manifest[publicPath] = { width, height, src: publicPath };
+    } else if (ext === ".png" || ext === ".jpg" || ext === ".jpeg" || ext === ".webp") {
+      // Preserve supplied client artwork untouched; record native dimensions to prevent CLS.
+      const meta = await sharp(file).metadata();
+      manifest[publicPath] = {
+        width: meta.width ?? 320,
+        height: meta.height ?? 160,
+        src: publicPath,
+      };
+    }
+    continue;
+  }
 
   if (rel.startsWith("logos/")) {
     if (ext === ".svg") {

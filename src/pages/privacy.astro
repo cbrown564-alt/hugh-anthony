@@ -24,7 +24,7 @@ const analytics = measurementId(Astro.url.hostname);
       <p><button class="btn" type="button" data-cookie-settings>Change statistics choice</button></p>
     </> : <p>Google Analytics is switched off on this site.</p>}
     <h2>Your rights</h2>
-    <p {...(page?.edit?.rights ?? {})}>{page?.data.rights || <>You can request access, correction, deletion, restriction or a portable copy of your information where applicable. You can also object to processing based on legitimate interests. Use the contact details above or raise a concern with the <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner’s Office</a>.</>}</p>
+    <p {...(page?.edit?.rights ?? {})}>{page?.data.rights || <>You can request access, correction, deletion, restriction or a portable copy of your information where applicable. You can also object to processing based on legitimate interests. Use the contact details above or raise a concern with the <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener noreferrer">Information Commissioner’s Office</a>.</>}</p>
   </div></div></section>
 </Base>
 <style>

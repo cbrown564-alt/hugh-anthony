@@ -1,5 +1,6 @@
 ---
 import { withProjectPhotos } from "../../lib/project-photos";
+import { breadcrumbSchema } from "../../lib/seo";
 import { getEmDashCollection, getEmDashEntry, getSeoMeta } from "emdash";
 import { PortableText } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
@@ -61,6 +62,11 @@ for (const photo of photos) {
   if (previous?.title === title) previous.photos.push(photo);
   else groups.push({ title, photos: [photo] });
 }
+const crumbsSchema = breadcrumbSchema([
+  { name: "Home", path: "/" },
+  { name: "Portfolio", path: "/portfolio/" },
+  { name: data.title, path: `/portfolio/${project.id}/` },
+]);
 ---
 
 <Base
@@ -68,6 +74,7 @@ for (const photo of photos) {
   description={seo.description}
   type="article"
   collection="projects" entry={project}
+  structuredData={[crumbsSchema]}
 >
   <article class="wrap study">
     <nav class="crumbs" aria-label="Breadcrumb">
@@ -102,7 +109,7 @@ for (const photo of photos) {
       <nav class="study-links" aria-label="Project links">
         {showService && <a href={serviceUrl}>{data.primary_service_label} services</a>}
         {groups.length > 0 && <a href="#photographs">Project photographs ↓</a>}
-        {slug === "no-1-palace-street" && <a href={keimStudy}>Read KEIM’s case study (PDF)</a>}
+        {slug === "no-1-palace-street" && <a href={keimStudy} target="_blank" rel="noopener noreferrer">Read KEIM’s case study (PDF) ↗</a>}
       </nav>
     )}
 

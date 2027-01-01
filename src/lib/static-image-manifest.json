@@ -5,6 +5,16 @@
 		"src": "/img/berkshire-college.jpg",
 		"srcset": "/img/_opt/berkshire-college-400w.webp 400w, /img/_opt/berkshire-college-640w.webp 640w, /img/berkshire-college.jpg 900w"
 	},
+	"/img/clients/paye.png": {
+		"width": 1016,
+		"height": 1185,
+		"src": "/img/clients/paye.png"
+	},
+	"/img/clients/pj-harte.jpg": {
+		"width": 348,
+		"height": 173,
+		"src": "/img/clients/pj-harte.jpg"
+	},
 	"/img/cocoa-rooms/doors-panelling-prep.webp": {
 		"width": 1200,
 		"height": 1600,

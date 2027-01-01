@@ -5,6 +5,7 @@ import Base from "../../layouts/Base.astro";
 import CmsImage from "../../components/CmsImage.astro";
 import SashStudy from "../../components/SashStudy.astro";
 import fallbackServices from "../../data/fallbacks/services.json";
+import { CANONICAL_ORIGIN, breadcrumbSchema } from "../../lib/seo";
 
 const { slug } = Astro.params;
 if (!slug) return Astro.rewrite("/404");
@@ -44,12 +45,33 @@ const scope = data.scope_items?.length ? data.scope_items : design?.scope ?? [];
 const allServices = [...allServicesRes.entries].sort(
   (a: any, b: any) => (a.data?.sort_order ?? 50) - (b.data?.sort_order ?? 50)
 );
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: data.title,
+  serviceType: data.title,
+  description: seo.description,
+  url: `${CANONICAL_ORIGIN}/services/${slug}/`,
+  provider: {
+    "@type": "HomeAndConstructionBusiness",
+    "@id": `${CANONICAL_ORIGIN}/#organization`,
+    name: "Hugh Anthony Interiors Ltd",
+    url: `${CANONICAL_ORIGIN}/`,
+  },
+  areaServed: ["London", "South East England"],
+};
+const crumbsSchema = breadcrumbSchema([
+  { name: "Home", path: "/" },
+  { name: "Services", path: "/services/" },
+  { name: data.title, path: `/services/${slug}/` },
+]);
 ---
 
 <Base
   title={seo.title}
   description={seo.description}
   collection="services" entry={service}
+  structuredData={[serviceSchema, crumbsSchema]}
 >
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb">

@@ -1,17 +1,23 @@
 ---
-import { getEmDashCollection, getEmDashEntry } from "emdash";
+import { getEmDashCollection, getEmDashEntry, getSiteSettingsWithCacheHint } from "emdash";
 import Base from "../../layouts/Base.astro";
 import CmsImage from "../../components/CmsImage.astro";
 
-const [pageRes, newsRes] = await Promise.all([
+const [pageRes, newsRes, settingsRes] = await Promise.all([
   getEmDashEntry("pages", "news"),
   getEmDashCollection("news", { limit: 100 }),
+  getSiteSettingsWithCacheHint(),
 ]);
 
 if (Astro.cache?.enabled) {
   if (pageRes.cacheHint) Astro.cache.set(pageRes.cacheHint);
   if (newsRes.cacheHint) Astro.cache.set(newsRes.cacheHint);
+  Astro.cache.set(settingsRes.cacheHint);
 }
+
+const linkedinUrl =
+  (settingsRes.data?.social as Record<string, string> | undefined)?.linkedin ||
+  "https://www.linkedin.com/company/hugh-anthony-interiors-ltd/";
 
 const page = pageRes.entry;
 const byNewest = (a: any, b: any) => {
@@ -67,7 +73,7 @@ const ctaBody =
           <p class="head-link">
             <a
               class="more"
-              href="https://www.linkedin.com/company/hugh-anthony-interiors-ltd/"
+              href={linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
             >

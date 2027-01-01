@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { getEmDashCollection } from "emdash";
+import { getContentSeo, getEmDashCollection } from "emdash";
 import { CANONICAL_ORIGIN } from "../lib/seo";
 
 interface SitemapEntry {
@@ -28,12 +28,25 @@ function toIsoDate(value: unknown): string | undefined {
   return undefined;
 }
 
+function isNoIndex(entry: any): boolean {
+  try {
+    return Boolean(getContentSeo?.(entry)?.noIndex);
+  } catch {
+    return false;
+  }
+}
+
 export const GET: APIRoute = async () => {
-  const [servicesRes, projectsRes, newsRes] = await Promise.all([
+  const [pagesRes, servicesRes, projectsRes, newsRes] = await Promise.all([
+    getEmDashCollection("pages", { limit: 24 }),
     getEmDashCollection("services", { limit: 24 }),
     getEmDashCollection("projects", { limit: 60 }),
     getEmDashCollection("news", { limit: 20 }),
   ]);
+
+  const noIndexPages = new Set(
+    (pagesRes?.entries ?? []).filter(isNoIndex).map((p: any) => (p.id === "home" ? "/" : `/${p.id}/`)),
+  );
 
   const latestNewsDate = newsRes.entries
     .map((n: any) => toIsoDate(n.data?.date_iso || n.data?.updatedAt))
@@ -41,7 +54,7 @@ export const GET: APIRoute = async () => {
     .sort()
     .pop();
 
-  const urls: SitemapEntry[] = [
+  const baseUrls: SitemapEntry[] = [
     { path: "/", priority: "1.0", changefreq: "weekly" },
     { path: "/services/", priority: "0.9", changefreq: "monthly" },
     { path: "/portfolio/", priority: "0.9", changefreq: "weekly" },
@@ -57,9 +70,11 @@ export const GET: APIRoute = async () => {
     { path: "/contact-us/", priority: "0.9", changefreq: "monthly" },
   ];
 
+  const urls: SitemapEntry[] = baseUrls.filter((u) => !noIndexPages.has(u.path));
   const seen = new Set(urls.map((u) => u.path));
 
   for (const srv of servicesRes.entries) {
+    if (isNoIndex(srv)) continue;
     const path = `/services/${srv.id}/`;
     if (!seen.has(path)) {
       seen.add(path);
@@ -73,7 +88,7 @@ export const GET: APIRoute = async () => {
   }
 
   for (const proj of projectsRes.entries) {
-    if (!proj.data?.has_case_study) continue;
+    if (!proj.data?.has_case_study || isNoIndex(proj)) continue;
     const path = `/portfolio/${proj.id}/`;
     if (!seen.has(path)) {
       seen.add(path);

@@ -29,6 +29,11 @@ try {
       description:document.querySelector("meta[name=description]")?.content,
       robots:document.querySelector("meta[name=robots]")?.content,
       canonical:document.querySelector("link[rel=canonical]")?.href,
+      skipLink:document.querySelector("a.skip-link")?.getAttribute("href"),
+      jsonLd:[...document.querySelectorAll('script[type="application/ld+json"]')].map(s=>{
+        const parsed=JSON.parse(s.textContent||"");
+        return parsed["@type"]||null;
+      }),
       overflow:document.documentElement.scrollWidth-innerWidth,
       broken:[...document.images].filter(i=>!i.naturalWidth && !i.matches(".lb-stage img:not([src])")).map(i=>i.currentSrc||i.src),
       missingAlt:document.querySelectorAll("img:not([alt])").length
@@ -36,6 +41,15 @@ try {
     console.log(width,path,JSON.stringify(info));
     assert.equal(info.h1,1);assert.ok(info.title && info.description);
     assert.match(info.robots,/noindex/);assert.equal(info.canonical,baseURL+path);
+    assert.equal(info.skipLink,"#top");
+    assert.ok(info.jsonLd.length>=1 && info.jsonLd.every(Boolean));
+    if(path.startsWith("/services/") && path!=="/services/") {
+      assert.ok(info.jsonLd.includes("Service"), "Service JSON-LD missing on "+path);
+      assert.ok(info.jsonLd.includes("BreadcrumbList"), "BreadcrumbList JSON-LD missing on "+path);
+    }
+    if(path.startsWith("/portfolio/") && path!=="/portfolio/") {
+      assert.ok(info.jsonLd.includes("BreadcrumbList"), "BreadcrumbList JSON-LD missing on "+path);
+    }
     assert.ok(info.overflow<=1);assert.deepEqual(info.broken,[]);assert.equal(info.missingAlt,0);
     if(process.env.AXE_PATH){
       await page.addScriptTag({path:process.env.AXE_PATH});

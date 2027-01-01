@@ -97,7 +97,12 @@
     const chipName = root.querySelector('[data-ledger-chip-name]');
     const activate = li => {
       items.forEach(x => x.classList.toggle('is-active', x === li));
-      if (img && li.dataset.img) { img.src = li.dataset.img; img.alt = li.dataset.alt || ''; }
+      if (img && li.dataset.img) {
+        if (li.dataset.srcset) img.srcset = li.dataset.srcset;
+        else img.removeAttribute('srcset');
+        img.src = li.dataset.img;
+        img.alt = li.dataset.alt || '';
+      }
       if (title) title.textContent = li.dataset.title || '';
       if (sub) sub.textContent = li.dataset.sub || '';
       if (chip && li.dataset.color) chip.style.setProperty('--c', li.dataset.color);

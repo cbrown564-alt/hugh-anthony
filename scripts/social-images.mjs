@@ -13,6 +13,7 @@ const cards = [
   ["/gallery", "Project gallery", "Details of|our work", "haymarket/capital-gilded-detail.webp"],
   ["/news", "Company news", "Our team &|community", "news/team-engagement-day.webp"],
   ["/contact-us", "Contact us", "Discuss your|project", "grosvenor-place.jpg"],
+  ["/privacy", "Legal & privacy", "Privacy & cookies"],
   ["/services/painting-decorating", "Specialist services", "Painting &|decorating", "haymarket/haymarket-elevation.jpg"],
   ["/services/windows", "Timber windows", "Restoration &|replacement", "haymarket/window-after.jpg"],
   ["/services/timber-repairs", "Specialist services", "Timber repairs", "st-bartholomews/workshop.jpg"],
@@ -34,6 +35,11 @@ const asset = async (path) => {
   return "data:image/" + mime + ";base64," + bytes.toString("base64");
 };
 const logo = await asset("brand/primary-logo.svg");
+const onlyArg = process.argv.find((arg) => arg.startsWith("--only="));
+const onlyRoutes = onlyArg ? new Set(onlyArg.slice("--only=".length).split(",").filter(Boolean)) : null;
+const manifestPath = resolve(root, "src/lib/social-images.json");
+const existingManifest = onlyRoutes ? JSON.parse(await readFile(manifestPath, "utf8")) : {};
+
 const browser = await chromium.launch({ channel: "chrome" });
 try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
@@ -62,6 +68,10 @@ try {
   const manifest = {};
   await mkdir(resolve(root, "public/share"), { recursive: true });
   for (const [route, label, title, photo] of cards) {
+    if (onlyRoutes && !onlyRoutes.has(route)) {
+      if (existingManifest[route]) manifest[route] = existingManifest[route];
+      continue;
+    }
     await page.evaluate(async ({ label, title, src }) => {
       const image = document.querySelector("#photo");
       document.body.classList.toggle("type", !src);

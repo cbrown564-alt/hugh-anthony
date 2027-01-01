@@ -5,7 +5,7 @@ import type { PageCopy } from "../lib/editorial";
 import { getEmDashEntry, getContentSeo, getMenuWithCacheHint, getSiteSettingsWithCacheHint } from "emdash";
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
-import { CANONICAL_ORIGIN, getPublicOrigin, getRobotsPolicy } from "../lib/seo";
+import { CANONICAL_ORIGIN, canonicalPath, getPublicOrigin, getRobotsPolicy, safeJsonLd } from "../lib/seo";
 
 interface Props {
   title: string;
@@ -16,6 +16,7 @@ interface Props {
   canonical?: string | null;
   overHero?: boolean;
   type?: "website" | "article";
+  structuredData?: Record<string, unknown>[];
 }
 
 const {
@@ -27,6 +28,7 @@ const {
   canonical,
   overHero = false,
   type = "website",
+  structuredData = [],
 } = Astro.props;
 const content = entry ? { collection, id: entry.data.id, slug: entry.id } : undefined;
 
@@ -64,7 +66,7 @@ const publicOrigin = getPublicOrigin(Astro.url);
 const robotsPolicy = (entry && getContentSeo(entry)?.noIndex) || Astro.response.status === 404 ? "noindex, nofollow" : getRobotsPolicy(Astro.url.hostname);
 
 const canonicalUrl =
-  canonical ?? new URL(Astro.url.pathname, publicOrigin).href;
+  canonical ?? new URL(canonicalPath(Astro.url.pathname), publicOrigin).href;
 const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
 const cards: Record<string, { url: string; alt: string }> = socialImages;
 const card = cards[currentPath] ?? cards["/"];
@@ -120,11 +122,18 @@ const year = new Date().getFullYear();
 
 const orgSchema =
   currentPath === "/"
-    ? JSON.stringify({
+    ? safeJsonLd({
         "@context": "https://schema.org",
         "@type": "HomeAndConstructionBusiness",
+        "@id": `${CANONICAL_ORIGIN}/#organization`,
         name: "Hugh Anthony Interiors Ltd",
+        legalName: "Hugh Anthony Interiors Limited",
         alternateName: "Hugh Anthony",
+        identifier: {
+          "@type": "PropertyValue",
+          propertyID: "Companies House",
+          value: "03979960",
+        },
         url: `${CANONICAL_ORIGIN}/`,
         logo: `${CANONICAL_ORIGIN}/img/brand/primary-logo.svg`,
         image: ogImageUrl,
@@ -141,9 +150,33 @@ const orgSchema =
           postalCode: "BR5 1FE",
           addressCountry: "GB",
         },
+        openingHoursSpecification: [
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            opens: "08:30",
+            closes: "17:30",
+          },
+        ],
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Specialist decorating and restoration trades",
+          itemListElement: [
+            "Painting & Decorating",
+            "Carpentry & Joinery",
+            "Timber Window Restoration & Replacement",
+            "Timber Repairs",
+            "Heritage & Conservation",
+            "Specialist Finishes",
+          ].map((name) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name },
+          })),
+        },
         sameAs: [linkedinUrl],
       })
     : null;
+const extraSchemas = structuredData.map((schema) => safeJsonLd(schema));
 ---
 
 <!doctype html>
@@ -167,10 +200,12 @@ const orgSchema =
   </>
 )}
 {orgSchema && <script type="application/ld+json" set:html={orgSchema} />}
+{extraSchemas.map((schema) => <script type="application/ld+json" set:html={schema} />)}
 <slot name="head" />
 </head>
 <body>
 <EmDashBodyStart page={pageCtx} />
+<a class="skip-link" href="#top">Skip to main content</a>
 
 <header class:list={["top", overHero && "over-hero"]}>
   <div class="wrap">
@@ -209,7 +244,7 @@ const orgSchema =
   </nav>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1">
   <slot />
 </main>
 

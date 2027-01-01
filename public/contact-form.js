@@ -509,7 +509,7 @@
 
     const pdfLink = document.createElement('a');
     pdfLink.className = 'more';
-    pdfLink.href = '../capability-statement.pdf';
+    pdfLink.href = '/capability-statement.pdf';
     pdfLink.download = '';
     pdfLink.textContent = 'Capability Statement (PDF)';
 
@@ -639,15 +639,18 @@
       } else if (res.status === 400 && result?.errors) {
         submitBtn.disabled = false;
         submitBtn.textContent = INTENT_CONFIG[activeIntent].submitLabel;
+        window.turnstile?.reset?.();
         showValidationErrors(result.errors, result.error);
       } else {
         submitBtn.disabled = false;
         submitBtn.textContent = INTENT_CONFIG[activeIntent].submitLabel;
+        window.turnstile?.reset?.();
         renderFallback(d, result?.error);
       }
     } catch {
       submitBtn.disabled = false;
       submitBtn.textContent = INTENT_CONFIG[activeIntent].submitLabel;
+      window.turnstile?.reset?.();
       renderFallback(d, 'Could not reach the enquiry service.');
     } finally {
       isSubmitting = false;

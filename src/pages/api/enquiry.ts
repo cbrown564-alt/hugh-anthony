@@ -219,7 +219,12 @@ async function verifyTurnstile(secret: string, token: string, remoteIp: string) 
   body.set("response", token);
   if (remoteIp) body.set("remoteip", remoteIp);
   try {
-    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body });
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      body,
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) return false;
     const data = (await res.json()) as { success?: boolean };
     return Boolean(data && data.success);
   } catch {

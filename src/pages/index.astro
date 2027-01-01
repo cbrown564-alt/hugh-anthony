@@ -1,10 +1,11 @@
 ---
-import { getEmDashCollection, getEmDashEntry } from "emdash";
+import { getEmDashCollection, getEmDashEntry, getSiteSettingsWithCacheHint } from "emdash";
 import Base from "../layouts/Base.astro";
 import CmsImage from "../components/CmsImage.astro";
 import Credentials from "../components/Credentials.astro";
 import OriginalAtlas from "../components/OriginalAtlas.astro";
 import RegionalAtlas from "../components/RegionalAtlas.astro";
+import { STATIC_SIZES, staticSrc, staticSrcset } from "../lib/static-images";
 const atlasView = Astro.url.searchParams.get("atlas");
 
 const [
@@ -14,6 +15,7 @@ const [
   servicesRes,
   projectsRes,
   newsRes,
+  settingsRes,
 ] = await Promise.all([
   getEmDashEntry("pages", "home"),
   getEmDashCollection("testimonials", { limit: 20 }),
@@ -21,6 +23,7 @@ const [
   getEmDashCollection("services", { limit: 12 }),
   getEmDashCollection("projects", { limit: 60 }),
   getEmDashCollection("news", { limit: 12 }),
+  getSiteSettingsWithCacheHint(),
 ]);
 
 if (Astro.cache?.enabled) {
@@ -30,7 +33,12 @@ if (Astro.cache?.enabled) {
   if (servicesRes.cacheHint) Astro.cache.set(servicesRes.cacheHint);
   if (projectsRes.cacheHint) Astro.cache.set(projectsRes.cacheHint);
   if (newsRes.cacheHint) Astro.cache.set(newsRes.cacheHint);
+  Astro.cache.set(settingsRes.cacheHint);
 }
+
+const linkedinUrl =
+  (settingsRes.data?.social as Record<string, string> | undefined)?.linkedin ||
+  "https://www.linkedin.com/company/hugh-anthony-interiors-ltd/";
 
 const home = homeRes.entry;
 const byOrder = (a: any, b: any) =>
@@ -41,6 +49,18 @@ const clients = [...clientsRes.entries].sort(byOrder);
 const services = [...servicesRes.entries].sort(byOrder);
 const allProjects = [...projectsRes.entries].sort(byOrder);
 const newsItems = [...newsRes.entries].sort(byOrder).slice(0, 4);
+
+const ledgerPhoto = (srv: (typeof services)[number]) => {
+  if (srv.data.hero_image?.src) return { src: srv.data.hero_image.src, srcset: undefined };
+  if (srv.data.hero_image?.id) {
+    return {
+      src: "/_emdash/api/media/file/" + encodeURIComponent(srv.data.hero_image.id),
+      srcset: undefined,
+    };
+  }
+  const fallback = srv.data.fallback_image_path || "/img/haymarket/haymarket-elevation.jpg";
+  return { src: staticSrc(fallback), srcset: staticSrcset(fallback) };
+};
 
 const leadProject =
   allProjects.find((p) => p.data.lead_featured) ||
@@ -195,10 +215,13 @@ const ctaBody =
         </div>
         <div class="ledger-grid">
           <ul class="ledger">
-            {services.map((srv, idx) => (
+            {services.map((srv, idx) => {
+              const photo = ledgerPhoto(srv);
+              return (
               <li
                 class:list={[idx === 0 && "is-active"]}
-                data-img={srv.data.hero_image?.src || srv.data.fallback_image_path || "/img/haymarket/haymarket-elevation.jpg"}
+                data-img={photo.src}
+                data-srcset={photo.srcset}
                 data-alt={srv.data.hero_image?.alt || srv.data.image_alt || srv.data.title}
                 data-title={srv.data.ledger_title || srv.data.title}
                 data-sub={srv.data.ledger_sub || srv.data.systems || ""}
@@ -214,17 +237,23 @@ const ctaBody =
                   <p {...srv.edit.short_summary}>{srv.data.short_summary}</p>
                 </a>
               </li>
-            ))}
+              );
+            })}
           </ul>
-          {firstService && (
+          {firstService && (() => {
+            const firstPhoto = ledgerPhoto(firstService);
+            return (
             <figure class="ledger-plate">
               <img
                 data-ledger-img
-                src={firstService.data.hero_image?.src || firstService.data.fallback_image_path || "/img/haymarket/haymarket-elevation.jpg"}
+                src={firstPhoto.src}
+                srcset={firstPhoto.srcset}
+                sizes={STATIC_SIZES.ledger}
                 width="1120"
                 height="840"
-                alt={firstService.data.image_alt || firstService.data.title}
+                alt={firstService.data.hero_image?.alt || firstService.data.image_alt || firstService.data.title}
                 loading="lazy"
+                decoding="async"
               />
               <figcaption>
                 <div>
@@ -237,7 +266,8 @@ const ctaBody =
                 </span>
               </figcaption>
             </figure>
-          )}
+            );
+          })()}
         </div>
       </div>
     </section>
@@ -264,6 +294,7 @@ const ctaBody =
             alt={leadProject.data.featured_image?.alt || leadProject.data.image_alt || leadProject.data.title}
             width={1440}
             height={1080}
+            sizes={STATIC_SIZES.leadCase}
           />
           <div class="lead-body">
             <div>
@@ -300,6 +331,7 @@ const ctaBody =
                   image={proj.data.featured_image}
                   fallbackSrc={proj.data.fallback_image_path}
                   alt={proj.data.featured_image?.alt || proj.data.image_alt || proj.data.title}
+                  sizes={STATIC_SIZES.miniCase}
                 />
                 <div>
                   <h3 {...proj.edit.title}>{proj.data.title}</h3>
@@ -328,7 +360,7 @@ const ctaBody =
             <p {...(home?.edit?.news_intro ?? {})}>{home?.data.news_intro || <>The people, milestones and team culture behind our sites—from engagement days, charity sponsorships and accreditations to behind-the-scenes craft updates.</>}</p>
             <p style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 24px">
               <a class="more" href="/news/">View all company news →</a>
-              <a class="more" href="https://www.linkedin.com/company/hugh-anthony-interiors-ltd/" target="_blank" rel="noopener noreferrer">Follow on LinkedIn ↗</a>
+              <a class="more" href={linkedinUrl} target="_blank" rel="noopener noreferrer">Follow on LinkedIn ↗</a>
             </p>
           </div>
         </div>

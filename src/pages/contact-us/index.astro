@@ -1,11 +1,48 @@
 ---
 import { getEmDashEntry } from "emdash";
 import Base from "../../layouts/Base.astro";
+import Credentials from "../../components/Credentials.astro";
 import contactFallback from "../../data/fallbacks/contact.json";
 
 const key = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "";
-const { entry: page, cacheHint } = await getEmDashEntry("pages", "contact-us");
-if (Astro.cache?.enabled && cacheHint) Astro.cache.set(cacheHint);
+const [{ entry: page, cacheHint }, home] = await Promise.all([
+  getEmDashEntry("pages", "contact-us"),
+  getEmDashEntry("pages", "home"),
+]);
+if (Astro.cache?.enabled) {
+  if (cacheHint) Astro.cache.set(cacheHint);
+  if (home.cacheHint) Astro.cache.set(home.cacheHint);
+}
+
+const escapeHtml = (value: string) =>
+  value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
+const officeLine = home.entry?.data.footer_office
+  ?.split(/\r?\n/)
+  .map((line) => line.trim())
+  .filter(Boolean)
+  .join(", ");
+const hoursLine = home.entry?.data.footer_hours?.split("·")[0]?.trim();
+
+let formBody = /^[a-zA-Z0-9_-]+$/.test(key)
+  ? contactFallback.body.replace('data-sitekey=""', 'data-sitekey="' + key + '"')
+  : contactFallback.body;
+if (officeLine) {
+  formBody = formBody.replace(
+    "<address>Suite 32, Press House, Crest View Drive, Petts Wood, Orpington, Kent BR5 1FE</address>",
+    `<address>${escapeHtml(officeLine)}</address>`,
+  );
+}
+if (hoursLine) {
+  formBody = formBody.replace(
+    "Telephone · Mon–Fri 8.30–5.30",
+    `Telephone · ${escapeHtml(hoursLine)}`,
+  );
+}
 ---
 
 <Base
@@ -31,7 +68,19 @@ if (Astro.cache?.enabled && cacheHint) Astro.cache.set(cacheHint);
   </section>
 
   <!-- Contact form stays safely in code per client agreement -->
-  <Fragment set:html={/^[a-zA-Z0-9_-]+$/.test(key) ? contactFallback.body.replace('data-sitekey=""', 'data-sitekey="' + key + '"') : contactFallback.body} />
+  <Fragment set:html={formBody} />
+
+  <section class="accred-bar contact-accred" aria-labelledby="cred-h">
+    <div class="wrap accred-bar-head">
+      <h2 id="cred-h" {...(home.entry?.edit?.credentials_heading ?? {})}>
+        {home.entry?.data.credentials_heading || <>Accreditations &amp; pre-qualification</>}
+      </h2>
+      <div class="accred-bar-links">
+        <a class="more" href="/about-us/#credentials">Credentials &amp; compliance</a>
+      </div>
+    </div>
+    <Credentials rows={home.entry?.data.credential_marks} />
+  </section>
 
   <script slot="scripts" src="/contact-form.js" defer></script>
 </Base>
